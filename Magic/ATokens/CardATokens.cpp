@@ -156,6 +156,30 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CElementalAZToken);
 		DEFINE_TOKEN(CElkAToken);
 		DEFINE_TOKEN(CEnchantedCarriageVehicleToken);
+		DEFINE_TOKEN(CErebosGodToken);
+		DEFINE_TOKEN(CHeliodGodToken);
+		DEFINE_TOKEN(CNyleaGodToken);
+		DEFINE_TOKEN(CPurphorosGodToken);
+		DEFINE_TOKEN(CThassaGodToken);
+		DEFINE_TOKEN(CEpharaGodToken);
+		DEFINE_TOKEN(CKarametraGodToken);
+		DEFINE_TOKEN(CMogisGodToken);
+		DEFINE_TOKEN(CPhenaxGodToken);
+		DEFINE_TOKEN(CXenagosGodToken);
+		DEFINE_TOKEN(CAthreosGodToken);
+		DEFINE_TOKEN(CIroasGodToken);
+		DEFINE_TOKEN(CKeranosGodToken);
+		DEFINE_TOKEN(CKruphixGodToken);
+		DEFINE_TOKEN(CPharikaGodToken);
+		DEFINE_TOKEN(CThunderingChariotVehicleToken);
+		DEFINE_TOKEN(CHeliodSCGodToken);
+		DEFINE_TOKEN(CNyleaKEGodToken);
+		DEFINE_TOKEN(CElementalBAToken);
+		DEFINE_TOKEN(CPurphorosBBGodToken);
+		DEFINE_TOKEN(CErebosBHGodToken);
+		DEFINE_TOKEN(CThassaDDGodToken);
+		DEFINE_TOKEN(CAthreosSVGodToken);
+		DEFINE_TOKEN(CKlothysGoDGodToken);
 						
 	} while (false);
 
@@ -2426,6 +2450,319 @@ CEnchantedCarriageVehicleToken::CEnchantedCarriageVehicleToken(CGame* pGame, UIN
 		Power(4), Life(4))
 {
 // Used by ELD Enchanted Carriage (the creature it becomes, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CErebosGodToken::CErebosGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Erebos, God of the Dead"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(7))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Erebos, God of the Dead while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CHeliodGodToken::CHeliodGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Heliod, God of the Sun"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(6))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Heliod, God of the Sun while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CNyleaGodToken::CNyleaGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Nylea, God of the Hunt"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(6), Life(6))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Nylea, God of the Hunt while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CPurphorosGodToken::CPurphorosGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Purphoros, God of the Forge"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Purphoros, God of the Forge while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CThassaGodToken::CThassaGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Thassa, God of the Sea"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Thassa, God of the Sea while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CEpharaGodToken::CEpharaGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ephara, God of the Polis"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	AddCardType(CardType::White | CardType::Blue, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Ephara, God of the Polis while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CKarametraGodToken::CKarametraGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Karametra, God of Harvests"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(6), Life(7))
+{
+	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Karametra, God of Harvests while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CMogisGodToken::CMogisGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Mogis, God of Slaughter"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(7), Life(5))
+{
+	AddCardType(CardType::Black | CardType::Red, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Mogis, God of Slaughter while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CPhenaxGodToken::CPhenaxGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phenax, God of Deception"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(4), Life(7))
+{
+	AddCardType(CardType::Blue | CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Phenax, God of Deception while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CXenagosGodToken::CXenagosGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Xenagos, God of Revels"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	AddCardType(CardType::Red | CardType::Green, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Xenagos, God of Revels while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CAthreosGodToken::CAthreosGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Athreos, God of Passage"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(4))
+{
+	AddCardType(CardType::White | CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Athreos, God of Passage while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CIroasGodToken::CIroasGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Iroas, God of Victory"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(7), Life(4))
+{
+	AddCardType(CardType::Red | CardType::White, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Iroas, God of Victory while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CKeranosGodToken::CKeranosGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Keranos, God of Storms"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	AddCardType(CardType::Blue | CardType::Red, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Keranos, God of Storms while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CKruphixGodToken::CKruphixGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Kruphix, God of Horizons"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(4), Life(7))
+{
+	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Kruphix, God of Horizons while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CPharikaGodToken::CPharikaGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Pharika, God of Affliction"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of Pharika, God of Affliction while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CThunderingChariotVehicleToken::CThunderingChariotVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Thundering Chariot"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	GetCreatureKeyword()->AddFirstStrike(FALSE);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by THB Thundering Chariot (the creature it becomes, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CHeliodSCGodToken::CHeliodSCGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Heliod, Sun-Crowned"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of THB Heliod, Sun-Crowned while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CNyleaKEGodToken::CNyleaKEGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Nylea, Keen-Eyed"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(6))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of THB Nylea, Keen-Eyed while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CElementalBAToken::CElementalBAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by THB Destiny Spinner (an X/X land until end of turn: X is set on the IsAlsoA creature)
+}
+
+//____________________________________________________________________________
+//
+CPurphorosBBGodToken::CPurphorosBBGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Purphoros, Bronze-Blooded"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(7), Life(6))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of THB Purphoros, Bronze-Blooded while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CErebosBHGodToken::CErebosBHGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Erebos, Bleak-Hearted"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(5), Life(6))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of THB Erebos, Bleak-Hearted while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CThassaDDGodToken::CThassaDDGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Thassa, Deep-Dwelling"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of THB Thassa, Deep-Dwelling while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CAthreosSVGodToken::CAthreosSVGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Athreos, Shroud-Veiled"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(4), Life(7))
+{
+	AddCardType(CardType::White | CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of THB Athreos, Shroud-Veiled while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CKlothysGoDGodToken::CKlothysGoDGodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Klothys, God of Destiny"), CardType::Creature,
+		CREATURE_TYPE(God), nID,
+		_T(""),
+		Power(4), Life(5))
+{
+	AddCardType(CardType::Red | CardType::Green, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// The creature of THB Klothys, God of Destiny while its controller's devotion is enough (CDevotionGodSupport)
 }
 
 //____________________________________________________________________________

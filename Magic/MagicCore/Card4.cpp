@@ -425,3 +425,210 @@ void CAdventureSupport::OnAdventureResolved(const CAbilityAction* pAction, BOOL 
 
 //____________________________________________________________________________
 //
+// Every card with escape registers its Escape support here (see Find)
+static std::map<const CCard*, CEscapeSupport*>& GetEscapeSupports()
+{
+	static std::map<const CCard*, CEscapeSupport*> escapeSupports;
+	return escapeSupports;
+}
+
+CEscapeSupport::CEscapeSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_OtherCardsFilter(_T("another card"), _T("other cards"), new NegateCardComparer(new SpecificCardComparer(pCard)))
+	, m_nEscapeCounters(0)
+	, m_bCastFromGraveyard(FALSE)
+	, m_bEscaped(FALSE)
+	, m_cpAListener(VAR_NAME(m_cpAListener), CardMovementEventSource::Listener::EventCallback(this, &CEscapeSupport::OnZoneChanged))
+{
+	GetEscapeSupports()[pCard] = this;
+	pCard->GetMovedEventSource()->AddListener(m_cpAListener.GetPointer());
+}
+
+CEscapeSupport::~CEscapeSupport()
+{
+	std::map<const CCard*, CEscapeSupport*>::iterator it = GetEscapeSupports().find(m_pCard);
+	if (it != GetEscapeSupports().end() && it->second == this)
+		GetEscapeSupports().erase(it);
+}
+
+CEscapeSupport* CEscapeSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CEscapeSupport*>::const_iterator it = GetEscapeSupports().find(pCard);
+	return it != GetEscapeSupports().end() ? it->second : NULL;
+}
+
+BOOL CEscapeSupport::IsEscapeSpell(const CAbility* pAbility)
+{
+	return pAbility && pAbility->GetAbilityName() == ESCAPE_ABILITY_NAME;
+}
+
+void CEscapeSupport::SetEscapeSpell(CSpell* pSpell, int nExile)
+{
+	// Cast only from the graveyard (as Oathsworn Vampire in Rivals of Ixalan), exiling N other cards (as Bone Dragon)
+	pSpell->SetGraveyardOnly();
+	pSpell->SetMainSpell(FALSE);
+	pSpell->SetAbilityName(ESCAPE_ABILITY_NAME);
+	if (nExile > 0)
+		pSpell->GetCost().AddExileGraveyardCardCost(nExile, &m_OtherCardsFilter);
+
+	CString strText;
+	strText.Format(_T("Escape (exile %d other cards from your graveyard). Casts"), nExile);
+	pSpell->SetAbilityText(strText);
+}
+
+CSpell* CEscapeSupport::AddEscapeSpell(LPCTSTR strManaCost, int nExile)
+{
+	counted_ptr<CSpell> cpSpell(
+		::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(), strManaCost, TRUE));
+	SetEscapeSpell(cpSpell.GetPointer(), nExile);
+	m_pCard->AddSpell(cpSpell.GetPointer());
+	return cpSpell.GetPointer();
+}
+
+BOOL CEscapeSupport::IsEscaped() const
+{
+	ZoneId zone = m_pCard->GetZoneId();
+	if (zone == ZoneId::Stack)
+		return m_bCastFromGraveyard;
+	return m_bEscaped && zone == ZoneId::Battlefield;
+}
+
+void CEscapeSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
+{
+	if (pCard != m_pCard || !pFromZone || !pToZone)
+		return;
+
+	ZoneId from = pFromZone->GetZoneId();
+	ZoneId to = pToZone->GetZoneId();
+
+	if (to == ZoneId::Stack)
+	{
+		// Only a cast moves a card from the graveyard to the stack, and only the escape spell can be cast from there
+		m_bCastFromGraveyard = (from == ZoneId::Graveyard);
+		m_bEscaped = FALSE;
+		return;
+	}
+
+	if (from == ZoneId::Stack && to == ZoneId::Battlefield)
+	{
+		m_bEscaped = m_bCastFromGraveyard;
+		m_bCastFromGraveyard = FALSE;
+
+		// "This permanent escapes with N +1/+1 counters on it."
+		if (m_bEscaped && m_nEscapeCounters > 0)
+			CCardCounterModifier(_T("+1/+1"), m_nEscapeCounters).ApplyTo(m_pCard);
+		return;
+	}
+
+	// Any other move: it isn't an escaped permanent any more
+	m_bCastFromGraveyard = FALSE;
+	m_bEscaped = FALSE;
+}
+
+//____________________________________________________________________________
+//
+CDevotionGodSupport::CDevotionGodSupport(CCard* pCard, int nRequired, LPCTSTR strCreatureToken, UINT uCreatureTokenID,
+	CManaCost::Color color)
+	: m_pCard(pCard)
+	, m_nRequired(nRequired)
+	, m_strCreatureToken(strCreatureToken)
+	, m_uCreatureTokenID(uCreatureTokenID)
+	, m_Color1(color)
+	, m_Color2(color)
+	, m_bTwoColors(FALSE)
+	, m_cpAListener(VAR_NAME(m_cpAListener), CardMovementEventSource::Listener::EventCallback(this, &CDevotionGodSupport::OnZoneChanged))
+{
+	// The God's own moves: it becomes a creature when it enters (if the devotion is enough) and stops when it leaves
+	pCard->GetMovedEventSource()->AddListener(m_cpAListener.GetPointer());
+
+	// Whenever a permanent enters or leaves the battlefield, check the devotion (without the stack; the context function
+	// does it and returns false)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	{
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(pCard, ZoneId::_AllZones, ZoneId::Battlefield));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CDevotionGodSupport::SetMovedContext));
+		pCard->AddAbility(cpAbility.GetPointer());
+	}
+	{
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(pCard, ZoneId::Battlefield, ZoneId::_AllZones));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CDevotionGodSupport::SetMovedContext));
+		pCard->AddAbility(cpAbility.GetPointer());
+	}
+}
+
+CDevotionGodSupport::~CDevotionGodSupport()
+{
+}
+
+int CDevotionGodSupport::GetDevotion() const
+{
+	CPlayer* pController = m_pCard->GetController();
+	if (!pController)
+		return 0;
+	int nDevotion = pController->GetDevotion(m_Color1);
+	if (m_bTwoColors)
+	{
+		nDevotion += pController->GetDevotion(m_Color2);
+
+		// Each Altar of the Pantheon was counted for both colors: the combination is increased by one
+		CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
+		for (int i = 0; i < pBattlefield->GetSize(); ++i)
+			if (pBattlefield->GetAt(i)->GetPrintedCardName() == _T("Altar of the Pantheon"))
+				--nDevotion;
+	}
+	return nDevotion;
+}
+
+void CDevotionGodSupport::Update() const
+{
+	if (m_pCard->GetZoneId() != ZoneId::Battlefield)
+	{
+		RemoveCreature();
+		return;
+	}
+
+	BOOL bCreature = GetDevotion() >= m_nRequired;
+	if (bCreature && !m_apAnimate.get() && !m_pCard->GetIsAlsoA())
+	{
+		m_apAnimate.reset(new CCardIsAlsoAModifier(m_strCreatureToken, m_uCreatureTokenID, m_pCard->GetController()));
+		m_apAnimate->ApplyTo(m_pCard);
+	}
+	else if (!bCreature)
+		RemoveCreature();
+}
+
+void CDevotionGodSupport::RemoveCreature() const
+{
+	if (!m_apAnimate.get())
+		return;
+	if (m_pCard->GetIsAlsoA())
+		m_apAnimate->RemoveFrom(m_pCard);
+	m_apAnimate.reset();
+}
+
+bool CDevotionGodSupport::SetMovedContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	Update();
+	return false;
+}
+
+void CDevotionGodSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
+{
+	if (pCard != m_pCard || !pFromZone || !pToZone)
+		return;
+
+	if (pFromZone->GetZoneId() == ZoneId::Battlefield && pToZone->GetZoneId() != ZoneId::Battlefield)
+		RemoveCreature();
+	else if (pToZone->GetZoneId() == ZoneId::Battlefield)
+		Update();
+}
+
+//____________________________________________________________________________
+//

@@ -127,6 +127,11 @@ counted_ptr<CCard> CreateCard(CGame* pGame, LPCTSTR strCardName, StringArray& ca
 		DEFINE_CARD(CUnderworldCoinsmithCard);
 		DEFINE_CARD(CWhitewaterNaiadsCard);
 		DEFINE_CARD(CWildfireCerberusCard);
+		DEFINE_CARD(CAthreosGodOfPassageCard);
+		DEFINE_CARD(CIroasGodOfVictoryCard);
+		DEFINE_CARD(CKeranosGodOfStormsCard);
+		DEFINE_CARD(CKruphixGodOfHorizonsCard);
+		DEFINE_CARD(CPharikaGodOfAfflictionCard);
 	} while (false);
 
 	return cpCard;
@@ -4095,6 +4100,263 @@ CKruphixsInsightCard::CKruphixsInsightCard(CGame* pGame, UINT nID)
 	cpSpell->SetRevealCardsToOthers(TRUE, FALSE);
 	cpSpell->SetSelectionOptions(MinimumValue(0), MaximumValue(3), ZoneId::Hand, CardPlacement::NotApplicable, CCardFilter::GetFilter(_T("enchantments")));
 	AddSpell(cpSpell.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CAthreosGodOfPassageCard::CAthreosGodOfPassageCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Athreos, God of Passage"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("1") WHITE_MANA_TEXT BLACK_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Athreos (God)"), 64153, CManaCost::Color::White)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CAthreosGodOfPassageCard::OnSelected))
+{
+	// Indestructible. As long as your devotion to white and black is less than seven, Athreos isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Black);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// Whenever another creature you own dies, return it to your hand unless target opponent pays 3 life.
+	// (the opponent, as in a two-player game, chooses on resolution; the creature in nValue1)
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CAthreosGodOfPassageCard::SetDiesContext));
+	cpAbility->SetBeforeResolveSelectionCallback(TriggeredAbility::BeforeResolveSelectionCallback(this, &CAthreosGodOfPassageCard::BeforeChoice));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CAthreosGodOfPassageCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (!pCard || pCard == this || !pCard->GetCardType().IsCreature() || pCard->GetCardType().IsToken() ||
+		pCard->GetOwner() != GetController())
+		return false;
+	triggerContext.nValue1 = (DWORD)pCard;
+	return true;
+}
+
+bool CAthreosGodOfPassageCard::BeforeChoice(TriggeredAbility::TriggeredActionType* pAction)
+{
+	CCard* pCard = (CCard*)pAction->GetTriggerContext().nValue1;
+	CPlayer* pController = pAction->GetController();
+	CPlayer* pOpponent = GetGame()->GetNextPlayer(pController);
+	if (!pCard || pCard->GetZoneId() != ZoneId::Graveyard)
+		return true;
+
+	// Without an opponent who can pay 3 life, it returns
+	if (!pOpponent || pOpponent == pController || pOpponent->GetLife() < Life(3))
+	{
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Hand, TRUE, MoveType::Others, pController).ApplyTo(pCard);
+		return true;
+	}
+
+	std::vector<SelectionEntry> entries;
+	{
+		SelectionEntry entry;
+		entry.dwContext = 1;
+		entry.strText.Format(_T("Pay 3 life (%s doesn't return to its owner's hand)"), pCard->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	{
+		SelectionEntry entry;
+		entry.dwContext = 0;
+		entry.strText.Format(_T("Don't pay (%s returns to its owner's hand)"), pCard->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, NULL, pOpponent, (DWORD)pCard, (DWORD)pController);
+	return true;
+}
+
+void CAthreosGodOfPassageCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	CCard* pCard = (CCard*)dwContext1;
+	CPlayer* pController = (CPlayer*)dwContext2;
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+		if (it->dwContext == 1)
+			CLifeModifier(Life(-3), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pSelectionPlayer);
+		else if (pCard->GetZoneId() == ZoneId::Graveyard)
+			CMoveCardModifier(ZoneId::Graveyard, ZoneId::Hand, TRUE, MoveType::Others, pController).ApplyTo(pCard);
+	}
+}
+
+//____________________________________________________________________________
+//
+CIroasGodOfVictoryCard::CIroasGodOfVictoryCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Iroas, God of Victory"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("2") RED_MANA_TEXT WHITE_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Iroas (God)"), 64154, CManaCost::Color::Red)
+{
+	// Indestructible. As long as your devotion to red and white is less than seven, Iroas isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::White);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	{
+		// Creatures you control have menace.
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AnyCreatureComparer,
+				Power(+0), Life(+0), CreatureKeyword::CantBeBlockedBy1));
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// Prevent all damage that would be dealt to attacking creatures you control.
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AttackingCreatureComparer,
+				Power(+0), Life(+0), CreatureKeyword::PreventAllCombatDamage | CreatureKeyword::PreventAllNoncombatDamage));
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+//____________________________________________________________________________
+//
+CKeranosGodOfStormsCard::CKeranosGodOfStormsCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Keranos, God of Storms"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") BLUE_MANA_TEXT RED_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Keranos (God)"), 64155, CManaCost::Color::Blue)
+	, m_nLandTurn(-1)
+	, m_nNonlandTurn(-1)
+{
+	// Indestructible. As long as your devotion to blue and red is less than seven, Keranos isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Red);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// Reveal the first card you draw on each of your turns. Whenever you reveal a land card this way, draw a card.
+	// Whenever you reveal a nonland card this way, Keranos deals 3 damage to any target.
+	// (two triggers on the first card drawn each of your turns; the card isn't shown)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardDrew > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CKeranosGodOfStormsCard::SetLandContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKeranosGodOfStormsCard::BeforeDraw));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		typedef
+			TTriggeredTargetAbility< CTriggeredAbility<>, CWhenCardDrew > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+		cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+		cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CKeranosGodOfStormsCard::SetNonlandContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKeranosGodOfStormsCard::BeforeDamage));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CKeranosGodOfStormsCard::IsFirstDrawOfYourTurn(int& nTurn) const
+{
+	if (GetGame()->GetActivePlayer() != GetController() || nTurn == GetGame()->GetGameTurnNumber())
+		return false;
+	nTurn = GetGame()->GetGameTurnNumber();
+	return true;
+}
+
+bool CKeranosGodOfStormsCard::SetLandContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CPlayer* pPlayer, CCard* pCard, CPlayer* pByPlayer) const
+{
+	return IsFirstDrawOfYourTurn(m_nLandTurn) && pCard && pCard->GetCardType().IsLand();
+}
+
+bool CKeranosGodOfStormsCard::SetNonlandContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CPlayer* pPlayer, CCard* pCard, CPlayer* pByPlayer) const
+{
+	return IsFirstDrawOfYourTurn(m_nNonlandTurn) && pCard && !pCard->GetCardType().IsLand();
+}
+
+bool CKeranosGodOfStormsCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CDrawCardModifier(GetGame(), MinimumValue(1), MaximumValue(1)).ApplyTo(pAction->GetController());
+	return true;
+}
+
+bool CKeranosGodOfStormsCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CLifeModifier pModifier = CLifeModifier(Life(-3), this, PreventableType::Preventable,
+		DamageType::AbilityDamage | DamageType::NonCombatDamage);
+
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pPlayer)
+		pModifier.ApplyTo(pPlayer);
+	else if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+	{
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+		if (pCreature && pCard->GetCardType().IsCreature())
+			pModifier.ApplyTo(pCreature);
+		else if (pCard->GetCardType().IsPlaneswalker())
+			CCardCounterModifier(LOYALTY_COUNTER, -3).ApplyTo(pCard);	// (the planeswalkers lose loyalty)
+	}
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CKruphixGodOfHorizonsCard::CKruphixGodOfHorizonsCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Kruphix, God of Horizons"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") GREEN_MANA_TEXT BLUE_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Kruphix (God)"), 64156, CManaCost::Color::Green)
+{
+	// Indestructible. As long as your devotion to green and blue is less than seven, Kruphix isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Blue);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// You have no maximum hand size.
+	counted_ptr<CPlayerEffectEnchantment> cpAbility(
+		::CreateObject<CPlayerEffectEnchantment>(this, PlayerEffectType::NoMaximumHandSize));
+	cpAbility->SetAffectControllerOnly();
+	AddAbility(cpAbility.GetPointer());
+
+	// If you would lose unspent mana, that mana becomes colorless instead.
+	// Not implemented: the engine has no replacement for the mana that empties.
+}
+
+//____________________________________________________________________________
+//
+CPharikaGodOfAfflictionCard::CPharikaGodOfAfflictionCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Pharika, God of Affliction"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("1") BLACK_MANA_TEXT GREEN_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Pharika (God)"), 64157, CManaCost::Color::Black)
+{
+	// Indestructible. As long as your devotion to black and green is less than seven, Pharika isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Green);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// {B}{G}: Exile target creature card from a graveyard. Its owner creates a 1/1 black and green Snake enchantment
+	// creature token with deathtouch.
+	counted_ptr<CActivatedAbility<CTargetMoveCardSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetMoveCardSpell>>(this,
+			BLACK_MANA_TEXT GREEN_MANA_TEXT,
+			new AnyCreatureComparer,
+			ZoneId::Graveyard, ZoneId::Exile, TRUE, MoveType::Others));
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPharikaGodOfAfflictionCard::BeforeExile));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CPharikaGodOfAfflictionCard::BeforeExile(CAbilityAction* pAction)
+{
+	// (the token before the exile of the target, which the ability does next)
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (pTarget && pTarget->GetZoneId() == ZoneId::Graveyard)
+		CTokenCreationModifier(GetGame(), _T("Snake (H)"), 55011, 1).ApplyTo(pTarget->GetOwner());
+	return true;
 }
 
 //____________________________________________________________________________

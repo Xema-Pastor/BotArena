@@ -7113,7 +7113,8 @@ CPriestOfForgottenGodsCard::CPriestOfForgottenGodsCard(CGame* pGame, UINT nID)
 
 	cpAbility->AddTapCost();
 	cpAbility->GetCost().AddSacrificeCardCost(2, &m_OtherCreatureFilter);
-	cpAbility->GetTargeting()->SetSubjectCount(0, GetGame()->GetPlayerCount());
+	// (a fixed maximum: the cards are created without a game when the modules load, so GetGame() can't be used here)
+	cpAbility->GetTargeting()->SetSubjectCount(0, 8);
 	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
 	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPriestOfForgottenGodsCard::BeforeResolution));
 	AddAbility(cpAbility.GetPointer());

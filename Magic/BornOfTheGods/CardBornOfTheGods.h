@@ -1138,3 +1138,75 @@ protected:
 
 //____________________________________________________________________________
 //
+// The Gods of Born of the Gods: legendary enchantments with indestructible that are also creatures while the devotion
+// of their controller is enough (CDevotionGodSupport, with their creature tokens in ATokens)
+class CEpharaGodOfThePolisCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CEpharaGodOfThePolisCard);
+
+protected:
+	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+	mutable int m_nEnterTurn;	// the last turn another creature entered under its controller's control
+};
+
+//____________________________________________________________________________
+//
+class CKarametraGodOfHarvestsCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CKarametraGodOfHarvestsCard);
+
+protected:
+	bool BeforeSearch(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+	CCardFilter m_LandFilter;
+};
+
+//____________________________________________________________________________
+//
+class CMogisGodOfSlaughterCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CMogisGodOfSlaughterCard);
+
+protected:
+	bool SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeChoice(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CDevotionGodSupport m_God;
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CPhenaxGodOfDeceptionCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CPhenaxGodOfDeceptionCard);
+
+protected:
+	counted_ptr<CAbility> CreateMillAbility(CCard* pCard);
+	bool BeforeMill(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//
+class CXenagosGodOfRevelsCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CXenagosGodOfRevelsCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//

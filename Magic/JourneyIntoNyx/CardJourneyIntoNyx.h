@@ -1001,3 +1001,75 @@ class CKruphixsInsightCard : public CCard
 
 //____________________________________________________________________________
 //
+// The Gods of Journey into Nyx: legendary enchantments with indestructible that are also creatures while the devotion
+// of their controller is enough (CDevotionGodSupport, with their creature tokens in ATokens)
+class CAthreosGodOfPassageCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CAthreosGodOfPassageCard);
+
+protected:
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeChoice(TriggeredAbility::TriggeredActionType* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CDevotionGodSupport m_God;
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CIroasGodOfVictoryCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CIroasGodOfVictoryCard);
+
+protected:
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//
+class CKeranosGodOfStormsCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CKeranosGodOfStormsCard);
+
+protected:
+	bool SetLandContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CPlayer* pPlayer, CCard* pCard, CPlayer* pByPlayer) const;
+	bool SetNonlandContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CPlayer* pPlayer, CCard* pCard, CPlayer* pByPlayer) const;
+	bool IsFirstDrawOfYourTurn(int& nTurn) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+	bool BeforeDamage(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+	mutable int m_nLandTurn;		// the last turn checked by each trigger (only the first card drawn each turn)
+	mutable int m_nNonlandTurn;
+};
+
+//____________________________________________________________________________
+//
+class CKruphixGodOfHorizonsCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CKruphixGodOfHorizonsCard);
+
+protected:
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//
+class CPharikaGodOfAfflictionCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CPharikaGodOfAfflictionCard);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//

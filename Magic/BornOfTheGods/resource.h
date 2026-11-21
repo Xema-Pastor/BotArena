@@ -130,6 +130,11 @@
 #define IDS_STRING27513                 27513
 #define IDS_STRING27514                 27514
 #define IDS_STRING27515                 27515
+#define IDS_STRING27516                 27516
+#define IDS_STRING27517                 27517
+#define IDS_STRING27518                 27518
+#define IDS_STRING27519                 27519
+#define IDS_STRING27520                 27520
 #define IDI_MODULE                      27565
 #define IDI_LARGE_MODULE                27566
 

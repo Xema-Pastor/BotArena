@@ -228,6 +228,11 @@
 #define IDS_STRING26909                 26909
 #define IDS_STRING26910                 26910
 #define IDS_STRING26911                 26911
+#define IDS_STRING26912                 26912
+#define IDS_STRING26913                 26913
+#define IDS_STRING26914                 26914
+#define IDS_STRING26915                 26915
+#define IDS_STRING26916                 26916
 
 // Next default values for new objects
 // 

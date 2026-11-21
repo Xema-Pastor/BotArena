@@ -170,6 +170,15 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CMouseAToken);
 		DEFINE_TOKEN(CGiantACToken);
 		DEFINE_TOKEN(CBoarCToken);
+		DEFINE_TOKEN(CNightmareAToken);
+		DEFINE_TOKEN(CKrakenBToken);
+		DEFINE_TOKEN(CWallDToken);
+		DEFINE_TOKEN(CSatyrAToken);
+		DEFINE_TOKEN(CElementalZDToken);
+		DEFINE_TOKEN(CPegasusDToken);
+		DEFINE_TOKEN(CGoatAToken);
+		DEFINE_TOKEN(CReflectionCToken);
+		DEFINE_TOKEN(CTentacleAToken);
 	} while (false);
 
 	return cpCard;
@@ -2555,4 +2564,139 @@ bool CBoarCToken::BeforeFood(CAbilityAction* pAction)
 {
 	CTokenCreationModifier(GetGame(), FOOD_TOKEN_NAME, FOOD_TOKEN_ID, 1).ApplyTo(pAction->GetController());
 	return true;
+}
+//____________________________________________________________________________
+//
+CNightmareAToken::CNightmareAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Nightmare"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Nightmare), nID,
+		_T(""),
+		Power(2), Life(3))
+{
+	AddCardType(CardType::Blue | CardType::Black, CardType::_ColorMask);
+
+	// Whenever this token attacks or blocks, each opponent exiles the top two cards of their library.
+	// (as Inferno Hellion in M19)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::EventCallback, &CWhenSelfAttackedBlocked::SetAttackingOrBlockingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNightmareAToken::BeforeExile));
+	AddAbility(cpAbility.GetPointer());
+// Theros Beyond Death version: used by Ashiok, Nightmare Muse.
+}
+
+bool CNightmareAToken::BeforeExile(CAbilityAction* pAction)
+{
+	CGame* pGame = GetGame();
+	CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Library, ZoneId::Exile, TRUE, MoveType::Others);
+	for (int ip = 0; ip < pGame->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = pGame->GetPlayer(ip);
+		if (pPlayer == pAction->GetController())
+			continue;
+		CZone* pLibrary = pPlayer->GetZoneById(ZoneId::Library);
+		for (int i = 0; i < 2 && pLibrary->GetSize() > 0; ++i)
+			pModifier.ApplyTo(pLibrary->GetAt(pLibrary->GetSize() - 1));
+	}
+	return true;
+}
+//____________________________________________________________________________
+//
+CKrakenBToken::CKrakenBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Kraken"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Kraken), nID,
+		_T(""),
+		Power(8), Life(8))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCardKeyword()->AddHexproof(FALSE);
+// Theros Beyond Death version: used by Kiora Bests the Sea God.
+}
+
+//____________________________________________________________________________
+//
+CWallDToken::CWallDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wall"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Wall), nID,
+		_T(""),
+		Power(0), Life(4))
+{
+	GetCreatureKeyword()->AddDefender(FALSE);
+// Theros Beyond Death version: used by The Birth of Meletis.
+}
+//____________________________________________________________________________
+//
+CSatyrAToken::CSatyrAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Satyr"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Satyr), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+// Theros Beyond Death version: used by Satyr's Cunning.
+}
+
+//____________________________________________________________________________
+//
+CElementalZDToken::CElementalZDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Theros Beyond Death version: used by Purphoros's Intervention (it gets +X/+0).
+}
+//____________________________________________________________________________
+//
+CPegasusDToken::CPegasusDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Pegasus"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Pegasus), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Theros Beyond Death version: used by Archon of Sun's Grace.
+}
+//____________________________________________________________________________
+//
+CGoatAToken::CGoatAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Goat"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Goat), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Theros Beyond Death version: used by Discordant Piper and Woe Strider.
+}
+//____________________________________________________________________________
+//
+CReflectionCToken::CReflectionCToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Reflection"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Reflection), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Theros Beyond Death version: used by Alirios, Enraptured.
+}
+
+//____________________________________________________________________________
+//
+CTentacleAToken::CTentacleAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Tentacle"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Tentacle), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Theros Beyond Death version: used by Nadir Kraken.
 }

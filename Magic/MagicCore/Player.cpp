@@ -189,7 +189,7 @@ function and include in the card level code.
 */
 int CPlayer::GetDevotion(CManaCost::Color DevotionColor)
 {	
-	CZone* pBattlefield = m_pGame->GetActivePlayer()->GetZoneById(ZoneId::Battlefield);
+	CZone* pBattlefield = GetZoneById(ZoneId::Battlefield);	// the permanents this player controls
 	int nCardCount		= pBattlefield->GetSize();
 	int SymDevotionCur	= 0;						// current devotion symbol total
 	int SymDevotionTmp	= 0;
@@ -218,12 +218,20 @@ int CPlayer::GetDevotion(CManaCost::Color DevotionColor)
 			*/
 			for (int j = 0; j < pBattlefield->GetAt(i)->GetSpells().GetSize(); ++j) // go though card's alternate mana costs
 			{
+				// The escape cost and the Adventure aren't the card's mana cost
+				if (CEscapeSupport::IsEscapeSpell(pCard->GetSpells().GetAt(j)) ||
+					CAdventureSupport::IsAdventureSpell(pCard->GetSpells().GetAt(j)))
+					continue;
 				SymDevotionTmp = pCard->GetSpells().GetAt(j)->GetCost().GetOriginalManaCost().GetCost(DevotionColor);
 				if (SymDevotionTmp > SymDevotionCur)
 					SymDevotionCur = SymDevotionTmp;  	
 			}
 		}
 		SymDevotionCnt = SymDevotionCnt + SymDevotionCur;	
+
+		// Altar of the Pantheon: "Your devotion to each color and each combination of colors is increased by one."
+		if (pCard->GetPrintedCardName() == _T("Altar of the Pantheon"))
+			++SymDevotionCnt;
 	}
 	return SymDevotionCnt;
 }

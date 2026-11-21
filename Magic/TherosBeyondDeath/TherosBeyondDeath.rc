@@ -1,0 +1,369 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#include ""..\\MagicCore\\MagicCore.rc2""\r\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MODULE              ICON                    "TherosBeyondDeath.ico"
+IDI_LARGE_MODULE        ICON                    "TherosBeyondDeathLarge.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_EXPANSION           "Theros Beyond Death"
+    IDS_EXPANSION_ABBREV    "THB"
+    IDS_FIRST_CARD          "42188"
+    IDS_TOTAL_CARD          "288"
+    IDS_WHITE_BORDER        "0"
+    IDS_MODULE_ICON_ID      "42476"
+    IDS_MODULE_LARGE_ICON_ID "42477"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ALT_IMG_METHOD      "0"
+    IDS_RELEASE_DATE        "24-01-2020"
+    IDS_MWS_FOLDER          "MWS\\THB\\"
+    IDS_PRODUCT_LIST        """Theros Beyond Death Starter Box"":R-3:U-10:C-32:BL-30,""Theros Beyond Death Booster Pack"":R-1:U-3:C-11"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_STRING42188         "Field of Ruin\n\nLand\nTHB,U\n{T}: Add {C}.\r{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles."
+    IDS_STRING42189         "Labyrinth of Skophos\n\nLand\nTHB,R\n{T}: Add {C}.\r{4}, {T}: Remove target attacking or blocking creature from combat."
+    IDS_STRING42190         "Temple of Abandon\n\nLand\nTHB,R\nThis land enters tapped.\rWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\r{T}: Add {R} or {G}."
+    IDS_STRING42191         "Temple of Deceit\n\nLand\nTHB,R\nThis land enters tapped.\rWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\r{T}: Add {U} or {B}."
+    IDS_STRING42192         "Temple of Enlightenment\n\nLand\nTHB,R\nThis land enters tapped.\rWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\r{T}: Add {W} or {U}."
+    IDS_STRING42193         "Temple of Malice\n\nLand\nTHB,R\nThis land enters tapped.\rWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\r{T}: Add {B} or {R}."
+    IDS_STRING42194         "Temple of Plenty\n\nLand\nTHB,R\nThis land enters tapped.\rWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\r{T}: Add {G} or {W}."
+    IDS_STRING42195         "Unknown Shores\n\nLand\nTHB,C\n{T}: Add {C}.\r{1}, {T}: Add one mana of any color."
+    IDS_STRING42196         "Plains\n\nBasic Land - Plains\nTHB,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING42197         "Plains\n\nBasic Land - Plains\nTHB,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING42198         "Plains\n\nBasic Land - Plains\nTHB,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING42199         "Island\n\nBasic Land - Island\nTHB,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING42200         "Island\n\nBasic Land - Island\nTHB,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING42201         "Island\n\nBasic Land - Island\nTHB,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING42202         "Swamp\n\nBasic Land - Swamp\nTHB,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING42203         "Swamp\n\nBasic Land - Swamp\nTHB,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING42204         "Swamp\n\nBasic Land - Swamp\nTHB,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING42205         "Mountain\n\nBasic Land - Mountain\nTHB,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING42206         "Mountain\n\nBasic Land - Mountain\nTHB,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING42207         "Mountain\n\nBasic Land - Mountain\nTHB,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING42208         "Forest\n\nBasic Land - Forest\nTHB,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING42209         "Forest\n\nBasic Land - Forest\nTHB,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING42210         "Forest\n\nBasic Land - Forest\nTHB,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING42211         "Ashiok, Nightmare Muse\n{3UB}\nPlaneswalker - Ashiok\nTHB,MR\n[+1]: Create a 2/3 blue and black Nightmare creature token with ""Whenever this token attacks or blocks, each opponent exiles the top two cards of their library.""\r[-3]: Return target nonland permanent to its owner's hand, then that player exiles a card from their hand.\r[-7]: You may cast up to three spells from among face-up cards your opponents own from exile without paying their mana costs.\n5"
+    IDS_STRING42212         "Ashiok, Sculptor of Fears\n{4UB}\nPlaneswalker - Ashiok\nTHB,MR\n[+2]: Draw a card. Each player mills two cards.\r[-5]: Put target creature card from a graveyard onto the battlefield under your control.\r[-11]: Gain control of all creatures target opponent controls.\n4"
+    IDS_STRING42213         "Calix, Destiny's Hand\n{2GW}\nPlaneswalker - Calix\nTHB,MR\n[+1]: Look at the top four cards of your library. You may reveal an enchantment card from among them and put that card into your hand. Put the rest on the bottom of your library in a random order.\r[-3]: Exile target creature or enchantment you don't control until target enchantment you control leaves the battlefield.\r[-7]: Return all enchantment cards from your graveyard to the battlefield.\n4"
+    IDS_STRING42214         "Elspeth, Sun's Nemesis\n{2WW}\nPlaneswalker - Elspeth\nTHB,MR\n[-1]: Up to two target creatures you control each get +2/+1 until end of turn.\r[-2]: Create two 1/1 white Human Soldier creature tokens.\r[-3]: You gain 5 life.\rEscape-{4}{W}{W}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\n5"
+    IDS_STRING42215         "Elspeth, Undaunted Hero\n{2WWW}\nPlaneswalker - Elspeth\nTHB,MR\n[+2]: Put a +1/+1 counter on each of up to two target creatures.\r[-2]: Search your library and/or graveyard for a card named Sunlit Hoplite and put it onto the battlefield. If you search your library this way, shuffle.\r[-8]: Until end of turn, creatures you control gain flying and get +X/+X, where X is your devotion to white.\n5"
+    IDS_STRING42216         "Aspect of Lamprey\n{3B}\nEnchantment - Aura\nTHB,C\nEnchant creature you control\rWhen this Aura enters, target opponent discards two cards.\rEnchanted creature has lifelink."
+    IDS_STRING42217         "Aspect of Manticore\n{2R}\nEnchantment - Aura\nTHB,C\nFlash\rEnchant creature\rWhen this Aura enters, enchanted creature gains first strike until end of turn.\rEnchanted creature gets +2/+0."
+    IDS_STRING42218         "Banishing Light\n{2W}\nEnchantment\nTHB,U\nWhen this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
+    IDS_STRING42219         "Commanding Presence\n{3W}\nEnchantment - Aura\nTHB,U\nEnchant creature\rEnchanted creature gets +2/+2 and has first strike and ""Whenever this creature deals combat damage to a player, create a 1/1 white Human Soldier creature token."""
+    IDS_STRING42220         "Dreadful Apathy\n{2W}\nEnchantment - Aura\nTHB,C\nEnchant creature\rEnchanted creature can't attack or block.\r{2}{W}: Exile enchanted creature."
+    IDS_STRING42221         "Elspeth Conquers Death\n{3WW}\nEnchantment - Saga\nTHB,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Exile target permanent an opponent controls with mana value 3 or greater.\rII - Noncreature spells your opponents cast cost {2} more to cast until your next turn.\rIII - Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter or a loyalty counter on it."
+    IDS_STRING42222         "Elspeth's Nightmare\n{2B}\nEnchantment - Saga\nTHB,U\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Destroy target creature an opponent controls with power 2 or less.\rII - Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.\rIII - Exile target opponent's graveyard."
+    IDS_STRING42223         "Enigmatic Incarnation\n{2GU}\nEnchantment\nTHB,R\nAt the beginning of your end step, you may sacrifice another enchantment. If you do, search your library for a creature card with mana value equal to 1 plus the sacrificed enchantment's mana value, put that card onto the battlefield, then shuffle."
+    IDS_STRING42224         "Escape Velocity\n{R}\nEnchantment - Aura\nTHB,U\nEnchant creature\rEnchanted creature gets +1/+0 and has haste.\rEscape-{1}{R}, Exile two other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42225         "Heliod's Punishment\n{1W}\nEnchantment - Aura\nTHB,U\nEnchant creature\rThis Aura enters with four task counters on it.\rEnchanted creature can't attack or block. It loses all abilities and has ""{T}: Remove a task counter from Heliod's Punishment. Then if it has no task counters on it, destroy Heliod's Punishment."""
+    IDS_STRING42226         "Hydra's Growth\n{2G}\nEnchantment - Aura\nTHB,U\nEnchant creature\rWhen this Aura enters, put a +1/+1 counter on enchanted creature.\rAt the beginning of your upkeep, double the number of +1/+1 counters on enchanted creature."
+    IDS_STRING42227         "Ichthyomorphosis\n{2U}\nEnchantment - Aura\nTHB,C\nEnchant creature\rEnchanted creature loses all abilities and is a blue Fish with base power and toughness 0/1."
+    IDS_STRING42228         "Impending Doom\n{2R}\nEnchantment - Aura\nTHB,U\nEnchant creature\rEnchanted creature gets +3/+3 and attacks each combat if able.\rWhen enchanted creature dies, this Aura deals 3 damage to that creature's controller."
+    IDS_STRING42229         "Indomitable Will\n{1W}\nEnchantment - Aura\nTHB,C\nFlash (You may cast this spell any time you could cast an instant.)\rEnchant creature\rEnchanted creature gets +1/+2."
+    IDS_STRING42230         "Inevitable End\n{2B}\nEnchantment - Aura\nTHB,U\nEnchant creature\rEnchanted creature has ""At the beginning of your upkeep, sacrifice a creature."""
+    IDS_STRING42231         "Iroas's Blessing\n{3R}\nEnchantment - Aura\nTHB,C\nEnchant creature you control\rWhen this Aura enters, it deals 4 damage to target creature or planeswalker an opponent controls.\rEnchanted creature gets +1/+1."
+    IDS_STRING42232         "Kiora Bests the Sea God\n{5UU}\nEnchantment - Saga\nTHB,MR\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Create an 8/8 blue Kraken creature token with hexproof.\rII - Tap all nonland permanents target opponent controls. They don't untap during their controller's next untap step.\rIII - Gain control of target permanent an opponent controls. Untap it."
+    IDS_STRING42233         "Mantle of the Wolf\n{3G}\nEnchantment - Aura\nTHB,R\nEnchant creature\rEnchanted creature gets +4/+4.\rWhen this Aura is put into a graveyard from the battlefield, create two 2/2 green Wolf creature tokens."
+    IDS_STRING42234         "Medomai's Prophecy\n{1U}\nEnchantment - Saga\nTHB,U\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\rI - Scry 2.\rII - Choose a card name.\rIII - When you cast a spell with the chosen name for the first time this turn, draw two cards.\rIV - Look at the top card of each player's library."
+    IDS_STRING42235         "Minion's Return\n{2B}\nEnchantment - Aura\nTHB,U\nFlash\rEnchant creature\rWhen enchanted creature dies, return that card to the battlefield under your control."
+    IDS_STRING42236         "Mire's Grasp\n{1B}\nEnchantment - Aura\nTHB,C\nEnchant creature\rEnchanted creature gets -3/-3."
+    IDS_STRING42237         "Mogis's Favor\n{B}\nEnchantment - Aura\nTHB,C\nEnchant creature\rEnchanted creature gets +2/-1.\rEscape-{2}{B}, Exile two other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42238         "Omen of the Dead\n{B}\nEnchantment\nTHB,C\nFlash\rWhen this enchantment enters, return target creature card from your graveyard to your hand.\r{2}{B}, Sacrifice this enchantment: Scry 2."
+    IDS_STRING42239         "Omen of the Forge\n{1R}\nEnchantment\nTHB,C\nFlash\rWhen this enchantment enters, it deals 2 damage to any target.\r{2}{R}, Sacrifice this enchantment: Scry 2."
+    IDS_STRING42240         "Omen of the Hunt\n{2G}\nEnchantment\nTHB,C\nFlash\rWhen this enchantment enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\r{2}{G}, Sacrifice this enchantment: Scry 2."
+    IDS_STRING42241         "Omen of the Sea\n{1U}\nEnchantment\nTHB,C\nFlash (You may cast this spell any time you could cast an instant.)\rWhen this enchantment enters, scry 2, then draw a card.\r{2}{U}, Sacrifice this enchantment: Scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)"
+    IDS_STRING42242         "Omen of the Sun\n{2W}\nEnchantment\nTHB,C\nFlash\rWhen this enchantment enters, create two 1/1 white Human Soldier creature tokens and you gain 2 life.\r{2}{W}, Sacrifice this enchantment: Scry 2."
+    IDS_STRING42243         "Sentinel's Eyes\n{W}\nEnchantment - Aura\nTHB,C\nEnchant creature\rEnchanted creature gets +1/+1 and has vigilance.\rEscape-{W}, Exile two other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42244         "Setessan Training\n{1G}\nEnchantment - Aura\nTHB,C\nEnchant creature you control\rWhen this Aura enters, draw a card.\rEnchanted creature gets +1/+0 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)"
+    IDS_STRING42245         "Staggering Insight\n{WU}\nEnchantment - Aura\nTHB,U\nEnchant creature\rEnchanted creature gets +1/+1 and has lifelink and ""Whenever this creature deals combat damage to a player, draw a card."""
+    IDS_STRING42246         "Starlit Mantle\n{1U}\nEnchantment - Aura\nTHB,C\nFlash (You may cast this spell any time you could cast an instant.)\rEnchant creature you control\rWhen this Aura enters, enchanted creature gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)\rEnchanted creature gets +1/+1."
+    IDS_STRING42247         "The Akroan War\n{3R}\nEnchantment - Saga\nTHB,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Gain control of target creature for as long as this Saga remains on the battlefield.\rII - Until your next turn, creatures your opponents control attack each combat if able.\rIII - Each tapped creature deals damage to itself equal to its power."
+    IDS_STRING42248         "The Binding of the Titans\n{1G}\nEnchantment - Saga\nTHB,U\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Each player mills three cards.\rII - Exile up to two target cards from graveyards. For each creature card exiled this way, you gain 1 life.\rIII - Return target creature or land card from your graveyard to your hand."
+    IDS_STRING42249         "The Birth of Meletis\n{1W}\nEnchantment - Saga\nTHB,U\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.\rII - Create a 0/4 colorless Wall artifact creature token with defender.\rIII - You gain 2 life."
+    IDS_STRING42250         "The First Iroan Games\n{2G}\nEnchantment - Saga\nTHB,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\rI - Create a 1/1 white Human Soldier creature token.\rII - Put three +1/+1 counters on target creature you control.\rIII - If you control a creature with power 4 or greater, draw two cards.\rIV - Create a Gold token. (It's an artifact with ""Sacrifice this token: Add one mana of any color."")"
+    IDS_STRING42251         "The Triumph of Anax\n{2R}\nEnchantment - Saga\nTHB,U\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\rI, II, III - Until end of turn, target creature gains trample and gets +X/+0, where X is the number of lore counters on this Saga.\rIV - Target creature you control fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)"
+    IDS_STRING42252         "Treacherous Blessing\n{2B}\nEnchantment\nTHB,R\nWhen this enchantment enters, draw three cards.\rWhenever you cast a spell, you lose 1 life.\rWhen this enchantment becomes the target of a spell or ability, sacrifice it."
+    IDS_STRING42253         "Tymaret Calls the Dead\n{2B}\nEnchantment - Saga\nTHB,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI, II - Mill three cards. Then you may exile a creature or enchantment card from your graveyard. If you do, create a 2/2 black Zombie creature token.\rIII - You gain X life and scry X, where X is the number of Zombies you control."
+    IDS_STRING42254         "Underworld Dreams\n{BBB}\nEnchantment\nTHB,U\nWhenever an opponent draws a card, this enchantment deals 1 damage to that player."
+    IDS_STRING42255         "Warbriar Blessing\n{1G}\nEnchantment - Aura\nTHB,C\nEnchant creature you control\rWhen this Aura enters, enchanted creature fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)\rEnchanted creature gets +0/+2."
+    IDS_STRING42256         "Wolfwillow Haven\n{1G}\nEnchantment - Aura\nTHB,U\nEnchant land\rWhenever enchanted land is tapped for mana, its controller adds an additional {G}.\r{4}{G}, Sacrifice this Aura: Create a 2/2 green Wolf creature token. Activate only during your turn."
+    IDS_STRING42257         "Altar of the Pantheon\n{3}\nArtifact\nTHB,C\nYour devotion to each color and each combination of colors is increased by one.\r{T}: Add one mana of any color. If you control a God, a Demigod, or a legendary enchantment, you gain 1 life."
+    IDS_STRING42258         "Bronze Sword\n{1}\nArtifact - Equipment\nTHB,C\nEquipped creature gets +2/+0.\rEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING42259         "Entrancing Lyre\n{3}\nArtifact\nTHB,U\nYou may choose not to untap this artifact during your untap step.\r{X}, {T}: Tap target creature with power X or less. It doesn't untap during its controller's untap step for as long as this artifact remains tapped."
+    IDS_STRING42260         "Mirror Shield\n{2}\nArtifact - Equipment\nTHB,U\nEquipped creature gets +0/+2 and has hexproof and ""Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature.""\rEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING42261         "Nyx Lotus\n{4}\nLegendary Artifact\nTHB,R\nNyx Lotus enters tapped.\r{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)"
+    IDS_STRING42262         "Shadowspear\n{1}\nLegendary Artifact - Equipment\nTHB,R\nEquipped creature gets +1/+1 and has trample and lifelink.\r{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\rEquip {2}"
+    IDS_STRING42263         "Soul-Guide Lantern\n{1}\nArtifact\nTHB,U\nWhen this artifact enters, exile target card from a graveyard.\r{T}, Sacrifice this artifact: Exile each opponent's graveyard.\r{1}, {T}, Sacrifice this artifact: Draw a card."
+    IDS_STRING42264         "Thundering Chariot\n{4}\nArtifact - Vehicle\nTHB,U\nFirst strike, trample, haste\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/3"
+    IDS_STRING42265         "Traveler's Amulet\n{1}\nArtifact\nTHB,C\n{1}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle."
+    IDS_STRING42266         "Wings of Hubris\n{2}\nArtifact - Equipment\nTHB,C\nEquipped creature has flying.\rSacrifice this Equipment: Equipped creature can't be blocked this turn. Sacrifice it at the beginning of the next end step.\rEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING42267         "Agonizing Remorse\n{1B}\nSorcery\nTHB,U\nTarget opponent reveals their hand. You choose a nonland card from it or a card from their graveyard. Exile that card. You lose 1 life."
+    IDS_STRING42268         "Allure of the Unknown\n{3BR}\nSorcery\nTHB,R\nReveal the top six cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your hand. That opponent may cast the exiled card without paying its mana cost."
+    IDS_STRING42269         "Deathbellow War Cry\n{5RRR}\nSorcery\nTHB,R\nSearch your library for up to four Minotaur creature cards with different names, put them onto the battlefield, then shuffle."
+    IDS_STRING42270         "Fruit of Tizerus\n{B}\nSorcery\nTHB,C\nTarget player loses 2 life.\rEscape-{3}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42271         "Funeral Rites\n{2B}\nSorcery\nTHB,C\nYou draw two cards, lose 2 life, then mill two cards."
+    IDS_STRING42272         "Idyllic Tutor\n{2W}\nSorcery\nTHB,R\nSearch your library for an enchantment card, reveal it, put it into your hand, then shuffle."
+    IDS_STRING42273         "Klothys's Design\n{5G}\nSorcery\nTHB,U\nCreatures you control get +X/+X until end of turn, where X is your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)"
+    IDS_STRING42274         "Nylea's Intervention\n{XGG}\nSorcery\nTHB,R\nChoose one -\r* Search your library for up to X land cards, reveal them, put them into your hand, then shuffle.\r* Nylea's Intervention deals twice X damage to each creature with flying."
+    IDS_STRING42275         "Portent of Betrayal\n{3R}\nSorcery\nTHB,C\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+    IDS_STRING42276         "Purphoros's Intervention\n{XR}\nSorcery\nTHB,R\nChoose one -\r* Create an X/1 red Elemental creature token with trample and haste. Sacrifice it at the beginning of the next end step.\r* Purphoros's Intervention deals twice X damage to target creature or planeswalker."
+    IDS_STRING42277         "Relentless Pursuit\n{2G}\nSorcery\nTHB,C\nReveal the top four cards of your library. You may put a creature card and/or a land card from among them into your hand. Put the rest into your graveyard."
+    IDS_STRING42278         "Revoke Existence\n{1W}\nSorcery\nTHB,C\nExile target artifact or enchantment."
+    IDS_STRING42279         "Rise to Glory\n{3WB}\nSorcery\nTHB,U\nChoose one or both -\r* Return target creature card from your graveyard to the battlefield.\r* Return target Aura card from your graveyard to the battlefield."
+    IDS_STRING42280         "Satyr's Cunning\n{R}\nSorcery\nTHB,C\nCreate a 1/1 red Satyr creature token with ""This token can't block.""\rEscape-{2}{R}, Exile two other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42281         "Sea God's Scorn\n{4UU}\nSorcery\nTHB,U\nReturn up to three target creatures and/or enchantments to their owners' hands."
+    IDS_STRING42282         "Shatter the Sky\n{2WW}\nSorcery\nTHB,R\nEach player who controls a creature with power 4 or greater draws a card. Then destroy all creatures."
+    IDS_STRING42283         "Sleep of the Dead\n{U}\nSorcery\nTHB,C\nTap target creature. It doesn't untap during its controller's next untap step.\rEscape-{2}{U}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42284         "Storm's Wrath\n{2RR}\nSorcery\nTHB,R\nStorm's Wrath deals 4 damage to each creature and each planeswalker."
+    IDS_STRING42285         "Sweet Oblivion\n{1U}\nSorcery\nTHB,U\nTarget player mills four cards.\rEscape-{3}{U}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42286         "Underworld Fires\n{1R}\nSorcery\nTHB,U\nUnderworld Fires deals 1 damage to each creature and each planeswalker. If a permanent dealt damage this way would die this turn, exile it instead."
+    IDS_STRING42287         "Wrap in Flames\n{3R}\nSorcery\nTHB,C\nWrap in Flames deals 1 damage to each of up to three target creatures. Those creatures can't block this turn."
+    IDS_STRING42288         "Chain to Memory\n{U}\nInstant\nTHB,C\nTarget creature gets -4/-0 until end of turn. Scry 2."
+    IDS_STRING42289         "Cling to Dust\n{B}\nInstant\nTHB,U\nExile target card from a graveyard. If it was a creature card, you gain 3 life. Otherwise, you draw a card.\rEscape-{3}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42290         "Deny the Divine\n{2U}\nInstant\nTHB,C\nCounter target creature or enchantment spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard."
+    IDS_STRING42291         "Drag to the Underworld\n{2BB}\nInstant\nTHB,U\nThis spell costs {X} less to cast, where X is your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\rDestroy target creature."
+    IDS_STRING42292         "Eat to Extinction\n{3B}\nInstant\nTHB,R\nExile target creature or planeswalker. Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)"
+    IDS_STRING42293         "Erebos's Intervention\n{XB}\nInstant\nTHB,R\nChoose one -\r* Target creature gets -X/-X until end of turn. You gain X life.\r* Exile up to twice X target cards from graveyards."
+    IDS_STRING42294         "Fateful End\n{2R}\nInstant\nTHB,U\nFateful End deals 3 damage to any target. Scry 1."
+    IDS_STRING42295         "Final Death\n{4B}\nInstant\nTHB,C\nExile target creature."
+    IDS_STRING42296         "Final Flare\n{2R}\nInstant\nTHB,C\nAs an additional cost to cast this spell, sacrifice a creature or enchantment.\rFinal Flare deals 5 damage to target creature."
+    IDS_STRING42297         "Flicker of Fate\n{1W}\nInstant\nTHB,C\nExile target creature or enchantment, then return it to the battlefield under its owner's control."
+    IDS_STRING42298         "Gift of Strength\n{1G}\nInstant\nTHB,C\nTarget creature gets +3/+3 and gains reach until end of turn."
+    IDS_STRING42299         "Glimpse of Freedom\n{1U}\nInstant\nTHB,U\nDraw a card.\rEscape-{2}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)"
+    IDS_STRING42300         "Heliod's Intervention\n{XWW}\nInstant\nTHB,R\nChoose one -\r* Destroy X target artifacts and/or enchantments.\r* Target player gains twice X life."
+    IDS_STRING42301         "Infuriate\n{R}\nInstant\nTHB,C\nTarget creature gets +3/+2 until end of turn."
+    IDS_STRING42302         "Inspire Awe\n{3G}\nInstant\nTHB,C\nPrevent all combat damage that would be dealt this turn except combat damage that would be dealt by enchanted creatures and enchantment creatures. Scry 2."
+    IDS_STRING42303         "Karametra's Blessing\n{W}\nInstant\nTHB,C\nTarget creature gets +2/+2 until end of turn. If it's an enchanted creature or enchantment creature, it also gains hexproof and indestructible until end of turn. (It can't be the target of spells or abilities your opponents control. Damage and effects that say ""destroy"" don't destroy it.)"
+    IDS_STRING42304         "Memory Drain\n{2UU}\nInstant\nTHB,C\nCounter target spell. Scry 2."
+    IDS_STRING42305         "Mystic Repeal\n{G}\nInstant\nTHB,U\nPut target enchantment on the bottom of its owner's library."
+    IDS_STRING42306         "Phalanx Tactics\n{1W}\nInstant\nTHB,U\nTarget creature you control gets +2/+1 until end of turn. Each other creature you control gets +1/+1 until end of turn."
+    IDS_STRING42307         "Pharika's Libation\n{2B}\nInstant\nTHB,C\nChoose one -\r* Target opponent sacrifices a creature of their choice.\r* Target opponent sacrifices an enchantment of their choice."
+    IDS_STRING42308         "Plummet\n{1G}\nInstant\nTHB,C\nDestroy target creature with flying."
+    IDS_STRING42309         "Return to Nature\n{1G}\nInstant\nTHB,C\nChoose one -\r* Destroy target artifact.\r* Destroy target enchantment.\r* Exile target card from a graveyard."
+    IDS_STRING42310         "Stern Dismissal\n{U}\nInstant\nTHB,C\nReturn target creature or enchantment an opponent controls to its owner's hand."
+    IDS_STRING42311         "Thassa's Intervention\n{XUU}\nInstant\nTHB,R\nChoose one -\r* Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.\r* Counter target spell unless its controller pays twice {X}."
+    IDS_STRING42312         "Thirst for Meaning\n{2U}\nInstant\nTHB,C\nDraw three cards. Then discard two cards unless you discard an enchantment card."
+    IDS_STRING42313         "Thrill of Possibility\n{1R}\nInstant\nTHB,C\nAs an additional cost to cast this spell, discard a card.\rDraw two cards."
+    IDS_STRING42314         "Triumphant Surge\n{3W}\nInstant\nTHB,C\nDestroy target creature with power 4 or greater. You gain 3 life."
+    IDS_STRING42315         "Alseid of Life's Bounty\n{W}\nEnchantment Creature - Nymph\nTHB,U\nLifelink\r{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.\n1/1"
+    IDS_STRING42316         "Archon of Falling Stars\n{4WW}\nCreature - Archon\nTHB,U\nFlying\rWhen this creature dies, you may return target enchantment card from your graveyard to the battlefield.\n4/4"
+    IDS_STRING42317         "Archon of Sun's Grace\n{2WW}\nCreature - Archon\nTHB,R\nFlying\rLifelink (Damage dealt by this creature also causes you to gain that much life.)\rPegasus creatures you control have lifelink.\rConstellation - Whenever an enchantment you control enters, create a 2/2 white Pegasus creature token with flying.\n3/4"
+    IDS_STRING42318         "Captivating Unicorn\n{4W}\nCreature - Unicorn\nTHB,C\nConstellation - Whenever an enchantment you control enters, tap target creature an opponent controls.\n4/4"
+    IDS_STRING42319         "Daxos, Blessed by the Sun\n{WW}\nLegendary Enchantment Creature - Demigod\nTHB,U\nDaxos's toughness is equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\rWhenever another creature you control enters or dies, you gain 1 life.\n2/*"
+    IDS_STRING42320         "Daybreak Chimera\n{3WW}\nCreature - Chimera\nTHB,C\nThis spell costs {X} less to cast, where X is your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\rFlying\n3/3"
+    IDS_STRING42321         "Eidolon of Inspiration\n{1WW}\nEnchantment Creature - Spirit\nTHB,U\nAt the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn.\n2/2"
+    IDS_STRING42322         "Eidolon of Obstruction\n{1W}\nEnchantment Creature - Spirit\nTHB,R\nFirst strike\rLoyalty abilities of planeswalkers your opponents control cost {1} more to activate.\n2/1"
+    IDS_STRING42323         "Elspeth's Devotee\n{2WW}\nCreature - Human Soldier\nTHB,R\nWhen this creature enters, you may search your library and/or graveyard for a card named Elspeth, Undaunted Hero, reveal it, and put it into your hand. If you search your library this way, shuffle.\n3/3"
+    IDS_STRING42324         "Favored of Iroas\n{2W}\nCreature - Human Soldier\nTHB,U\nConstellation - Whenever an enchantment you control enters, this creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)\n2/2"
+    IDS_STRING42325         "Glory Bearers\n{3W}\nEnchantment Creature - Human Cleric\nTHB,C\nWhenever another creature you control attacks, it gets +0/+1 until end of turn.\n3/4"
+    IDS_STRING42326         "Grasping Giant\n{5W}\nCreature - Giant\nTHB,R\nVigilance\rWhenever this creature becomes blocked by a creature, exile that creature until this creature leaves the battlefield.\n5/7"
+    IDS_STRING42327         "Heliod's Pilgrim\n{2W}\nCreature - Human Cleric\nTHB,C\nWhen this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.\n1/2"
+    IDS_STRING42328         "Heliod, Sun-Crowned\n{2W}\nLegendary Enchantment Creature - God\nTHB,MR\nIndestructible\rAs long as your devotion to white is less than five, Heliod isn't a creature.\rWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\r{1}{W}: Another target creature gains lifelink until end of turn.\n5/5"
+    IDS_STRING42329         "Hero of the Pride\n{1W}\nCreature - Cat Soldier\nTHB,C\nWhenever you cast a spell that targets this creature, creatures you control get +1/+0 until end of turn.\n2/2"
+    IDS_STRING42330         "Hero of the Winds\n{3W}\nCreature - Human Soldier\nTHB,U\nFlying\rWhenever you cast a spell that targets this creature, creatures you control get +1/+0 until end of turn.\n1/4"
+    IDS_STRING42331         "Lagonna-Band Storyteller\n{3W}\nCreature - Centaur Advisor\nTHB,U\nWhen this creature enters, you may put target enchantment card from your graveyard on top of your library. If you do, you gain life equal to its mana value.\n3/4"
+    IDS_STRING42332         "Leonin of the Lost Pride\n{1W}\nCreature - Cat Warrior\nTHB,C\nWhen this creature dies, exile target card from an opponent's graveyard.\n3/1"
+    IDS_STRING42333         "Nyxborn Courser\n{1WW}\nEnchantment Creature - Centaur Scout\nTHB,C\n\n2/4"
+    IDS_STRING42334         "Pious Wayfarer\n{W}\nCreature - Human Scout\nTHB,C\nConstellation - Whenever an enchantment you control enters, target creature gets +1/+1 until end of turn.\n1/2"
+    IDS_STRING42335         "Reverent Hoplite\n{4W}\nCreature - Human Soldier\nTHB,U\nWhen this creature enters, create a number of 1/1 white Human Soldier creature tokens equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\n1/2"
+    IDS_STRING42336         "Rumbling Sentry\n{3WW}\nCreature - Giant\nTHB,C\nWhen this creature enters, scry 1.\n3/6"
+    IDS_STRING42337         "Sunlit Hoplite\n{1W}\nCreature - Human Soldier\nTHB,C\nDuring your turn, this creature has first strike.\rThis creature gets +1/+0 as long as you control an Elspeth planeswalker.\n2/1"
+    IDS_STRING42338         "Sunmane Pegasus\n{3W}\nCreature - Pegasus\nTHB,C\nFlying\r{1}{W}: This creature gains vigilance and lifelink until end of turn. (Attacking doesn't cause it to tap. Damage dealt by it also causes you to gain that much life.)\n2/3"
+    IDS_STRING42339         "Taranika, Akroan Veteran\n{1WW}\nLegendary Creature - Human Soldier\nTHB,R\nVigilance\rWhenever Taranika attacks, untap another target creature you control. Until end of turn, that creature has base power and toughness 4/4 and gains indestructible.\n3/3"
+    IDS_STRING42340         "Transcendent Envoy\n{1W}\nEnchantment Creature - Griffin\nTHB,C\nFlying\rAura spells you cast cost {1} less to cast.\n1/2"
+    IDS_STRING42341         "Victory's Envoy\n{3WW}\nCreature - Human Cleric\nTHB,R\nAt the beginning of your upkeep, put a +1/+1 counter on each other creature you control.\n3/3"
+    IDS_STRING42342         "Arasta of the Endless Web\n{2GG}\nLegendary Enchantment Creature - Spider\nTHB,R\nReach\rWhenever an opponent casts an instant or sorcery spell, create a 1/2 green Spider creature token with reach.\n3/5"
+    IDS_STRING42343         "Chainweb Aracnir\n{G}\nCreature - Spider\nTHB,U\nReach\rWhen this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.\rEscape-{3}{G}{G}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with three +1/+1 counters on it.\n1/2"
+    IDS_STRING42344         "Destiny Spinner\n{1G}\nEnchantment Creature - Human\nTHB,U\nCreature and enchantment spells you control can't be countered.\r{3}{G}: Target land you control becomes an X/X Elemental creature with trample and haste until end of turn, where X is the number of enchantments you control. It's still a land.\n2/3"
+    IDS_STRING42345         "Dryad of the Ilysian Grove\n{2G}\nEnchantment Creature - Nymph Dryad\nTHB,R\nYou may play an additional land on each of your turns.\rLands you control are every basic land type in addition to their other types.\n2/4"
+    IDS_STRING42346         "Hyrax Tower Scout\n{2G}\nCreature - Human Scout\nTHB,C\nWhen this creature enters, untap target creature.\n3/3"
+    IDS_STRING42347         "Ilysian Caryatid\n{1G}\nCreature - Plant\nTHB,C\n{T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead.\n1/1"
+    IDS_STRING42348         "Loathsome Chimera\n{2G}\nCreature - Chimera\nTHB,C\nEscape-{4}{G}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with a +1/+1 counter on it.\n4/1"
+    IDS_STRING42349         "Moss Viper\n{G}\nCreature - Snake\nTHB,C\nDeathtouch\n1/1"
+    IDS_STRING42350         "Nessian Boar\n{3GG}\nCreature - Boar\nTHB,R\nAll creatures able to block this creature do so.\rWhenever this creature becomes blocked by a creature, that creature's controller draws a card.\n10/6"
+    IDS_STRING42351         "Nessian Hornbeetle\n{1G}\nCreature - Insect\nTHB,U\nAt the beginning of combat on your turn, if you control another creature with power 4 or greater, put a +1/+1 counter on this creature.\n2/2"
+    IDS_STRING42352         "Nessian Wanderer\n{1G}\nCreature - Satyr Scout\nTHB,U\nConstellation - Whenever an enchantment you control enters, look at the top three cards of your library. You may reveal a land card from among them and put that card into your hand. Put the rest on the bottom of your library in a random order.\n1/3"
+    IDS_STRING42353         "Nexus Wardens\n{2G}\nCreature - Satyr Archer\nTHB,C\nReach\rConstellation - Whenever an enchantment you control enters, you gain 2 life.\n1/4"
+    IDS_STRING42354         "Nylea, Keen-Eyed\n{3G}\nLegendary Enchantment Creature - God\nTHB,MR\nIndestructible\rAs long as your devotion to green is less than five, Nylea isn't a creature.\rCreature spells you cast cost {1} less to cast.\r{2}{G}: Reveal the top card of your library. If it's a creature card, put it into your hand. Otherwise, you may put it into your graveyard.\n5/6"
+    IDS_STRING42355         "Nylea's Forerunner\n{4G}\nEnchantment Creature - Beast\nTHB,C\nTrample\rOther creatures you control have trample.\n5/3"
+    IDS_STRING42356         "Nylea's Huntmaster\n{3G}\nCreature - Centaur Shaman\nTHB,C\nWhen this creature enters, target creature you control gets +X/+0 until end of turn, where X is your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\n4/3"
+    IDS_STRING42357         "Nyxbloom Ancient\n{4GGG}\nEnchantment Creature - Elemental\nTHB,MR\nTrample\rIf you tap a permanent for mana, it produces three times as much of that mana instead.\n5/5"
+    IDS_STRING42358         "Nyxborn Colossus\n{3GGG}\nEnchantment Creature - Giant\nTHB,C\n\n6/7"
+    IDS_STRING42359         "Nyx Herald\n{2G}\nEnchantment Creature - Centaur Shaman\nTHB,U\nAt the beginning of combat on your turn, target enchanted creature or enchantment creature you control gets +1/+1 and gains trample until end of turn.\n2/3"
+    IDS_STRING42360         "Pheres-Band Brawler\n{4GG}\nCreature - Centaur Warrior\nTHB,U\nWhen this creature enters, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)\n4/4"
+    IDS_STRING42361         "Renata, Called to the Hunt\n{2GG}\nLegendary Enchantment Creature - Demigod\nTHB,U\nRenata's power is equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\rEach other creature you control enters with an additional +1/+1 counter on it.\n*/3"
+    IDS_STRING42362         "Setessan Champion\n{2G}\nCreature - Human Warrior\nTHB,R\nConstellation - Whenever an enchantment you control enters, put a +1/+1 counter on this creature and draw a card.\n1/3"
+    IDS_STRING42363         "Setessan Petitioner\n{1GG}\nCreature - Human Druid\nTHB,U\nWhen this creature enters, you gain life equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\n2/2"
+    IDS_STRING42364         "Setessan Skirmisher\n{1G}\nCreature - Human Warrior\nTHB,C\nConstellation - Whenever an enchantment you control enters, this creature gets +1/+1 until end of turn.\n2/1"
+    IDS_STRING42365         "Skola Grovedancer\n{1G}\nEnchantment Creature - Satyr Druid\nTHB,C\nWhenever a land card is put into your graveyard from anywhere, you gain 1 life.\r{2}{G}: Mill a card. (Put the top card of your library into your graveyard.)\n2/2"
+    IDS_STRING42366         "Treeshaker Chimera\n{5GG}\nCreature - Chimera\nTHB,R\nAll creatures able to block this creature do so.\rWhen this creature dies, draw three cards.\n8/5"
+    IDS_STRING42367         "Voracious Typhon\n{2GG}\nCreature - Snake Beast\nTHB,C\nEscape-{5}{G}{G}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with three +1/+1 counters on it.\n4/4"
+    IDS_STRING42368         "Anax, Hardened in the Forge\n{1RR}\nLegendary Enchantment Creature - Demigod\nTHB,U\nAnax's power is equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)\rWhenever Anax or another nontoken creature you control dies, create a 1/1 red Satyr creature token with ""This token can't block."" If the creature had power 4 or greater, create two of those tokens instead.\n*/3"
+    IDS_STRING42369         "Arena Trickster\n{3R}\nCreature - Human Shaman\nTHB,C\nWhenever you cast your first spell during each opponent's turn, put a +1/+1 counter on this creature.\n3/3"
+    IDS_STRING42370         "Blood Aspirant\n{1R}\nCreature - Satyr Berserker\nTHB,U\nWhenever you sacrifice a permanent, put a +1/+1 counter on this creature.\r{1}{R}, {T}, Sacrifice a creature or enchantment: This creature deals 1 damage to target creature. That creature can't block this turn.\n1/1"
+    IDS_STRING42371         "Careless Celebrant\n{1R}\nCreature - Satyr Shaman\nTHB,U\nWhen this creature dies, it deals 2 damage to target creature or planeswalker an opponent controls.\n2/1"
+    IDS_STRING42372         "Dreamshaper Shaman\n{5R}\nEnchantment Creature - Minotaur Shaman\nTHB,U\nAt the beginning of your end step, you may pay {2}{R} and sacrifice a nonland permanent. If you do, reveal cards from the top of your library until you reveal a nonland permanent card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\n5/4"
+    IDS_STRING42373         "Dreamstalker Manticore\n{2R}\nEnchantment Creature - Manticore\nTHB,U\nWhenever you cast your first spell during each opponent's turn, this creature deals 1 damage to any target.\n4/2"
+    IDS_STRING42374         "Flummoxed Cyclops\n{3R}\nCreature - Cyclops\nTHB,C\nReach\rWhenever two or more creatures your opponents control attack, this creature can't block this combat.\n4/4"
+    IDS_STRING42375         "Heroes of the Revel\n{4R}\nCreature - Satyr Soldier\nTHB,U\nWhen this creature enters, create a 1/1 red Satyr creature token with ""This token can't block.""\rWhenever you cast a spell that targets this creature, creatures you control get +1/+0 until end of turn.\n4/4"
+    IDS_STRING42376         "Hero of the Games\n{2R}\nCreature - Human Soldier\nTHB,C\nWhenever you cast a spell that targets this creature, creatures you control get +1/+0 until end of turn.\n3/2"
+    IDS_STRING42377         "Incendiary Oracle\n{1R}\nCreature - Human Shaman\nTHB,C\n{1}{R}: This creature gets +1/+0 until end of turn.\rIf a creature dealt damage by this creature this turn would die, exile it instead.\n2/2"
+    IDS_STRING42378         "Irreverent Revelers\n{2R}\nCreature - Satyr\nTHB,C\nWhen this creature enters, choose one -\r* Destroy target artifact.\r* This creature gains haste until end of turn.\n2/2"
+    IDS_STRING42379         "Nyxborn Brute\n{3RR}\nEnchantment Creature - Cyclops\nTHB,C\n\n7/3"
+    IDS_STRING42380         "Oread of Mountain's Blaze\n{1R}\nEnchantment Creature - Nymph\nTHB,C\n{2}{R}, Discard a card: Draw a card.\n1/3"
+    IDS_STRING42381         "Ox of Agonas\n{3RR}\nCreature - Ox\nTHB,MR\nWhen this creature enters, discard your hand, then draw three cards.\rEscape-{R}{R}, Exile eight other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with a +1/+1 counter on it.\n4/2"
+    IDS_STRING42382         "Phoenix of Ash\n{1RR}\nCreature - Phoenix\nTHB,R\nFlying, haste\r{2}{R}: This creature gets +2/+0 until end of turn.\rEscape-{2}{R}{R}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with a +1/+1 counter on it.\n2/2"
+    IDS_STRING42383         "Purphoros, Bronze-Blooded\n{4R}\nLegendary Enchantment Creature - God\nTHB,MR\nIndestructible\rAs long as your devotion to red is less than five, Purphoros isn't a creature.\rOther creatures you control have haste.\r{2}{R}: You may put a red creature card or an artifact creature card from your hand onto the battlefield. Sacrifice it at the beginning of the next end step.\n7/6"
+    IDS_STRING42384         "Skophos Maze-Warden\n{3R}\nCreature - Minotaur Warrior\nTHB,U\n{1}: This creature gets +1/-1 until end of turn.\rWhenever another creature becomes the target of an ability of a land you control named Labyrinth of Skophos, you may have this creature fight that creature. (Each deals damage equal to its power to the other.)\n3/4"
+    IDS_STRING42385         "Skophos Warleader\n{4R}\nCreature - Minotaur Warrior\nTHB,C\n{R}, Sacrifice another creature or an enchantment: This creature gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)\n4/5"
+    IDS_STRING42386         "Stampede Rider\n{2R}\nCreature - Satyr\nTHB,C\nTrample\rAt the beginning of each combat, if you control a creature with power 4 or greater, this creature gets +1/+1 until end of turn.\n2/3"
+    IDS_STRING42387         "Tectonic Giant\n{2RR}\nCreature - Elemental Giant\nTHB,R\nWhenever this creature attacks or becomes the target of a spell an opponent controls, choose one -\r* This creature deals 3 damage to each opponent.\r* Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card.\n3/4"
+    IDS_STRING42388         "Terror of Mount Velus\n{5RR}\nCreature - Dragon\nTHB,R\nFlying\rDouble strike (This creature deals both first-strike and regular combat damage.)\rWhen this creature enters, creatures you control gain double strike until end of turn.\n5/5"
+    IDS_STRING42389         "Underworld Rage-Hound\n{1R}\nCreature - Elemental Dog\nTHB,C\nThis creature attacks each combat if able.\rEscape-{3}{R}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with a +1/+1 counter on it.\n3/1"
+    IDS_STRING42390         "Aphemia, the Cacophony\n{1B}\nLegendary Enchantment Creature - Harpy\nTHB,R\nFlying\rAt the beginning of your end step, you may exile an enchantment card from your graveyard. If you do, create a 2/2 black Zombie creature token.\n2/1"
+    IDS_STRING42391         "Blight-Breath Catoblepas\n{4BB}\nCreature - Beast\nTHB,C\nWhen this creature enters, target creature an opponent controls gets -X/-X until end of turn, where X is your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\n3/2"
+    IDS_STRING42392         "Demon of Loathing\n{5BB}\nCreature - Demon\nTHB,R\nFlying, trample\rWhenever this creature deals combat damage to a player, that player sacrifices a creature of their choice.\n7/7"
+    IDS_STRING42393         "Discordant Piper\n{1B}\nCreature - Zombie Satyr\nTHB,C\nWhen this creature dies, create a 0/1 white Goat creature token.\n2/1"
+    IDS_STRING42394         "Enemy of Enlightenment\n{5B}\nEnchantment Creature - Demon\nTHB,U\nFlying\rThis creature gets -1/-1 for each card in your opponents' hands.\rAt the beginning of your upkeep, each player discards a card.\n5/5"
+    IDS_STRING42395         "Erebos, Bleak-Hearted\n{3B}\nLegendary Enchantment Creature - God\nTHB,MR\nIndestructible\rAs long as your devotion to black is less than five, Erebos isn't a creature.\rWhenever another creature you control dies, you may pay 2 life. If you do, draw a card.\r{1}{B}, Sacrifice another creature: Target creature gets -2/-1 until end of turn.\n5/6"
+    IDS_STRING42396         "Gravebreaker Lamia\n{4B}\nEnchantment Creature - Snake Lamia\nTHB,R\nLifelink\rWhen this creature enters, search your library for a card, put it into your graveyard, then shuffle.\rSpells you cast from your graveyard cost {1} less to cast.\n4/4"
+    IDS_STRING42397         "Gray Merchant of Asphodel\n{3BB}\nCreature - Zombie\nTHB,U\nWhen this creature enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\n2/4"
+    IDS_STRING42398         "Grim Physician\n{B}\nCreature - Zombie\nTHB,C\nWhen this creature dies, target creature an opponent controls gets -1/-1 until end of turn.\n1/1"
+    IDS_STRING42399         "Lampad of Death's Vigil\n{1B}\nEnchantment Creature - Nymph\nTHB,C\n{1}, Sacrifice a creature: Each opponent loses 1 life and you gain 1 life.\n1/3"
+    IDS_STRING42400         "Mindwrack Harpy\n{3B}\nEnchantment Creature - Harpy\nTHB,C\nFlying\rAt the beginning of combat on your turn, each player mills three cards.\n3/2"
+    IDS_STRING42401         "Mire Triton\n{1B}\nCreature - Zombie Merfolk\nTHB,U\nDeathtouch\rWhen this creature enters, mill two cards and you gain 2 life. (To mill two cards, put the top two cards of your library into your graveyard.)\n2/1"
+    IDS_STRING42402         "Nightmare Shepherd\n{2BB}\nEnchantment Creature - Demon\nTHB,R\nFlying\rWhenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and it's a Nightmare in addition to its other types.\n4/4"
+    IDS_STRING42403         "Nyxborn Marauder\n{2BB}\nEnchantment Creature - Minotaur\nTHB,C\n\n4/3"
+    IDS_STRING42404         "Pharika's Spawn\n{3B}\nCreature - Gorgon\nTHB,U\nEscape-{5}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with two +1/+1 counters on it. When it enters this way, each opponent sacrifices a non-Gorgon creature of their choice.\n3/4"
+    IDS_STRING42405         "Rage-Scarred Berserker\n{4B}\nCreature - Minotaur Berserker\nTHB,C\nWhen this creature enters, target creature you control gets +1/+0 and gains indestructible until end of turn. (Damage and effects that say ""destroy"" don't destroy it.)\n5/4"
+    IDS_STRING42406         "Scavenging Harpy\n{2B}\nCreature - Harpy\nTHB,C\nFlying\rWhen this creature enters, exile target card from an opponent's graveyard.\n2/1"
+    IDS_STRING42407         "Soulreaper of Mogis\n{2B}\nEnchantment Creature - Minotaur Shaman\nTHB,C\n{2}{B}, Sacrifice a creature: Draw a card.\n2/3"
+    IDS_STRING42408         "Temple Thief\n{1B}\nCreature - Human Rogue\nTHB,C\nThis creature can't be blocked by enchanted creatures or enchantment creatures.\n2/2"
+    IDS_STRING42409         "Tymaret, Chosen from Death\n{BB}\nLegendary Enchantment Creature - Demigod\nTHB,U\nTymaret's toughness is equal to your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\r{1}{B}: Exile up to two target cards from graveyards. You gain 1 life for each creature card exiled this way.\n2/*"
+    IDS_STRING42410         "Underworld Charger\n{2B}\nCreature - Nightmare Horse\nTHB,C\nThis creature can't block.\rEscape-{4}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with two +1/+1 counters on it.\n3/3"
+    IDS_STRING42411         "Underworld Sentinel\n{3BB}\nCreature - Skeleton Soldier\nTHB,R\nWhenever this creature attacks, exile target creature card from your graveyard.\rWhen this creature dies, put all cards exiled with it onto the battlefield.\n4/5"
+    IDS_STRING42412         "Venomous Hierophant\n{3B}\nCreature - Gorgon Cleric\nTHB,C\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\rWhen this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\n3/3"
+    IDS_STRING42413         "Woe Strider\n{2B}\nCreature - Horror\nTHB,R\nWhen this creature enters, create a 0/1 white Goat creature token.\rSacrifice another creature: Scry 1.\rEscape-{3}{B}{B}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\rThis creature escapes with two +1/+1 counters on it.\n3/2"
+    IDS_STRING42414         "Alirios, Enraptured\n{2U}\nLegendary Creature - Human\nTHB,U\nAlirios enters tapped.\rAlirios doesn't untap during your untap step if you control a Reflection.\rWhen Alirios enters, create a 3/2 blue Reflection creature token.\n2/3"
+    IDS_STRING42415         "Brine Giant\n{6U}\nCreature - Giant\nTHB,C\nAffinity for enchantments (This spell costs {1} less to cast for each enchantment you control.)\n5/6"
+    IDS_STRING42416         "Callaphe, Beloved of the Sea\n{1UU}\nLegendary Enchantment Creature - Demigod\nTHB,U\nCallaphe's power is equal to your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)\rCreatures and enchantments you control have ""Spells your opponents cast that target this permanent cost {1} more to cast.""\n*/3"
+    IDS_STRING42417         "Eidolon of Philosophy\n{U}\nEnchantment Creature - Spirit\nTHB,C\n{6}{U}, Sacrifice this creature: Draw three cards.\n1/2"
+    IDS_STRING42418         "Elite Instructor\n{2U}\nCreature - Human Wizard\nTHB,C\nWhen this creature enters, draw a card, then discard a card.\n2/2"
+    IDS_STRING42419         "Nadir Kraken\n{1UU}\nCreature - Kraken\nTHB,R\nWhenever you draw a card, you may pay {1}. If you do, put a +1/+1 counter on this creature and create a 1/1 blue Tentacle creature token.\n2/3"
+    IDS_STRING42420         "Naiad of Hidden Coves\n{2U}\nEnchantment Creature - Nymph\nTHB,C\nDuring turns other than yours, spells you cast cost {1} less to cast.\n2/3"
+    IDS_STRING42421         "Nyxborn Seaguard\n{2UU}\nEnchantment Creature - Merfolk Soldier\nTHB,C\n\n2/5"
+    IDS_STRING42422         "Riptide Turtle\n{1U}\nCreature - Turtle\nTHB,C\nFlash\rDefender\n0/5"
+    IDS_STRING42423         "Sage of Mysteries\n{U}\nCreature - Human Wizard\nTHB,U\nConstellation - Whenever an enchantment you control enters, target player mills two cards.\n0/2"
+    IDS_STRING42424         "Serpent of Yawning Depths\n{4UU}\nEnchantment Creature - Serpent\nTHB,R\nKrakens, Leviathans, Octopuses, and Serpents you control can't be blocked except by Krakens, Leviathans, Octopuses, and Serpents.\n6/6"
+    IDS_STRING42425         "Shimmerwing Chimera\n{3U}\nEnchantment Creature - Chimera\nTHB,U\nFlying\rAt the beginning of your upkeep, return up to one other target enchantment you control to its owner's hand.\n3/2"
+    IDS_STRING42426         "Shoal Kraken\n{4U}\nCreature - Kraken\nTHB,U\nConstellation - Whenever an enchantment you control enters, you may draw a card. If you do, discard a card.\n3/5"
+    IDS_STRING42427         "Sphinx Mindbreaker\n{5UU}\nCreature - Sphinx\nTHB,R\nFlying\rWhen this creature enters, each opponent mills ten cards.\n6/6"
+    IDS_STRING42428         "Stinging Lionfish\n{1U}\nEnchantment Creature - Fish\nTHB,U\nWhenever you cast your first spell during each opponent's turn, you may tap or untap target nonland permanent.\n2/1"
+    IDS_STRING42429         "Swimmer in Nightmares\n{2U}\nCreature - Nightmare Merfolk\nTHB,U\nThis creature gets +3/+0 as long as there are ten or more cards in a single graveyard.\rThis creature can't be blocked as long as you control an Ashiok planeswalker.\n1/4"
+    IDS_STRING42430         "Thassa, Deep-Dwelling\n{3U}\nLegendary Enchantment Creature - God\nTHB,MR\nIndestructible\rAs long as your devotion to blue is less than five, Thassa isn't a creature.\rAt the beginning of your end step, exile up to one other target creature you control, then return that card to the battlefield under your control.\r{3}{U}: Tap another target creature.\n6/5"
+    IDS_STRING42431         "Thassa's Oracle\n{UU}\nCreature - Merfolk Wizard\nTHB,R\nWhen this creature enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)\n1/3"
+    IDS_STRING42432         "Threnody Singer\n{1U}\nCreature - Siren\nTHB,U\nFlash\rFlying\rWhen this creature enters, target creature an opponent controls gets -X/-0 until end of turn, where X is your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)\n1/3"
+    IDS_STRING42433         "Thryx, the Sudden Storm\n{3UU}\nLegendary Creature - Elemental Giant\nTHB,R\nFlash (You may cast this spell any time you could cast an instant.)\rFlying\rSpells you cast with mana value 5 or greater cost {1} less to cast and can't be countered.\n4/5"
+    IDS_STRING42434         "Towering-Wave Mystic\n{1U}\nCreature - Merfolk Wizard\nTHB,C\nWhenever this creature deals damage, target player mills that many cards.\n2/1"
+    IDS_STRING42435         "Triton Waverider\n{3U}\nCreature - Merfolk Wizard\nTHB,C\nConstellation - Whenever an enchantment you control enters, this creature gains flying until end of turn.\n3/3"
+    IDS_STRING42436         "Vexing Gull\n{2U}\nCreature - Bird\nTHB,C\nFlash\rFlying\n2/2"
+    IDS_STRING42437         "Wavebreak Hippocamp\n{2U}\nEnchantment Creature - Horse Fish\nTHB,R\nWhenever you cast your first spell during each opponent's turn, draw a card.\n2/2"
+    IDS_STRING42438         "Witness of Tomorrows\n{4U}\nEnchantment Creature - Sphinx\nTHB,C\nFlying\r{3}{U}: Scry 1.\n3/4"
+    IDS_STRING42439         "Acolyte of Affliction\n{2BG}\nCreature - Human Cleric\nTHB,U\nWhen this creature enters, mill two cards, then you may return a permanent card from your graveyard to your hand.\n2/3"
+    IDS_STRING42440         "Ashiok's Forerunner\n{3UB}\nCreature - Human Wizard\nTHB,R\nFlash\rWhen this creature enters, you may search your library and/or graveyard for a card named Ashiok, Sculptor of Fears, reveal it, and put it into your hand. If you search your library this way, shuffle.\n3/3"
+    IDS_STRING42441         "Athreos, Shroud-Veiled\n{4WB}\nLegendary Enchantment Creature - God\nTHB,MR\nIndestructible\rAs long as your devotion to white and black is less than seven, Athreos isn't a creature.\rAt the beginning of your end step, put a coin counter on another target creature.\rWhenever a creature with a coin counter on it dies or is put into exile, return that card to the battlefield under your control.\n4/7"
+    IDS_STRING42442         "Bronzehide Lion\n{GW}\nCreature - Cat\nTHB,R\n{G}{W}: This creature gains indestructible until end of turn.\rWhen this creature dies, return it to the battlefield. It's an Aura enchantment with enchant creature you control and ""{G}{W}: Enchanted creature gains indestructible until end of turn,"" and it loses all other abilities.\n3/3"
+    IDS_STRING42443         "Dalakos, Crafter of Wonders\n{1UR}\nLegendary Creature - Merfolk Artificer\nTHB,R\n{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.\rEquipped creatures you control have flying and haste.\n2/4"
+    IDS_STRING42444         "Devourer of Memory\n{UB}\nCreature - Nightmare\nTHB,U\nWhenever one or more cards are put into your graveyard from your library, this creature gets +1/+1 until end of turn and can't be blocked this turn.\r{1}{U}{B}: Mill a card.\n2/1"
+    IDS_STRING42445         "Dream Trawler\n{2WWUU}\nCreature - Sphinx\nTHB,R\nFlying, lifelink\rWhenever you draw a card, this creature gets +1/+0 until end of turn.\rWhenever this creature attacks, draw a card.\rDiscard a card: This creature gains hexproof until end of turn. Tap it.\n3/5"
+    IDS_STRING42446         "Eutropia the Twice-Favored\n{1GU}\nLegendary Creature - Human Wizard\nTHB,U\nConstellation - Whenever an enchantment you control enters, put a +1/+1 counter on target creature. That creature gains flying until end of turn.\n2/2"
+    IDS_STRING42447         "Gallia of the Endless Dance\n{RG}\nLegendary Creature - Satyr\nTHB,R\nHaste\rOther Satyrs you control get +1/+1 and have haste.\rWhenever you attack with three or more creatures, you may discard a card at random. If you do, draw two cards.\n2/2"
+    IDS_STRING42448         "Hero of the Nyxborn\n{1RW}\nEnchantment Creature - Human Soldier\nTHB,U\nWhen this creature enters, create a 1/1 white Human Soldier creature token.\rWhenever you cast a spell that targets this creature, creatures you control get +1/+0 until end of turn.\n2/2"
+    IDS_STRING42449         "Klothys, God of Destiny\n{1RG}\nLegendary Enchantment Creature - God\nTHB,MR\nIndestructible\rAs long as your devotion to red and green is less than seven, Klothys isn't a creature.\rAt the beginning of your first main phase, exile target card from a graveyard. If it was a land card, add {R} or {G}. Otherwise, you gain 2 life and Klothys deals 2 damage to each opponent.\n4/5"
+    IDS_STRING42450         "Kroxa, Titan of Death's Hunger\n{BR}\nLegendary Creature - Elder Giant\nTHB,MR\nWhen Kroxa enters, sacrifice it unless it escaped.\rWhenever Kroxa enters or attacks, each opponent discards a card, then each opponent who didn't discard a nonland card this way loses 3 life.\rEscape-{B}{B}{R}{R}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\n6/6"
+    IDS_STRING42451         "Kunoros, Hound of Athreos\n{1WB}\nLegendary Creature - Dog\nTHB,R\nVigilance, menace, lifelink\rCreature cards in graveyards can't enter the battlefield.\rPlayers can't cast spells from graveyards.\n3/3"
+    IDS_STRING42452         "Mischievous Chimera\n{UR}\nEnchantment Creature - Chimera\nTHB,U\nFlying\rWhenever you cast your first spell during each opponent's turn, this creature deals 1 damage to each opponent. Scry 1.\n2/2"
+    IDS_STRING42453         "Polukranos, Unchained\n{2BG}\nLegendary Creature - Zombie Hydra\nTHB,MR\nPolukranos enters with six +1/+1 counters on it. It escapes with twelve +1/+1 counters on it instead.\rIf damage would be dealt to Polukranos while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from it.\r{1}{B}{G}: Polukranos fights another target creature.\rEscape-{4}{B}{G}, Exile six other cards from your graveyard.\n0/0"
+    IDS_STRING42454         "Siona, Captain of the Pyleas\n{1GW}\nLegendary Creature - Human Soldier\nTHB,U\nWhen Siona enters, look at the top seven cards of your library. You may reveal an Aura card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\rWhenever an Aura you control becomes attached to a creature you control, create a 1/1 white Human Soldier creature token.\n2/2"
+    IDS_STRING42455         "Slaughter-Priest of Mogis\n{BR}\nCreature - Minotaur Shaman\nTHB,U\nWhenever you sacrifice a permanent, this creature gets +2/+0 until end of turn.\r{2}, Sacrifice another creature or an enchantment: This creature gains first strike until end of turn.\n2/2"
+    IDS_STRING42456         "Thaumaturge's Familiar\n{3}\nArtifact Creature - Bird\nTHB,C\nFlying\rWhen this creature enters, scry 1.\n1/3"
+    IDS_STRING42457         "Uro, Titan of Nature's Wrath\n{1GU}\nLegendary Creature - Elder Giant\nTHB,MR\nWhen Uro enters, sacrifice it unless it escaped.\rWhenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.\rEscape-{G}{G}{U}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)\n6/6"
+    IDS_STRING42458         "Warden of the Chained\n{1RG}\nCreature - Minotaur Warrior\nTHB,U\nTrample\rThis creature can't attack unless you control another creature with power 4 or greater.\n4/4"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#include "..\MagicCore\MagicCore.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

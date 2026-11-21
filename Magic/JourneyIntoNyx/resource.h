@@ -128,6 +128,11 @@
 #define IDS_STRING28011                 28011
 #define IDS_STRING28012                 28012
 #define IDS_STRING28013                 28013
+#define IDS_STRING28014                 28014
+#define IDS_STRING28015                 28015
+#define IDS_STRING28016                 28016
+#define IDS_STRING28017                 28017
+#define IDS_STRING28018                 28018
 #define IDI_MODULE                      28066
 #define IDI_LARGE_MODULE                28067
 

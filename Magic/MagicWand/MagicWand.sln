@@ -955,6 +955,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Throne of Eldraine", "Thron
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ThroneOfEldraine", "..\ThroneOfEldraine\ThroneOfEldraine.vcxproj", "{1E936886-22AA-4103-996B-AA77AAF453F2}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TherosBeyondDeath", "..\TherosBeyondDeath\TherosBeyondDeath.vcxproj", "{07C1A876-2257-43EF-9DC4-5022DFFFEC83}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1766,6 +1768,12 @@ Global
 		{1E936886-22AA-4103-996B-AA77AAF453F2}.Release|Win32.Build.0 = Release|Win32
 		{1E936886-22AA-4103-996B-AA77AAF453F2}.Template|Win32.ActiveCfg = Release|Win32
 		{1E936886-22AA-4103-996B-AA77AAF453F2}.Template|Win32.Build.0 = Release|Win32
+		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Debug|Win32.ActiveCfg = Debug|Win32
+		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Debug|Win32.Build.0 = Debug|Win32
+		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Release|Win32.ActiveCfg = Release|Win32
+		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Release|Win32.Build.0 = Release|Win32
+		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Template|Win32.ActiveCfg = Release|Win32
+		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1946,6 +1954,7 @@ Global
 		{7269B756-65DC-4FAB-967A-F49C905A346B} = {3CC42E1D-AB28-443D-A0B5-BC8125EDC576}
 		{66C73682-305E-4284-9C03-94BBD149DDBD} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{1E936886-22AA-4103-996B-AA77AAF453F2} = {66C73682-305E-4284-9C03-94BBD149DDBD}
+		{07C1A876-2257-43EF-9DC4-5022DFFFEC83} = {92CEB44D-0426-4384-BC9E-0340EA37171F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

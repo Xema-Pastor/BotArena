@@ -204,3 +204,99 @@ protected:
 
 //____________________________________________________________________________
 //
+// Escape (Theros Beyond Death, rule 702.138): "Escape - [cost], Exile N other cards from your graveyard" lets the
+// owner cast the card from their graveyard paying that cost instead of its mana cost. The card has a CEscapeSupport member
+// (initialized with the card) and:
+//   - a permanent card calls AddEscapeSpell(mana cost, N): a copy of its spell, castable only from the graveyard;
+//   - an instant or sorcery (or any card whose spell has targets or a callback) builds its escape spell and calls
+//     SetEscapeSpell(spell, N) before AddSpell.
+// The escape spell is castable only from the graveyard, isn't the main spell, has the additional cost "exile N other
+// cards from your graveyard" and the ability name ESCAPE_ABILITY_NAME. An escaped instant or sorcery goes back to the
+// graveyard (escape doesn't exile it, unlike Flashback).
+// IsEscaped() says whether the permanent escaped (rule 702.138b): it's set when the card moves from its graveyard to the
+// stack as a cast (only the escape spell can be cast from the graveyard) and it's kept while the permanent stays on the
+// battlefield. The flag is already set when the card enters, before its "enters" triggers check their context (the
+// support listens to the card's moves before the card's own abilities), so "When it enters, sacrifice it unless it
+// escaped" (Kroxa, Uro) and "When it enters this way" (Pharika's Spawn) check IsEscaped() in their context function.
+// SetEscapeCounters(n): "This permanent escapes with N +1/+1 counters on it."
+#define ESCAPE_ABILITY_NAME		_T("Escape")
+
+class CORE_EXPORT CEscapeSupport
+{
+public:
+	CEscapeSupport(CCard* pCard);
+	virtual ~CEscapeSupport();
+
+	// The Escape support of a card (NULL if the card doesn't have escape)
+	static CEscapeSupport* Find(const CCard* pCard);
+	// Is the ability an escape spell?
+	static BOOL IsEscapeSpell(const CAbility* pAbility);
+
+	// The card's escape spell (built by the card, before AddSpell); nExile: the other cards to exile from the graveyard
+	void SetEscapeSpell(CSpell* pSpell, int nExile);
+	// A copy of the card's spell with the escape mana cost (permanents); returns it
+	CSpell* AddEscapeSpell(LPCTSTR strManaCost, int nExile);
+	// "This permanent escapes with N +1/+1 counters on it."
+	void SetEscapeCounters(int nCounters) { m_nEscapeCounters = nCounters; }
+
+	// Did the permanent (or the spell on the stack) escape?
+	BOOL IsEscaped() const;
+
+protected:
+	void OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
+
+	CCard* m_pCard;
+	CCardFilter m_OtherCardsFilter;
+	int m_nEscapeCounters;
+	BOOL_ m_bCastFromGraveyard;	// the card was cast from its graveyard (it's on the stack)
+	BOOL_ m_bEscaped;				// the permanent escaped (it's on the battlefield)
+	ListenerPtr<CardMovementEventSource::Listener> m_cpAListener;
+};
+
+//____________________________________________________________________________
+//
+// Theros Gods: "Indestructible. As long as your devotion to <color> (or to <color> and <color>) is less than N, <God>
+// isn't a creature." The God card is a legendary enchantment (CInPlaySpellCard with CardType::GlobalEnchantment |
+// CardType::Legendary) with indestructible, and has a CDevotionGodSupport member:
+//     m_God(this, N, _T("Thassa, Deep-Dwelling (God)"), 64xxx, CManaCost::Color::Blue)   (+ m_God.SetSecondColor(...))
+// While its controller's devotion is N or more, the God is also a creature: the IsAlsoA token of ATokens (its power,
+// toughness, creature type God, colors and indestructible), as the Vehicles and Gideon Blackblade; when the devotion
+// drops, the token is removed. The devotion is checked when the God enters and whenever a permanent enters or leaves
+// the battlefield (triggers without the stack).
+// Limitation: outside the battlefield the card isn't a creature card (as Gideon Blackblade); a change of control of
+// another permanent doesn't update the devotion until a permanent enters or leaves.
+class CORE_EXPORT CDevotionGodSupport
+{
+public:
+	CDevotionGodSupport(CCard* pCard, int nRequired, LPCTSTR strCreatureToken, UINT uCreatureTokenID, CManaCost::Color color);
+	virtual ~CDevotionGodSupport();
+
+	// "devotion to <color> and <color>"
+	void SetSecondColor(CManaCost::Color color) { m_Color2 = color; m_bTwoColors = TRUE; }
+
+	// The controller's devotion to the God's color(s)
+	int GetDevotion() const;
+	// Is the God a creature now?
+	BOOL IsCreature() const { return m_apAnimate.get() != NULL; }
+	// Checks the devotion and adds or removes the creature
+	void Update() const;
+
+protected:
+	bool SetMovedContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	void OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
+	void RemoveCreature() const;
+
+	CCard* m_pCard;
+	int m_nRequired;
+	CString m_strCreatureToken;
+	UINT m_uCreatureTokenID;
+	CManaCost::Color m_Color1;
+	CManaCost::Color m_Color2;
+	BOOL m_bTwoColors;
+	mutable std::auto_ptr<CCardIsAlsoAModifier> m_apAnimate;	// the creature, while the devotion is enough
+	ListenerPtr<CardMovementEventSource::Listener> m_cpAListener;
+};
+
+//____________________________________________________________________________
+//

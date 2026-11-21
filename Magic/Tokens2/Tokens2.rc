@@ -257,6 +257,15 @@ BEGIN
     IDS_STRING55154         "Mouse (A)\n{W}\nCreature - Mouse\nToken\n\n1/1"
     IDS_STRING55155         "Giant (AC)\n{G}\nCreature - Giant\nToken\n\n7/7"
     IDS_STRING55156         "Boar (C)\n{G}\nCreature - Boar\nToken\nWhen this token dies, create a Food token.\n1/1"
+    IDS_STRING55157         "Nightmare (A)\n{UB}\nCreature - Nightmare\nToken\nWhenever this token attacks or blocks, each opponent exiles the top two cards of their library.\n2/3"
+    IDS_STRING55158         "Kraken (B)\n{U}\nCreature - Kraken\nToken\nHexproof\n8/8"
+    IDS_STRING55159         "Wall (D)\n{1}\nArtifact Creature - Wall\nToken\nDefender\n0/4"
+    IDS_STRING55160         "Satyr (A)\n{R}\nCreature - Satyr\nToken\nThis token can't block.\n1/1"
+    IDS_STRING55161         "Elemental (ZD)\n{R}\nCreature - Elemental\nToken\nTrample, haste\n0/1"
+    IDS_STRING55162         "Pegasus (D)\n{W}\nCreature - Pegasus\nToken\nFlying\n2/2"
+    IDS_STRING55163         "Goat (A)\n{W}\nCreature - Goat\nToken\n\n0/1"
+    IDS_STRING55164         "Reflection (C)\n{U}\nCreature - Reflection\nToken\n\n3/2"
+    IDS_STRING55165         "Tentacle (A)\n{U}\nCreature - Tentacle\nToken\n\n1/1"
 END
 
 #endif    // English (United States) resources

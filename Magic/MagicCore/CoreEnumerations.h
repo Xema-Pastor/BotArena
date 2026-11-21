@@ -1560,6 +1560,8 @@ struct CORE_EXPORT SingleCreatureType
 		Peasant,
 		Warlock,
 		Mouse,
+		Demigod,
+		Tentacle,
 
 		_SingleTypeCount,
 	};
@@ -1632,6 +1634,7 @@ struct CORE_EXPORT PlaneswalkerType
 		Oko,
 		Rowan,
 		Will,
+		Calix,
 
 		_SubtypeCount,
 	};

@@ -191,6 +191,11 @@ counted_ptr<CCard> CreateCard(CGame* pGame, LPCTSTR strCardName, StringArray& ca
 		DEFINE_CARD(CWildCelebrantsCard);
 		DEFINE_CARD(CWingsteedRiderCard);
 		DEFINE_CARD(CWitchesEyeCard);
+		DEFINE_CARD(CErebosGodOfTheDeadCard);
+		DEFINE_CARD(CHeliodGodOfTheSunCard);
+		DEFINE_CARD(CNyleaGodOfTheHuntCard);
+		DEFINE_CARD(CPurphorosGodOfTheForgeCard);
+		DEFINE_CARD(CThassaGodOfTheSeaCard);
 		DEFINE_CARD(CXenagosTheRevelerCard);	
 	} while (false);
 
@@ -7120,6 +7125,233 @@ bool CWitchesEyeCard::BeforeResolution(CAbilityAction* pAction)
 	CScryModifier(GetGame(), 1, this).ApplyTo(pAction->GetController());
 
 	return true;
+}
+
+//____________________________________________________________________________
+//
+// Target creature gets +P/+T (and a keyword) until end of turn (the Gods)
+static void GodsPumpCreature(CCard* pCard, int nPower, int nToughness, CreatureKeyword keyword = CreatureKeyword::Null)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (!pCreature || pCreature->GetZoneId() != ZoneId::Battlefield)
+		return;
+
+	CPowerModifier pPowerModifier = CPowerModifier(Power(nPower));
+	pPowerModifier.ApplyTo(pCreature);
+	CLifeModifier pLifeModifier = CLifeModifier(Life(nToughness), pCreature, PreventableType::NotPreventable, DamageType::NotDealingDamage);
+	pLifeModifier.ApplyTo(pCreature);
+
+	if (keyword != CreatureKeyword::Null)
+	{
+		CCreatureKeywordModifier pModifier;
+		pModifier.GetModifier().SetToAdd(keyword);
+		pModifier.GetModifier().SetOneTurnOnly(TRUE);
+		pModifier.ApplyTo(pCreature);
+	}
+}
+
+//____________________________________________________________________________
+//
+CErebosGodOfTheDeadCard::CErebosGodOfTheDeadCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Erebos, God of the Dead"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") BLACK_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 5, _T("Erebos (God)"), 64143, CManaCost::Color::Black)
+{
+	// Indestructible. As long as your devotion to black is less than five, Erebos isn't a creature.
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	{
+		// Your opponents can't gain life. (as Tibalt, Rakish Instigator)
+		counted_ptr<CPlayerEffectEnchantment> cpAbility(
+			::CreateObject<CPlayerEffectEnchantment>(this, PlayerEffectType::CantGainLife));
+		cpAbility->SetAffectOpponentsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// {1}{B}, Pay 2 life: Draw a card.
+		counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T("1") BLACK_MANA_TEXT, 1));
+		cpAbility->AddPayLifeDeltaCost(Life(-2));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+//____________________________________________________________________________
+//
+CHeliodGodOfTheSunCard::CHeliodGodOfTheSunCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Heliod, God of the Sun"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") WHITE_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 5, _T("Heliod (God)"), 64144, CManaCost::Color::White)
+{
+	// Indestructible. As long as your devotion to white is less than five, Heliod isn't a creature.
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	{
+		// Other creatures you control have vigilance.
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AnyCreatureComparer,
+				Power(+0), Life(+0), CreatureKeyword::Vigilance));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->GetEnchantmentCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// {2}{W}{W}: Create a 2/1 white Cleric enchantment creature token.
+		counted_ptr<CActivatedAbility<CTokenProductionSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTokenProductionSpell>>(this,
+				_T("2") WHITE_MANA_TEXT WHITE_MANA_TEXT,
+				_T("Cleric (B)"), 55026, 1));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+//____________________________________________________________________________
+//
+CNyleaGodOfTheHuntCard::CNyleaGodOfTheHuntCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Nylea, God of the Hunt"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") GREEN_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 5, _T("Nylea (God)"), 64145, CManaCost::Color::Green)
+{
+	// Indestructible. As long as your devotion to green is less than five, Nylea isn't a creature.
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	{
+		// Other creatures you control have trample.
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AnyCreatureComparer,
+				Power(+0), Life(+0), CreatureKeyword::Trample));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->GetEnchantmentCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// {3}{G}: Target creature gets +2/+2 until end of turn.
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this,
+				_T("3") GREEN_MANA_TEXT,
+				new AnyCreatureComparer, FALSE));
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNyleaGodOfTheHuntCard::BeforePump));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CNyleaGodOfTheHuntCard::BeforePump(CAbilityAction* pAction)
+{
+	GodsPumpCreature(pAction->GetAssociatedCard(), +2, +2);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CPurphorosGodOfTheForgeCard::CPurphorosGodOfTheForgeCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Purphoros, God of the Forge"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") RED_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 5, _T("Purphoros (God)"), 64146, CManaCost::Color::Red)
+{
+	// Indestructible. As long as your devotion to red is less than five, Purphoros isn't a creature.
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	{
+		// Whenever another creature you control enters, Purphoros deals 2 damage to each opponent.
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+
+		cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CPurphorosGodOfTheForgeCard::SetEnterContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPurphorosGodOfTheForgeCard::BeforeDamage));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// {2}{R}: Creatures you control get +1/+0 until end of turn.
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("2") RED_MANA_TEXT));
+		cpAbility->SetAbilityText(_T("Creatures you control get +1/+0 until end of turn. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPurphorosGodOfTheForgeCard::BeforePump));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CPurphorosGodOfTheForgeCard::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return pCard && pCard != this && pCard->GetCardType().IsCreature();
+}
+
+bool CPurphorosGodOfTheForgeCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CLifeModifier pModifier = CLifeModifier(Life(-2), this, PreventableType::Preventable,
+		DamageType::AbilityDamage | DamageType::NonCombatDamage);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pAction->GetController())
+			pModifier.ApplyTo(GetGame()->GetPlayer(ip));
+	return true;
+}
+
+bool CPurphorosGodOfTheForgeCard::BeforePump(CAbilityAction* pAction)
+{
+	CZone* pBattlefield = pAction->GetController()->GetZoneById(ZoneId::Battlefield);
+	CCountedCardContainer creatures;
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetCardType().IsCreature())
+			creatures.AddCard(pBattlefield->GetAt(i), CardPlacement::Top);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+		GodsPumpCreature(creatures.GetAt(i), +1, 0);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CThassaGodOfTheSeaCard::CThassaGodOfTheSeaCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Thassa, God of the Sea"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("2") BLUE_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 5, _T("Thassa (God)"), 64147, CManaCost::Color::Blue)
+{
+	// Indestructible. As long as your devotion to blue is less than five, Thassa isn't a creature.
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	{
+		// At the beginning of your upkeep, scry 1.
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UpkeepStep));
+
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CThassaGodOfTheSeaCard::BeforeScry));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// {1}{U}: Target creature you control can't be blocked this turn.
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this,
+				_T("1") BLUE_MANA_TEXT,
+				new AnyCreatureComparer, FALSE));
+		cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CThassaGodOfTheSeaCard::BeforeUnblockable));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CThassaGodOfTheSeaCard::BeforeScry(CAbilityAction* pAction)
+{
+	CScryModifier(GetGame(), 1, this).ApplyTo(pAction->GetController());
+	return true;
+}
+
+bool CThassaGodOfTheSeaCard::BeforeUnblockable(CAbilityAction* pAction)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pAction->GetAssociatedCard());
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield)
+		pCreature->GetCreatureKeyword()->AddUnblockable(TRUE);
+	return false;
 }
 
 //____________________________________________________________________________

@@ -1762,3 +1762,65 @@ protected:
 
 //____________________________________________________________________________
 //
+// The Gods of Theros: legendary enchantments with indestructible that are also creatures while the devotion of their
+// controller is enough (CDevotionGodSupport, with their creature tokens in ATokens)
+class CErebosGodOfTheDeadCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CErebosGodOfTheDeadCard);
+
+protected:
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//
+class CHeliodGodOfTheSunCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CHeliodGodOfTheSunCard);
+
+protected:
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//
+class CNyleaGodOfTheHuntCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CNyleaGodOfTheHuntCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//
+class CPurphorosGodOfTheForgeCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CPurphorosGodOfTheForgeCard);
+
+protected:
+	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeDamage(CAbilityAction* pAction);
+	bool BeforePump(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//
+class CThassaGodOfTheSeaCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CThassaGodOfTheSeaCard);
+
+protected:
+	bool BeforeScry(CAbilityAction* pAction);
+	bool BeforeUnblockable(CAbilityAction* pAction);
+
+	CDevotionGodSupport m_God;
+};
+
+//____________________________________________________________________________
+//

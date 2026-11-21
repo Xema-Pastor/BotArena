@@ -1053,3 +1053,171 @@ class CEnchantedCarriageVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CErebosGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CErebosGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CHeliodGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHeliodGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CNyleaGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CNyleaGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CPurphorosGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPurphorosGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CThassaGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CThassaGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CEpharaGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEpharaGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CKarametraGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKarametraGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CMogisGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMogisGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhenaxGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhenaxGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CXenagosGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CXenagosGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CAthreosGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAthreosGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CIroasGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CIroasGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CKeranosGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKeranosGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CKruphixGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKruphixGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CPharikaGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPharikaGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CThunderingChariotVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CThunderingChariotVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CHeliodSCGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHeliodSCGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CNyleaKEGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CNyleaKEGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBAToken);
+};
+
+//____________________________________________________________________________
+//
+class CPurphorosBBGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPurphorosBBGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CErebosBHGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CErebosBHGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CThassaDDGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CThassaDDGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CAthreosSVGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAthreosSVGodToken);
+};
+
+//____________________________________________________________________________
+//
+class CKlothysGoDGodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKlothysGoDGodToken);
+};
+
+//____________________________________________________________________________
+//

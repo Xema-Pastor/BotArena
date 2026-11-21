@@ -1148,3 +1148,69 @@ class CBoarCToken : public CTokenCreature
 protected:
 	bool BeforeFood(CAbilityAction* pAction);
 };
+
+//____________________________________________________________________________
+//
+class CNightmareAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CNightmareAToken);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CKrakenBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKrakenBToken);
+};
+
+//____________________________________________________________________________
+//
+class CWallDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWallDToken);
+};
+
+//____________________________________________________________________________
+//
+class CSatyrAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSatyrAToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalZDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalZDToken);
+};
+
+//____________________________________________________________________________
+//
+class CPegasusDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPegasusDToken);
+};
+
+//____________________________________________________________________________
+//
+class CGoatAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGoatAToken);
+};
+
+//____________________________________________________________________________
+//
+class CReflectionCToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CReflectionCToken);
+};
+
+//____________________________________________________________________________
+//
+class CTentacleAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTentacleAToken);
+};

@@ -126,6 +126,11 @@ counted_ptr<CCard> CreateCard(CGame* pGame, LPCTSTR strCardName, StringArray& ca
 		DEFINE_CARD(CVanguardOfBrimazCard);
 		DEFINE_CARD(CWarchanterOfMogisCard);
 		DEFINE_CARD(CWhelmingWaveCard);
+		DEFINE_CARD(CEpharaGodOfThePolisCard);
+		DEFINE_CARD(CKarametraGodOfHarvestsCard);
+		DEFINE_CARD(CMogisGodOfSlaughterCard);
+		DEFINE_CARD(CPhenaxGodOfDeceptionCard);
+		DEFINE_CARD(CXenagosGodOfRevelsCard);
 	} while (false);
 
 	return cpCard;
@@ -4478,6 +4483,322 @@ void CFallOfTheHammerCard::CSoulsFireSpell::ResolveGroup(const CCountedCardConta
 	}
 	else 
 		if (pPContainer2.GetSize()) modifier.ApplyTo(pPContainer2.GetAt(0));
+}
+
+//____________________________________________________________________________
+//
+// Target creature gets +P/+T (and a keyword) until end of turn (the Gods)
+static void GodsPumpCreature(CCard* pCard, int nPower, int nToughness, CreatureKeyword keyword = CreatureKeyword::Null)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (!pCreature || pCreature->GetZoneId() != ZoneId::Battlefield)
+		return;
+
+	CPowerModifier pPowerModifier = CPowerModifier(Power(nPower));
+	pPowerModifier.ApplyTo(pCreature);
+	CLifeModifier pLifeModifier = CLifeModifier(Life(nToughness), pCreature, PreventableType::NotPreventable, DamageType::NotDealingDamage);
+	pLifeModifier.ApplyTo(pCreature);
+
+	if (keyword != CreatureKeyword::Null)
+	{
+		CCreatureKeywordModifier pModifier;
+		pModifier.GetModifier().SetToAdd(keyword);
+		pModifier.GetModifier().SetOneTurnOnly(TRUE);
+		pModifier.ApplyTo(pCreature);
+	}
+}
+
+// The player chooses nMin to nMax cards of a zone (as ChooseAndMove of the newer modules)
+static void GodsChooseAndMove(CGame* pGame, CPlayer* pPlayer, ZoneId fromZone, int nMin, int nMax, const CCardFilter* pFilter,
+	ZoneId toZone, MoveType moveType)
+{
+	int nAvailable = pFilter->CountIncluded(pPlayer->GetZoneById(fromZone)->GetCardContainer());
+	if (nMax > nAvailable)
+		nMax = nAvailable;
+	if (nMin > nMax)
+		nMin = nMax;
+	if (nMax <= 0)
+		return;
+
+	CZoneModifier pModifier = CZoneModifier(pGame, fromZone, SpecialNumber::All,
+		CZoneModifier::RoleType::PrimaryPlayer,
+		CardPlacement::Top, CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.AddSelection(MinimumValue(nMin), MaximumValue(nMax),
+		CZoneModifier::RoleType::PrimaryPlayer, CZoneModifier::RoleType::AllPlayers, pFilter,
+		toZone, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, moveType,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.ApplyTo(pPlayer);
+}
+
+//____________________________________________________________________________
+//
+CEpharaGodOfThePolisCard::CEpharaGodOfThePolisCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Ephara, God of the Polis"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("2") WHITE_MANA_TEXT BLUE_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Ephara (God)"), 64148, CManaCost::Color::White)
+	, m_nEnterTurn(-100)
+{
+	// Indestructible. As long as your devotion to white and blue is less than seven, Ephara isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Blue);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	{
+		// (remembers the turns in which another creature entered under your control, without triggering)
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+
+		cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CEpharaGodOfThePolisCard::SetEnterContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// At the beginning of each upkeep, if you had another creature enter the battlefield under your control last
+		// turn, draw a card.
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UpkeepStep));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CEpharaGodOfThePolisCard::SetUpkeepContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CEpharaGodOfThePolisCard::BeforeDraw));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CEpharaGodOfThePolisCard::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (pCard && pCard != this && pCard->GetCardType().IsCreature())
+		m_nEnterTurn = GetGame()->GetGameTurnNumber();
+	return false;
+}
+
+bool CEpharaGodOfThePolisCard::SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return m_nEnterTurn == GetGame()->GetGameTurnNumber() - 1;
+}
+
+bool CEpharaGodOfThePolisCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CDrawCardModifier(GetGame(), MinimumValue(1), MaximumValue(1)).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CKarametraGodOfHarvestsCard::CKarametraGodOfHarvestsCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Karametra, God of Harvests"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") GREEN_MANA_TEXT WHITE_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Karametra (God)"), 64149, CManaCost::Color::Green)
+	, m_LandFilter(_T("a Forest or Plains card"), _T("Forest or Plains cards"),
+		new CardTypeComparer(CardType::Forest | CardType::Plains, false))
+{
+	// Indestructible. As long as your devotion to green and white is less than seven, Karametra isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::White);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// Whenever you cast a creature spell, you may search your library for a Forest or Plains card, put it onto the
+	// battlefield tapped, then shuffle.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Creature, false));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKarametraGodOfHarvestsCard::BeforeSearch));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CKarametraGodOfHarvestsCard::BeforeSearch(CAbilityAction* pAction)
+{
+	// (the search of SearchToBattlefield in the newer modules)
+	CPlayer* pController = pAction->GetController();
+	CCountedCardContainer cards;
+	CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Library, SpecialNumber::All,
+		CZoneModifier::RoleType::PrimaryPlayer,
+		CardPlacement::Top, CZoneModifier::RoleType::PrimaryPlayer, &cards);
+	pModifier.AddSelection(MinimumValue(0), MaximumValue(1),
+		CZoneModifier::RoleType::PrimaryPlayer, CZoneModifier::RoleType::AllPlayers, &m_LandFilter,
+		ZoneId::Battlefield, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, MoveType::Others,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.ApplyTo(pController);
+
+	for (int i = 0; i < cards.GetSize(); ++i)
+		if (cards.GetAt(i)->GetZoneId() == ZoneId::Battlefield)
+			CCardOrientationModifier(TRUE).ApplyTo(cards.GetAt(i));
+
+	pController->GetZoneById(ZoneId::Library)->Shuffle();
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMogisGodOfSlaughterCard::CMogisGodOfSlaughterCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Mogis, God of Slaughter"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("2") BLACK_MANA_TEXT RED_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Mogis (God)"), 64150, CManaCost::Color::Black)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CMogisGodOfSlaughterCard::OnSelected))
+{
+	// Indestructible. As long as your devotion to black and red is less than seven, Mogis isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Red);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// At the beginning of each opponent's upkeep, Mogis deals 2 damage to that player unless they sacrifice a creature of
+	// their choice. (the choice as Demanding Dragon in M19)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UpkeepStep));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CMogisGodOfSlaughterCard::SetUpkeepContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMogisGodOfSlaughterCard::BeforeChoice));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CMogisGodOfSlaughterCard::SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetGame()->GetActivePlayer() != GetController();
+}
+
+bool CMogisGodOfSlaughterCard::BeforeChoice(CAbilityAction* pAction)
+{
+	CPlayer* pOpponent = GetGame()->GetActivePlayer();
+	if (!pOpponent || pOpponent == pAction->GetController())
+		return true;
+
+	std::vector<SelectionEntry> entries;
+	if (CCardFilter::GetFilter(_T("creatures"))->CountIncluded(pOpponent->GetZoneById(ZoneId::Battlefield)->GetCardContainer()) > 0)
+	{
+		SelectionEntry entry;
+		entry.dwContext = 1;
+		entry.strText.Format(_T("Sacrifice a creature (%s)"), GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	{
+		SelectionEntry entry;
+		entry.dwContext = 0;
+		entry.strText.Format(_T("%s deals 2 damage to you"), GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, NULL, pOpponent);
+	return true;
+}
+
+void CMogisGodOfSlaughterCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+		if (it->dwContext == 1)
+			GodsChooseAndMove(GetGame(), pSelectionPlayer, ZoneId::Battlefield, 1, 1, CCardFilter::GetFilter(_T("creatures")),
+				ZoneId::Graveyard, MoveType::Sacrifice);
+		else
+		{
+			CLifeModifier pModifier = CLifeModifier(Life(-2), this, PreventableType::Preventable,
+				DamageType::AbilityDamage | DamageType::NonCombatDamage);
+			pModifier.ApplyTo(pSelectionPlayer);
+		}
+	}
+}
+
+//____________________________________________________________________________
+//
+CPhenaxGodOfDeceptionCard::CPhenaxGodOfDeceptionCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Phenax, God of Deception"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") BLUE_MANA_TEXT BLACK_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Phenax (God)"), 64151, CManaCost::Color::Blue)
+{
+	// Indestructible. As long as your devotion to blue and black is less than seven, Phenax isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Black);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// Creatures you control have "{T}: Target player mills X cards, where X is this creature's toughness."
+	// (the ability granted by a static ability, as the Auras Hard Cover and Gauntlets of Light in M20)
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new AnyCreatureComparer,
+			Power(+0), Life(+0)));
+	cpAbility->SetAffectControllerCardsOnly();
+	cpAbility->GetCardKeywordMod().LinkCardModifier(
+		new CCardAbilityModifier(CCardAbilityModifier::CreateAbilityCallback(this, &CPhenaxGodOfDeceptionCard::CreateMillAbility)));
+	AddAbility(cpAbility.GetPointer());
+}
+
+counted_ptr<CAbility> CPhenaxGodOfDeceptionCard::CreateMillAbility(CCard* pCard)
+{
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(pCard,
+			_T(""),
+			FALSE_CARD_COMPARER, TRUE));
+	cpAbility->AddTapCost();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetAbilityText(_T("Target player mills X cards, where X is this creature's toughness (Phenax). Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPhenaxGodOfDeceptionCard::BeforeMill));
+	return counted_ptr<CAbility>(cpAbility.GetPointer());
+}
+
+bool CPhenaxGodOfDeceptionCard::BeforeMill(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pAction->GetAbility()->GetCard());
+	if (!pPlayer || !pCreature)
+		return false;
+
+	int nX = pCreature->GetZoneId() == ZoneId::Battlefield ? GET_INTEGER(pCreature->GetToughness()) : GET_INTEGER(pCreature->GetLastKnownToughness());
+	CZone* pLibrary = pPlayer->GetZoneById(ZoneId::Library);
+	CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Library, ZoneId::Graveyard, TRUE, MoveType::Others);
+	for (int i = 0; i < nX && pLibrary->GetSize() > 0; ++i)
+		pModifier.ApplyTo(pLibrary->GetAt(pLibrary->GetSize() - 1));
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CXenagosGodOfRevelsCard::CXenagosGodOfRevelsCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Xenagos, God of Revels"), CardType::GlobalEnchantment | CardType::Legendary, nID,
+		_T("3") RED_MANA_TEXT GREEN_MANA_TEXT, AbilityType::Enchantment)
+	, m_God(this, 7, _T("Xenagos (God)"), 64152, CManaCost::Color::Red)
+{
+	// Indestructible. As long as your devotion to red and green is less than seven, Xenagos isn't a creature.
+	m_God.SetSecondColor(CManaCost::Color::Green);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// At the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end
+	// of turn, where X is that creature's power.
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::BeginningOfCombatStep));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+	cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CXenagosGodOfRevelsCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CXenagosGodOfRevelsCard::BeforePump(CAbilityAction* pAction)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pAction->GetAssociatedCard());
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield)
+	{
+		int nX = GET_INTEGER(pCreature->GetPower());
+		GodsPumpCreature(pCreature, nX, nX, CreatureKeyword::Haste);
+	}
+	return false;
 }
 
 //____________________________________________________________________________
