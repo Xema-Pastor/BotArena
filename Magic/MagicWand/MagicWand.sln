@@ -957,6 +957,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ThroneOfEldraine", "..\Thro
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TherosBeyondDeath", "..\TherosBeyondDeath\TherosBeyondDeath.vcxproj", "{07C1A876-2257-43EF-9DC4-5022DFFFEC83}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Ikoria", "Ikoria", "{1B452641-A9F5-4093-8E5C-8BE4DFD860B4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Ikoria", "..\Ikoria\Ikoria.vcxproj", "{394FB046-524D-4FAC-AEF5-6BB3727B14C8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1774,6 +1778,12 @@ Global
 		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Release|Win32.Build.0 = Release|Win32
 		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Template|Win32.ActiveCfg = Release|Win32
 		{07C1A876-2257-43EF-9DC4-5022DFFFEC83}.Template|Win32.Build.0 = Release|Win32
+		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Debug|Win32.ActiveCfg = Debug|Win32
+		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Debug|Win32.Build.0 = Debug|Win32
+		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Release|Win32.ActiveCfg = Release|Win32
+		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Release|Win32.Build.0 = Release|Win32
+		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Template|Win32.ActiveCfg = Release|Win32
+		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1955,6 +1965,8 @@ Global
 		{66C73682-305E-4284-9C03-94BBD149DDBD} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{1E936886-22AA-4103-996B-AA77AAF453F2} = {66C73682-305E-4284-9C03-94BBD149DDBD}
 		{07C1A876-2257-43EF-9DC4-5022DFFFEC83} = {92CEB44D-0426-4384-BC9E-0340EA37171F}
+		{1B452641-A9F5-4093-8E5C-8BE4DFD860B4} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{394FB046-524D-4FAC-AEF5-6BB3727B14C8} = {1B452641-A9F5-4093-8E5C-8BE4DFD860B4}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

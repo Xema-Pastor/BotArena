@@ -179,6 +179,11 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CGoatAToken);
 		DEFINE_TOKEN(CReflectionCToken);
 		DEFINE_TOKEN(CTentacleAToken);
+		DEFINE_TOKEN(CSharkAToken);
+		DEFINE_TOKEN(CKrakenCToken);
+		DEFINE_TOKEN(CDinosaurBToken);
+		DEFINE_TOKEN(CDinosaurBeastAToken);
+		DEFINE_TOKEN(CCatBirdAToken);
 	} while (false);
 
 	return cpCard;
@@ -2699,4 +2704,65 @@ CTentacleAToken::CTentacleAToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Blue, CardType::_ColorMask);
 // Theros Beyond Death version: used by Nadir Kraken.
+}
+//____________________________________________________________________________
+//
+CSharkAToken::CSharkAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Shark"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Shark), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Ikoria version: used by Shark Typhoon (an X/X with X +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CKrakenCToken::CKrakenCToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Kraken"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Kraken), nID,
+		_T(""),
+		Power(8), Life(8))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Ikoria version: used by Ominous Seas.
+}
+//____________________________________________________________________________
+//
+CDinosaurBToken::CDinosaurBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Dinosaur), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Ikoria version: used by Forbidden Friendship.
+}
+//____________________________________________________________________________
+//
+CDinosaurBeastAToken::CDinosaurBeastAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur Beast"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Dinosaur, Beast), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Ikoria version: used by Quartzwood Crasher (an X/X with X +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CCatBirdAToken::CCatBirdAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cat Bird"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Cat, Bird), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Ikoria version: used by Skycat Sovereign.
 }

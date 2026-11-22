@@ -17,6 +17,7 @@ public:
 	CString GetName()					   const;
 	TCHAR	GetAbbreviation()			   const;
 	bool	IsPTCounter()				   const;
+	bool	IsKeywordCounter()			   const;
 
 	const CounterContainer* GetContainer() const { return m_pCounterContainer; }
 
@@ -33,6 +34,8 @@ public:
 
 protected:
 	void ChangePTCounter(int nCount);
+	void ChangeKeywordCounter(int nOldCount);	// applies or removes the keyword of a keyword counter
+	void ApplyKeywordCounter(BOOL bAdd) const;
 		
 	const CounterContainer* m_pCounterContainer;
 	CString m_strFullName;

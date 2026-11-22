@@ -1562,6 +1562,7 @@ struct CORE_EXPORT SingleCreatureType
 		Mouse,
 		Demigod,
 		Tentacle,
+		Otter,
 
 		_SingleTypeCount,
 	};
@@ -1635,6 +1636,7 @@ struct CORE_EXPORT PlaneswalkerType
 		Rowan,
 		Will,
 		Calix,
+		Lukka,
 
 		_SubtypeCount,
 	};

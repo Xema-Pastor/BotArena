@@ -189,6 +189,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CNissaWhoShakesTheWorldEmblemToken);
 		DEFINE_TOKEN(CChandraAwakenedInfernoEmblemToken);
 		DEFINE_TOKEN(CGarrukCursedHuntsmanEmblemToken);
+		DEFINE_TOKEN(CNarsetOfTheAncientWayEmblemToken);
 
 		
 	} while (false);
@@ -12176,6 +12177,58 @@ CGarrukCursedHuntsmanEmblemToken::CGarrukCursedHuntsmanEmblemToken(CGame* pGame,
 	cpAbility->SetAffectControllerCardsOnly();
 	AddAbility(cpAbility.GetPointer());
 // Throne of Eldraine version: from Garruk, Cursed Huntsman.
+}
+
+//____________________________________________________________________________
+//
+CNarsetOfTheAncientWayEmblemToken::CNarsetOfTheAncientWayEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Narset of the Ancient Way Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever you cast a noncreature spell, this emblem deals 2 damage to any target. (as Ral, Izzet Viceroy Emblem)
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSpellCastAny > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("non-creatures")));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(
+		new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CNarsetOfTheAncientWayEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNarsetOfTheAncientWayEmblemToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+// Ikoria version: from Narset of the Ancient Way.
+}
+
+bool CNarsetOfTheAncientWayEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CNarsetOfTheAncientWayEmblemToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CLifeModifier pDamage = CLifeModifier(Life(-2), this, PreventableType::Preventable,
+		DamageType::AbilityDamage | DamageType::NonCombatDamage);
+
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pPlayer)
+		pDamage.ApplyTo(pPlayer);
+	else if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+	{
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+		if (pCreature && pCreature->GetCardType().IsCreature())
+			pDamage.ApplyTo(pCreature);
+		else if (pCard->GetCardType().IsPlaneswalker())
+			CCardCounterModifier(LOYALTY_COUNTER, -2).ApplyTo(pCard);
+	}
+	return false;
 }
 
 //____________________________________________________________________________

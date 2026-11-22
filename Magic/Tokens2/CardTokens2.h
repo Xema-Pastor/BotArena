@@ -1214,3 +1214,38 @@ class CTentacleAToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CTentacleAToken);
 };
+
+//____________________________________________________________________________
+//
+class CSharkAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSharkAToken);
+};
+
+//____________________________________________________________________________
+//
+class CKrakenCToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKrakenCToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurBToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurBeastAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurBeastAToken);
+};
+
+//____________________________________________________________________________
+//
+class CCatBirdAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCatBirdAToken);
+};

@@ -57,24 +57,24 @@ Counter::Counter(LPCTSTR strFullName, int nInitialCount)
 	}
 }
 
-int Counter::GetCount() const 
-{ 
-	return m_nCount; 
+int Counter::GetCount() const
+{
+	return m_nCount;
 }
 
-CString Counter::GetFullName() const 
-{ 
-	return m_strFullName; 
+CString Counter::GetFullName() const
+{
+	return m_strFullName;
 }
 
-CString Counter::GetName() const 
-{ 
-	return m_strName; 
+CString Counter::GetName() const
+{
+	return m_strName;
 }
 
-TCHAR Counter::GetAbbreviation() const 
-{ 
-	return m_Abbreviation; 
+TCHAR Counter::GetAbbreviation() const
+{
+	return m_Abbreviation;
 }
 
 bool Counter::IsPTCounter() const
@@ -82,23 +82,28 @@ bool Counter::IsPTCounter() const
 	return m_Abbreviation == _T('+') || m_Abbreviation == _T('-') || m_Abbreviation == _T('±');
 }
 
-void Counter::SetCount(int nCount) 
-{ 
+void Counter::SetCount(int nCount)
+{
+	int nOldCount = m_nCount;
 	int nDelta = nCount - m_nCount;
 	m_nCount = nCount;
 
 	ChangePTCounter(nDelta);
+	ChangeKeywordCounter(nOldCount);
 }
 
-void Counter::IncreaseCount(int nCount) 
-{ 
-	m_nCount += nCount; 
+void Counter::IncreaseCount(int nCount)
+{
+	int nOldCount = m_nCount;
+	m_nCount += nCount;
 
 	ChangePTCounter(nCount);
+	ChangeKeywordCounter(nOldCount);
 }
 
-void Counter::DecreaseCount(int nCount) 
+void Counter::DecreaseCount(int nCount)
 {
+	int nOldCount = m_nCount;
 	if (m_nCount >= nCount)
 	{
 		m_nCount -= nCount;
@@ -109,6 +114,7 @@ void Counter::DecreaseCount(int nCount)
 		ChangePTCounter(-m_nCount);
 		m_nCount = 0;
 	}
+	ChangeKeywordCounter(nOldCount);
 }
 
 CString Counter::ToString() const
@@ -133,10 +139,97 @@ CString Counter::ToString() const
 void Counter::SetContainer(const CounterContainer* pCounterContainer)
 {
 	ChangePTCounter(-m_nCount);
+	if (m_nCount > 0)
+		ApplyKeywordCounter(FALSE);
 
 	m_pCounterContainer = pCounterContainer;
 
 	ChangePTCounter(m_nCount);
+	if (m_nCount > 0)
+		ApplyKeywordCounter(TRUE);
+}
+
+// Keyword counters (rule 122.1b): the keyword of each one (a creature keyword or a card keyword)
+static int GetKeywordOfCounter(const CString& strName, CreatureKeyword& creatureKeyword, CardKeyword& cardKeyword)
+{
+	struct Entry { LPCTSTR strName; int nType; CreatureKeyword creatureKeyword; CardKeyword cardKeyword; };
+	static const Entry entries[] =
+	{
+		{ DEATHTOUCH_COUNTER,		2, CreatureKeyword::Null,				CardKeyword::Deathtouch },
+		{ DOUBLE_STRIKE_COUNTER,	1, CreatureKeyword::DoubleStrike,		CardKeyword::Null },
+		{ FIRST_STRIKE_COUNTER,		1, CreatureKeyword::FirstStrike,		CardKeyword::Null },
+		{ FLYING_COUNTER,			1, CreatureKeyword::Flying,				CardKeyword::Null },
+		{ HASTE_COUNTER,			1, CreatureKeyword::Haste,				CardKeyword::Null },
+		{ HEXPROOF_COUNTER,			2, CreatureKeyword::Null,				CardKeyword::Hexproof },
+		{ INDESTRUCTIBLE_COUNTER,	2, CreatureKeyword::Null,				CardKeyword::Indestructible },
+		{ LIFELINK_COUNTER,			2, CreatureKeyword::Null,				CardKeyword::Lifelink },
+		{ MENACE_COUNTER,			1, CreatureKeyword::CantBeBlockedBy1,	CardKeyword::Null },
+		{ REACH_COUNTER,			1, CreatureKeyword::Reach,				CardKeyword::Null },
+		{ SHADOW_COUNTER,			1, CreatureKeyword::Shadow,				CardKeyword::Null },
+		{ TRAMPLE_COUNTER,			1, CreatureKeyword::Trample,			CardKeyword::Null },
+		{ VIGILANCE_COUNTER,		1, CreatureKeyword::Vigilance,			CardKeyword::Null },
+	};
+
+	for (int i = 0; i < sizeof(entries) / sizeof(entries[0]); ++i)
+		if (!strName.CompareNoCase(entries[i].strName))
+		{
+			creatureKeyword = entries[i].creatureKeyword;
+			cardKeyword = entries[i].cardKeyword;
+			return entries[i].nType;
+		}
+
+	return 0;
+}
+
+bool Counter::IsKeywordCounter() const
+{
+	CreatureKeyword creatureKeyword = CreatureKeyword::Null;
+	CardKeyword cardKeyword = CardKeyword::Null;
+	return GetKeywordOfCounter(m_strName, creatureKeyword, cardKeyword) != 0;
+}
+
+// Applies the keyword when the count goes from 0 to more, and removes it when it goes back to 0
+void Counter::ChangeKeywordCounter(int nOldCount)
+{
+	if (!m_pCounterContainer || (nOldCount > 0) == (m_nCount > 0))
+		return;
+
+	ApplyKeywordCounter(m_nCount > 0 ? TRUE : FALSE);
+}
+
+void Counter::ApplyKeywordCounter(BOOL bAdd) const
+{
+	if (!m_pCounterContainer)
+		return;
+
+	CreatureKeyword creatureKeyword = CreatureKeyword::Null;
+	CardKeyword cardKeyword = CardKeyword::Null;
+	int nType = GetKeywordOfCounter(m_strName, creatureKeyword, cardKeyword);
+	CCard* pCard = m_pCounterContainer->m_pCard;
+	if (!nType || !pCard)
+		return;
+
+	if (nType == 2)
+	{
+		// A permanent card keyword (deathtouch, hexproof, indestructible, lifelink)
+		CCardKeywordModifier modifier(cardKeyword, TRUE, FALSE);
+		if (bAdd)
+			modifier.ApplyTo(pCard);
+		else
+			modifier.RemoveFrom(pCard);
+	}
+	else
+	{
+		// A permanent creature keyword (only creature cards have them)
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+		if (!pCreature)
+			return;
+		CCreatureKeywordModifier modifier(creatureKeyword, TRUE, FALSE);
+		if (bAdd)
+			modifier.ApplyTo(pCreature);
+		else
+			modifier.RemoveFrom(pCreature);
+	}
 }
 
 void Counter::ChangePTCounter(int nCount)
@@ -192,11 +285,11 @@ CounterContainer::~CounterContainer()
 		delete *i;
 }
 
-void CounterContainer::AddCounter(std::auto_ptr<Counter>& apCounter) 
-{ 
+void CounterContainer::AddCounter(std::auto_ptr<Counter>& apCounter)
+{
 	Counter* pCounter = apCounter.release();
 	pCounter->SetContainer(this);
-	m_Counters.push_back(pCounter); 
+	m_Counters.push_back(pCounter);
 	if((pCounter->IsPTCounter()) && CheckLimits(TRUE))
 		m_pCard->GetGame()->AddStatebasedHint(CGame::StatebasedHint::CounterDestruction);
 }

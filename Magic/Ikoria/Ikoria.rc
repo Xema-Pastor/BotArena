@@ -1,0 +1,365 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#include ""..\\MagicCore\\MagicCore.rc2""\r\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MODULE              ICON                    "Ikoria.ico"
+IDI_LARGE_MODULE        ICON                    "IkoriaLarge.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_EXPANSION           "Ikoria: Lair of Behemoths"
+    IDS_EXPANSION_ABBREV    "IKO"
+    IDS_FIRST_CARD          "42478"
+    IDS_TOTAL_CARD          "298"
+    IDS_WHITE_BORDER        "0"
+    IDS_MODULE_ICON_ID      "42776"
+    IDS_MODULE_LARGE_ICON_ID "42777"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ALT_IMG_METHOD      "0"
+    IDS_RELEASE_DATE        "24-04-2020"
+    IDS_MWS_FOLDER          "MWS\\IKO\\"
+    IDS_PRODUCT_LIST        """Ikoria: Lair of Behemoths Starter Box"":R-3:U-10:C-32:BL-30,""Ikoria: Lair of Behemoths Booster Pack"":R-1:U-3:C-11"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_STRING42478         "Bonders' Enclave\n\nLand\nIKO,R\n{T}: Add {C}.\r{3}, {T}: Draw a card. Activate only if you control a creature with power 4 or greater."
+    IDS_STRING42479         "Indatha Triome\n\nLand - Plains Swamp Forest\nIKO,R\n({T}: Add {W}, {B}, or {G}.)\rThis land enters tapped.\rCycling {3} ({3}, Discard this card: Draw a card.)"
+    IDS_STRING42480         "Ketria Triome\n\nLand - Forest Island Mountain\nIKO,R\n({T}: Add {G}, {U}, or {R}.)\rThis land enters tapped.\rCycling {3} ({3}, Discard this card: Draw a card.)"
+    IDS_STRING42481         "Raugrin Triome\n\nLand - Island Mountain Plains\nIKO,R\n({T}: Add {U}, {R}, or {W}.)\rThis land enters tapped.\rCycling {3} ({3}, Discard this card: Draw a card.)"
+    IDS_STRING42482         "Savai Triome\n\nLand - Mountain Plains Swamp\nIKO,R\n({T}: Add {R}, {W}, or {B}.)\rThis land enters tapped.\rCycling {3} ({3}, Discard this card: Draw a card.)"
+    IDS_STRING42483         "Zagoth Triome\n\nLand - Swamp Forest Island\nIKO,R\n({T}: Add {B}, {G}, or {U}.)\rThis land enters tapped.\rCycling {3} ({3}, Discard this card: Draw a card.)"
+    IDS_STRING42484         "Bloodfell Caves\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {B} or {R}."
+    IDS_STRING42485         "Blossoming Sands\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {G} or {W}."
+    IDS_STRING42486         "Dismal Backwater\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {U} or {B}."
+    IDS_STRING42487         "Evolving Wilds\n\nLand\nIKO,C\n{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+    IDS_STRING42488         "Jungle Hollow\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {B} or {G}."
+    IDS_STRING42489         "Rugged Highlands\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {R} or {G}."
+    IDS_STRING42490         "Scoured Barrens\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {W} or {B}."
+    IDS_STRING42491         "Swiftwater Cliffs\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {U} or {R}."
+    IDS_STRING42492         "Thornwood Falls\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {G} or {U}."
+    IDS_STRING42493         "Tranquil Cove\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {W} or {U}."
+    IDS_STRING42494         "Wind-Scarred Crag\n\nLand\nIKO,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {R} or {W}."
+    IDS_STRING42495         "Plains\n\nBasic Land - Plains\nIKO,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING42496         "Plains\n\nBasic Land - Plains\nIKO,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING42497         "Plains\n\nBasic Land - Plains\nIKO,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING42498         "Island\n\nBasic Land - Island\nIKO,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING42499         "Island\n\nBasic Land - Island\nIKO,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING42500         "Island\n\nBasic Land - Island\nIKO,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING42501         "Swamp\n\nBasic Land - Swamp\nIKO,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING42502         "Swamp\n\nBasic Land - Swamp\nIKO,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING42503         "Swamp\n\nBasic Land - Swamp\nIKO,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING42504         "Mountain\n\nBasic Land - Mountain\nIKO,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING42505         "Mountain\n\nBasic Land - Mountain\nIKO,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING42506         "Mountain\n\nBasic Land - Mountain\nIKO,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING42507         "Forest\n\nBasic Land - Forest\nIKO,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING42508         "Forest\n\nBasic Land - Forest\nIKO,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING42509         "Forest\n\nBasic Land - Forest\nIKO,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING42510         "Lukka, Coppercoat Outcast\n{3RR}\nPlaneswalker - Lukka\nIKO,MR\n[+1]: Exile the top three cards of your library. Creature cards exiled this way gain ""You may cast this card from exile as long as you control a Lukka planeswalker.""\r[-2]: Exile target creature you control, then reveal cards from the top of your library until you reveal a creature card with greater mana value. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\r[-7]: Each creature you control deals damage equal to its power to each opponent.\n5"
+    IDS_STRING42511         "Narset of the Ancient Way\n{1URW}\nPlaneswalker - Narset\nIKO,MR\n[+1]: You gain 2 life. Add {U}, {R}, or {W}. Spend this mana only to cast a noncreature spell.\r[-2]: Draw a card, then you may discard a card. When you discard a nonland card this way, Narset deals damage equal to that card's mana value to target creature or planeswalker.\r[-6]: You get an emblem with ""Whenever you cast a noncreature spell, this emblem deals 2 damage to any target.""\n4"
+    IDS_STRING42512         "Vivien, Monsters' Advocate\n{3GG}\nPlaneswalker - Vivien\nIKO,MR\nYou may look at the top card of your library any time.\rYou may cast creature spells from the top of your library.\r[+1]: Create a 3/3 green Beast creature token. Put your choice of a reach counter, a vigilance counter, or a trample counter on it.\r[-2]: When you next cast a creature spell this turn, search your library for a creature card with lesser mana value, put it onto the battlefield, then shuffle.\n3"
+    IDS_STRING42513         "Bastion of Remembrance\n{2B}\nEnchantment\nIKO,U\nWhen this enchantment enters, create a 1/1 white Human Soldier creature token.\rWhenever a creature you control dies, each opponent loses 1 life and you gain 1 life."
+    IDS_STRING42514         "Capture Sphere\n{3U}\nEnchantment - Aura\nIKO,C\nFlash (You may cast this spell any time you could cast an instant.)\rEnchant creature\rWhen this Aura enters, tap enchanted creature.\rEnchanted creature doesn't untap during its controller's untap step."
+    IDS_STRING42515         "Colossification\n{5GG}\nEnchantment - Aura\nIKO,R\nEnchant creature\rWhen this Aura enters, tap enchanted creature.\rEnchanted creature gets +20/+20."
+    IDS_STRING42516         "Dead Weight\n{B}\nEnchantment - Aura\nIKO,C\nEnchant creature\rEnchanted creature gets -2/-2."
+    IDS_STRING42517         "Death's Oasis\n{WBG}\nEnchantment\nIKO,R\nWhenever a nontoken creature you control dies, mill two cards. Then return a creature card with lesser mana value than the creature that died from your graveyard to your hand.\r{1}, Sacrifice this enchantment: You gain life equal to the greatest mana value among creatures you control."
+    IDS_STRING42518         "Escape Protocol\n{1U}\nEnchantment\nIKO,U\nWhenever you cycle a card, you may pay {1}. When you do, exile target artifact or creature you control, then return it to the battlefield under its owner's control."
+    IDS_STRING42519         "Mystic Subdual\n{1U}\nEnchantment - Aura\nIKO,U\nFlash\rEnchant creature\rEnchanted creature gets -2/-0 and loses all abilities. (Mutating onto the creature won't give it new abilities. It can gain abilities in other ways.)"
+    IDS_STRING42520         "Offspring's Revenge\n{2RWB}\nEnchantment\nIKO,R\nAt the beginning of combat on your turn, exile target red, white, or black creature card from your graveyard. Create a token that's a copy of that card, except it's 1/1. It gains haste until your next turn."
+    IDS_STRING42521         "Ominous Seas\n{1U}\nEnchantment\nIKO,U\nWhenever you draw a card, put a foreshadow counter on this enchantment.\rRemove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42522         "Pacifism\n{1W}\nEnchantment - Aura\nIKO,C\nEnchant creature\rEnchanted creature can't attack or block."
+    IDS_STRING42523         "Primal Empathy\n{1GU}\nEnchantment\nIKO,U\nAt the beginning of your upkeep, draw a card if you control a creature with the greatest power among creatures on the battlefield. Otherwise, put a +1/+1 counter on a creature you control."
+    IDS_STRING42524         "Reconnaissance Mission\n{2UU}\nEnchantment\nIKO,U\nWhenever a creature you control deals combat damage to a player, you may draw a card.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42525         "Reptilian Reflection\n{2R}\nEnchantment\nIKO,U\nWhenever you cycle a card, you may have this enchantment become a 5/4 Dinosaur creature with trample and haste in addition to its other types until end of turn."
+    IDS_STRING42526         "Sanctuary Lockdown\n{2W}\nEnchantment\nIKO,U\nHumans you control get +1/+1.\r{2}, Tap two untapped Humans you control: Tap target creature an opponent controls."
+    IDS_STRING42527         "Shark Typhoon\n{5U}\nEnchantment\nIKO,R\nWhenever you cast a noncreature spell, create an X/X blue Shark creature token with flying, where X is that spell's mana value.\rCycling {X}{1}{U} ({X}{1}{U}, Discard this card: Draw a card.)\rWhen you cycle this card, create an X/X blue Shark creature token with flying."
+    IDS_STRING42528         "Solid Footing\n{W}\nEnchantment - Aura\nIKO,C\nFlash\rEnchant creature\rEnchanted creature gets +1/+1.\rAs long as enchanted creature has vigilance, it assigns combat damage equal to its toughness rather than its power."
+    IDS_STRING42529         "Song of Creation\n{1GUR}\nEnchantment\nIKO,R\nYou may play an additional land on each of your turns.\rWhenever you cast a spell, draw two cards.\rAt the beginning of your end step, discard your hand."
+    IDS_STRING42530         "Titans' Nest\n{1BGU}\nEnchantment\nIKO,R\nAt the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\rExile a card from your graveyard: Add {C}. Spend this mana only to cast a spell that's one or more colors without {X} in its mana cost."
+    IDS_STRING42531         "Weaponize the Monsters\n{R}\nEnchantment\nIKO,U\n{2}, Sacrifice a creature: This enchantment deals 2 damage to any target."
+    IDS_STRING42532         "Whirlwind of Thought\n{1URW}\nEnchantment\nIKO,R\nWhenever you cast a noncreature spell, draw a card."
+    IDS_STRING42533         "Indatha Crystal\n{3}\nArtifact\nIKO,U\n{T}: Add {W}, {B}, or {G}.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42534         "Ketria Crystal\n{3}\nArtifact\nIKO,U\n{T}: Add {G}, {U}, or {R}.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42535         "Raugrin Crystal\n{3}\nArtifact\nIKO,U\n{T}: Add {U}, {R}, or {W}.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42536         "Savai Crystal\n{3}\nArtifact\nIKO,U\n{T}: Add {R}, {W}, or {B}.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42537         "Zagoth Crystal\n{3}\nArtifact\nIKO,U\n{T}: Add {B}, {G}, or {U}.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42538         "Sleeper Dart\n{2}\nArtifact\nIKO,C\nWhen this artifact enters, draw a card.\r{T}, Sacrifice this artifact: Target creature doesn't untap during its controller's next untap step."
+    IDS_STRING42539         "Springjaw Trap\n{1}\nArtifact\nIKO,C\nFlash\r{4}, {T}, Sacrifice this artifact: It deals 3 damage to any target."
+    IDS_STRING42540         "The Ozolith\n{1}\nLegendary Artifact\nIKO,R\nWhenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.\rAt the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature."
+    IDS_STRING42541         "Adventurous Impulse\n{G}\nSorcery\nIKO,C\nLook at the top three cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+    IDS_STRING42542         "Blazing Volley\n{R}\nSorcery\nIKO,C\nBlazing Volley deals 1 damage to each creature your opponents control."
+    IDS_STRING42543         "Boon of the Wish-Giver\n{4UU}\nSorcery\nIKO,U\nDraw four cards.\rCycling {1} ({1}, Discard this card: Draw a card.)"
+    IDS_STRING42544         "Call of the Death-Dweller\n{2B}\nSorcery\nIKO,U\nReturn up to two target creature cards with total mana value 3 or less from your graveyard to the battlefield. Put a deathtouch counter on either of them. Then put a menace counter on either of them."
+    IDS_STRING42545         "Cathartic Reunion\n{1R}\nSorcery\nIKO,C\nAs an additional cost to cast this spell, discard two cards.\rDraw three cards."
+    IDS_STRING42546         "Charge of the Forever-Beast\n{2G}\nSorcery\nIKO,U\nAs an additional cost to cast this spell, reveal a creature card from your hand.\rCharge of the Forever-Beast deals damage to target creature or planeswalker equal to the revealed card's power."
+    IDS_STRING42547         "Eerie Ultimatum\n{WWBBBGG}\nSorcery\nIKO,R\nReturn any number of permanent cards with different names from your graveyard to the battlefield."
+    IDS_STRING42548         "Extinction Event\n{3B}\nSorcery\nIKO,R\nChoose odd or even. Exile each creature with mana value of the chosen quality. (Zero is even.)"
+    IDS_STRING42549         "Forbidden Friendship\n{1R}\nSorcery\nIKO,C\nCreate a 1/1 red Dinosaur creature token with haste and a 1/1 white Human Soldier creature token."
+    IDS_STRING42550         "Genesis Ultimatum\n{GGUUURR}\nSorcery\nIKO,R\nLook at the top five cards of your library. Put any number of permanent cards from among them onto the battlefield and the rest into your hand. Exile Genesis Ultimatum."
+    IDS_STRING42551         "Go for Blood\n{1R}\nSorcery\nIKO,C\nTarget creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)\rCycling {1} ({1}, Discard this card: Draw a card.)"
+    IDS_STRING42552         "Gust of Wind\n{3U}\nSorcery\nIKO,C\nThis spell costs {2} less to cast if you control a creature with flying.\rReturn target nonland permanent you don't control to its owner's hand.\rDraw a card."
+    IDS_STRING42553         "Inspired Ultimatum\n{UURRRWW}\nSorcery\nIKO,R\nTarget player gains 5 life, Inspired Ultimatum deals 5 damage to any target, then you draw five cards."
+    IDS_STRING42554         "Lead the Stampede\n{2G}\nSorcery\nIKO,U\nLook at the top five cards of your library. You may reveal any number of creature cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in any order."
+    IDS_STRING42555         "Memory Leak\n{2B}\nSorcery\nIKO,C\nTarget opponent reveals their hand. You choose a nonland card from that player's graveyard or hand and exile it.\rCycling {1} ({1}, Discard this card: Draw a card.)"
+    IDS_STRING42556         "Migration Path\n{3G}\nSorcery\nIKO,U\nSearch your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42557         "Monstrous Step\n{4G}\nSorcery\nIKO,U\nTarget creature gets +7/+7 until end of turn. Up to one other target creature blocks it this turn if able.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42558         "Mutual Destruction\n{B}\nSorcery\nIKO,C\nThis spell has flash as long as you control a permanent with flash.\rAs an additional cost to cast this spell, sacrifice a creature.\rDestroy target creature."
+    IDS_STRING42559         "Mythos of Brokkos\n{2GG}\nSorcery\nIKO,R\nIf {U}{B} was spent to cast this spell, search your library for a card, put that card into your graveyard, then shuffle.\rReturn up to two permanent cards from your graveyard to your hand."
+    IDS_STRING42560         "Mythos of Illuna\n{2UU}\nSorcery\nIKO,R\nCreate a token that's a copy of target permanent. If {R}{G} was spent to cast this spell, instead create a token that's a copy of that permanent, except the token has ""When this token enters, if it's a creature, it fights up to one target creature you don't control."""
+    IDS_STRING42561         "Mythos of Vadrok\n{2RR}\nSorcery\nIKO,R\nMythos of Vadrok deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers. If {W}{U} was spent to cast this spell, until your next turn, those permanents can't attack or block and their activated abilities can't be activated."
+    IDS_STRING42562         "Of One Mind\n{2U}\nSorcery\nIKO,C\nThis spell costs {2} less to cast if you control a Human creature and a non-Human creature.\rDraw two cards."
+    IDS_STRING42563         "Ruinous Ultimatum\n{RRWWWBB}\nSorcery\nIKO,R\nDestroy all nonland permanents your opponents control."
+    IDS_STRING42564         "Rumbling Rockslide\n{3R}\nSorcery\nIKO,C\nRumbling Rockslide deals damage to target creature equal to the number of lands you control."
+    IDS_STRING42565         "Survivors' Bond\n{1G}\nSorcery\nIKO,C\nChoose one or both -\r* Return target Human creature card from your graveyard to your hand.\r* Return target non-Human creature card from your graveyard to your hand."
+    IDS_STRING42566         "Swallow Whole\n{W}\nSorcery\nIKO,U\nAs an additional cost to cast this spell, tap an untapped creature you control.\rExile target tapped creature. Put a +1/+1 counter on the creature tapped to pay this spell's additional cost."
+    IDS_STRING42567         "Tentative Connection\n{3R}\nSorcery\nIKO,C\nThis spell costs {3} less to cast if you control a creature with menace.\rGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
+    IDS_STRING42568         "Unbreakable Bond\n{4B}\nSorcery\nIKO,U\nReturn target creature card from your graveyard to the battlefield with a lifelink counter on it."
+    IDS_STRING42569         "Anticipate\n{1U}\nInstant\nIKO,C\nLook at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+    IDS_STRING42570         "Back for More\n{4BG}\nInstant\nIKO,U\nReturn target creature card from your graveyard to the battlefield. When you do, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)"
+    IDS_STRING42571         "Barrier Breach\n{2G}\nInstant\nIKO,U\nExile up to three target enchantments.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42572         "Blade Banish\n{3W}\nInstant\nIKO,C\nExile target creature with power 4 or greater."
+    IDS_STRING42573         "Blitz of the Thunder-Raptor\n{1R}\nInstant\nIKO,U\nBlitz of the Thunder-Raptor deals damage to target creature or planeswalker equal to the number of instant and sorcery cards in your graveyard. If that creature or planeswalker would die this turn, exile it instead."
+    IDS_STRING42574         "Blood Curdle\n{3B}\nInstant\nIKO,C\nDestroy target creature. Put a menace counter on a creature you control. (It can't be blocked except by two or more creatures.)"
+    IDS_STRING42575         "Channeled Force\n{2UR}\nInstant\nIKO,U\nAs an additional cost to cast this spell, discard X cards.\rTarget player draws X cards. Channeled Force deals X damage to up to one target creature or planeswalker."
+    IDS_STRING42576         "Clash of Titans\n{3RR}\nInstant\nIKO,U\nTarget creature fights another target creature. (Each deals damage equal to its power to the other.)"
+    IDS_STRING42577         "Convolute\n{2U}\nInstant\nIKO,C\nCounter target spell unless its controller pays {4}."
+    IDS_STRING42578         "Coordinated Charge\n{4W}\nInstant\nIKO,C\nCreatures you control get +2/+1 until end of turn.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42579         "Corpse Churn\n{1B}\nInstant\nIKO,C\nMill three cards, then you may return a creature card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)"
+    IDS_STRING42580         "Dark Bargain\n{3B}\nInstant\nIKO,C\nLook at the top three cards of your library. Put two of them into your hand and the other into your graveyard. Dark Bargain deals 2 damage to you."
+    IDS_STRING42581         "Dire Tactics\n{WB}\nInstant\nIKO,U\nExile target creature. If you don't control a Human, you lose life equal to that creature's toughness."
+    IDS_STRING42582         "Divine Arrow\n{1W}\nInstant\nIKO,C\nDivine Arrow deals 4 damage to target attacking or blocking creature."
+    IDS_STRING42583         "Easy Prey\n{1B}\nInstant\nIKO,U\nDestroy target creature with mana value 2 or less.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42584         "Essence Scatter\n{1U}\nInstant\nIKO,C\nCounter target creature spell."
+    IDS_STRING42585         "Fight as One\n{W}\nInstant\nIKO,U\nChoose one or both -\r* Target Human creature you control gets +1/+1 and gains indestructible until end of turn.\r* Target non-Human creature you control gets +1/+1 and gains indestructible until end of turn."
+    IDS_STRING42586         "Fire Prophecy\n{1R}\nInstant\nIKO,C\nFire Prophecy deals 3 damage to target creature. You may put a card from your hand on the bottom of your library. If you do, draw a card."
+    IDS_STRING42587         "Flame Spill\n{2R}\nInstant\nIKO,U\nFlame Spill deals 4 damage to target creature. Excess damage is dealt to that creature's controller instead."
+    IDS_STRING42588         "Frostveil Ambush\n{3UU}\nInstant\nIKO,C\nTap up to two target creatures. Those creatures don't untap during their controller's next untap step.\rCycling {1} ({1}, Discard this card: Draw a card.)"
+    IDS_STRING42589         "Fully Grown\n{2G}\nInstant\nIKO,C\nTarget creature gets +3/+3 until end of turn. Put a trample counter on it."
+    IDS_STRING42590         "Hampering Snare\n{1U}\nInstant\nIKO,C\nCreatures your opponents control get -2/-0 until end of turn.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42591         "Heartless Act\n{1B}\nInstant\nIKO,U\nChoose one -\r* Destroy target creature with no counters on it.\r* Remove up to three counters from target creature."
+    IDS_STRING42592         "Heightened Reflexes\n{R}\nInstant\nIKO,C\nTarget creature gets +1/+0 until end of turn. Put a first strike counter on it."
+    IDS_STRING42593         "Keep Safe\n{1U}\nInstant\nIKO,C\nCounter target spell that targets a permanent you control.\rDraw a card."
+    IDS_STRING42594         "Light of Hope\n{W}\nInstant\nIKO,C\nChoose one -\r* You gain 4 life.\r* Destroy target enchantment.\r* Put a +1/+1 counter on target creature."
+    IDS_STRING42595         "Mythos of Nethroi\n{2B}\nInstant\nIKO,R\nDestroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell."
+    IDS_STRING42596         "Neutralize\n{1UU}\nInstant\nIKO,U\nCounter target spell.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42597         "Plummet\n{1G}\nInstant\nIKO,C\nDestroy target creature with flying."
+    IDS_STRING42598         "Raking Claws\n{1R}\nInstant\nIKO,C\nTarget creature gains double strike until end of turn.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42599         "Ram Through\n{1G}\nInstant\nIKO,C\nTarget creature you control deals damage equal to its power to target creature you don't control. If the creature you control has trample, excess damage is dealt to that creature's controller instead."
+    IDS_STRING42600         "Shredded Sails\n{1R}\nInstant\nIKO,C\nChoose one -\r* Destroy target artifact.\r* Shredded Sails deals 4 damage to target creature with flying.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42601         "Spontaneous Flight\n{2W}\nInstant\nIKO,C\nTarget creature gets +2/+2 until end of turn. Put a flying counter on it."
+    IDS_STRING42602         "Startling Development\n{1U}\nInstant\nIKO,C\nUntil end of turn, target creature becomes a blue Serpent with base power and toughness 4/4.\rCycling {1} ({1}, Discard this card: Draw a card.)"
+    IDS_STRING42603         "Sudden Spinnerets\n{G}\nInstant\nIKO,C\nTarget creature gets +1/+3 until end of turn. Put a reach counter on it. Untap it."
+    IDS_STRING42604         "Suffocating Fumes\n{2B}\nInstant\nIKO,C\nCreatures your opponents control get -1/-1 until end of turn.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42605         "Thwart the Enemy\n{2G}\nInstant\nIKO,C\nPrevent all damage that would be dealt this turn by creatures your opponents control."
+    IDS_STRING42606         "Unexpected Fangs\n{1B}\nInstant\nIKO,C\nPut a +1/+1 counter and a lifelink counter on target creature."
+    IDS_STRING42607         "Unlikely Aid\n{1B}\nInstant\nIKO,C\nTarget creature gets +2/+0 and gains indestructible until end of turn. (Damage and effects that say ""destroy"" don't destroy it.)"
+    IDS_STRING42608         "Will of the All-Hunter\n{1W}\nInstant\nIKO,U\nTarget creature gets +2/+2 until end of turn. If it's blocking, instead put two +1/+1 counters on it.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42609         "Wilt\n{1G}\nInstant\nIKO,C\nDestroy target artifact or enchantment.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING42610         "Zenith Flare\n{2RW}\nInstant\nIKO,U\nZenith Flare deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard."
+    IDS_STRING42611         "Checkpoint Officer\n{1W}\nCreature - Human Soldier\nIKO,C\n{1}{W}, {T}: Tap target creature.\n1/2"
+    IDS_STRING42612         "Cubwarden\n{3W}\nCreature - Cat\nIKO,R\nMutate {2}{W}{W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rLifelink\rWhenever this creature mutates, create two 1/1 white Cat creature tokens with lifelink.\n3/5"
+    IDS_STRING42613         "Daysquad Marshal\n{3W}\nCreature - Human Soldier\nIKO,C\nWhen this creature enters, create a 1/1 white Human Soldier creature token.\n3/3"
+    IDS_STRING42614         "Drannith Healer\n{1W}\nCreature - Human Cleric\nIKO,C\nWhenever you cycle another card, you gain 1 life.\rCycling {1} ({1}, Discard this card: Draw a card.)\n2/2"
+    IDS_STRING42615         "Drannith Magistrate\n{1W}\nCreature - Human Wizard\nIKO,R\nYour opponents can't cast spells from anywhere other than their hands.\n1/3"
+    IDS_STRING42616         "Flourishing Fox\n{W}\nCreature - Fox\nIKO,U\nWhenever you cycle another card, put a +1/+1 counter on this creature.\rCycling {1} ({1}, Discard this card: Draw a card.)\n1/1"
+    IDS_STRING42617         "Garrison Cat\n{W}\nCreature - Cat\nIKO,C\nWhen this creature dies, create a 1/1 white Human Soldier creature token.\n1/1"
+    IDS_STRING42618         "Helica Glider\n{2W}\nCreature - Nightmare Squirrel\nIKO,C\nThis creature enters with your choice of a flying counter or a first strike counter on it.\n2/2"
+    IDS_STRING42619         "Huntmaster Liger\n{3W}\nCreature - Cat\nIKO,U\nMutate {2}{W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, other creatures you control get +X/+X until end of turn, where X is the number of times this creature has mutated.\n3/4"
+    IDS_STRING42620         "Imposing Vantasaur\n{5W}\nCreature - Dinosaur\nIKO,C\nVigilance\rCycling {1} ({1}, Discard this card: Draw a card.)\n3/6"
+    IDS_STRING42621         "Keensight Mentor\n{2W}\nCreature - Human Cleric\nIKO,U\nWhen this creature enters, put a vigilance counter on target non-Human creature you control.\r{1}{W}, {T}: Put a +1/+1 counter on each creature you control with vigilance.\n1/4"
+    IDS_STRING42622         "Luminous Broodmoth\n{2WW}\nCreature - Insect\nIKO,MR\nFlying\rWhenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.\n3/4"
+    IDS_STRING42623         "Majestic Auricorn\n{4W}\nCreature - Unicorn\nIKO,U\nMutate {3}{W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rVigilance\rWhenever this creature mutates, you gain 4 life.\n4/4"
+    IDS_STRING42624         "Maned Serval\n{1W}\nCreature - Cat\nIKO,C\nVigilance\n1/4"
+    IDS_STRING42625         "Patagia Tiger\n{4W}\nCreature - Cat\nIKO,C\nFlying\rWhen this creature enters, target Human you control gets +2/+2 until end of turn.\n3/4"
+    IDS_STRING42626         "Perimeter Sergeant\n{2W}\nCreature - Human Soldier\nIKO,C\nWhenever this creature attacks, other Humans you control get +1/+0 until end of turn.\n3/2"
+    IDS_STRING42627         "Savai Sabertooth\n{1W}\nCreature - Cat\nIKO,C\n\n3/1"
+    IDS_STRING42628         "Snare Tactician\n{2W}\nCreature - Human Soldier\nIKO,C\nWhenever you cycle a card, tap target creature an opponent controls.\n2/3"
+    IDS_STRING42629         "Splendor Mare\n{2W}\nCreature - Elk Unicorn\nIKO,U\nLifelink\rCycling {1}{W} ({1}{W}, Discard this card: Draw a card.)\rWhen you cycle this card, put a lifelink counter on target creature you control.\n3/3"
+    IDS_STRING42630         "Stormwild Capridor\n{2W}\nCreature - Bird Goat\nIKO,U\nFlying\rIf noncombat damage would be dealt to this creature, prevent that damage. Put a +1/+1 counter on this creature for each 1 damage prevented this way.\n1/3"
+    IDS_STRING42631         "Valiant Rescuer\n{1W}\nCreature - Human Soldier\nIKO,U\nWhenever you cycle another card for the first time each turn, create a 1/1 white Human Soldier creature token.\rCycling {2} ({2}, Discard this card: Draw a card.)\n3/1"
+    IDS_STRING42632         "Vulpikeet\n{3W}\nCreature - Fox Bird\nIKO,C\nMutate {2}{W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlying\rWhenever this creature mutates, put a +1/+1 counter on it.\n2/3"
+    IDS_STRING42633         "Almighty Brushwagg\n{G}\nCreature - Brushwagg\nIKO,C\nTrample\r{3}{G}: This creature gets +3/+3 until end of turn.\n1/1"
+    IDS_STRING42634         "Auspicious Starrix\n{4G}\nCreature - Elk Beast\nIKO,U\nMutate {5}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, exile cards from the top of your library until you exile X permanent cards, where X is the number of times this creature has mutated. Put those permanent cards onto the battlefield.\n6/6"
+    IDS_STRING42635         "Bristling Boar\n{3G}\nCreature - Boar\nIKO,C\nThis creature can't be blocked by more than one creature.\n4/3"
+    IDS_STRING42636         "Essence Symbiote\n{1G}\nCreature - Beast\nIKO,C\nWhenever a creature you control mutates, put a +1/+1 counter on that creature and you gain 2 life.\n2/2"
+    IDS_STRING42637         "Excavation Mole\n{2G}\nCreature - Mole\nIKO,C\nTrample\rWhen this creature enters, mill three cards.\n3/3"
+    IDS_STRING42638         "Exuberant Wolfbear\n{3G}\nCreature - Wolf Bear\nIKO,U\nWhenever this creature attacks, you may have the base power and toughness of target Human you control become equal to this creature's power and toughness until end of turn.\n4/4"
+    IDS_STRING42639         "Fertilid\n{2G}\nCreature - Elemental\nIKO,C\nThis creature enters with two +1/+1 counters on it.\r{1}{G}, Remove a +1/+1 counter from this creature: Target player searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles.\n0/0"
+    IDS_STRING42640         "Flycatcher Giraffid\n{4G}\nCreature - Antelope Lizard\nIKO,C\nThis creature enters with your choice of a reach counter or a vigilance counter on it.\n3/5"
+    IDS_STRING42641         "Gemrazer\n{3G}\nCreature - Beast\nIKO,R\nMutate {1}{G}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rReach, trample\rWhenever this creature mutates, destroy target artifact or enchantment an opponent controls.\n4/4"
+    IDS_STRING42642         "Glowstone Recluse\n{2G}\nCreature - Spider\nIKO,U\nMutate {3}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rReach\rWhenever this creature mutates, put two +1/+1 counters on it.\n2/3"
+    IDS_STRING42643         "Greater Sandwurm\n{5GG}\nCreature - Wurm\nIKO,C\nThis creature can't be blocked by creatures with power 2 or less.\rCycling {2} ({2}, Discard this card: Draw a card.)\n7/7"
+    IDS_STRING42644         "Honey Mammoth\n{4GG}\nCreature - Elephant\nIKO,C\nWhen this creature enters, you gain 4 life.\n6/6"
+    IDS_STRING42645         "Hornbash Mentor\n{2G}\nCreature - Human Warrior\nIKO,U\nWhen this creature enters, put a trample counter on target non-Human creature you control.\r{2}{G}, {T}: Put a +1/+1 counter on each creature you control with trample.\n3/3"
+    IDS_STRING42646         "Humble Naturalist\n{1G}\nCreature - Human Druid\nIKO,C\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell.\n1/3"
+    IDS_STRING42647         "Ivy Elemental\n{XG}\nCreature - Elemental\nIKO,U\nThis creature enters with X +1/+1 counters on it.\n0/0"
+    IDS_STRING42648         "Kogla, the Titan Ape\n{3GGG}\nLegendary Creature - Ape\nIKO,R\nWhen Kogla enters, it fights up to one target creature you don't control.\rWhenever Kogla attacks, destroy target artifact or enchantment defending player controls.\r{1}{G}: Return target Human you control to its owner's hand. Kogla gains indestructible until end of turn.\n7/6"
+    IDS_STRING42649         "Migratory Greathorn\n{3G}\nCreature - Beast\nIKO,C\nMutate {2}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\n3/4"
+    IDS_STRING42650         "Mosscoat Goriak\n{2G}\nCreature - Beast\nIKO,C\nVigilance\n2/4"
+    IDS_STRING42651         "Titanoth Rex\n{7GG}\nCreature - Dinosaur Beast\nIKO,U\nTrample\rCycling {1}{G} ({1}{G}, Discard this card: Draw a card.)\rWhen you cycle this card, put a trample counter on target creature you control.\n11/11"
+    IDS_STRING42652         "Blisterspit Gremlin\n{R}\nCreature - Gremlin\nIKO,C\n{1}, {T}: This creature deals 1 damage to each opponent.\rWhenever you cast a noncreature spell, untap this creature.\n1/1"
+    IDS_STRING42653         "Cloudpiercer\n{4R}\nCreature - Dinosaur\nIKO,C\nMutate {3}{R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rReach\rWhenever this creature mutates, you may discard a card. If you do, draw a card.\n5/4"
+    IDS_STRING42654         "Drannith Stinger\n{1R}\nCreature - Human Wizard\nIKO,C\nWhenever you cycle another card, this creature deals 1 damage to each opponent.\rCycling {1} ({1}, Discard this card: Draw a card.)\n2/2"
+    IDS_STRING42655         "Everquill Phoenix\n{2RR}\nCreature - Phoenix\nIKO,R\nMutate {3}{R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlying\rWhenever this creature mutates, create a red artifact token named Feather with ""{1}, Sacrifice this token: Return target Phoenix card from your graveyard to the battlefield tapped.""\n4/4"
+    IDS_STRING42656         "Ferocious Tigorilla\n{3R}\nCreature - Cat Ape\nIKO,C\nThis creature enters with your choice of a trample counter or a menace counter on it. (A creature with menace can't be blocked except by two or more creatures.)\n4/3"
+    IDS_STRING42657         "Frenzied Raptor\n{2R}\nCreature - Dinosaur\nIKO,C\n\n4/2"
+    IDS_STRING42658         "Frillscare Mentor\n{2R}\nCreature - Human Warrior\nIKO,U\nWhen this creature enters, put a menace counter on target non-Human creature you control. (It can't be blocked except by two or more creatures.)\r{2}{R}, {T}: Put a +1/+1 counter on each creature you control with menace.\n3/2"
+    IDS_STRING42659         "Lava Serpent\n{5R}\nCreature - Elemental Serpent\nIKO,C\nHaste\rCycling {2} ({2}, Discard this card: Draw a card.)\n5/5"
+    IDS_STRING42660         "Momentum Rumbler\n{3R}\nCreature - Dinosaur\nIKO,U\nWhenever this creature attacks, if it doesn't have first strike, put a first strike counter on it.\rWhenever this creature attacks, if it has first strike, it gains double strike until end of turn.\n3/3"
+    IDS_STRING42661         "Porcuparrot\n{3R}\nCreature - Bird Beast\nIKO,U\nMutate {2}{R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\r{T}: This creature deals X damage to any target, where X is the number of times this creature has mutated.\n3/4"
+    IDS_STRING42662         "Prickly Marmoset\n{2R}\nCreature - Monkey\nIKO,C\nFirst strike\rWhenever you cycle a card, this creature gets +2/+0 until end of turn.\n2/3"
+    IDS_STRING42663         "Pyroceratops\n{3R}\nCreature - Elemental Dinosaur\nIKO,C\nTrample\rWhenever you cast a noncreature spell, put a +1/+1 counter on this creature.\n2/3"
+    IDS_STRING42664         "Rooting Moloch\n{4R}\nCreature - Lizard\nIKO,U\nWhen this creature enters, exile target card with a cycling ability from your graveyard. Until the end of your next turn, you may play that card.\rCycling {2} ({2}, Discard this card: Draw a card.)\n4/4"
+    IDS_STRING42665         "Sanctuary Smasher\n{4RR}\nCreature - Rhino Beast\nIKO,U\nFirst strike\rCycling {2}{R} ({2}{R}, Discard this card: Draw a card.)\rWhen you cycle this card, put a first strike counter on target creature you control.\n6/4"
+    IDS_STRING42666         "Spelleater Wolverine\n{2R}\nCreature - Wolverine\nIKO,C\nThis creature has double strike as long as there are three or more instant and/or sorcery cards in your graveyard.\n3/2"
+    IDS_STRING42667         "Yidaro, Wandering Monster\n{5RR}\nLegendary Creature - Dinosaur Turtle\nIKO,R\nTrample, haste\rCycling {1}{R}\rWhen you cycle this card, shuffle it into your library from your graveyard. If you've cycled a card named Yidaro, Wandering Monster four or more times this game, put it onto the battlefield from your graveyard instead. (Do this before you draw.)\n8/8"
+    IDS_STRING42668         "Blitz Leech\n{5B}\nCreature - Leech\nIKO,C\nFlash\rWhen this creature enters, target creature an opponent controls gets -2/-2 until end of turn. Remove all counters from that creature.\n5/2"
+    IDS_STRING42669         "Boot Nipper\n{1B}\nCreature - Beast\nIKO,C\nThis creature enters with your choice of a deathtouch counter or a lifelink counter on it.\n2/1"
+    IDS_STRING42670         "Bushmeat Poacher\n{3B}\nCreature - Human Soldier\nIKO,C\n{1}, {T}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness. Draw a card.\n2/4"
+    IDS_STRING42671         "Cavern Whisperer\n{4B}\nCreature - Nightmare\nIKO,C\nMutate {3}{B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rMenace (This creature can't be blocked except by two or more creatures.)\rWhenever this creature mutates, each opponent discards a card.\n4/4"
+    IDS_STRING42672         "Chittering Harvester\n{5B}\nCreature - Nightmare\nIKO,U\nMutate {4}{B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, each opponent sacrifices a creature of their choice.\n4/6"
+    IDS_STRING42673         "Dirge Bat\n{2BB}\nCreature - Bat\nIKO,R\nMutate {4}{B}{B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlash\rFlying\rWhenever this creature mutates, destroy target creature or planeswalker an opponent controls.\n3/3"
+    IDS_STRING42674         "Durable Coilbug\n{1B}\nCreature - Insect\nIKO,C\n{4}{B}: Return this card from your graveyard to your hand.\n2/2"
+    IDS_STRING42675         "Duskfang Mentor\n{2B}\nCreature - Human Cleric\nIKO,U\nWhen this creature enters, put a lifelink counter on target non-Human creature you control.\r{1}{B}, {T}: Put a +1/+1 counter on each creature you control with lifelink.\n1/3"
+    IDS_STRING42676         "Gloom Pangolin\n{2B}\nCreature - Nightmare Pangolin\nIKO,C\n\n1/5"
+    IDS_STRING42677         "Grimdancer\n{1BB}\nCreature - Nightmare\nIKO,U\nThis creature enters with your choice of two different counters on it from among menace, deathtouch, and lifelink.\n3/3"
+    IDS_STRING42678         "Hunted Nightmare\n{1BB}\nCreature - Nightmare\nIKO,R\nMenace\rWhen this creature enters, target opponent puts a deathtouch counter on a creature they control.\n4/5"
+    IDS_STRING42679         "Insatiable Hemophage\n{3B}\nCreature - Nightmare\nIKO,U\nMutate {2}{B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rDeathtouch\rWhenever this creature mutates, each opponent loses X life and you gain X life, where X is the number of times this creature has mutated.\n3/3"
+    IDS_STRING42680         "Lurking Deadeye\n{3B}\nCreature - Human Assassin\nIKO,C\nFlash\rWhen this creature enters, destroy target creature that was dealt damage this turn.\n4/2"
+    IDS_STRING42681         "Nightsquad Commando\n{2B}\nCreature - Human Soldier\nIKO,C\nWhen this creature enters, if you attacked this turn, create a 1/1 white Human Soldier creature token.\n2/3"
+    IDS_STRING42682         "Serrated Scorpion\n{B}\nCreature - Scorpion\nIKO,C\nWhen this creature dies, it deals 2 damage to each opponent and you gain 2 life.\n1/2"
+    IDS_STRING42683         "Void Beckoner\n{6BB}\nCreature - Nightmare Horror\nIKO,U\nDeathtouch\rCycling {2}{B} ({2}{B}, Discard this card: Draw a card.)\rWhen you cycle this card, put a deathtouch counter on target creature you control.\n8/8"
+    IDS_STRING42684         "Whisper Squad\n{B}\nCreature - Human Soldier\nIKO,C\n{1}{B}: Search your library for a card named Whisper Squad, put it onto the battlefield tapped, then shuffle.\n1/1"
+    IDS_STRING42685         "Zagoth Mamba\n{B}\nCreature - Nightmare Snake\nIKO,U\nWhenever this creature mutates, target creature an opponent controls gets -2/-2 until end of turn.\n1/1"
+    IDS_STRING42686         "Aegis Turtle\n{U}\nCreature - Turtle\nIKO,C\n\n0/5"
+    IDS_STRING42687         "Archipelagore\n{5UU}\nCreature - Leviathan\nIKO,U\nMutate {5}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, tap up to X target creatures, where X is the number of times this creature has mutated. Those creatures don't untap during their controller's next untap step.\n7/7"
+    IDS_STRING42688         "Avian Oddity\n{3U}\nCreature - Bird\nIKO,U\nFlying\rCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)\rWhen you cycle this card, put a flying counter on target creature you control.\n2/4"
+    IDS_STRING42689         "Crystacean\n{3U}\nCreature - Crab\nIKO,C\nFlash (You may cast this spell any time you could cast an instant.)\n1/6"
+    IDS_STRING42690         "Dreamtail Heron\n{4U}\nCreature - Elemental Bird\nIKO,C\nMutate {3}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlying\rWhenever this creature mutates, draw a card.\n3/4"
+    IDS_STRING42691         "Facet Reader\n{1U}\nCreature - Human Wizard\nIKO,C\n{1}, {T}: Draw a card, then discard a card.\n1/2"
+    IDS_STRING42692         "Frost Lynx\n{2U}\nCreature - Elemental Cat\nIKO,C\nWhen this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.\n2/2"
+    IDS_STRING42693         "Glimmerbell\n{1U}\nCreature - Elemental Jellyfish\nIKO,C\nFlying\r{1}{U}: Untap this creature.\n1/3"
+    IDS_STRING42694         "Phase Dolphin\n{2U}\nCreature - Elemental Whale\nIKO,C\nWhenever this creature attacks, another target attacking creature can't be blocked this turn.\n1/4"
+    IDS_STRING42695         "Pollywog Symbiote\n{1U}\nCreature - Frog\nIKO,U\nEach creature spell you cast costs {1} less to cast if it has mutate.\rWhenever you cast a creature spell, if it has mutate, draw a card, then discard a card.\n1/3"
+    IDS_STRING42696         "Pouncing Shoreshark\n{4U}\nCreature - Shark Beast\nIKO,U\nMutate {3}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlash\rWhenever this creature mutates, you may return target creature an opponent controls to its owner's hand.\n4/3"
+    IDS_STRING42697         "Sea-Dasher Octopus\n{1UU}\nCreature - Octopus\nIKO,R\nMutate {1}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlash\rWhenever this creature deals combat damage to a player, draw a card.\n2/2"
+    IDS_STRING42698         "Thieving Otter\n{2U}\nCreature - Otter\nIKO,C\nWhenever this creature deals damage to an opponent, draw a card.\n2/2"
+    IDS_STRING42699         "Voracious Greatshark\n{3UU}\nCreature - Shark\nIKO,R\nFlash (You may cast this spell any time you could cast an instant.)\rWhen this creature enters, counter target artifact or creature spell.\n5/4"
+    IDS_STRING42700         "Wingfold Pteron\n{5U}\nCreature - Dinosaur\nIKO,C\nThis creature enters with your choice of a flying counter or a hexproof counter on it. (A creature with hexproof can't be the target of spells or abilities your opponents control.)\n3/6"
+    IDS_STRING42701         "Wingspan Mentor\n{2U}\nCreature - Human Wizard\nIKO,U\nWhen this creature enters, put a flying counter on target non-Human creature you control.\r{2}{U}, {T}: Put a +1/+1 counter on each creature you control with flying.\n1/3"
+    IDS_STRING42702         "Adaptive Shimmerer\n{5}\nCreature - Insect\nIKO,C\nFlash\rThis creature enters with three +1/+1 counters on it.\n0/0"
+    IDS_STRING42703         "Alert Heedbonder\n{1G/WG/W}\nCreature - Human Scout\nIKO,U\nVigilance\rAt the beginning of your end step, you gain 1 life for each creature you control with vigilance.\n2/4"
+    IDS_STRING42704         "Boneyard Lurker\n{2BG}\nCreature - Nightmare Beast\nIKO,U\nMutate {2}{B/G}{B/G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, return target permanent card from your graveyard to your hand.\n4/4"
+    IDS_STRING42705         "Brokkos, Apex of Forever\n{2BGU}\nLegendary Creature - Nightmare Beast Elemental\nIKO,MR\nMutate {2}{U/B}{G}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rTrample\rYou may cast this card from your graveyard using its mutate ability.\n6/6"
+    IDS_STRING42706         "Chevill, Bane of Monsters\n{BG}\nLegendary Creature - Human Rogue\nIKO,MR\nDeathtouch\rAt the beginning of your upkeep, if your opponents control no permanents with bounty counters on them, put a bounty counter on target creature or planeswalker an opponent controls.\rWhenever a permanent an opponent controls with a bounty counter on it dies, you gain 3 life and draw a card.\n1/3"
+    IDS_STRING42707         "Crystalline Giant\n{3}\nArtifact Creature - Giant\nIKO,R\nAt the beginning of combat on your turn, choose a kind of counter at random that this creature doesn't have on it from among flying, first strike, deathtouch, hexproof, lifelink, menace, reach, trample, vigilance, and +1/+1. Put a counter of that kind on this creature.\n3/3"
+    IDS_STRING42708         "Cunning Nightbonder\n{U/BU/B}\nCreature - Human Rogue\nIKO,U\nFlash\rSpells with flash you cast cost {1} less to cast and can't be countered.\n2/2"
+    IDS_STRING42709         "Farfinder\n{3}\nCreature - Fox\nIKO,C\nVigilance\rWhen this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.\n1/1"
+    IDS_STRING42710         "Fiend Artisan\n{B/GB/G}\nCreature - Nightmare\nIKO,MR\nThis creature gets +1/+1 for each creature card in your graveyard.\r{X}{B/G}, {T}, Sacrifice another creature: Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. Activate only as a sorcery.\n1/1"
+    IDS_STRING42711         "Frondland Felidar\n{2GW}\nCreature - Cat Beast\nIKO,R\nVigilance\rCreatures you control with vigilance have ""{1}, {T}: Tap target creature.""\n3/5"
+    IDS_STRING42712         "General Kudro of Drannith\n{1WB}\nLegendary Creature - Human Soldier\nIKO,MR\nOther Humans you control get +1/+1.\rWhenever General Kudro or another Human you control enters, exile target card from an opponent's graveyard.\r{2}, Sacrifice two Humans: Destroy target creature with power 4 or greater.\n3/3"
+    IDS_STRING42713         "General's Enforcer\n{WB}\nCreature - Human Soldier\nIKO,U\nLegendary Humans you control have indestructible.\r{2}{W}{B}: Exile target card from a graveyard. If it was a creature card, create a 1/1 white Human Soldier creature token.\n2/3"
+    IDS_STRING42714         "Gyruda, Doom of Depths\n{4U/BU/B}\nLegendary Creature - Demon Kraken\nIKO,R\nCompanion - Your starting deck contains only cards with even mana values. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rWhen Gyruda enters, each player mills four cards. Put a creature card with an even mana value from among the milled cards onto the battlefield under your control.\n6/6"
+    IDS_STRING42715         "Illuna, Apex of Wishes\n{2GUR}\nLegendary Creature - Beast Elemental Dinosaur\nIKO,MR\nMutate {3}{R/G}{U}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlying, trample\rWhenever this creature mutates, exile cards from the top of your library until you exile a nonland permanent card. Put that card onto the battlefield or into your hand.\n6/6"
+    IDS_STRING42716         "Jegantha, the Wellspring\n{4R/G}\nLegendary Creature - Elemental Elk\nIKO,R\nCompanion - No card in your starting deck has more than one of the same mana symbol in its mana cost. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\r{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs.\n5/5"
+    IDS_STRING42717         "Jubilant Skybonder\n{1W/UW/U}\nCreature - Human Wizard\nIKO,U\nFlying\rCreatures you control with flying have ""Spells your opponents cast that target this creature cost {2} more to cast.""\n2/2"
+    IDS_STRING42718         "Kaheera, the Orphanguard\n{1G/WG/W}\nLegendary Creature - Cat Beast\nIKO,R\nCompanion - Each creature card in your starting deck is a Cat, Elemental, Nightmare, Dinosaur, or Beast card. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rVigilance\rEach other creature you control that's a Cat, Elemental, Nightmare, Dinosaur, or Beast gets +1/+1 and has vigilance.\n3/2"
+    IDS_STRING42719         "Keruga, the Macrosage\n{3G/UG/U}\nLegendary Creature - Dinosaur Hippo\nIKO,R\nCompanion - Your starting deck contains only cards with mana value 3 or greater and land cards. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rWhen Keruga enters, draw a card for each other permanent you control with mana value 3 or greater.\n5/4"
+    IDS_STRING42720         "Kinnan, Bonder Prodigy\n{GU}\nLegendary Creature - Human Druid\nIKO,MR\nWhenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.\r{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.\n2/2"
+    IDS_STRING42721         "Labyrinth Raptor\n{BR}\nCreature - Nightmare Dinosaur\nIKO,R\nMenace\rWhenever a creature you control with menace becomes blocked, defending player sacrifices a creature of their choice that's blocking it.\r{B}{R}: Creatures you control with menace get +1/+0 until end of turn.\n2/2"
+    IDS_STRING42722         "Lore Drakkis\n{1UR}\nCreature - Lizard Beast\nIKO,U\nMutate {U/R}{U/R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, return target instant or sorcery card from your graveyard to your hand.\n2/3"
+    IDS_STRING42723         "Lurrus of the Dream-Den\n{1W/BW/B}\nLegendary Creature - Cat Nightmare\nIKO,R\nCompanion - Each permanent card in your starting deck has mana value 2 or less. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rLifelink\rOnce during each of your turns, you may cast a permanent spell with mana value 2 or less from your graveyard.\n3/2"
+    IDS_STRING42724         "Lutri, the Spellchaser\n{1U/RU/R}\nLegendary Creature - Elemental Otter\nIKO,R\nCompanion - Each nonland card in your starting deck has a different name. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rFlash\rWhen Lutri enters, if you cast it, copy target instant or sorcery spell you control. You may choose new targets for the copy.\n3/2"
+    IDS_STRING42725         "Mysterious Egg\n{1}\nCreature - Egg\nIKO,C\nWhenever this creature mutates, put a +1/+1 counter on it.\n0/2"
+    IDS_STRING42726         "Necropanther\n{1WB}\nCreature - Cat Nightmare\nIKO,U\nMutate {2}{W/B}{W/B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, return target creature card with mana value 3 or less from your graveyard to the battlefield.\n3/3"
+    IDS_STRING42727         "Nethroi, Apex of Death\n{2WBG}\nLegendary Creature - Cat Nightmare Beast\nIKO,MR\nMutate {4}{G/W}{B}{B} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rDeathtouch, lifelink\rWhenever this creature mutates, return any number of target creature cards with total power 10 or less from your graveyard to the battlefield.\n5/5"
+    IDS_STRING42728         "Parcelbeast\n{2GU}\nCreature - Elemental Beast\nIKO,U\nMutate {G}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\r{1}, {T}: Look at the top card of your library. If it's a land card, you may put it onto the battlefield. If you don't put the card onto the battlefield, put it into your hand.\n2/4"
+    IDS_STRING42729         "Proud Wildbonder\n{2R/GR/G}\nCreature - Human Warrior\nIKO,U\nTrample\rCreatures you control with trample have ""You may have this creature assign its combat damage as though it weren't blocked.""\n4/3"
+    IDS_STRING42730         "Quartzwood Crasher\n{2RRG}\nCreature - Dinosaur Beast\nIKO,R\nTrample\rWhenever one or more creatures you control with trample deal combat damage to a player, create an X/X green Dinosaur Beast creature token with trample, where X is the amount of damage those creatures dealt to that player.\n6/6"
+    IDS_STRING42731         "Regal Leosaur\n{RW}\nCreature - Dinosaur Cat\nIKO,U\nMutate {1}{R/W}{R/W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, other creatures you control get +2/+1 until end of turn.\n2/2"
+    IDS_STRING42732         "Rielle, the Everwise\n{1UR}\nLegendary Creature - Human Wizard\nIKO,MR\nRielle gets +1/+0 for each instant and sorcery card in your graveyard.\rWhenever you discard one or more cards for the first time each turn, draw that many cards.\n0/3"
+    IDS_STRING42733         "Savai Thundermane\n{RW}\nCreature - Elemental Cat\nIKO,U\nWhenever you cycle a card, you may pay {2}. When you do, this creature deals 2 damage to target creature and you gain 2 life.\n3/2"
+    IDS_STRING42734         "Skull Prophet\n{BG}\nCreature - Human Druid\nIKO,U\n{T}: Add {B} or {G}.\r{T}: Mill two cards. (Put the top two cards of your library into your graveyard.)\n3/1"
+    IDS_STRING42735         "Skycat Sovereign\n{WU}\nCreature - Elemental Cat\nIKO,R\nFlying\rThis creature gets +1/+1 for each other creature you control with flying.\r{2}{W}{U}: Create a 1/1 white Cat Bird creature token with flying.\n1/1"
+    IDS_STRING42736         "Slitherwisp\n{UBB}\nCreature - Elemental Nightmare\nIKO,R\nFlash\rWhenever you cast another spell that has flash, you draw a card and each opponent loses 1 life.\n3/2"
+    IDS_STRING42737         "Snapdax, Apex of the Hunt\n{1RWB}\nLegendary Creature - Dinosaur Cat Nightmare\nIKO,MR\nMutate {2}{B/R}{W}{W} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rDouble strike\rWhenever this creature mutates, it deals 4 damage to target creature or planeswalker an opponent controls and you gain 4 life.\n3/5"
+    IDS_STRING42738         "Sonorous Howlbonder\n{1B/RB/R}\nCreature - Human Warrior\nIKO,U\nMenace\rEach creature you control with menace can't be blocked except by three or more creatures.\n2/2"
+    IDS_STRING42739         "Sprite Dragon\n{UR}\nCreature - Faerie Dragon\nIKO,U\nFlying, haste\rWhenever you cast a noncreature spell, put a +1/+1 counter on this creature.\n1/1"
+    IDS_STRING42740         "Trumpeting Gnarr\n{1GU}\nCreature - Beast\nIKO,U\nMutate {3}{G/U}{G/U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rWhenever this creature mutates, create a 3/3 green Beast creature token.\n3/3"
+    IDS_STRING42741         "Umori, the Collector\n{2B/GB/G}\nLegendary Creature - Ooze\nIKO,R\nCompanion - Each nonland card in your starting deck shares a card type. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rAs Umori enters, choose a card type.\rSpells you cast of the chosen type cost {1} less to cast.\n4/5"
+    IDS_STRING42742         "Vadrok, Apex of Thunder\n{URW}\nLegendary Creature - Elemental Dinosaur Cat\nIKO,MR\nMutate {1}{W/U}{R}{R} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)\rFlying, first strike\rWhenever this creature mutates, you may cast target noncreature card with mana value 3 or less from your graveyard without paying its mana cost.\n3/3"
+    IDS_STRING42743         "Yorion, Sky Nomad\n{3W/UW/U}\nLegendary Creature - Bird Serpent\nIKO,R\nCompanion - Your starting deck contains at least twenty cards more than the minimum deck size. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rFlying\rWhen Yorion enters, exile any number of other nonland permanents you own and control. Return those cards to the battlefield at the beginning of the next end step.\n4/5"
+    IDS_STRING42744         "Zirda, the Dawnwaker\n{1R/WR/W}\nLegendary Creature - Elemental Fox\nIKO,R\nCompanion - Each permanent card in your starting deck has an activated ability. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\rAbilities you activate that aren't mana abilities cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.\r{1}, {T}: Target creature can't block this turn.\n3/3"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#include "..\MagicCore\MagicCore.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

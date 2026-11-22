@@ -1221,3 +1221,10 @@ class CKlothysGoDGodToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CDinosaurBAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurBAToken);
+};
+
+//____________________________________________________________________________
+//

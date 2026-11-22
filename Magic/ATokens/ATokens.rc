@@ -267,6 +267,7 @@ BEGIN
     IDS_STRING64164         "Thassa DD (God)\n{U}\nCreature - God\nToken\nIndestructible\n6/5"
     IDS_STRING64165         "Athreos SV (God)\n{W}{B}\nCreature - God\nToken\nIndestructible\n4/7"
     IDS_STRING64166         "Klothys GoD (God)\n{R}{G}\nCreature - God\nToken\nIndestructible\n4/5"
+    IDS_STRING64167         "Dinosaur (BA)\n{R}\nCreature - Dinosaur\nToken\nTrample, haste\n5/4"
 END
 
 

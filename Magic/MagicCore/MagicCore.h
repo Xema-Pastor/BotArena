@@ -183,6 +183,21 @@
 #define WIND_COUNTER		 _T("wind counter")
 #define WISH_COUNTER		 _T("wish counter")
 
+// Keyword counters (rule 122.1b): the permanent has the keyword while it has one or more of them (see Counter.cpp)
+#define DEATHTOUCH_COUNTER		_T("deathtouch counter")
+#define DOUBLE_STRIKE_COUNTER	_T("double strike counter")
+#define FIRST_STRIKE_COUNTER	_T("first strike counter")
+#define FLYING_COUNTER			_T("flying counter")
+#define HASTE_COUNTER			_T("haste counter")
+#define HEXPROOF_COUNTER		_T("hexproof counter")
+#define INDESTRUCTIBLE_COUNTER	_T("indestructible counter")
+#define LIFELINK_COUNTER		_T("lifelink counter")
+#define MENACE_COUNTER			_T("menace counter")
+#define REACH_COUNTER			_T("reach counter")
+#define SHADOW_COUNTER			_T("shadow counter")
+#define TRAMPLE_COUNTER			_T("trample counter")
+#define VIGILANCE_COUNTER		_T("vigilance counter")
+
 
 #define SYSTEM_COUNTER _T("system counter")
 //____________________________________________________________________________

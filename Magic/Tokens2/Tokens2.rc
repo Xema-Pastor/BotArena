@@ -266,6 +266,11 @@ BEGIN
     IDS_STRING55163         "Goat (A)\n{W}\nCreature - Goat\nToken\n\n0/1"
     IDS_STRING55164         "Reflection (C)\n{U}\nCreature - Reflection\nToken\n\n3/2"
     IDS_STRING55165         "Tentacle (A)\n{U}\nCreature - Tentacle\nToken\n\n1/1"
+    IDS_STRING55166         "Shark (A)\n{U}\nCreature - Shark\nToken\nFlying\n0/0"
+    IDS_STRING55167         "Kraken (C)\n{U}\nCreature - Kraken\nToken\n\n8/8"
+    IDS_STRING55168         "Dinosaur (B)\n{R}\nCreature - Dinosaur\nToken\nHaste\n1/1"
+    IDS_STRING55169         "Dinosaur Beast (A)\n{G}\nCreature - Dinosaur Beast\nToken\nTrample\n0/0"
+    IDS_STRING55170         "Cat Bird (A)\n{W}\nCreature - Cat Bird\nToken\nFlying\n1/1"
 END
 
 #endif    // English (United States) resources

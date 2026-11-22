@@ -2252,3 +2252,14 @@ class CGarrukCursedHuntsmanEmblemToken : public CEffectCard
 
 //____________________________________________________________________________
 //
+class CNarsetOfTheAncientWayEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CNarsetOfTheAncientWayEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

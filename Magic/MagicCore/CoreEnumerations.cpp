@@ -572,7 +572,8 @@ const LPCTSTR SingleCreatureType::s_Text[SingleCreatureType::_SingleTypeCount] =
 	_T("Warlock"),
 	_T("Mouse"),
 	_T("Demigod"),
-	_T("Tentacle")
+	_T("Tentacle"),
+	_T("Otter")
 };
 
 //____________________________________________________________________________
@@ -626,7 +627,8 @@ const LPCTSTR PlaneswalkerType::s_Text[PlaneswalkerType::_SubtypeCount] =
 	_T("Oko"),
 	_T("Rowan"),
 	_T("Will"),
-	_T("Calix")
+	_T("Calix"),
+	_T("Lukka")
 };
 //____________________________________________________________________________
 //

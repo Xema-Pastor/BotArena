@@ -274,6 +274,7 @@ BEGIN
     IDS_STRING61161         "Nissa, Who Shakes the World Emblem\n\nEmblem\nToken\nLands you control have indestructible."
     IDS_STRING61162         "Chandra, Awakened Inferno Emblem\n\nEmblem\nToken\nAt the beginning of your upkeep, this emblem deals 1 damage to you."
     IDS_STRING61163         "Garruk, Cursed Huntsman Emblem\n\nEmblem\nToken\nCreatures you control get +3/+3 and have trample."
+    IDS_STRING61164         "Narset of the Ancient Way Emblem\n\nEmblem\nToken\nWhenever you cast a noncreature spell, this emblem deals 2 damage to any target."
 //	IDS_STRING61040          "Chancellor of the Annex Effect\n\nEffect\nToken\nWhen each opponent casts his or her first spell of the game, counter that spell unless that player pays {1}."
 END
 #endif    // English (United States) resources

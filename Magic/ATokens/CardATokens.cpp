@@ -180,6 +180,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CThassaDDGodToken);
 		DEFINE_TOKEN(CAthreosSVGodToken);
 		DEFINE_TOKEN(CKlothysGoDGodToken);
+		DEFINE_TOKEN(CDinosaurBAToken);
 						
 	} while (false);
 
@@ -2763,6 +2764,19 @@ CKlothysGoDGodToken::CKlothysGoDGodToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Red | CardType::Green, CardType::_ColorMask);
 	GetCardKeyword()->AddIndestructible(FALSE);
 // The creature of THB Klothys, God of Destiny while its controller's devotion is enough (CDevotionGodSupport)
+}
+
+//____________________________________________________________________________
+//
+CDinosaurBAToken::CDinosaurBAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur"), CardType::Creature,
+		CREATURE_TYPE(Dinosaur), nID,
+		_T(""),
+		Power(5), Life(4))
+{
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by IKO Reptilian Reflection (the enchantment becomes this creature until end of turn)
 }
 
 //____________________________________________________________________________
