@@ -1291,3 +1291,55 @@ class CDogAToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CDogAToken);
 };
+
+//____________________________________________________________________________
+//
+class CKorWarriorAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKorWarriorAToken);
+};
+
+//____________________________________________________________________________
+//
+class CCatBeastAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCatBeastAToken);
+};
+
+//____________________________________________________________________________
+//
+class CAngelWarriorAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAngelWarriorAToken);
+};
+
+//____________________________________________________________________________
+//
+class CIllusionEToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CIllusionEToken);
+};
+
+//____________________________________________________________________________
+//
+class CCatIToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCatIToken);
+};
+
+//____________________________________________________________________________
+//
+class CGoblinConstructAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGoblinConstructAToken);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CHydraBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHydraBToken);
+};

@@ -181,6 +181,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CAthreosSVGodToken);
 		DEFINE_TOKEN(CKlothysGoDGodToken);
 		DEFINE_TOKEN(CDinosaurBAToken);
+		DEFINE_TOKEN(CElementalBBToken);
+		DEFINE_TOKEN(CElementalBCToken);
+		DEFINE_TOKEN(CElementalBDToken);
 						
 	} while (false);
 
@@ -2777,6 +2780,43 @@ CDinosaurBAToken::CDinosaurBAToken(CGame* pGame, UINT nID)
 	GetCreatureKeyword()->AddTrample(FALSE);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Used by IKO Reptilian Reflection (the enchantment becomes this creature until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CElementalBBToken::CElementalBBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+// Animation of ZNR Crawling Barrens (colorless; its +1/+1 counters are on the land)
+}
+
+//____________________________________________________________________________
+//
+CElementalBCToken::CElementalBCToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	GetCreatureKeyword()->AddHaste(FALSE);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Animation of ZNR Nissa of Shadowed Boughs (colorless; the land becomes this creature until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CElementalBDToken::CElementalBDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	GetCreatureKeyword()->AddReach(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by ZNR Nissa's Zendikon (the enchanted land is this creature, as the Zendikons of Worldwake)
 }
 
 //____________________________________________________________________________

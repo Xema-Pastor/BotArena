@@ -193,6 +193,13 @@
 #define IDS_STRING55174                 55174
 #define IDS_STRING55175                 55175
 #define IDS_STRING55176                 55176
+#define IDS_STRING55177                 55177
+#define IDS_STRING55178                 55178
+#define IDS_STRING55179                 55179
+#define IDS_STRING55180                 55180
+#define IDS_STRING55181                 55181
+#define IDS_STRING55182                 55182
+#define IDS_STRING55183                 55183
 
 // Next default values for new objects
 // 

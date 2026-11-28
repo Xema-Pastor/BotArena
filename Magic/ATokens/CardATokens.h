@@ -1228,3 +1228,24 @@ class CDinosaurBAToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CElementalBBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBBToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBCToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBCToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBDToken);
+};
+
+//____________________________________________________________________________
+//

@@ -632,3 +632,174 @@ void CDevotionGodSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* p
 
 //____________________________________________________________________________
 //
+// Every modal double-faced card registers its support here (see Find)
+static std::map<const CCard*, CModalDoubleFacedFaces*>& GetModalDoubleFacedSupports()
+{
+	static std::map<const CCard*, CModalDoubleFacedFaces*> supports;
+	return supports;
+}
+
+CModalDoubleFacedFaces::CModalDoubleFacedFaces(CCard* pCard, LPCTSTR strBackName, CardType backType, int nBackManaValue)
+	: m_pMdfcCard(pCard)
+	, m_strBackName(strBackName)
+	, m_nBackManaValue(nBackManaValue)
+	, m_bBackFaceUp(FALSE)
+	, m_cpMdfcListener(VAR_NAME(m_cpMdfcListener), CardMovementEventSource::Listener::EventCallback(this, &CModalDoubleFacedFaces::OnMdfcZoneChanged))
+{
+	// The back face replaces the whole type of the card (colors included)
+	m_BackModifiers.Add(new CCardTypeModifier(backType, FALSE, CardType::_All));
+
+	GetModalDoubleFacedSupports()[pCard] = this;
+	pCard->GetMovedEventSource()->AddListener(m_cpMdfcListener.GetPointer());
+}
+
+CModalDoubleFacedFaces::~CModalDoubleFacedFaces()
+{
+	std::map<const CCard*, CModalDoubleFacedFaces*>::iterator it = GetModalDoubleFacedSupports().find(m_pMdfcCard);
+	if (it != GetModalDoubleFacedSupports().end() && it->second == this)
+		GetModalDoubleFacedSupports().erase(it);
+}
+
+CModalDoubleFacedFaces* CModalDoubleFacedFaces::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CModalDoubleFacedFaces*>::const_iterator it = GetModalDoubleFacedSupports().find(pCard);
+	return it != GetModalDoubleFacedSupports().end() ? it->second : NULL;
+}
+
+BOOL CModalDoubleFacedFaces::IsBackFaceUp() const
+{
+	return m_bBackFaceUp;
+}
+
+void CModalDoubleFacedFaces::TurnToBackFace()
+{
+	if (m_bBackFaceUp)
+		return;
+
+	m_bBackFaceUp = TRUE;
+	m_pMdfcCard->GetOrientation()->SecondFace();
+	m_BackModifiers.ApplyTo(m_pMdfcCard);
+}
+
+void CModalDoubleFacedFaces::TurnToFrontFace()
+{
+	if (!m_bBackFaceUp)
+		return;
+
+	m_bBackFaceUp = FALSE;
+	m_BackModifiers.RemoveFrom(m_pMdfcCard);
+	m_pMdfcCard->GetOrientation()->FirstFace();
+}
+
+BOOL CModalDoubleFacedFaces::CanPlayFrontFace(BOOL bIncludeTricks)
+{
+	return !m_bBackFaceUp;
+}
+
+BOOL CModalDoubleFacedFaces::CanPlayBackFace(BOOL bIncludeTricks)
+{
+	return m_bBackFaceUp;
+}
+
+void CModalDoubleFacedFaces::SetFace(CAbility* pAbility, BOOL bFrontFace)
+{
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(pAbility,
+			CPlayableIfTrait::PlayableCallback(this,
+				bFrontFace ? &CModalDoubleFacedFaces::CanPlayFrontFace : &CModalDoubleFacedFaces::CanPlayBackFace)));
+	pAbility->Add(cpTrait.GetPointer());
+}
+
+CAbility* CModalDoubleFacedFaces::AddBackFaceLand(BOOL bTapped, int nLifeCost)
+{
+	counted_ptr<CBackFaceLandAbility> cpAbility(::CreateObject<CBackFaceLandAbility>(m_pMdfcCard, bTapped, nLifeCost));
+
+	CString strText;
+	if (nLifeCost > 0)
+		strText.Format(_T("plays %s untapped, paying %d life"), (LPCTSTR)m_strBackName, nLifeCost);
+	else if (bTapped)
+		strText.Format(_T("plays %s tapped"), (LPCTSTR)m_strBackName);
+	else
+		strText.Format(_T("plays %s"), (LPCTSTR)m_strBackName);
+	cpAbility->SetAbilityText(strText);
+
+	m_pMdfcCard->AddAbility(cpAbility.GetPointer());
+	return cpAbility.GetPointer();
+}
+
+CAbility* CModalDoubleFacedFaces::AddBackFaceManaAbility(LPCTSTR strMana)
+{
+	counted_ptr<CManaProductionAbility> cpAbility(
+		::CreateObject<CManaProductionAbility>(m_pMdfcCard, _T(""), AbilityType::Activated, strMana));
+	cpAbility->AddTapCost();
+	SetFace(cpAbility.GetPointer(), FALSE);
+	m_pMdfcCard->AddAbility(cpAbility.GetPointer());
+	return cpAbility.GetPointer();
+}
+
+void CModalDoubleFacedFaces::SetBackFaceSpell(CSpell* pSpell)
+{
+	// Stack.cpp turns the card to its back face as it's put onto the stack with this ability name
+	pSpell->SetAbilityName(MDFC_BACK_FACE_ABILITY_NAME);
+	pSpell->SetMainSpell(FALSE);
+}
+
+void CModalDoubleFacedFaces::OnMdfcZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
+{
+	// In every zone but the stack and the battlefield the card has only its front face (rule 712.8)
+	if (pCard != m_pMdfcCard || !pToZone)
+		return;
+	if (!(pToZone->GetZoneId() & (ZoneId::Battlefield | ZoneId::Stack | ZoneId::_PhasedOut)).Any())
+		TurnToFrontFace();
+}
+
+//____________________________________________________________________________
+//
+CBackFaceLandAbility::CBackFaceLandAbility(CCard* pCard, BOOL bTapped, int nLifeCost)
+	: CLandAbility(pCard)
+	, m_bTapped(bTapped)
+	, m_nLifeCost(nLifeCost)
+{
+	SetAbilityName(_T("Play Back Face"));
+}
+
+BOOL CBackFaceLandAbility::IsPlayable(BOOL bIncludeTricks, BOOL bAssumeSufficientMana) const
+{
+	// Only as a land play in a main phase of its controller's turn, with an empty stack (not the flash exceptions of
+	// CLandAbility)
+	CPlayer* pPlayer = GetController();
+	if (!pPlayer || pPlayer != m_pGame->GetActivePlayer())
+		return FALSE;
+
+	CNode* pNode = pPlayer->GetGraph()->GetCurrentNode();
+	if (!pNode || pNode->GetNodeId() != NodeId::MainPhaseStep || m_pGame->GetStack().GetStackSize())
+		return FALSE;
+
+	if (m_nLifeCost > 0 && pPlayer->GetLife() < Life(m_nLifeCost))
+		return FALSE;
+
+	return __super::IsPlayable(bIncludeTricks, bAssumeSufficientMana);
+}
+
+BOOL CBackFaceLandAbility::ResolveImpl(const CAbilityAction* pAction)
+{
+	const CNonStackAbilityAction* pAction1 = (const CNonStackAbilityAction*)pAction;
+	CPlayer* pController = const_cast<CPlayer*>(pAction1->GetController());
+
+	if (m_nLifeCost > 0 && pController)
+		CLifeModifier(Life(-m_nLifeCost), m_pCard, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pController);
+
+	// The back face is up as the card enters the battlefield
+	CModalDoubleFacedFaces* pFaces = CModalDoubleFacedFaces::Find(m_pCard);
+	if (pFaces)
+		pFaces->TurnToBackFace();
+
+	BOOL bResult = __super::ResolveImpl(pAction);
+
+	if (m_bTapped && m_pCard->GetZoneId() == ZoneId::Battlefield)
+		CCardOrientationModifier(TRUE).ApplyTo(m_pCard);
+	return bResult;
+}
+
+//____________________________________________________________________________
+//

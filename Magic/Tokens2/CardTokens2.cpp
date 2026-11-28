@@ -190,6 +190,13 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CPirateBToken);
 		DEFINE_TOKEN(CConstructEToken);
 		DEFINE_TOKEN(CDogAToken);
+		DEFINE_TOKEN(CKorWarriorAToken);
+		DEFINE_TOKEN(CCatBeastAToken);
+		DEFINE_TOKEN(CAngelWarriorAToken);
+		DEFINE_TOKEN(CIllusionEToken);
+		DEFINE_TOKEN(CCatIToken);
+		DEFINE_TOKEN(CGoblinConstructAToken);
+		DEFINE_TOKEN(CHydraBToken);
 	} while (false);
 
 	return cpCard;
@@ -2866,4 +2873,109 @@ CDogAToken::CDogAToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::White, CardType::_ColorMask);
 // Core Set 2021 version: used by Rin and Seri, Inseparable.
+}
+
+//____________________________________________________________________________
+//
+CKorWarriorAToken::CKorWarriorAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Kor Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Kor, Warrior), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Zendikar Rising version: used by Nahiri, Heir of the Ancients and other cards.
+}
+
+//____________________________________________________________________________
+//
+CCatBeastAToken::CCatBeastAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cat Beast"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Cat, Beast), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Zendikar Rising version: used by Felidar Retreat.
+}
+
+//____________________________________________________________________________
+//
+CAngelWarriorAToken::CAngelWarriorAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Angel Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Angel, Warrior), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Zendikar Rising version: used by Emeria's Call.
+}
+
+//____________________________________________________________________________
+//
+CIllusionEToken::CIllusionEToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Illusion"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Illusion), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Zendikar Rising version: used by Inscription of Insight (an X/X token: X +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CCatIToken::CCatIToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cat"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Cat), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Zendikar Rising version: used by Attended Healer.
+}
+
+//____________________________________________________________________________
+//
+CGoblinConstructAToken::CGoblinConstructAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Goblin Construct"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE2(Goblin, Construct), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	// This token can't block.
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+
+	// At the beginning of your upkeep, this token deals 1 damage to you.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UpkeepStep));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGoblinConstructAToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+// Zendikar Rising version: used by Relic Robber.
+}
+
+bool CGoblinConstructAToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CLifeModifier pDamage = CLifeModifier(Life(-1), this, PreventableType::Preventable,
+		DamageType::AbilityDamage | DamageType::NonCombatDamage);
+	pDamage.ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CHydraBToken::CHydraBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Hydra"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Hydra), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
+// Zendikar Rising version: used by Grakmaw, Skyclave Ravager (X/X with X +1/+1 counters).
 }

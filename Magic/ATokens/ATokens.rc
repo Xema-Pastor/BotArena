@@ -268,6 +268,9 @@ BEGIN
     IDS_STRING64165         "Athreos SV (God)\n{W}{B}\nCreature - God\nToken\nIndestructible\n4/7"
     IDS_STRING64166         "Klothys GoD (God)\n{R}{G}\nCreature - God\nToken\nIndestructible\n4/5"
     IDS_STRING64167         "Dinosaur (BA)\n{R}\nCreature - Dinosaur\nToken\nTrample, haste\n5/4"
+    IDS_STRING64168         "Elemental (BB)\n\nCreature - Elemental\nToken\n\n0/0"
+    IDS_STRING64169         "Elemental (BC)\n\nCreature - Elemental\nToken\nHaste, menace\n3/3"
+    IDS_STRING64170         "Elemental (BD)\n\nCreature - Elemental\nToken\nReach, haste\n4/4"
 END
 
 

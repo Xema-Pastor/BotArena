@@ -65,6 +65,6 @@ class CNodeContainer
 	: public CPtrContainer<CNode>
 {
 public:
-	CNode* GetNodeById(NodeId nodeId) const;
+	CORE_EXPORT CNode* GetNodeById(NodeId nodeId) const;	// exported for the card modules (Zendikar Rising)
 	void RemoveNodeById(NodeId nodeId);
 };

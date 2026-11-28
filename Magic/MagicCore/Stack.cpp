@@ -59,6 +59,13 @@ void CStack::AddAction(CStackAbilityAction* pAction)
 
 		if (pAbility->IsMorph())
 			(reinterpret_cast<CMorphCreatureCard*>(pCard))->Morph();
+		else if (pAbility->GetAbilityName() == MDFC_BACK_FACE_ABILITY_NAME)
+		{
+			// The back face of a modal double-faced card is cast: it has the back face's characteristics on the stack
+			CModalDoubleFacedFaces* pFaces = CModalDoubleFacedFaces::Find(pCard);
+			if (pFaces)
+				pFaces->TurnToBackFace();
+		}
 		else if (pAction->IsFlashback() || pAbility->GetAbilityName() == _T("Flashback") ||
 				 pAbility->GetAbilityName() == AFTERMATH_ABILITY_NAME)	// Aftermath (Amonkhet): exiled like Flashback
 			pCard->GetReplacementKeyword()->AddFlashback(TRUE);

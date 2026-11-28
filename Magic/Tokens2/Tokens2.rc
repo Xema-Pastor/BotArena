@@ -277,6 +277,13 @@ BEGIN
     IDS_STRING55174         "Pirate (B)\n{R}\nCreature - Pirate\nToken\nThis token can't block. Creatures you control attack each combat if able.\n1/1"
     IDS_STRING55175         "Construct (E)\n{4}\nArtifact Creature - Construct\nToken\n\n4/4"
     IDS_STRING55176         "Dog (A)\n{W}\nCreature - Dog\nToken\n\n1/1"
+    IDS_STRING55177         "Kor Warrior (A)\n{W}\nCreature - Kor Warrior\nToken\n\n1/1"
+    IDS_STRING55178         "Cat Beast (A)\n{W}\nCreature - Cat Beast\nToken\n\n2/2"
+    IDS_STRING55179         "Angel Warrior (A)\n{W}\nCreature - Angel Warrior\nToken\nFlying\n4/4"
+    IDS_STRING55180         "Illusion (E)\n{U}\nCreature - Illusion\nToken\n\n0/0"
+    IDS_STRING55181         "Cat (I)\n{W}\nCreature - Cat\nToken\n\n1/1"
+    IDS_STRING55182         "Goblin Construct (A)\n{0}\nArtifact Creature - Goblin Construct\nToken\nThis token can't block.\rAt the beginning of your upkeep, this token deals 1 damage to you.\n0/1"
+    IDS_STRING55183         "Hydra (B)\n{BG}\nCreature - Hydra\nToken\n\n0/0"
 END
 
 #endif    // English (United States) resources

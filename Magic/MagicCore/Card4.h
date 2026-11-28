@@ -1,4 +1,5 @@
 #pragma once
+#include <utility>	// std::forward (TModalDoubleFacedCard)
 
 //____________________________________________________________________________
 //
@@ -296,6 +297,144 @@ protected:
 	BOOL m_bTwoColors;
 	mutable std::auto_ptr<CCardIsAlsoAModifier> m_apAnimate;	// the creature, while the devotion is enough
 	ListenerPtr<CardMovementEventSource::Listener> m_cpAListener;
+};
+
+//____________________________________________________________________________
+//
+// Modal double-faced cards (Zendikar Rising, Kaldheim, Strixhaven; rule 712): the player chooses which face to cast or play.
+// One card object: in every zone but the stack and the battlefield the card has only the characteristics of its front face
+// (rule 712.8). The card class derives from TModalDoubleFacedCard<base of the front face> (CCard for an instant or sorcery,
+// CCreatureCard, CInPlaySpellCard, CNonbasicLandCard...), which gives it the name, mana value and second-face display of the
+// back face while the back face is up.
+// - The back face up: the orientation is SecondFace and a card type modifier replaces the whole type with the back face's
+//   type (CardType::_All mask; colors included). It goes back to the front face when the card moves to any zone other than
+//   the stack, the battlefield or the phased-out zone.
+// - A land back face (Zendikar Rising): AddBackFaceLand(bTapped, nLifeCost) adds a land-play ability (CBackFaceLandAbility, as
+//   Dryad Arbor's CLandAbility) that turns the card to its back face just before it enters the battlefield. It counts as the
+//   land play of the turn. bTapped: it's tapped as it enters; nLifeCost: the life paid for the "untapped" version.
+// - A spell back face (Kaldheim, Strixhaven): SetBackFaceSpell(pSpell) for a spell of the card built with the back face's cost
+//   and effect; Stack.cpp turns the card to its back face as it's put onto the stack (MDFC_BACK_FACE_ABILITY_NAME), so it has
+//   the back face's characteristics on the stack; a permanent back face enters the battlefield that way.
+// - The abilities of each face work only with that face up: SetFace(pAbility, bFrontFace) (a CPlayableIfTrait, as Ixalan's
+//   transforming cards); triggered abilities check IsBackFaceUp() in their context functions. AddBackFaceManaAbility adds a
+//   "{T}: Add <mana>" of the back face.
+// - Limitation: a creature or planeswalker face needs the card class of that kind (CCreatureCard, CPlaneswalkerCard); two faces
+//   of incompatible classes (creature // planeswalker) would need two card objects (as CPlaneswalkerTransformCreatureCard).
+#define MDFC_BACK_FACE_ABILITY_NAME	_T("Back Face")
+
+class CORE_EXPORT CModalDoubleFacedFaces
+{
+public:
+	CModalDoubleFacedFaces(CCard* pCard, LPCTSTR strBackName, CardType backType, int nBackManaValue);
+	virtual ~CModalDoubleFacedFaces();
+
+	// The modal double-faced support of a card (NULL if it isn't a modal double-faced card)
+	static CModalDoubleFacedFaces* Find(const CCard* pCard);
+
+	BOOL IsBackFaceUp() const;
+	LPCTSTR GetBackFaceName() const { return m_strBackName; }
+	int GetBackFaceManaValue() const { return m_nBackManaValue; }
+
+	void TurnToBackFace();
+	void TurnToFrontFace();
+
+	BOOL CanPlayFrontFace(BOOL bIncludeTricks);
+	BOOL CanPlayBackFace(BOOL bIncludeTricks);
+	void SetFace(CAbility* pAbility, BOOL bFrontFace);
+
+	// "Play the back face as a land" (returns the ability)
+	CAbility* AddBackFaceLand(BOOL bTapped, int nLifeCost = 0);
+	// "{T}: Add <mana>" of the back face
+	CAbility* AddBackFaceManaAbility(LPCTSTR strMana);
+	// A spell that casts the back face (the card is turned to its back face on the stack)
+	void SetBackFaceSpell(CSpell* pSpell);
+
+protected:
+	void OnMdfcZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
+
+	CCard* m_pMdfcCard;
+	CString m_strBackName;
+	int m_nBackManaValue;
+	CCardModifiers m_BackModifiers;
+	BOOL_ m_bBackFaceUp;
+	ListenerPtr<CardMovementEventSource::Listener> m_cpMdfcListener;
+};
+
+//____________________________________________________________________________
+//
+// The land-play ability of a land back face (see CModalDoubleFacedFaces::AddBackFaceLand)
+class CORE_EXPORT CBackFaceLandAbility : public CLandAbility
+{
+	DEFINE_CREATE_TO_CPTR_ONLY;
+
+protected:
+	CBackFaceLandAbility(CCard* pCard, BOOL bTapped, int nLifeCost);
+	virtual ~CBackFaceLandAbility() {}
+
+public:
+	virtual BOOL IsPlayable(BOOL bIncludeTricks, BOOL bAssumeSufficientMana) const;
+
+protected:
+	virtual BOOL ResolveImpl(const CAbilityAction* pAction);
+
+	BOOL m_bTapped;
+	int m_nLifeCost;
+};
+
+//____________________________________________________________________________
+//
+// The card class of a modal double-faced card: TModalDoubleFacedCard<base of the front face>. The constructor takes the back
+// face's name, type and mana value, followed by the arguments of the base class constructor, e.g.
+//	CAkoumWarriorCard::CAkoumWarriorCard(CGame* pGame, UINT nID)
+//		: TModalDoubleFacedCard<CCreatureCard>(_T("Akoum Teeth"), CardType::NonbasicLand, 0,
+//			pGame, _T("Akoum Warrior"), CardType::Creature, CREATURE_TYPE2(Minotaur, Warrior), nID,
+//			_T("5") RED_MANA_TEXT, Power(4), Life(5))
+// The back face has its own .rc entry (the next ID) and a display-only card class, so that it can be shown.
+template <class BaseCard>
+class TModalDoubleFacedCard : public BaseCard, public CModalDoubleFacedFaces
+{
+protected:
+	template <typename... Args>
+	TModalDoubleFacedCard(LPCTSTR strBackName, CardType backType, int nBackManaValue, Args&&... args)
+		: BaseCard(std::forward<Args>(args)...)
+		, CModalDoubleFacedFaces(this, strBackName, backType, nBackManaValue)
+	{
+		this->SetDoubleNamed(TRUE);
+	}
+
+public:
+	virtual CString GetPrintedCardName() const
+	{
+		if (IsBackFaceUp())
+			return CString(GetBackFaceName());
+		return BaseCard::GetPrintedCardName();
+	}
+
+	virtual CString GetSecondPrintedCardName() const
+	{
+		return CString(GetBackFaceName());
+	}
+
+	virtual CString GetCardName(BOOL bIncludeDetails = TRUE) const
+	{
+		if (IsBackFaceUp())
+			return CString(GetBackFaceName()) + BaseCard::GetCardName(bIncludeDetails).Mid(this->GetOriginalPrintedCardName().GetLength());
+		return BaseCard::GetCardName(bIncludeDetails);
+	}
+
+	virtual DWORD GetConvertedManaCost() const
+	{
+		if (IsBackFaceUp())
+			return (DWORD)GetBackFaceManaValue();
+		return BaseCard::GetConvertedManaCost();
+	}
+
+	virtual DWORD GetManaCost(CManaCostBase::Color manaCost, BOOL bMax = TRUE)
+	{
+		if (IsBackFaceUp())
+			return 0;
+		return BaseCard::GetManaCost(manaCost, bMax);
+	}
 };
 
 //____________________________________________________________________________
