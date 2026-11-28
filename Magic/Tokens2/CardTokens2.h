@@ -1249,3 +1249,45 @@ class CCatBirdAToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CCatBirdAToken);
 };
+
+//____________________________________________________________________________
+//
+class CWeirdAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWeirdAToken);
+};
+
+//____________________________________________________________________________
+//
+class CGoblinWizardAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGoblinWizardAToken);
+};
+
+//____________________________________________________________________________
+//
+class CCatHToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCatHToken);
+};
+
+//____________________________________________________________________________
+//
+class CPirateBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPirateBToken);
+};
+
+//____________________________________________________________________________
+//
+class CConstructEToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CConstructEToken);
+};
+
+//____________________________________________________________________________
+//
+class CDogAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDogAToken);
+};

@@ -184,6 +184,12 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CDinosaurBToken);
 		DEFINE_TOKEN(CDinosaurBeastAToken);
 		DEFINE_TOKEN(CCatBirdAToken);
+		DEFINE_TOKEN(CWeirdAToken);
+		DEFINE_TOKEN(CGoblinWizardAToken);
+		DEFINE_TOKEN(CCatHToken);
+		DEFINE_TOKEN(CPirateBToken);
+		DEFINE_TOKEN(CConstructEToken);
+		DEFINE_TOKEN(CDogAToken);
 	} while (false);
 
 	return cpCard;
@@ -2765,4 +2771,99 @@ CCatBirdAToken::CCatBirdAToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::White, CardType::_ColorMask);
 	GetCreatureKeyword()->AddFlying(FALSE);
 // Ikoria version: used by Skycat Sovereign.
+}
+
+//____________________________________________________________________________
+//
+CWeirdAToken::CWeirdAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Weird"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Weird), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue | CardType::Red, CardType::_ColorMask);
+// Core Set 2021 version: used by Experimental Overload (an X/X token: X +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CGoblinWizardAToken::CGoblinWizardAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Goblin Wizard"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Goblin, Wizard), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+
+	// Prowess (as Amonkhet and Eldritch Moon)
+	typedef
+		TTriggeredAbility< CTriggeredModifyCreatureAbility, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("non-creatures")));
+	cpAbility->GetPowerModifier().SetPowerDelta(Power(+1));
+	cpAbility->GetLifeModifier().SetLifeDelta(Life(+1));
+	cpAbility->GetLifeModifier().SetPreventable(PreventableType::NotPreventable);
+	cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+	AddAbility(cpAbility.GetPointer());
+// Core Set 2021 version: used by Goblin Wizardry.
+}
+
+//____________________________________________________________________________
+//
+CCatHToken::CCatHToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cat"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Cat), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Core Set 2021 version: used by Jolrael, Mwonvuli Recluse.
+}
+
+//____________________________________________________________________________
+//
+CPirateBToken::CPirateBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Pirate"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Pirate), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+
+	// Creatures you control attack each combat if able.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new AnyCreatureComparer,
+			Power(+0), Life(+0), CreatureKeyword::MustAttackEachCombat));
+	cpAbility->SetAffectControllerCardsOnly();
+	AddAbility(cpAbility.GetPointer());
+// Core Set 2021 version: used by Pursued Whale.
+}
+
+//____________________________________________________________________________
+//
+CConstructEToken::CConstructEToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Construct"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Construct), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+// Core Set 2021 version: used by Chrome Replicator.
+}
+
+//____________________________________________________________________________
+//
+CDogAToken::CDogAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dog"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Dog), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Core Set 2021 version: used by Rin and Seri, Inseparable.
 }

@@ -107,7 +107,10 @@ bool PhasingCardNameComparer::operator()(const CCard* pCard) const
 		   _T("Vanishing") == pCard->GetPrintedCardName() ||
 		   _T("Vaporous Djinn") == pCard->GetPrintedCardName() ||
 		   _T("Vision Charm") == pCard->GetPrintedCardName() ||
-		    _T("Vodalian Illusionist") == pCard->GetPrintedCardName())
+		    _T("Vodalian Illusionist") == pCard->GetPrintedCardName() ||
+		   // Core Set 2021
+		   _T("Teferi, Master of Time") == pCard->GetPrintedCardName() ||
+		   _T("Teferi, Timeless Voyager") == pCard->GetPrintedCardName())
 		;
 }
 
@@ -115,29 +118,20 @@ bool PhasingCardNameComparer::operator()(const CCard* pCard) const
 //
 bool IndirectPhasingComparer::operator()(const CCard* pCard) const
 {
-	if ((pCard->GetCardType() & CardType::_Aura).Any())
+	// Walks up the chain of Auras and Equipment: true if the card is attached (directly or through other attached
+	// permanents) to a permanent with phasing, so it phases out indirectly with it
+	const CCard* pCurrent = pCard;
+	for (int i = 0; i < 1000; ++i)
 	{
-		CCard* tempCard;
-		for (int i = 0; i < 1000; ++i)
-		{
-			tempCard = pCard->GetEnchantedOn();
-			if (!tempCard) return FALSE;
-			if (tempCard->GetCardKeyword()->HasPhasing()) return TRUE;
-			
-		}
-	}
-	return FALSE;
+		const CCard* pAttachedTo = NULL;
+		if ((pCurrent->GetCardType() & CardType::_Aura).Any())
+			pAttachedTo = pCurrent->GetEnchantedOn();
+		else if ((pCurrent->GetCardType() & CardType::Equipment).Any())
+			pAttachedTo = pCurrent->GetEquippedOn();
 
-	if ((pCard->GetCardType() & CardType::Equipment).Any())
-	{
-		CCard* tempCard;
-		for (int i = 0; i < 1000; ++i)
-		{
-			tempCard = pCard->GetEquippedOn();
-			if (!tempCard) return FALSE;
-			if (tempCard->GetCardKeyword()->HasPhasing()) return TRUE;
-			
-		}
+		if (!pAttachedTo) return FALSE;
+		if (pAttachedTo->GetCardKeyword()->HasPhasing()) return TRUE;
+		pCurrent = pAttachedTo;
 	}
 	return FALSE;
 }

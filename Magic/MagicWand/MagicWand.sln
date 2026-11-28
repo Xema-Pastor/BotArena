@@ -961,6 +961,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Ikoria", "Ikoria", "{1B4526
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Ikoria", "..\Ikoria\Ikoria.vcxproj", "{394FB046-524D-4FAC-AEF5-6BB3727B14C8}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "M21", "..\M21\M21.vcxproj", "{51149613-8136-4F8E-AF71-DF21CB7861C0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1784,6 +1786,12 @@ Global
 		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Release|Win32.Build.0 = Release|Win32
 		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Template|Win32.ActiveCfg = Release|Win32
 		{394FB046-524D-4FAC-AEF5-6BB3727B14C8}.Template|Win32.Build.0 = Release|Win32
+		{51149613-8136-4F8E-AF71-DF21CB7861C0}.Debug|Win32.ActiveCfg = Debug|Win32
+		{51149613-8136-4F8E-AF71-DF21CB7861C0}.Debug|Win32.Build.0 = Debug|Win32
+		{51149613-8136-4F8E-AF71-DF21CB7861C0}.Release|Win32.ActiveCfg = Release|Win32
+		{51149613-8136-4F8E-AF71-DF21CB7861C0}.Release|Win32.Build.0 = Release|Win32
+		{51149613-8136-4F8E-AF71-DF21CB7861C0}.Template|Win32.ActiveCfg = Release|Win32
+		{51149613-8136-4F8E-AF71-DF21CB7861C0}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1967,6 +1975,7 @@ Global
 		{07C1A876-2257-43EF-9DC4-5022DFFFEC83} = {92CEB44D-0426-4384-BC9E-0340EA37171F}
 		{1B452641-A9F5-4093-8E5C-8BE4DFD860B4} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{394FB046-524D-4FAC-AEF5-6BB3727B14C8} = {1B452641-A9F5-4093-8E5C-8BE4DFD860B4}
+		{51149613-8136-4F8E-AF71-DF21CB7861C0} = {3CC42E1D-AB28-443D-A0B5-BC8125EDC576}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

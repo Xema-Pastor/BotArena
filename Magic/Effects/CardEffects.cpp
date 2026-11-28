@@ -190,6 +190,11 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CChandraAwakenedInfernoEmblemToken);
 		DEFINE_TOKEN(CGarrukCursedHuntsmanEmblemToken);
 		DEFINE_TOKEN(CNarsetOfTheAncientWayEmblemToken);
+		DEFINE_TOKEN(CBasriKetEmblemToken);
+		DEFINE_TOKEN(CBasriKetEffectToken);
+		DEFINE_TOKEN(CBasriDevotedPaladinEffectToken);
+		DEFINE_TOKEN(CGarrukUnleashedEmblemToken);
+		DEFINE_TOKEN(CLilianaWakerOfTheDeadEmblemToken);
 
 		
 	} while (false);
@@ -12228,6 +12233,273 @@ bool CNarsetOfTheAncientWayEmblemToken::BeforeDamage(CAbilityAction* pAction)
 		else if (pCard->GetCardType().IsPlaneswalker())
 			CCardCounterModifier(LOYALTY_COUNTER, -2).ApplyTo(pCard);
 	}
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CBasriKetEmblemToken::CBasriKetEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Basri Ket Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// At the beginning of combat on your turn, create a 1/1 white Soldier creature token, then put a +1/+1 counter on
+	// each creature you control.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::BeginningOfCombatStep, FALSE));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CBasriKetEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CBasriKetEmblemToken::BeforeResolution));
+	AddAbility(cpAbility.GetPointer());
+// Core Set 2021 version: from Basri Ket.
+}
+
+bool CBasriKetEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CBasriKetEmblemToken::BeforeResolution(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CTokenCreationModifier(GetGame(), _T("Soldier (O)"), 62060, 1).ApplyTo(pController);
+
+	CCountedCardContainer creatures;
+	CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetCardType().IsCreature())
+			creatures.AddCard(pBattlefield->GetAt(i), CardPlacement::Top);
+
+	CCardCounterModifier pModifier = CCardCounterModifier(_T("+1/+1"), +1);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+		pModifier.ApplyTo(creatures.GetAt(i));
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CBasriKetEffectToken::CBasriKetEffectToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Basri Ket Effect"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever one or more nontoken creatures attack this turn, create that many 1/1 white Soldier creature tokens that are
+	// tapped and attacking. (one trigger for each attacking nontoken creature)
+	// Partial: the tokens are tapped but not attacking (a token can't enter the battlefield attacking).
+	{
+		counted_ptr<AttackAbility> cpAbility(::CreateObject<AttackAbility>(this));
+
+		cpAbility->SetOptionalType(AttackAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetTriggerinZone(ZoneId::_Effects);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(AttackAbility::ContextFunction(this, &CBasriKetEffectToken::SetAttackContext));
+		cpAbility->SetBeforeResolveSelectionCallback(AttackAbility::BeforeResolveSelectionCallback(this, &CBasriKetEffectToken::BeforeResolution));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// The effect ends at the cleanup step (as Vraska, Scheming Gorgon Effect)
+		typedef
+			TTriggeredAbility< CTriggeredMoveCardAbility, CWhenNodeChanged > CleanupAbility;
+
+		counted_ptr<CleanupAbility> cpAbility(
+			::CreateObject<CleanupAbility>(this, NodeId::CleanupStep2, FALSE));
+
+		cpAbility->SetOptionalType(CleanupAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->GetMoveCardModifier().SetFromZone(ZoneId::_Effects);
+		cpAbility->GetMoveCardModifier().SetToZone(ZoneId::Exile);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->AddAbilityTag(AbilityTag(ZoneId::_Effects, ZoneId::Exile));
+		cpAbility->SetContextFunction(CleanupAbility::ContextFunction(this, &CBasriKetEffectToken::SetCleanupContext));
+
+		AddAbility(cpAbility.GetPointer());
+	}
+// Core Set 2021 version: from Basri Ket.
+}
+
+bool CBasriKetEffectToken::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCreatureCard* pCreature, AttackSubject attacked) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || !pCreature)
+		return false;
+	return !pCreature->GetCardType().IsToken();
+}
+
+bool CBasriKetEffectToken::BeforeResolution(AttackAbility::TriggeredActionType* pAction)
+{
+	CCountedCardContainer tokens;
+	CTokenCreationModifier(GetGame(), _T("Soldier (O)"), 62060, 1, FALSE, ZoneId::Battlefield, &tokens).ApplyTo(GetController());
+	for (int i = 0; i < tokens.GetSize(); ++i)
+		if (tokens.GetAt(i)->GetZoneId() == ZoneId::Battlefield)
+			CCardOrientationModifier(TRUE).ApplyTo(tokens.GetAt(i));
+	return true;
+}
+
+bool CBasriKetEffectToken::SetCleanupContext(CTriggeredMoveCardAbility::TriggerContextType& triggerContext, CNode* pToNode)
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+//____________________________________________________________________________
+//
+CBasriDevotedPaladinEffectToken::CBasriDevotedPaladinEffectToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Basri, Devoted Paladin Effect"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever a creature attacks this turn, put a +1/+1 counter on it. (the creature in nValue1)
+	{
+		counted_ptr<AttackAbility> cpAbility(::CreateObject<AttackAbility>(this));
+
+		cpAbility->SetOptionalType(AttackAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetTriggerinZone(ZoneId::_Effects);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(AttackAbility::ContextFunction(this, &CBasriDevotedPaladinEffectToken::SetAttackContext));
+		cpAbility->SetBeforeResolveSelectionCallback(AttackAbility::BeforeResolveSelectionCallback(this, &CBasriDevotedPaladinEffectToken::BeforeResolution));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		// The effect ends at the cleanup step (as Vraska, Scheming Gorgon Effect)
+		typedef
+			TTriggeredAbility< CTriggeredMoveCardAbility, CWhenNodeChanged > CleanupAbility;
+
+		counted_ptr<CleanupAbility> cpAbility(
+			::CreateObject<CleanupAbility>(this, NodeId::CleanupStep2, FALSE));
+
+		cpAbility->SetOptionalType(CleanupAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->GetMoveCardModifier().SetFromZone(ZoneId::_Effects);
+		cpAbility->GetMoveCardModifier().SetToZone(ZoneId::Exile);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->AddAbilityTag(AbilityTag(ZoneId::_Effects, ZoneId::Exile));
+		cpAbility->SetContextFunction(CleanupAbility::ContextFunction(this, &CBasriDevotedPaladinEffectToken::SetCleanupContext));
+
+		AddAbility(cpAbility.GetPointer());
+	}
+// Core Set 2021 version: from Basri, Devoted Paladin.
+}
+
+bool CBasriDevotedPaladinEffectToken::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCreatureCard* pCreature, AttackSubject attacked) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || !pCreature)
+		return false;
+	triggerContext.nValue1 = (DWORD)pCreature;
+	return true;
+}
+
+bool CBasriDevotedPaladinEffectToken::BeforeResolution(AttackAbility::TriggeredActionType* pAction)
+{
+	CCreatureCard* pCreature = (CCreatureCard*)pAction->GetTriggerContext().nValue1;
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(pCreature);
+	return true;
+}
+
+bool CBasriDevotedPaladinEffectToken::SetCleanupContext(CTriggeredMoveCardAbility::TriggerContextType& triggerContext, CNode* pToNode)
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+//____________________________________________________________________________
+//
+CGarrukUnleashedEmblemToken::CGarrukUnleashedEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Garruk, Unleashed Emblem"), CardType::GlobalEnchantment, nID)
+	, m_CreatureFilter(_T("a creature card"), _T("creature cards"), new CardTypeComparer(CardType::Creature, false))
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// At the beginning of your end step, you may search your library for a creature card, put it onto the battlefield,
+	// then shuffle. (as Tezzeret, Artifice Master Emblem)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::EndStep, FALSE));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CGarrukUnleashedEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGarrukUnleashedEmblemToken::BeforeSearch));
+	AddAbility(cpAbility.GetPointer());
+// Core Set 2021 version: from Garruk, Unleashed.
+}
+
+bool CGarrukUnleashedEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CGarrukUnleashedEmblemToken::BeforeSearch(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Library, SpecialNumber::All,
+		CZoneModifier::RoleType::PrimaryPlayer,
+		CardPlacement::Top, CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.AddSelection(MinimumValue(0), MaximumValue(1),
+		CZoneModifier::RoleType::PrimaryPlayer,
+		CZoneModifier::RoleType::AllPlayers,
+		&m_CreatureFilter,
+		ZoneId::Battlefield,
+		CZoneModifier::RoleType::PrimaryPlayer,
+		CardPlacement::Top,
+		MoveType::Others,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.ApplyTo(pController);
+	pController->GetZoneById(ZoneId::Library)->Shuffle();
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CLilianaWakerOfTheDeadEmblemToken::CLilianaWakerOfTheDeadEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Liliana, Waker of the Dead Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// At the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your
+	// control. It gains haste. (as Tezzeret the Schemer Emblem; the target from any graveyard, as Gravedigger)
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::BeginningOfCombatStep, FALSE));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().SetSubjectZoneId(ZoneId::Graveyard);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature, false));
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CLilianaWakerOfTheDeadEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CLilianaWakerOfTheDeadEmblemToken::BeforeReturn));
+	AddAbility(cpAbility.GetPointer());
+// Core Set 2021 version: from Liliana, Waker of the Dead.
+}
+
+bool CLilianaWakerOfTheDeadEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CLilianaWakerOfTheDeadEmblemToken::BeforeReturn(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (!pCard || pCard->GetZoneId() != ZoneId::Graveyard)
+		return false;
+
+	CPlayer* pController = pAction->GetController();
+	CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, FALSE, MoveType::Others, pController);
+	pModifier.SetToPlayer(pController);
+	pModifier.ApplyTo(pCard);
+
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield)
+		pCreature->GetCreatureKeyword()->AddHaste(FALSE);
 	return false;
 }
 

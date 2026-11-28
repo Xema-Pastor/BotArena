@@ -271,6 +271,12 @@ BEGIN
     IDS_STRING55168         "Dinosaur (B)\n{R}\nCreature - Dinosaur\nToken\nHaste\n1/1"
     IDS_STRING55169         "Dinosaur Beast (A)\n{G}\nCreature - Dinosaur Beast\nToken\nTrample\n0/0"
     IDS_STRING55170         "Cat Bird (A)\n{W}\nCreature - Cat Bird\nToken\nFlying\n1/1"
+    IDS_STRING55171         "Weird (A)\n{UR}\nCreature - Weird\nToken\n\n0/0"
+    IDS_STRING55172         "Goblin Wizard (A)\n{R}\nCreature - Goblin Wizard\nToken\nProwess\n1/1"
+    IDS_STRING55173         "Cat (H)\n{G}\nCreature - Cat\nToken\n\n2/2"
+    IDS_STRING55174         "Pirate (B)\n{R}\nCreature - Pirate\nToken\nThis token can't block. Creatures you control attack each combat if able.\n1/1"
+    IDS_STRING55175         "Construct (E)\n{4}\nArtifact Creature - Construct\nToken\n\n4/4"
+    IDS_STRING55176         "Dog (A)\n{W}\nCreature - Dog\nToken\n\n1/1"
 END
 
 #endif    // English (United States) resources

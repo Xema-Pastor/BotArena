@@ -2263,3 +2263,74 @@ protected:
 
 //____________________________________________________________________________
 //
+class CBasriKetEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CBasriKetEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeResolution(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBasriKetEffectToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CBasriKetEffectToken);
+
+protected:
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlockedAny,
+						   CWhenAttackedBlockedAny::PlayerEventCallback,
+						   &CWhenAttackedBlockedAny::SetAttackingEventCallback > AttackAbility;
+
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeResolution(AttackAbility::TriggeredActionType* pAction);
+	bool SetCleanupContext(CTriggeredMoveCardAbility::TriggerContextType& triggerContext, CNode* pToNode);
+};
+
+//____________________________________________________________________________
+//
+class CBasriDevotedPaladinEffectToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CBasriDevotedPaladinEffectToken);
+
+protected:
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlockedAny,
+						   CWhenAttackedBlockedAny::PlayerEventCallback,
+						   &CWhenAttackedBlockedAny::SetAttackingEventCallback > AttackAbility;
+
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeResolution(AttackAbility::TriggeredActionType* pAction);
+	bool SetCleanupContext(CTriggeredMoveCardAbility::TriggerContextType& triggerContext, CNode* pToNode);
+};
+
+//____________________________________________________________________________
+//
+class CGarrukUnleashedEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CGarrukUnleashedEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeSearch(CAbilityAction* pAction);
+
+	CCardFilter m_CreatureFilter;
+};
+
+//____________________________________________________________________________
+//
+class CLilianaWakerOfTheDeadEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CLilianaWakerOfTheDeadEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

@@ -1637,6 +1637,7 @@ struct CORE_EXPORT PlaneswalkerType
 		Will,
 		Calix,
 		Lukka,
+		Basri,
 
 		_SubtypeCount,
 	};
