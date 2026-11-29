@@ -185,6 +185,13 @@
 #define IDS_STRING64168                 64168
 #define IDS_STRING64169                 64169
 #define IDS_STRING64170                 64170
+#define IDS_STRING64171                 64171
+#define IDS_STRING64172                 64172
+#define IDS_STRING64173                 64173
+#define IDS_STRING64174                 64174
+#define IDS_STRING64175                 64175
+#define IDS_STRING64176                 64176
+#define IDS_STRING64177                 64177
 #define IDI_MODULE                      64998
 #define IDI_LARGE_MODULE                64999
 

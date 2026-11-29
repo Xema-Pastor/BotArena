@@ -186,6 +186,7 @@
 #define IDS_STRING61167                 61167
 #define IDS_STRING61168                 61168
 #define IDS_STRING61169                 61169
+#define IDS_STRING61170                 61170
 
 // Next default values for new objects
 // 

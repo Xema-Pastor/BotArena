@@ -1638,6 +1638,8 @@ struct CORE_EXPORT PlaneswalkerType
 		Calix,
 		Lukka,
 		Basri,
+		Niko,
+		Tyvar,
 
 		_SubtypeCount,
 	};

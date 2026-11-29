@@ -1343,3 +1343,87 @@ class CHydraBToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CHydraBToken);
 };
+
+//____________________________________________________________________________
+//
+class CTrollWarriorAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTrollWarriorAToken);
+};
+
+//____________________________________________________________________________
+//
+class CHumanWarriorBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHumanWarriorBToken);
+};
+
+//____________________________________________________________________________
+//
+class CShapeshifterBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CShapeshifterBToken);
+};
+
+//____________________________________________________________________________
+//
+class CDemonBerserkerAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDemonBerserkerAToken);
+};
+
+//____________________________________________________________________________
+//
+class CBirdMToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBirdMToken);
+};
+
+//____________________________________________________________________________
+//
+class CBearDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBearDToken);
+};
+
+//____________________________________________________________________________
+//
+class CZombieBerserkerAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CZombieBerserkerAToken);
+};
+
+//____________________________________________________________________________
+//
+class CDwarfBerserkerAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDwarfBerserkerAToken);
+};
+
+//____________________________________________________________________________
+//
+class CGiantWizardAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGiantWizardAToken);
+};
+
+//____________________________________________________________________________
+//
+class CReplicatedRingToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CReplicatedRingToken);
+};
+
+//____________________________________________________________________________
+//
+class CKomasCoilToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKomasCoilToken);
+};
+
+//____________________________________________________________________________
+//
+class CIcyManalithToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CIcyManalithToken);
+};

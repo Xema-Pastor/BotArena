@@ -280,6 +280,7 @@ BEGIN
     IDS_STRING61167         "Basri, Devoted Paladin Effect\n\nEffect\nToken\nWhenever a creature attacks this turn, put a +1/+1 counter on it."
     IDS_STRING61168         "Garruk, Unleashed Emblem\n\nEmblem\nToken\nAt the beginning of your end step, you may search your library for a creature card, put it onto the battlefield, then shuffle."
     IDS_STRING61169         "Liliana, Waker of the Dead Emblem\n\nEmblem\nToken\nAt the beginning of combat on your turn, put target creature card from a graveyard onto the battlefield under your control. It gains haste."
+    IDS_STRING61170         "Tyvar Kell Emblem\n\nEmblem\nToken\nWhenever you cast an Elf spell, it gains haste until end of turn and you draw two cards."
 //	IDS_STRING61040          "Chancellor of the Annex Effect\n\nEffect\nToken\nWhen each opponent casts his or her first spell of the game, counter that spell unless that player pays {1}."
 END
 #endif    // English (United States) resources

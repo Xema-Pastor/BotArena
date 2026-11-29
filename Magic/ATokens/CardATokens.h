@@ -1249,3 +1249,61 @@ class CElementalBDToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CShapeshifterABToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CShapeshifterABToken);
+};
+
+//____________________________________________________________________________
+//
+class CColossalPlowVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CColossalPlowVehicleToken);
+
+protected:
+	bool BeforeMana(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CEsikasChariotVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEsikasChariotVehicleToken);
+
+protected:
+	bool BeforeCopy(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CFuneralLongboatVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFuneralLongboatVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CGildedAssaultCartVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGildedAssaultCartVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CRaidersKarveVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRaidersKarveVehicleToken);
+
+protected:
+	bool BeforeLand(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CTheOmenkeelVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTheOmenkeelVehicleToken);
+};
+
+//____________________________________________________________________________
+//

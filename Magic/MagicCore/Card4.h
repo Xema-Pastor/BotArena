@@ -119,6 +119,8 @@ protected:
 public:
 	void SetFrontFace(CCard* pFrontFace) { m_pFrontFace = pFrontFace; }
 	CCard* GetFrontFace() const { return m_pFrontFace; }
+	// The mana value of a modal double-faced planeswalker is its own (the back face's), not the front face's (rule 712.8)
+	void SetManaValue(int nManaValue) { m_nManaValue = nManaValue; }
 
 	OVERRIDE (DWORD, GetConvertedManaCost)() const;
 	OVERRIDE (void, Move)(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top, BOOL can_dredge = TRUE);
@@ -127,6 +129,7 @@ protected:
 	BOOL CanCast(BOOL bIncludeTricks) { return FALSE; }	// the back face is never cast (it only exists on the battlefield)
 
 	CCard* m_pFrontFace;	// the creature card in exile, NULL once the planeswalker has left the battlefield
+	int m_nManaValue;		// -1: the front face's mana value (transforming cards)
 };
 
 //____________________________________________________________________________
@@ -318,8 +321,11 @@ protected:
 // - The abilities of each face work only with that face up: SetFace(pAbility, bFrontFace) (a CPlayableIfTrait, as Ixalan's
 //   transforming cards); triggered abilities check IsBackFaceUp() in their context functions. AddBackFaceManaAbility adds a
 //   "{T}: Add <mana>" of the back face.
-// - Limitation: a creature or planeswalker face needs the card class of that kind (CCreatureCard, CPlaneswalkerCard); two faces
-//   of incompatible classes (creature // planeswalker) would need two card objects (as CPlaneswalkerTransformCreatureCard).
+// - A creature or planeswalker face needs the card class of that kind (CCreatureCard, CPlaneswalkerCard). A creature front face
+//   with a planeswalker back face (Valki, God of Lies // Tibalt, Cosmic Impostor) calls SetPlaneswalkerBackFace(): when the back
+//   face would enter the battlefield, the card waits in exile and the planeswalker is another object, the card of the back
+//   face's .rc entry (a CTransformedPlaneswalkerCard, as CPlaneswalkerTransformCreatureCard), with the back face's mana value;
+//   when the planeswalker leaves the battlefield, the card goes to that zone.
 #define MDFC_BACK_FACE_ABILITY_NAME	_T("Back Face")
 
 class CORE_EXPORT CModalDoubleFacedFaces
@@ -348,6 +354,12 @@ public:
 	CAbility* AddBackFaceManaAbility(LPCTSTR strMana);
 	// A spell that casts the back face (the card is turned to its back face on the stack)
 	void SetBackFaceSpell(CSpell* pSpell);
+	// The back face is a planeswalker (the front face is a creature): it enters the battlefield as another object
+	void SetPlaneswalkerBackFace() { m_bPlaneswalkerBack = TRUE; }
+
+	// Called by TModalDoubleFacedCard::Move: if the planeswalker back face is entering the battlefield, the card goes to exile
+	// and the planeswalker object enters instead (returns TRUE); otherwise returns FALSE
+	BOOL EnterAsPlaneswalker(CZone* pToZone, const CPlayer* pByPlayer);
 
 protected:
 	void OnMdfcZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
@@ -355,6 +367,7 @@ protected:
 	CCard* m_pMdfcCard;
 	CString m_strBackName;
 	int m_nBackManaValue;
+	BOOL m_bPlaneswalkerBack;
 	CCardModifiers m_BackModifiers;
 	BOOL_ m_bBackFaceUp;
 	ListenerPtr<CardMovementEventSource::Listener> m_cpMdfcListener;
@@ -435,6 +448,114 @@ public:
 			return 0;
 		return BaseCard::GetManaCost(manaCost, bMax);
 	}
+
+	virtual void Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top,
+		BOOL can_dredge = TRUE)
+	{
+		// A planeswalker back face enters the battlefield as another object (see SetPlaneswalkerBackFace)
+		if (EnterAsPlaneswalker(pToZone, pByPlayer))
+			return;
+		BaseCard::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
+	}
+};
+
+//____________________________________________________________________________
+//
+// Foretell (Kaldheim, rule 702.143): "During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a
+// later turn for its foretell cost." The card has a CForetellSupport member (initialized with the card) and:
+//   - a permanent card calls AddForetoldSpell(foretell cost): a copy of its spell, castable only from exile after it was foretold;
+//   - an instant or sorcery (or any card whose spell has targets or a callback) builds its foretold spell (the foretell cost)
+//     and calls SetForetoldSpell(spell) before AddSpell.
+// Either call also adds the foretell ability: an activated ability ({2}) playable only from the hand during its owner's turn
+// (FORETELL_ABILITY_NAME), that exiles the card and marks it as foretold. The foretold spell (FORETOLD_ABILITY_NAME) can be cast
+// only from exile, on a later turn, while the card is still foretold.
+// IsForetold() says whether the spell on the stack (or the permanent it became) was foretold ("If this spell was foretold":
+// Poison the Cup, Haunting Voyage, Starnheim Unleashed). CountForetold(player): "each foretold card you own in exile" (Alrund,
+// Niko Defies Destiny). Foretelling fires FORETELL_TRIGGER_ID on the card ("Whenever you foretell a card": a CSpecialTrigger
+// with SetTriggerIndex, as "whenever you exert").
+// Limitations: foretelling uses the stack (it's a special action in the rules) and the card isn't face down in exile; cards
+// can't give foretell to other cards (Dream Devourer).
+#define FORETELL_ABILITY_NAME	_T("Foretell")
+#define FORETOLD_ABILITY_NAME	_T("Foretold")
+#define FORETELL_TRIGGER_ID		60360
+
+class CORE_EXPORT CForetellSupport
+{
+public:
+	CForetellSupport(CCard* pCard);
+	virtual ~CForetellSupport();
+
+	// The Foretell support of a card (NULL if the card doesn't have foretell)
+	static CForetellSupport* Find(const CCard* pCard);
+	// Is the ability a foretold spell (cast from exile for its foretell cost)?
+	static BOOL IsForetoldSpell(const CAbility* pAbility);
+	// The number of foretold cards pPlayer owns in exile
+	static int CountForetold(const CPlayer* pPlayer);
+
+	// The card's foretold spell (built by the card with the foretell cost, before AddSpell)
+	void SetForetoldSpell(CSpell* pSpell);
+	// A copy of the card's spell with the foretell cost (permanents); returns it
+	CSpell* AddForetoldSpell(LPCTSTR strManaCost);
+
+	// Is the card foretold (exiled by its foretell ability, so it can be cast later)?
+	BOOL IsForetoldCard() const;
+	// Was the spell on the stack (or the permanent it became) foretold?
+	BOOL IsForetold() const;
+
+protected:
+	void AddForetellAbility();
+	BOOL CanForetell(BOOL bIncludeTricks);
+	BOOL CanCastForetold(BOOL bIncludeTricks);
+	bool BeforeForetell(CAbilityAction* pAction);
+	void OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
+
+	CCard* m_pCard;
+	BOOL m_bAbilityAdded;
+	int m_nForetoldTurn;			// the turn the card was foretold (it can't be cast that turn)
+	BOOL_ m_bForetoldCard;			// the card is foretold in exile
+	BOOL_ m_bCastForetold;			// the card was cast foretold (it's on the stack)
+	BOOL_ m_bForetoldPermanent;		// the permanent was cast foretold (it's on the battlefield)
+	ListenerPtr<CardMovementEventSource::Listener> m_cpAListener;
+};
+
+//____________________________________________________________________________
+//
+// Boast (Kaldheim, rule 702.142): "Boast - [cost]: [effect]. (Activate only if this creature attacked this turn and only once
+// each turn.)" The card builds its boast ability (any activated ability) and, before AddAbility, calls m_Boast.SetBoastAbility(
+// pAbility) on its CBoastSupport member (initialized with the card): the ability is named BOAST_ABILITY_NAME and can be activated
+// only if the creature attacked this turn and hasn't boasted this turn yet (twice during its controller's turn if they control
+// Birgi, God of Storytelling, checked by name, as Enhanced Surveillance).
+// CStack calls OnBoastActivated when a boast ability is put onto the stack: it counts the activation and fires BOAST_TRIGGER_ID on
+// the card ("Whenever you activate a boast ability": a CSpecialTrigger with SetTriggerIndex, as "whenever you exert"; Frenzied
+// Raider, Birgi).
+#define BOAST_ABILITY_NAME		_T("Boast")
+#define BOAST_TRIGGER_ID		60361
+
+class CORE_EXPORT CBoastSupport
+{
+public:
+	CBoastSupport(CCard* pCard);
+	virtual ~CBoastSupport();
+
+	// The Boast support of a card (NULL if the card doesn't have boast)
+	static CBoastSupport* Find(const CCard* pCard);
+	// Is the ability a boast ability?
+	static BOOL IsBoastAbility(const CAbility* pAbility);
+
+	// The card's boast ability (built by the card, before AddAbility)
+	void SetBoastAbility(CAbility* pAbility);
+	// Called by CStack when the boast ability is activated
+	void OnBoastActivated();
+
+	// The number of times the creature can boast this turn (1, or 2 with Birgi during its controller's turn)
+	int GetBoastLimit() const;
+
+protected:
+	BOOL CanBoast(BOOL bIncludeTricks);
+
+	CCard* m_pCard;
+	int m_nBoastTurn;		// the turn of the last activations
+	int m_nBoastCount;		// the activations during that turn
 };
 
 //____________________________________________________________________________

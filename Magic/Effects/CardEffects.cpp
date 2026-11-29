@@ -195,6 +195,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CBasriDevotedPaladinEffectToken);
 		DEFINE_TOKEN(CGarrukUnleashedEmblemToken);
 		DEFINE_TOKEN(CLilianaWakerOfTheDeadEmblemToken);
+		DEFINE_TOKEN(CTyvarKellEmblemToken);
 
 		
 	} while (false);
@@ -12501,6 +12502,42 @@ bool CLilianaWakerOfTheDeadEmblemToken::BeforeReturn(CAbilityAction* pAction)
 	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield)
 		pCreature->GetCreatureKeyword()->AddHaste(FALSE);
 	return false;
+}
+
+//____________________________________________________________________________
+//
+CTyvarKellEmblemToken::CTyvarKellEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Tyvar Kell Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever you cast an Elf spell, it gains haste until end of turn and you draw two cards. (CWhenSpellCastAny listens in the
+	// effects zone, as Glimpse of Nature Effect)
+	// Partial: the spell doesn't gain haste (it's on the stack; its keywords are reset as it enters the battlefield).
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSpellCastAny > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CreatureTypeComparer(CREATURE_TYPE(Elf), false));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CTyvarKellEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTyvarKellEmblemToken::BeforeDraw));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CTyvarKellEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CTyvarKellEmblemToken::BeforeDraw(CAbilityAction* pAction)
+{
+	CDrawCardModifier pModifier = CDrawCardModifier(GetGame(), MinimumValue(2), MaximumValue(2));
+	pModifier.ApplyTo(pAction->GetController());
+	return true;
 }
 
 //____________________________________________________________________________

@@ -284,6 +284,18 @@ BEGIN
     IDS_STRING55181         "Cat (I)\n{W}\nCreature - Cat\nToken\n\n1/1"
     IDS_STRING55182         "Goblin Construct (A)\n{0}\nArtifact Creature - Goblin Construct\nToken\nThis token can't block.\rAt the beginning of your upkeep, this token deals 1 damage to you.\n0/1"
     IDS_STRING55183         "Hydra (B)\n{BG}\nCreature - Hydra\nToken\n\n0/0"
+    IDS_STRING55184         "Troll Warrior (A)\n{G}\nCreature - Troll Warrior\nToken\nTrample\n4/4"
+    IDS_STRING55185         "Human Warrior (B)\n{W}\nCreature - Human Warrior\nToken\n\n1/1"
+    IDS_STRING55186         "Shapeshifter (B)\n{U}\nCreature - Shapeshifter\nToken\nChangeling\n2/2"
+    IDS_STRING55187         "Demon Berserker (A)\n{R}\nCreature - Demon Berserker\nToken\nMenace\n2/3"
+    IDS_STRING55188         "Bird (M)\n{U}\nCreature - Bird\nToken\nFlying\n1/1"
+    IDS_STRING55189         "Bear (D)\n{G}\nCreature - Bear\nToken\n\n2/2"
+    IDS_STRING55190         "Zombie Berserker (A)\n{B}\nCreature - Zombie Berserker\nToken\n\n2/2"
+    IDS_STRING55191         "Dwarf Berserker (A)\n{R}\nCreature - Dwarf Berserker\nToken\n\n2/1"
+    IDS_STRING55192         "Giant Wizard (A)\n{U}\nCreature - Giant Wizard\nToken\n\n4/4"
+    IDS_STRING55193         "Replicated Ring\n\nSnow Artifact\nToken\n{T}: Add one mana of any color.\n"
+    IDS_STRING55194         "Koma's Coil\n{U}\nCreature - Serpent\nToken\n\n3/3"
+    IDS_STRING55195         "Icy Manalith\n\nSnow Artifact\nToken\n{T}: Add one mana of any color.\n"
 END
 
 #endif    // English (United States) resources

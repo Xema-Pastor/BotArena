@@ -2334,3 +2334,14 @@ protected:
 
 //____________________________________________________________________________
 //
+class CTyvarKellEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CTyvarKellEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

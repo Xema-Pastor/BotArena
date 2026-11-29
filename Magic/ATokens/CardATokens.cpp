@@ -184,6 +184,13 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CElementalBBToken);
 		DEFINE_TOKEN(CElementalBCToken);
 		DEFINE_TOKEN(CElementalBDToken);
+		DEFINE_TOKEN(CShapeshifterABToken);
+		DEFINE_TOKEN(CColossalPlowVehicleToken);
+		DEFINE_TOKEN(CEsikasChariotVehicleToken);
+		DEFINE_TOKEN(CFuneralLongboatVehicleToken);
+		DEFINE_TOKEN(CGildedAssaultCartVehicleToken);
+		DEFINE_TOKEN(CRaidersKarveVehicleToken);
+		DEFINE_TOKEN(CTheOmenkeelVehicleToken);
 						
 	} while (false);
 
@@ -2817,6 +2824,153 @@ CElementalBDToken::CElementalBDToken(CGame* pGame, UINT nID)
 	GetCreatureKeyword()->AddReach(FALSE);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Used by ZNR Nissa's Zendikon (the enchanted land is this creature, as the Zendikons of Worldwake)
+}
+
+//____________________________________________________________________________
+//
+CShapeshifterABToken::CShapeshifterABToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Shapeshifter"), CardType::Creature,
+		CREATURE_TYPE(Shapeshifter), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+	GetCardKeyword()->AddChangeling(FALSE);
+// Animation of KHM Faceless Haven (colorless, every creature type, as Shapeshifter (AA) of Mutavault)
+}
+
+//____________________________________________________________________________
+//
+CColossalPlowVehicleToken::CColossalPlowVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Colossal Plow"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(3))
+{
+	// Whenever this Vehicle attacks, add {W}{W}{W} and you gain 3 life. Until end of turn, you don't lose this mana as steps and
+	// phases end. (partial: the mana is lost as steps and phases end)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CColossalPlowVehicleToken::BeforeMana));
+	AddAbility(cpAbility.GetPointer());
+// Used by KHM Colossal Plow (the creature it becomes when crewed, see CCrewSupport)
+}
+
+bool CColossalPlowVehicleToken::BeforeMana(CAbilityAction* pAction)
+{
+	CManaPoolModifier(CManaPoolModifier::Operation::Add,
+		CManaPool::CManaPool(WHITE_MANA_TEXT WHITE_MANA_TEXT WHITE_MANA_TEXT)).ApplyTo(pAction->GetController());
+	CLifeModifier(Life(+3), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CEsikasChariotVehicleToken::CEsikasChariotVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Esika's Chariot"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	// Whenever Esika's Chariot attacks, create a token that's a copy of target token you control.
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+								 CWhenSelfAttackedBlocked::AttackEventCallback,
+								 &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Token, false));
+	cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CEsikasChariotVehicleToken::BeforeCopy));
+	AddAbility(cpAbility.GetPointer());
+// Used by KHM Esika's Chariot (the creature it becomes when crewed, see CCrewSupport)
+}
+
+bool CEsikasChariotVehicleToken::BeforeCopy(CAbilityAction* pAction)
+{
+	CCard* pToken = pAction->GetAssociatedCard();
+	if (pToken && pToken->GetZoneId() == ZoneId::Battlefield)
+		CCardCopyModifier(GetGame(), pToken).ApplyTo(pToken);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CFuneralLongboatVehicleToken::CFuneralLongboatVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Funeral Longboat"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Used by KHM Funeral Longboat (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CGildedAssaultCartVehicleToken::CGildedAssaultCartVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Gilded Assault Cart"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(1))
+{
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by KHM Gilded Assault Cart (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CRaidersKarveVehicleToken::CRaidersKarveVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Raiders' Karve"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	// Whenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield
+	// tapped. (partial: a land is always put onto the battlefield)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CRaidersKarveVehicleToken::BeforeLand));
+	AddAbility(cpAbility.GetPointer());
+// Used by KHM Raiders' Karve (the creature it becomes when crewed, see CCrewSupport)
+}
+
+bool CRaidersKarveVehicleToken::BeforeLand(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CZone* pLibrary = pController->GetZoneById(ZoneId::Library);
+	if (pLibrary->GetSize() == 0)
+		return true;
+	CCard* pTop = pLibrary->GetAt(pLibrary->GetSize() - 1);
+	if (!CardTypeComparer(CardType::_Land, false)(pTop))
+		return true;
+	CMoveCardModifier(ZoneId::Library, ZoneId::Battlefield, TRUE, MoveType::Others, pController).ApplyTo(pTop);
+	if (pTop->GetZoneId() == ZoneId::Battlefield)
+		CCardOrientationModifier(TRUE).ApplyTo(pTop);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CTheOmenkeelVehicleToken::CTheOmenkeelVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("The Omenkeel"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Used by KHM The Omenkeel (the creature it becomes when crewed, see CCrewSupport)
 }
 
 //____________________________________________________________________________

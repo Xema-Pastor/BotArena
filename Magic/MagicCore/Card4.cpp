@@ -288,6 +288,7 @@ CTransformedPlaneswalkerCard::CTransformedPlaneswalkerCard(CGame* pGame, LPCTSTR
 	int nLoyaltyCounter, CardType colors)
 	: CPlaneswalkerCard(pGame, strCardName, uID, _T(""), subtype, nLoyaltyCounter, CardType::Planeswalker | CardType::Legendary)
 	, m_pFrontFace(NULL)
+	, m_nManaValue(-1)
 {
 	// The color indicator of the back face
 	AddCardType(colors, CardType::_ColorMask);
@@ -302,6 +303,8 @@ CTransformedPlaneswalkerCard::CTransformedPlaneswalkerCard(CGame* pGame, LPCTSTR
 // The mana value of a transformed permanent is that of its front face (rule 712.8e)
 DWORD CTransformedPlaneswalkerCard::GetConvertedManaCost() const
 {
+	if (m_nManaValue >= 0)
+		return (DWORD)m_nManaValue;
 	return m_pFrontFace ? m_pFrontFace->GetConvertedManaCost() : 0;
 }
 
@@ -643,6 +646,7 @@ CModalDoubleFacedFaces::CModalDoubleFacedFaces(CCard* pCard, LPCTSTR strBackName
 	: m_pMdfcCard(pCard)
 	, m_strBackName(strBackName)
 	, m_nBackManaValue(nBackManaValue)
+	, m_bPlaneswalkerBack(FALSE)
 	, m_bBackFaceUp(FALSE)
 	, m_cpMdfcListener(VAR_NAME(m_cpMdfcListener), CardMovementEventSource::Listener::EventCallback(this, &CModalDoubleFacedFaces::OnMdfcZoneChanged))
 {
@@ -744,6 +748,33 @@ void CModalDoubleFacedFaces::SetBackFaceSpell(CSpell* pSpell)
 	pSpell->SetMainSpell(FALSE);
 }
 
+BOOL CModalDoubleFacedFaces::EnterAsPlaneswalker(CZone* pToZone, const CPlayer* pByPlayer)
+{
+	if (!m_bPlaneswalkerBack || !m_bBackFaceUp || !pToZone || pToZone->GetZoneId() != ZoneId::Battlefield ||
+		m_pMdfcCard->GetZoneId() == ZoneId::Battlefield)
+		return FALSE;
+
+	// The back face's entry follows the front face's one in the .rc (as CPlaneswalkerTransformCreatureCard)
+	CGame* pGame = m_pMdfcCard->GetGame();
+	counted_ptr<CCard> cpBack(CCardFactory::GetInstance()->CreateCard(pGame, m_strBackName, m_pMdfcCard->GetImageID() + 1));
+	CTransformedPlaneswalkerCard* pBack = dynamic_cast<CTransformedPlaneswalkerCard*>(cpBack.GetPointer());
+	if (!pBack)
+		return FALSE;
+
+	CPlayer* pController = m_pMdfcCard->GetController();
+
+	// The card waits in exile while the planeswalker is on the battlefield (it turns to its front face there)
+	m_pMdfcCard->Move(m_pMdfcCard->GetOwner()->GetZoneById(ZoneId::Exile), pByPlayer, MoveType::Others);
+	if (m_pMdfcCard->GetZoneId() != ZoneId::Exile)
+		return TRUE;
+
+	pBack->SetFrontFace(m_pMdfcCard);
+	pBack->SetManaValue(m_nBackManaValue);
+	pController->GetZoneById(ZoneId::_Tokens)->AddCard(pBack);
+	pBack->Move(pController->GetZoneById(ZoneId::Battlefield), pController, MoveType::Others);
+	return TRUE;
+}
+
 void CModalDoubleFacedFaces::OnMdfcZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
 {
 	// In every zone but the stack and the battlefield the card has only its front face (rule 712.8)
@@ -799,6 +830,272 @@ BOOL CBackFaceLandAbility::ResolveImpl(const CAbilityAction* pAction)
 	if (m_bTapped && m_pCard->GetZoneId() == ZoneId::Battlefield)
 		CCardOrientationModifier(TRUE).ApplyTo(m_pCard);
 	return bResult;
+}
+
+//____________________________________________________________________________
+//
+// Every card with foretell registers its Foretell support here (see Find)
+static std::map<const CCard*, CForetellSupport*>& GetForetellSupports()
+{
+	static std::map<const CCard*, CForetellSupport*> foretellSupports;
+	return foretellSupports;
+}
+
+CForetellSupport::CForetellSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_bAbilityAdded(FALSE)
+	, m_nForetoldTurn(-1)
+	, m_bForetoldCard(FALSE)
+	, m_bCastForetold(FALSE)
+	, m_bForetoldPermanent(FALSE)
+	, m_cpAListener(VAR_NAME(m_cpAListener), CardMovementEventSource::Listener::EventCallback(this, &CForetellSupport::OnZoneChanged))
+{
+	GetForetellSupports()[pCard] = this;
+	pCard->GetMovedEventSource()->AddListener(m_cpAListener.GetPointer());
+}
+
+CForetellSupport::~CForetellSupport()
+{
+	std::map<const CCard*, CForetellSupport*>::iterator it = GetForetellSupports().find(m_pCard);
+	if (it != GetForetellSupports().end() && it->second == this)
+		GetForetellSupports().erase(it);
+}
+
+CForetellSupport* CForetellSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CForetellSupport*>::const_iterator it = GetForetellSupports().find(pCard);
+	return it != GetForetellSupports().end() ? it->second : NULL;
+}
+
+BOOL CForetellSupport::IsForetoldSpell(const CAbility* pAbility)
+{
+	return pAbility && pAbility->GetAbilityName() == FORETOLD_ABILITY_NAME;
+}
+
+int CForetellSupport::CountForetold(const CPlayer* pPlayer)
+{
+	if (!pPlayer)
+		return 0;
+	int nCount = 0;
+	CZone* pExile = pPlayer->GetZoneById(ZoneId::Exile);
+	for (int i = 0; i < pExile->GetSize(); ++i)
+	{
+		CForetellSupport* pForetell = Find(pExile->GetAt(i));
+		if (pForetell && pForetell->IsForetoldCard())
+			++nCount;
+	}
+	return nCount;
+}
+
+void CForetellSupport::AddForetellAbility()
+{
+	if (m_bAbilityAdded)
+		return;
+	m_bAbilityAdded = TRUE;
+
+	// "During your turn, you may pay {2} and exile this card from your hand face down" (an activated ability from the hand, as
+	// Tetzimoc in Rivals of Ixalan)
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(m_pCard, _T("2")));
+	cpAbility->SetPlayableFrom(ZoneId::Hand);
+	cpAbility->SetAbilityName(FORETELL_ABILITY_NAME);
+	cpAbility->SetAbilityText(_T("Foretell (exile it from your hand; cast it on a later turn for its foretell cost). Activates"));
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(cpAbility.GetPointer(),
+			CPlayableIfTrait::PlayableCallback(this, &CForetellSupport::CanForetell)));
+	cpAbility->Add(cpTrait.GetPointer());
+
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CForetellSupport::BeforeForetell));
+	m_pCard->AddAbility(cpAbility.GetPointer());
+}
+
+void CForetellSupport::SetForetoldSpell(CSpell* pSpell)
+{
+	// Cast only from exile (as the cast from exile of the Adventures), on a later turn, while the card is foretold
+	pSpell->SetPlayableFrom(ZoneId::Exile);
+	pSpell->SetMainSpell(FALSE);
+	pSpell->SetAbilityName(FORETOLD_ABILITY_NAME);
+	pSpell->SetAbilityText(_T("Casts foretold (from exile, for its foretell cost)"));
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(pSpell,
+			CPlayableIfTrait::PlayableCallback(this, &CForetellSupport::CanCastForetold)));
+	pSpell->Add(cpTrait.GetPointer());
+
+	AddForetellAbility();
+}
+
+CSpell* CForetellSupport::AddForetoldSpell(LPCTSTR strManaCost)
+{
+	counted_ptr<CSpell> cpSpell(
+		::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(), strManaCost, TRUE));
+	SetForetoldSpell(cpSpell.GetPointer());
+	m_pCard->AddSpell(cpSpell.GetPointer());
+	return cpSpell.GetPointer();
+}
+
+BOOL CForetellSupport::IsForetoldCard() const
+{
+	return m_bForetoldCard && m_pCard->GetZoneId() == ZoneId::Exile;
+}
+
+BOOL CForetellSupport::IsForetold() const
+{
+	ZoneId zone = m_pCard->GetZoneId();
+	if (zone == ZoneId::Stack)
+		return m_bCastForetold;
+	return m_bForetoldPermanent && zone == ZoneId::Battlefield;
+}
+
+BOOL CForetellSupport::CanForetell(BOOL bIncludeTricks)
+{
+	// Only from the hand, during its owner's turn
+	CPlayer* pController = m_pCard->GetController();
+	return m_pCard->GetZoneId() == ZoneId::Hand && pController && pController == m_pCard->GetGame()->GetActivePlayer();
+}
+
+BOOL CForetellSupport::CanCastForetold(BOOL bIncludeTricks)
+{
+	// On a later turn than the one it was foretold
+	return IsForetoldCard() && m_pCard->GetGame()->GetGameTurnNumber() != m_nForetoldTurn;
+}
+
+bool CForetellSupport::BeforeForetell(CAbilityAction* pAction)
+{
+	if (m_pCard->GetZoneId() != ZoneId::Hand)
+		return true;
+
+	m_pCard->Move(m_pCard->GetOwner()->GetZoneById(ZoneId::Exile), pAction->GetController(), MoveType::Others);
+	if (m_pCard->GetZoneId() != ZoneId::Exile)
+		return true;
+
+	// The move cleared the flags (OnZoneChanged): it's foretold now
+	m_bForetoldCard = TRUE;
+	m_nForetoldTurn = m_pCard->GetGame()->GetGameTurnNumber();
+
+	// "Whenever you foretell a card"
+	CSpecialEffectModifier foretellEffect(m_pCard, FORETELL_TRIGGER_ID);
+	foretellEffect.ApplyTo(m_pCard);
+	return true;
+}
+
+void CForetellSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
+{
+	if (pCard != m_pCard || !pFromZone || !pToZone)
+		return;
+
+	ZoneId from = pFromZone->GetZoneId();
+	ZoneId to = pToZone->GetZoneId();
+
+	if (to == ZoneId::Stack)
+	{
+		// Only the foretold spell can be cast from exile while the card is foretold
+		m_bCastForetold = (from == ZoneId::Exile && m_bForetoldCard);
+		m_bForetoldCard = FALSE;
+		m_bForetoldPermanent = FALSE;
+		return;
+	}
+
+	if (from == ZoneId::Stack && to == ZoneId::Battlefield)
+	{
+		m_bForetoldPermanent = m_bCastForetold;
+		m_bCastForetold = FALSE;
+		return;
+	}
+
+	// Any other move: it isn't foretold any more (BeforeForetell sets it again once the card is in exile)
+	m_bForetoldCard = FALSE;
+	m_bCastForetold = FALSE;
+	m_bForetoldPermanent = FALSE;
+}
+
+//____________________________________________________________________________
+//
+// Every card with boast registers its Boast support here (see Find)
+static std::map<const CCard*, CBoastSupport*>& GetBoastSupports()
+{
+	static std::map<const CCard*, CBoastSupport*> boastSupports;
+	return boastSupports;
+}
+
+CBoastSupport::CBoastSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_nBoastTurn(-1)
+	, m_nBoastCount(0)
+{
+	GetBoastSupports()[pCard] = this;
+}
+
+CBoastSupport::~CBoastSupport()
+{
+	std::map<const CCard*, CBoastSupport*>::iterator it = GetBoastSupports().find(m_pCard);
+	if (it != GetBoastSupports().end() && it->second == this)
+		GetBoastSupports().erase(it);
+}
+
+CBoastSupport* CBoastSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CBoastSupport*>::const_iterator it = GetBoastSupports().find(pCard);
+	return it != GetBoastSupports().end() ? it->second : NULL;
+}
+
+BOOL CBoastSupport::IsBoastAbility(const CAbility* pAbility)
+{
+	return pAbility && pAbility->GetAbilityName() == BOAST_ABILITY_NAME;
+}
+
+void CBoastSupport::SetBoastAbility(CAbility* pAbility)
+{
+	pAbility->SetAbilityName(BOAST_ABILITY_NAME);
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(pAbility,
+			CPlayableIfTrait::PlayableCallback(this, &CBoastSupport::CanBoast)));
+	pAbility->Add(cpTrait.GetPointer());
+}
+
+void CBoastSupport::OnBoastActivated()
+{
+	int nTurn = m_pCard->GetGame()->GetGameTurnNumber();
+	if (m_nBoastTurn != nTurn)
+	{
+		m_nBoastTurn = nTurn;
+		m_nBoastCount = 0;
+	}
+	++m_nBoastCount;
+
+	// "Whenever you activate a boast ability"
+	CSpecialEffectModifier boastEffect(m_pCard, BOAST_TRIGGER_ID);
+	boastEffect.ApplyTo(m_pCard);
+}
+
+int CBoastSupport::GetBoastLimit() const
+{
+	// "Creatures you control can boast twice during each of your turns rather than once." (Birgi, God of Storytelling)
+	CPlayer* pController = m_pCard->GetController();
+	if (!pController || pController != m_pCard->GetGame()->GetActivePlayer())
+		return 1;
+
+	CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetPrintedCardName() == _T("Birgi, God of Storytelling"))
+			return 2;
+	return 1;
+}
+
+BOOL CBoastSupport::CanBoast(BOOL bIncludeTricks)
+{
+	// Only if this creature attacked this turn, and only once each turn (twice with Birgi)
+	if (m_pCard->GetZoneId() != ZoneId::Battlefield || !m_pCard->GetCardType().IsCreature())
+		return FALSE;
+
+	const CCreatureCard* pCreature = dynamic_cast<const CCreatureCard*>(m_pCard);
+	if (!pCreature || !pCreature->AttackedThisTurn())
+		return FALSE;
+
+	int nCount = (m_nBoastTurn == m_pCard->GetGame()->GetGameTurnNumber()) ? m_nBoastCount : 0;
+	return nCount < GetBoastLimit();
 }
 
 //____________________________________________________________________________

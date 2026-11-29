@@ -89,6 +89,13 @@ void CStack::AddAction(CStackAbilityAction* pAction)
 	}
 	else if (isCycling)
 		const_cast<CCard*>(pCard)->CardCycled(pCard, pCard->GetController());
+	else if (CBoastSupport::IsBoastAbility(pAbility))
+	{
+		// Boast (Kaldheim): counts the activation and fires "whenever you activate a boast ability"
+		CBoastSupport* pBoast = CBoastSupport::Find(pCard);
+		if (pBoast)
+			pBoast->OnBoastActivated();
+	}
 
 	// No need to change priority player here, see official rule 408.1c
 	//if (m_pGame->GetPriorityPlayer() != m_pGame->GetActivePlayer())

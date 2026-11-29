@@ -197,6 +197,18 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CCatIToken);
 		DEFINE_TOKEN(CGoblinConstructAToken);
 		DEFINE_TOKEN(CHydraBToken);
+		DEFINE_TOKEN(CTrollWarriorAToken);
+		DEFINE_TOKEN(CHumanWarriorBToken);
+		DEFINE_TOKEN(CShapeshifterBToken);
+		DEFINE_TOKEN(CDemonBerserkerAToken);
+		DEFINE_TOKEN(CBirdMToken);
+		DEFINE_TOKEN(CBearDToken);
+		DEFINE_TOKEN(CZombieBerserkerAToken);
+		DEFINE_TOKEN(CDwarfBerserkerAToken);
+		DEFINE_TOKEN(CGiantWizardAToken);
+		DEFINE_TOKEN(CReplicatedRingToken);
+		DEFINE_TOKEN(CKomasCoilToken);
+		DEFINE_TOKEN(CIcyManalithToken);
 	} while (false);
 
 	return cpCard;
@@ -2978,4 +2990,168 @@ CHydraBToken::CHydraBToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
 // Zendikar Rising version: used by Grakmaw, Skyclave Ravager (X/X with X +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CTrollWarriorAToken::CTrollWarriorAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Troll Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Troll, Warrior), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Kaldheim version: used by Gnottvold Slumbermound.
+}
+
+//____________________________________________________________________________
+//
+CHumanWarriorBToken::CHumanWarriorBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Human Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Human, Warrior), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Kaldheim version: used by Battle for Bretagard.
+}
+
+//____________________________________________________________________________
+//
+CShapeshifterBToken::CShapeshifterBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Shapeshifter"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Shapeshifter), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCardKeyword()->AddChangeling(FALSE);
+// Kaldheim version: used by The Bears of Littjara.
+}
+
+//____________________________________________________________________________
+//
+CDemonBerserkerAToken::CDemonBerserkerAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Demon Berserker"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Demon, Berserker), nID,
+		_T(""),
+		Power(2), Life(3))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Kaldheim version: used by The Bloodsky Massacre.
+}
+
+//____________________________________________________________________________
+//
+CBirdMToken::CBirdMToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bird"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Bird), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Kaldheim version: used by The Raven's Warning.
+}
+
+//____________________________________________________________________________
+//
+CBearDToken::CBearDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bear"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Bear), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Kaldheim version: used by Path to the World Tree.
+}
+
+//____________________________________________________________________________
+//
+CZombieBerserkerAToken::CZombieBerserkerAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Zombie Berserker"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Zombie, Berserker), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Kaldheim version: used by Draugr's Helm.
+}
+
+//____________________________________________________________________________
+//
+CDwarfBerserkerAToken::CDwarfBerserkerAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dwarf Berserker"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Dwarf, Berserker), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// Kaldheim version: used by Dwarven Hammer.
+}
+
+//____________________________________________________________________________
+//
+CGiantWizardAToken::CGiantWizardAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Giant Wizard"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Giant, Wizard), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Kaldheim version: used by Giant's Amulet.
+}
+
+//____________________________________________________________________________
+//
+CReplicatedRingToken::CReplicatedRingToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Replicated Ring"), CardType::Artifact | CardType::Snow | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	// {T}: Add one mana of any color.
+	LPCTSTR mana[] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, mana[i]));
+		cpAbility->AddTapCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+// Kaldheim version: used by Replicating Ring.
+}
+
+//____________________________________________________________________________
+//
+CKomasCoilToken::CKomasCoilToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Koma's Coil"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Serpent), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Kaldheim version: used by Koma, Cosmos Serpent.
+}
+
+//____________________________________________________________________________
+//
+CIcyManalithToken::CIcyManalithToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Icy Manalith"), CardType::Artifact | CardType::Snow | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	// {T}: Add one mana of any color.
+	LPCTSTR mana[] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, mana[i]));
+		cpAbility->AddTapCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+// Kaldheim version: used by Svella, Ice Shaper.
 }

@@ -629,7 +629,9 @@ const LPCTSTR PlaneswalkerType::s_Text[PlaneswalkerType::_SubtypeCount] =
 	_T("Will"),
 	_T("Calix"),
 	_T("Lukka"),
-	_T("Basri")
+	_T("Basri"),
+	_T("Niko"),
+	_T("Tyvar")
 };
 //____________________________________________________________________________
 //

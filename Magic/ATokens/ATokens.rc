@@ -271,6 +271,13 @@ BEGIN
     IDS_STRING64168         "Elemental (BB)\n\nCreature - Elemental\nToken\n\n0/0"
     IDS_STRING64169         "Elemental (BC)\n\nCreature - Elemental\nToken\nHaste, menace\n3/3"
     IDS_STRING64170         "Elemental (BD)\n\nCreature - Elemental\nToken\nReach, haste\n4/4"
+    IDS_STRING64171         "Shapeshifter (AB)\n\nCreature - Shapeshifter\nToken\nVigilance\rThis creature is every creature type.\n4/3"
+    IDS_STRING64172         "Colossal Plow (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nWhenever this Vehicle attacks, add {W}{W}{W} and you gain 3 life.\n6/3"
+    IDS_STRING64173         "Esika's Chariot (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nWhenever Esika's Chariot attacks, create a token that's a copy of target token you control.\n4/4"
+    IDS_STRING64174         "Funeral Longboat (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nVigilance\n3/3"
+    IDS_STRING64175         "Gilded Assault Cart (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nTrample\n5/1"
+    IDS_STRING64176         "Raiders' Karve (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nWhenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.\n4/4"
+    IDS_STRING64177         "The Omenkeel (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\n\n3/3"
 END
 
 

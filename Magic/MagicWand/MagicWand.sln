@@ -967,6 +967,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Zendikar Rising", "Zendikar
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ZendikarRising", "..\ZendikarRising\ZendikarRising.vcxproj", "{D243AE25-3687-4308-8FE2-EC437BBC5C69}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Kaldheim", "Kaldheim", "{1708869C-2173-4327-9FAF-CDAFA54DEF1D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Kaldheim", "..\Kaldheim\Kaldheim.vcxproj", "{CB122991-E8F7-439B-B8D8-9541E9012ACE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1802,6 +1806,12 @@ Global
 		{D243AE25-3687-4308-8FE2-EC437BBC5C69}.Release|Win32.Build.0 = Release|Win32
 		{D243AE25-3687-4308-8FE2-EC437BBC5C69}.Template|Win32.ActiveCfg = Release|Win32
 		{D243AE25-3687-4308-8FE2-EC437BBC5C69}.Template|Win32.Build.0 = Release|Win32
+		{CB122991-E8F7-439B-B8D8-9541E9012ACE}.Debug|Win32.ActiveCfg = Debug|Win32
+		{CB122991-E8F7-439B-B8D8-9541E9012ACE}.Debug|Win32.Build.0 = Debug|Win32
+		{CB122991-E8F7-439B-B8D8-9541E9012ACE}.Release|Win32.ActiveCfg = Release|Win32
+		{CB122991-E8F7-439B-B8D8-9541E9012ACE}.Release|Win32.Build.0 = Release|Win32
+		{CB122991-E8F7-439B-B8D8-9541E9012ACE}.Template|Win32.ActiveCfg = Release|Win32
+		{CB122991-E8F7-439B-B8D8-9541E9012ACE}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1988,6 +1998,8 @@ Global
 		{51149613-8136-4F8E-AF71-DF21CB7861C0} = {3CC42E1D-AB28-443D-A0B5-BC8125EDC576}
 		{A753447B-584B-4A8C-9C66-CFD74E29F2F1} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{D243AE25-3687-4308-8FE2-EC437BBC5C69} = {A753447B-584B-4A8C-9C66-CFD74E29F2F1}
+		{1708869C-2173-4327-9FAF-CDAFA54DEF1D} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{CB122991-E8F7-439B-B8D8-9541E9012ACE} = {1708869C-2173-4327-9FAF-CDAFA54DEF1D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..
