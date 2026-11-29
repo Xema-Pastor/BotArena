@@ -1307,3 +1307,10 @@ class CTheOmenkeelVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CFractalBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFractalBToken);
+};
+
+//____________________________________________________________________________
+//

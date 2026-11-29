@@ -134,6 +134,33 @@ protected:
 
 //____________________________________________________________________________
 //
+// The creature back face of a modal double-faced card whose front face is a creature with other characteristics (Strixhaven's
+// Deans: Kianne, Dean of Substance // Imbraham, Dean of Theory) or another kind of card: it enters the battlefield as another
+// object, as a planeswalker back face (see CModalDoubleFacedFaces::SetSeparateBackFace). It has its own .rc entry (the next ID
+// after the front face's) and is never cast; when it leaves the battlefield, the card goes to that zone.
+class CORE_EXPORT CMdfcBackFaceCreatureCard : public CCreatureCard
+{
+protected:
+	CMdfcBackFaceCreatureCard(CGame* pGame, LPCTSTR strCardName, CardType cardType, const CreatureType& creatureType, UINT uID,
+							  Power nPower, Life nToughness, CardType colors);
+
+public:
+	void SetFrontFace(CCard* pFrontFace) { m_pFrontFace = pFrontFace; }
+	CCard* GetFrontFace() const { return m_pFrontFace; }
+	void SetManaValue(int nManaValue) { m_nManaValue = nManaValue; }
+
+	OVERRIDE (DWORD, GetConvertedManaCost)() const;
+	OVERRIDE (void, Move)(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top, BOOL can_dredge = TRUE);
+
+protected:
+	BOOL CanCast(BOOL bIncludeTricks) { return FALSE; }	// the back face is never cast from this object
+
+	CCard* m_pFrontFace;	// the card in exile, NULL once the creature has left the battlefield
+	int m_nManaValue;
+};
+
+//____________________________________________________________________________
+//
 // Adventure (Throne of Eldraine, rule 715): an adventurer card can be cast normally or as its Adventure (an instant or
 // sorcery with its own name, cost and effect). The card has a CAdventureSupport member and:
 //   - creates its Adventure spell (any CSpell, with its cost and effect) and calls SetAdventureSpell: the Adventure is
@@ -325,7 +352,10 @@ protected:
 //   with a planeswalker back face (Valki, God of Lies // Tibalt, Cosmic Impostor) calls SetPlaneswalkerBackFace(): when the back
 //   face would enter the battlefield, the card waits in exile and the planeswalker is another object, the card of the back
 //   face's .rc entry (a CTransformedPlaneswalkerCard, as CPlaneswalkerTransformCreatureCard), with the back face's mana value;
-//   when the planeswalker leaves the battlefield, the card goes to that zone.
+//   when the planeswalker leaves the battlefield, the card goes to that zone. SetSeparateBackFace() is the same for any back
+//   face that the front face's class can't represent (Strixhaven): a creature with other characteristics (the Deans, back face
+//   class CMdfcBackFaceCreatureCard) or a planeswalker front face with a planeswalker back face (Rowan // Will). The front
+//   face's base class can be CPlaneswalkerCard.
 #define MDFC_BACK_FACE_ABILITY_NAME	_T("Back Face")
 
 class CORE_EXPORT CModalDoubleFacedFaces
@@ -354,12 +384,14 @@ public:
 	CAbility* AddBackFaceManaAbility(LPCTSTR strMana);
 	// A spell that casts the back face (the card is turned to its back face on the stack)
 	void SetBackFaceSpell(CSpell* pSpell);
-	// The back face is a planeswalker (the front face is a creature): it enters the battlefield as another object
-	void SetPlaneswalkerBackFace() { m_bPlaneswalkerBack = TRUE; }
+	// The back face enters the battlefield as another object, the card of the next .rc entry: a CTransformedPlaneswalkerCard
+	// (Valki // Tibalt, Mila // Lukka, Rowan // Will) or a CMdfcBackFaceCreatureCard (the Deans of Strixhaven)
+	void SetSeparateBackFace() { m_bSeparateBack = TRUE; }
+	void SetPlaneswalkerBackFace() { m_bSeparateBack = TRUE; }
 
-	// Called by TModalDoubleFacedCard::Move: if the planeswalker back face is entering the battlefield, the card goes to exile
-	// and the planeswalker object enters instead (returns TRUE); otherwise returns FALSE
-	BOOL EnterAsPlaneswalker(CZone* pToZone, const CPlayer* pByPlayer);
+	// Called by TModalDoubleFacedCard::Move: if a separate back face is entering the battlefield, the card goes to exile and
+	// the back face object enters instead (returns TRUE); otherwise returns FALSE
+	BOOL EnterAsBackFaceObject(CZone* pToZone, const CPlayer* pByPlayer);
 
 protected:
 	void OnMdfcZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
@@ -367,7 +399,7 @@ protected:
 	CCard* m_pMdfcCard;
 	CString m_strBackName;
 	int m_nBackManaValue;
-	BOOL m_bPlaneswalkerBack;
+	BOOL m_bSeparateBack;
 	CCardModifiers m_BackModifiers;
 	BOOL_ m_bBackFaceUp;
 	ListenerPtr<CardMovementEventSource::Listener> m_cpMdfcListener;
@@ -452,8 +484,8 @@ public:
 	virtual void Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top,
 		BOOL can_dredge = TRUE)
 	{
-		// A planeswalker back face enters the battlefield as another object (see SetPlaneswalkerBackFace)
-		if (EnterAsPlaneswalker(pToZone, pByPlayer))
+		// A separate back face enters the battlefield as another object (see SetSeparateBackFace)
+		if (EnterAsBackFaceObject(pToZone, pByPlayer))
 			return;
 		BaseCard::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
 	}
@@ -556,6 +588,65 @@ protected:
 	CCard* m_pCard;
 	int m_nBoastTurn;		// the turn of the last activations
 	int m_nBoastCount;		// the activations during that turn
+};
+
+//____________________________________________________________________________
+//
+// Ward (rule 702.21, Strixhaven onwards): "Whenever this permanent becomes the target of a spell or ability an opponent
+// controls, counter that spell or ability unless that player pays [cost]."
+//
+//	.h:   CWardSupport m_Ward;
+//	.cpp: , m_Ward(this)
+//		m_Ward.SetManaCost(_T("2"));					// Ward {2}
+//		m_Ward.SetLifeCost(3);							// Ward-Pay 3 life
+//		m_Ward.SetDiscardCost(1, &m_Filter);			// Ward-Discard a (creature) card
+//		m_Ward.SetSacrificeCost(2, &m_Filter);			// Ward-Sacrifice two (legendary) permanents
+//		m_Ward.SetCostCallback(CWardSupport::CostCallback(this, &C::AddWardCost));	// Ward X, any other cost
+//
+// The ward trigger fires when the top of the stack is a spell or ability of an opponent that targets the permanent (the
+// event is fired again when a targeted triggered ability is put on the stack, so its earlier target selection is
+// ignored). It remembers that stack action by its action ID (as Stifle). While the ward trigger is on the stack, only the
+// targeting player can pay its denial cost (as Mana Leak), which removes the trigger; when it resolves, it counters the
+// spell (CStack::CounterSpell, which respects "can't be countered") or removes the ability from the stack.
+// Limitation: the cost (Ward X) is calculated when the ability triggers, not when it resolves (rule 702.21b).
+#define WARD_ABILITY_NAME		_T("Ward")
+
+class CORE_EXPORT CWardSupport
+{
+public:
+	// Adds any other cost to the denial cost (Ward X...). pPayer is the targeting player.
+	typedef FastDelegate< void (CCost& cost, CCard* pWardCard, CPlayer* pPayer) > CostCallback;
+
+	CWardSupport(CCard* pCard);
+	virtual ~CWardSupport();
+
+	// The Ward support of a card (NULL if the card doesn't have ward)
+	static CWardSupport* Find(const CCard* pCard);
+
+	void SetManaCost(LPCTSTR strManaCost)						{ m_strManaCost = strManaCost; }
+	void SetLifeCost(int nLife)									{ m_nLife = nLife; }
+	void SetDiscardCost(int nCount, const CCardFilter* pFilter)	{ m_nDiscardCount = nCount; m_pDiscardFilter = pFilter; }
+	void SetSacrificeCost(int nCount, const CCardFilter* pFilter)	{ m_nSacrificeCount = nCount; m_pSacrificeFilter = pFilter; }
+	void SetCostCallback(CostCallback callback)					{ m_CostCallback = callback; }
+
+	// The stack action (spell or ability) with that action ID, or NULL if it isn't on the stack anymore
+	static const CStackAbilityAction* FindStackAction(CGame* pGame, int nActionID);
+	// Does the stack action target the card?
+	static BOOL TargetsCard(const CStackAbilityAction* pAction, const CCard* pCard);
+
+protected:
+	bool SetTargetedContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard, CPlayer* pByPlayer) const;
+	void SetupDenial(CTriggeredAbility<>::TriggeredActionType* pAction);
+	bool BeforeCounter(CTriggeredAbility<>::TriggeredActionType* pAction);
+
+	CCard* m_pCard;
+	CString m_strManaCost;
+	int m_nLife;
+	int m_nDiscardCount;
+	const CCardFilter* m_pDiscardFilter;
+	int m_nSacrificeCount;
+	const CCardFilter* m_pSacrificeFilter;
+	CostCallback m_CostCallback;
 };
 
 //____________________________________________________________________________

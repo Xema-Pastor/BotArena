@@ -129,6 +129,7 @@ CStackAbilityAction::CStackAbilityAction(CGame* pGame)
 	: CAbilityAction(pGame)
 	, m_bCanBeDenied(FALSE)
 	, m_DenialCost(pGame)
+	, m_pDenialPlayer(NULL)
 {
 	SetAnnounce();
 }
@@ -145,7 +146,8 @@ void CStackAbilityAction::SetCanBeDenied(BOOL bEnable)
 
 BOOL CStackAbilityAction::CanBeDeniedBy(const CPlayer* pPlayer) const
 {
-	UNUSED(pPlayer);
+	if (m_pDenialPlayer && pPlayer != m_pDenialPlayer)
+		return FALSE;
 
 	return m_bCanBeDenied;
 }
@@ -173,6 +175,7 @@ void CStackAbilityAction::Copy(const CAction* pAction)
 
 	m_bCanBeDenied = pThisAction->m_bCanBeDenied;
 	m_DenialCost = pThisAction->m_DenialCost;
+	m_pDenialPlayer = pThisAction->m_pDenialPlayer;
 }
 
 BOOL CStackAbilityAction::PerformActionImpl() const
@@ -199,6 +202,7 @@ bool CStackAbilityAction::Equals(const CAction* pAction) const
 		return TRUE;
 
 	return (m_bCanBeDenied == pStackAbilityAction->m_bCanBeDenied) &&
+			(m_pDenialPlayer == pStackAbilityAction->m_pDenialPlayer) &&
 			m_DenialCost.Equals(&(pStackAbilityAction->m_DenialCost));
 
 }

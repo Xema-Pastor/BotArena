@@ -1231,6 +1231,7 @@ struct CardType
 		Map                 = 0x0080000000000000,
 		Role                = 0x0100000000000000,	// ...and enchantment types
 		Shard               = 0x0200000000000000,
+		Lesson              = 0x0400000000000000,	// spell type (Strixhaven)
 
 		_Land				= BasicLand | NonbasicLand | PseudoBasicLand,
 		_SnowLand			= Snow | _Land,
@@ -1563,6 +1564,9 @@ struct CORE_EXPORT SingleCreatureType
 		Demigod,
 		Tentacle,
 		Otter,
+		Inkling,
+		Fractal,
+		Book,
 
 		_SingleTypeCount,
 	};

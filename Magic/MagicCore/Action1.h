@@ -137,6 +137,10 @@ public:
 	const CCost& GetDenialCost() const;
 	CCost& GetDenialCost();
 
+	// Only this player can pay the denial cost (NULL: any player). Ward: the player who targeted the permanent.
+	void SetDenialPlayer(const CPlayer* pPlayer)	{ m_pDenialPlayer = pPlayer; }
+	const CPlayer* GetDenialPlayer() const			{ return m_pDenialPlayer; }
+
 protected:
 	CStackAbilityAction(CGame* pGame);
 
@@ -144,6 +148,7 @@ protected:
 
 	BOOL		m_bCanBeDenied;
 	CCost		m_DenialCost;
+	const CPlayer*	m_pDenialPlayer;
 };
 
 //____________________________________________________________________________

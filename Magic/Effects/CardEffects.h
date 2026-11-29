@@ -2345,3 +2345,25 @@ protected:
 
 //____________________________________________________________________________
 //
+class CLukkaWaywardBonderEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CLukkaWaywardBonderEmblemToken);
+
+protected:
+	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CRowanScholarOfSparksEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CRowanScholarOfSparksEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredCopyCastAbility1::TriggerContextType& triggerContext, CCard* pCard);
+};
+
+//____________________________________________________________________________
+//

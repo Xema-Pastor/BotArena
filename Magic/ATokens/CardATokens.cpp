@@ -191,6 +191,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CGildedAssaultCartVehicleToken);
 		DEFINE_TOKEN(CRaidersKarveVehicleToken);
 		DEFINE_TOKEN(CTheOmenkeelVehicleToken);
+		DEFINE_TOKEN(CFractalBToken);
 						
 	} while (false);
 
@@ -2971,6 +2972,18 @@ CTheOmenkeelVehicleToken::CTheOmenkeelVehicleToken(CGame* pGame, UINT nID)
 		Power(3), Life(3))
 {
 // Used by KHM The Omenkeel (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CFractalBToken::CFractalBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fractal"), CardType::Creature,
+		CREATURE_TYPE(Fractal), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
+// Animation of STX Emergent Sequence (its +1/+1 counters are on the land)
 }
 
 //____________________________________________________________________________

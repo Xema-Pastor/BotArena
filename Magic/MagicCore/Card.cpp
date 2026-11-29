@@ -1482,7 +1482,8 @@ void CCard::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, Ca
 								GetPrintedCardName() == _T("Fortified Village")		|| GetPrintedCardName() == _T("Game Trail")		  ||
 								GetPrintedCardName() == _T("Gilt-Leaf Palace")		|| GetPrintedCardName() == _T("Murmuring Bosk")	  ||
 								GetPrintedCardName() == _T("Port Town")				|| GetPrintedCardName() == _T("Rustic Clachan")	  || 
-								GetPrintedCardName() == _T("Secluded Glen")			|| GetPrintedCardName() == _T("Wanderwine Hub"))
+								GetPrintedCardName() == _T("Secluded Glen")			|| GetPrintedCardName() == _T("Wanderwine Hub")	||
+								GetPrintedCardName().Right(6) == _T(" Snarl"))	// Snarls (Strixhaven onwards)
 							{//As Choked Estuary enters the battlefield, you may reveal an Island or a Swamp card from your hand. If you don't, Choked Estuary enters the battlefield tapped.
 								SelectionEntry selectionEntry;
 								selectionEntry.dwContext = 2; // don't reveal a card
@@ -1837,7 +1838,8 @@ void CCard::OnToBattlefieldSelected(const std::vector<SelectionEntry>& selection
 					GetPrintedCardName() == _T("Fortified Village")		|| GetPrintedCardName() == _T("Game Trail")		  ||
 					GetPrintedCardName() == _T("Gilt-Leaf Palace")		|| GetPrintedCardName() == _T("Murmuring Bosk")	  ||
 					GetPrintedCardName() == _T("Port Town")				|| GetPrintedCardName() == _T("Rustic Clachan")	  || 
-					GetPrintedCardName() == _T("Secluded Glen")			|| GetPrintedCardName() == _T("Wanderwine Hub"))
+					GetPrintedCardName() == _T("Secluded Glen")			|| GetPrintedCardName() == _T("Wanderwine Hub")	||
+								GetPrintedCardName().Right(6) == _T(" Snarl"))	// Snarls (Strixhaven onwards)
 				{
 					CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Hand, SpecialNumber::All, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top,CZoneModifier::RoleType::PrimaryPlayer);
 					pModifier.AddSelection(MinimumValue(1), MaximumValue(1),			// select cards to bottom

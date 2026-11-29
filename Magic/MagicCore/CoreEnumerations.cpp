@@ -573,7 +573,10 @@ const LPCTSTR SingleCreatureType::s_Text[SingleCreatureType::_SingleTypeCount] =
 	_T("Mouse"),
 	_T("Demigod"),
 	_T("Tentacle"),
-	_T("Otter")
+	_T("Otter"),
+	_T("Inkling"),
+	_T("Fractal"),
+	_T("Book")
 };
 
 //____________________________________________________________________________

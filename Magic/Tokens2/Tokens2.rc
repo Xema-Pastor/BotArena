@@ -296,6 +296,12 @@ BEGIN
     IDS_STRING55193         "Replicated Ring\n\nSnow Artifact\nToken\n{T}: Add one mana of any color.\n"
     IDS_STRING55194         "Koma's Coil\n{U}\nCreature - Serpent\nToken\n\n3/3"
     IDS_STRING55195         "Icy Manalith\n\nSnow Artifact\nToken\n{T}: Add one mana of any color.\n"
+    IDS_STRING55196         "Fractal (A)\n{GU}\nCreature - Fractal\nToken\n\n0/0"
+    IDS_STRING55197         "Elemental (BE)\n{UR}\nCreature - Elemental\nToken\n\n4/4"
+    IDS_STRING55198         "Inkling (A)\n{WB}\nCreature - Inkling\nToken\nFlying\n2/1"
+    IDS_STRING55199         "Spirit (U)\n{RW}\nCreature - Spirit\nToken\n\n3/2"
+    IDS_STRING55200         "Pest (A)\n{BG}\nCreature - Pest\nToken\nWhen this token dies, you gain 1 life.\n1/1"
+    IDS_STRING55201         "Avatar (B)\n{BR}\nCreature - Avatar\nToken\nHaste\rWhenever this token attacks, it deals 3 damage to each opponent.\n3/6"
 END
 
 #endif    // English (United States) resources

@@ -209,6 +209,12 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CReplicatedRingToken);
 		DEFINE_TOKEN(CKomasCoilToken);
 		DEFINE_TOKEN(CIcyManalithToken);
+		DEFINE_TOKEN(CFractalAToken);
+		DEFINE_TOKEN(CElementalBEToken);
+		DEFINE_TOKEN(CInklingAToken);
+		DEFINE_TOKEN(CSpiritUToken);
+		DEFINE_TOKEN(CPestAToken);
+		DEFINE_TOKEN(CAvatarBToken);
 	} while (false);
 
 	return cpCard;
@@ -3154,4 +3160,120 @@ CIcyManalithToken::CIcyManalithToken(CGame* pGame, UINT nID)
 		AddAbility(cpAbility.GetPointer());
 	}
 // Kaldheim version: used by Svella, Ice Shaper.
+}
+
+//____________________________________________________________________________
+//
+CFractalAToken::CFractalAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fractal"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Fractal), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
+// Strixhaven version: used by Kasmina, Enigma Sage and the Quandrix cards (0/0 with +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CElementalBEToken::CElementalBEToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Blue | CardType::Red, CardType::_ColorMask);
+// Strixhaven version: used by Will, Scholar of Frost and Elemental Expressionist.
+}
+
+//____________________________________________________________________________
+//
+CInklingAToken::CInklingAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Inkling"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Inkling), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::White | CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Strixhaven version: used by Dramatic Finale and the Silverquill cards.
+}
+
+//____________________________________________________________________________
+//
+CSpiritUToken::CSpiritUToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+	AddCardType(CardType::Red | CardType::White, CardType::_ColorMask);
+// Strixhaven version: used by Lorehold Excavation and the Lorehold cards.
+}
+
+//____________________________________________________________________________
+//
+CPestAToken::CPestAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Pest"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Pest), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
+
+	// When this token dies, you gain 1 life.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfInplay,
+						   CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetLeaveEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToThisZoneOnly(ZoneId::Graveyard);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPestAToken::BeforeLife));
+	AddAbility(cpAbility.GetPointer());
+// Strixhaven version: used by Pestilent Cauldron and the Witherbloom cards.
+}
+
+bool CPestAToken::BeforeLife(CAbilityAction* pAction)
+{
+	CLifeModifier(Life(+1), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CAvatarBToken::CAvatarBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Avatar"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Avatar), nID,
+		_T(""),
+		Power(3), Life(6))
+{
+	AddCardType(CardType::Black | CardType::Red, CardType::_ColorMask);
+
+	// Haste
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+	// Whenever this token attacks, it deals 3 damage to each opponent.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CAvatarBToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+// Strixhaven version: used by Awaken the Blood Avatar.
+}
+
+bool CAvatarBToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CLifeModifier pModifier = CLifeModifier(Life(-3), this, PreventableType::Preventable,
+		DamageType::AbilityDamage | DamageType::NonCombatDamage);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pController)
+			pModifier.ApplyTo(GetGame()->GetPlayer(ip));
+	return true;
 }

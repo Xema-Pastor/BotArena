@@ -331,6 +331,52 @@ void CTransformedPlaneswalkerCard::Move(CZone* pToZone, const CPlayer* pByPlayer
 
 //____________________________________________________________________________
 //
+CMdfcBackFaceCreatureCard::CMdfcBackFaceCreatureCard(CGame* pGame, LPCTSTR strCardName, CardType cardType,
+	const CreatureType& creatureType, UINT uID, Power nPower, Life nToughness, CardType colors)
+	: CCreatureCard(pGame, strCardName, cardType, creatureType, uID, _T(""), nPower, nToughness)
+	, m_pFrontFace(NULL)
+	, m_nManaValue(0)
+{
+	// The colors of the back face (it has no mana cost of its own here)
+	AddCardType(colors, CardType::_ColorMask);
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(
+			GetSpells().GetAt(0),
+			CPlayableIfTrait::PlayableCallback(this, &CMdfcBackFaceCreatureCard::CanCast)));
+	GetSpells().GetAt(0)->Add(cpTrait.GetPointer());
+}
+
+// The mana value of the back face of a modal double-faced card is its own (rule 712.8)
+DWORD CMdfcBackFaceCreatureCard::GetConvertedManaCost() const
+{
+	return (DWORD)m_nManaValue;
+}
+
+void CMdfcBackFaceCreatureCard::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement, BOOL can_dredge)
+{
+	ZoneId toZoneId = pToZone->GetZoneId();
+
+	// Leaving the battlefield to a public or hidden zone: the card that moves is the card in exile (as
+	// CTransformedPlaneswalkerCard)
+	if (m_pFrontFace && GetZoneId() == ZoneId::Battlefield &&
+		(toZoneId == ZoneId::Hand || toZoneId == ZoneId::Library || toZoneId == ZoneId::Graveyard || toZoneId == ZoneId::Exile))
+	{
+		CCard* pFrontFace = m_pFrontFace;
+		m_pFrontFace = NULL;
+
+		__super::Move(GetOwner()->GetZoneById(ZoneId::_Tokens), pByPlayer, moveType, cardPlacement, can_dredge);
+
+		if (pFrontFace->GetZoneId() == ZoneId::Exile && toZoneId != ZoneId::Exile)
+			pFrontFace->Move(pFrontFace->GetOwner()->GetZoneById(toZoneId), pByPlayer, moveType, cardPlacement, can_dredge);
+		return;
+	}
+
+	__super::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
+}
+
+//____________________________________________________________________________
+//
 // Every adventurer card registers its Adventure support here (see Find)
 static std::map<const CCard*, CAdventureSupport*>& GetAdventureSupports()
 {
@@ -646,7 +692,7 @@ CModalDoubleFacedFaces::CModalDoubleFacedFaces(CCard* pCard, LPCTSTR strBackName
 	: m_pMdfcCard(pCard)
 	, m_strBackName(strBackName)
 	, m_nBackManaValue(nBackManaValue)
-	, m_bPlaneswalkerBack(FALSE)
+	, m_bSeparateBack(FALSE)
 	, m_bBackFaceUp(FALSE)
 	, m_cpMdfcListener(VAR_NAME(m_cpMdfcListener), CardMovementEventSource::Listener::EventCallback(this, &CModalDoubleFacedFaces::OnMdfcZoneChanged))
 {
@@ -748,28 +794,38 @@ void CModalDoubleFacedFaces::SetBackFaceSpell(CSpell* pSpell)
 	pSpell->SetMainSpell(FALSE);
 }
 
-BOOL CModalDoubleFacedFaces::EnterAsPlaneswalker(CZone* pToZone, const CPlayer* pByPlayer)
+BOOL CModalDoubleFacedFaces::EnterAsBackFaceObject(CZone* pToZone, const CPlayer* pByPlayer)
 {
-	if (!m_bPlaneswalkerBack || !m_bBackFaceUp || !pToZone || pToZone->GetZoneId() != ZoneId::Battlefield ||
+	if (!m_bSeparateBack || !m_bBackFaceUp || !pToZone || pToZone->GetZoneId() != ZoneId::Battlefield ||
 		m_pMdfcCard->GetZoneId() == ZoneId::Battlefield)
 		return FALSE;
 
 	// The back face's entry follows the front face's one in the .rc (as CPlaneswalkerTransformCreatureCard)
 	CGame* pGame = m_pMdfcCard->GetGame();
 	counted_ptr<CCard> cpBack(CCardFactory::GetInstance()->CreateCard(pGame, m_strBackName, m_pMdfcCard->GetImageID() + 1));
-	CTransformedPlaneswalkerCard* pBack = dynamic_cast<CTransformedPlaneswalkerCard*>(cpBack.GetPointer());
-	if (!pBack)
+	CCard* pBack = cpBack.GetPointer();
+	CTransformedPlaneswalkerCard* pBackPlaneswalker = dynamic_cast<CTransformedPlaneswalkerCard*>(pBack);
+	CMdfcBackFaceCreatureCard* pBackCreature = dynamic_cast<CMdfcBackFaceCreatureCard*>(pBack);
+	if (!pBackPlaneswalker && !pBackCreature)
 		return FALSE;
 
 	CPlayer* pController = m_pMdfcCard->GetController();
 
-	// The card waits in exile while the planeswalker is on the battlefield (it turns to its front face there)
+	// The card waits in exile while the back face object is on the battlefield (it turns to its front face there)
 	m_pMdfcCard->Move(m_pMdfcCard->GetOwner()->GetZoneById(ZoneId::Exile), pByPlayer, MoveType::Others);
 	if (m_pMdfcCard->GetZoneId() != ZoneId::Exile)
 		return TRUE;
 
-	pBack->SetFrontFace(m_pMdfcCard);
-	pBack->SetManaValue(m_nBackManaValue);
+	if (pBackPlaneswalker)
+	{
+		pBackPlaneswalker->SetFrontFace(m_pMdfcCard);
+		pBackPlaneswalker->SetManaValue(m_nBackManaValue);
+	}
+	else
+	{
+		pBackCreature->SetFrontFace(m_pMdfcCard);
+		pBackCreature->SetManaValue(m_nBackManaValue);
+	}
 	pController->GetZoneById(ZoneId::_Tokens)->AddCard(pBack);
 	pBack->Move(pController->GetZoneById(ZoneId::Battlefield), pController, MoveType::Others);
 	return TRUE;
@@ -1096,6 +1152,168 @@ BOOL CBoastSupport::CanBoast(BOOL bIncludeTricks)
 
 	int nCount = (m_nBoastTurn == m_pCard->GetGame()->GetGameTurnNumber()) ? m_nBoastCount : 0;
 	return nCount < GetBoastLimit();
+}
+
+//____________________________________________________________________________
+//
+// Every card with ward registers its Ward support here (see Find)
+static std::map<const CCard*, CWardSupport*>& GetWardSupports()
+{
+	static std::map<const CCard*, CWardSupport*> wardSupports;
+	return wardSupports;
+}
+
+CWardSupport::CWardSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_nLife(0)
+	, m_nDiscardCount(0)
+	, m_pDiscardFilter(NULL)
+	, m_nSacrificeCount(0)
+	, m_pSacrificeFilter(NULL)
+{
+	GetWardSupports()[pCard] = this;
+
+	// Whenever this permanent becomes the target of a spell or ability an opponent controls, counter that spell or ability
+	// unless that player pays the ward cost
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSubjectTargeted,
+						   CWhenSubjectTargeted::CardEventCallback, &CWhenSubjectTargeted::SetCardEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(pCard, TRUE, TRUE));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new SpecificCardComparer(pCard));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CWardSupport::SetTargetedContext));
+	cpAbility->SetDenialSetupCallback(TriggeredAbility::DenialSetupCallback(this, &CWardSupport::SetupDenial));
+	cpAbility->SetBeforeResolveSelectionCallback(TriggeredAbility::BeforeResolveSelectionCallback(this, &CWardSupport::BeforeCounter));
+	pCard->AddAbility(cpAbility.GetPointer());
+}
+
+CWardSupport::~CWardSupport()
+{
+	std::map<const CCard*, CWardSupport*>::iterator it = GetWardSupports().find(m_pCard);
+	if (it != GetWardSupports().end() && it->second == this)
+		GetWardSupports().erase(it);
+}
+
+CWardSupport* CWardSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CWardSupport*>::const_iterator it = GetWardSupports().find(pCard);
+	return it != GetWardSupports().end() ? it->second : NULL;
+}
+
+const CStackAbilityAction* CWardSupport::FindStackAction(CGame* pGame, int nActionID)
+{
+	CStack& stack = pGame->GetStack();
+	for (int i = 0; i < stack.GetStackSize(); ++i)
+	{
+		const CStackAbilityAction* pStackAction = stack.GetStackAction(i).GetPointer();
+		if (pStackAction && pStackAction->GetActionID() == nActionID)
+			return pStackAction;
+	}
+	return NULL;
+}
+
+BOOL CWardSupport::TargetsCard(const CStackAbilityAction* pAction, const CCard* pCard)
+{
+	if (!pAction || !pCard)
+		return FALSE;
+
+	if (pAction->IsTargeting())
+	{
+		const CTargetActionCommon* pTargetAction = dynamic_cast<const CTargetActionCommon*>(pAction);
+		return pTargetAction && pTargetAction->GetTargetGroup().HasSubject(pCard);
+	}
+
+	if (pAction->IsDoubleTargeting())
+	{
+		const CDoubleTargetActionCommon* pTargetAction = dynamic_cast<const CDoubleTargetActionCommon*>(pAction);
+		return pTargetAction &&
+			(pTargetAction->GetTargetGroup1().HasSubject(pCard) || pTargetAction->GetTargetGroup2().HasSubject(pCard));
+	}
+
+	return FALSE;
+}
+
+// The ward trigger: the top of the stack is a spell or ability of an opponent that targets this permanent. (When a
+// targeted triggered ability selects its targets, the event is fired before it is put on the stack, and it is fired
+// again from CStack::AddAction: only the second one is used.)
+bool CWardSupport::SetTargetedContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard, CPlayer* pByPlayer) const
+{
+	if (!pByPlayer || pByPlayer == m_pCard->GetController() || m_pCard->GetZoneId() != ZoneId::Battlefield)
+		return false;
+
+	CStack& stack = m_pCard->GetGame()->GetStack();
+	if (!stack.GetStackSize())
+		return false;
+
+	const CStackAbilityAction* pTopAction = stack.GetTopAction();
+	if (!pTopAction || pTopAction->GetController() != pByPlayer || !TargetsCard(pTopAction, m_pCard))
+		return false;
+
+	triggerContext.nValue1 = (DWORD)pTopAction->GetActionID();
+	return true;
+}
+
+// When the ward trigger is put on the stack: its denial cost is the ward cost, and only the targeting player can pay it
+void CWardSupport::SetupDenial(CTriggeredAbility<>::TriggeredActionType* pAction)
+{
+	const CStackAbilityAction* pTargetingAction = FindStackAction(m_pCard->GetGame(), (int)pAction->GetTriggerContext().nValue1);
+	if (!pTargetingAction)
+	{
+		pAction->SetCanBeDenied(FALSE);
+		return;
+	}
+
+	CPlayer* pPayer = pTargetingAction->GetController();
+	CCard* pSource = pTargetingAction->GetAbility()->GetCard();	// controlled by the payer: the life cost is paid by its controller
+
+	pAction->SetDenialPlayer(pPayer);
+
+	CCost& cost = pAction->GetDenialCost();
+	if (!m_strManaCost.IsEmpty())
+		cost.SetManaCost(m_strManaCost);
+	if (m_nLife > 0)
+		cost.SetPlayerLifeCost(pSource, Life(-m_nLife));
+	if (m_nDiscardCount > 0 && m_pDiscardFilter)
+		cost.AddDiscardCardCost(m_nDiscardCount, m_pDiscardFilter);
+	if (m_nSacrificeCount > 0 && m_pSacrificeFilter)
+		cost.AddSacrificeCardCost(m_nSacrificeCount, m_pSacrificeFilter);
+	if (!m_CostCallback.empty())
+		m_CostCallback(cost, m_pCard, pPayer);
+}
+
+// The ward cost wasn't paid: counter the spell or ability (if it's still on the stack)
+bool CWardSupport::BeforeCounter(CTriggeredAbility<>::TriggeredActionType* pAction)
+{
+	CGame* pGame = m_pCard->GetGame();
+	int nActionID = (int)pAction->GetTriggerContext().nValue1;
+
+	const CStackAbilityAction* pTargetingAction = FindStackAction(pGame, nActionID);
+	if (!pTargetingAction)
+		return true;
+
+	CStack& stack = pGame->GetStack();
+	CPlayer* pController = pAction->GetController();
+
+	if (pTargetingAction->IsSpell())
+	{
+		CCard* pSpell = pTargetingAction->GetAbility()->GetCard();
+		if (stack.CanCounterSpell(pController, pSpell, TRUE, ZoneId::Graveyard, CardPlacement::Top))
+			stack.CounterSpell(pController, pSpell, TRUE, ZoneId::Graveyard, CardPlacement::Top);
+		return true;
+	}
+
+	// An activated or triggered ability (as Stifle)
+	for (int i = 0; i < stack.GetStackSize(); ++i)
+		if (stack.GetStackAction(i)->GetActionID() == nActionID)
+		{
+			stack.RemoveActionAt(i);
+			pGame->AddStatebasedHint(CGame::StatebasedHint::PhenomenonRemoval);
+			break;
+		}
+	return true;
 }
 
 //____________________________________________________________________________

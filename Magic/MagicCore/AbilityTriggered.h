@@ -157,6 +157,14 @@ public:
 		m_BeforeResolveSelectionCallback = beforeResolveSelectionCallback;
 	}
 
+	// Called when the triggered action is put on the stack, after its denial cost is set: it can change the action's
+	// denial cost (any CCost, not only mana) and the player who can pay it (Ward, see CWardSupport in Card4.h)
+	typedef FastDelegate< void ( TriggeredActionType* ) > DenialSetupCallback;
+	void SetDenialSetupCallback(DenialSetupCallback denialSetupCallback)
+	{
+		m_DenialSetupCallback = denialSetupCallback;
+	}
+
 	void SetResolutionCost(LPCTSTR strResolutionCost) // possible to support CCost
 	{ 
 		m_strResolutionCost = strResolutionCost; 
@@ -302,7 +310,9 @@ protected:
 
 		pAction->SetCanBeDenied(TRUE);
 		pAction->GetDenialCost().AddManaCost(m_DenialCost.GetManaCost());
-		
+		if (!m_DenialSetupCallback.empty())
+			m_DenialSetupCallback(pAction);
+
 		pPlayer->GetTriggeredActionContainer()->Add(pAction);
 	}
 
@@ -879,6 +889,7 @@ protected:
 
 	BOOL m_bSelectAtResolution;
 	BeforeResolveSelectionCallback m_BeforeResolveSelectionCallback;
+	DenialSetupCallback m_DenialSetupCallback;
 
 private:
 	SEALED_OVERRIDE(counted_ptr<CAbilityAction>, CreateAction)() const

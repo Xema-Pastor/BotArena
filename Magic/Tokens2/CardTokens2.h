@@ -1427,3 +1427,51 @@ class CIcyManalithToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CIcyManalithToken);
 };
+
+//____________________________________________________________________________
+//
+class CFractalAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFractalAToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBEToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBEToken);
+};
+
+//____________________________________________________________________________
+//
+class CInklingAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CInklingAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritUToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritUToken);
+};
+
+//____________________________________________________________________________
+//
+class CPestAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPestAToken);
+
+protected:
+	bool BeforeLife(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CAvatarBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAvatarBToken);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+};

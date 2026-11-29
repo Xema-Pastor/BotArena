@@ -196,6 +196,8 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CGarrukUnleashedEmblemToken);
 		DEFINE_TOKEN(CLilianaWakerOfTheDeadEmblemToken);
 		DEFINE_TOKEN(CTyvarKellEmblemToken);
+		DEFINE_TOKEN(CLukkaWaywardBonderEmblemToken);
+		DEFINE_TOKEN(CRowanScholarOfSparksEmblemToken);
 
 		
 	} while (false);
@@ -12537,6 +12539,118 @@ bool CTyvarKellEmblemToken::BeforeDraw(CAbilityAction* pAction)
 {
 	CDrawCardModifier pModifier = CDrawCardModifier(GetGame(), MinimumValue(2), MaximumValue(2));
 	pModifier.ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CLukkaWaywardBonderEmblemToken::CLukkaWaywardBonderEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Lukka, Wayward Bonder Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever a creature you control enters, it deals damage equal to its power to any target. (CWhenCardMoved listening in
+	// every zone, as Duskmantle Guildmage Effect)
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this,
+		ZoneId::_AllZones, ZoneId::Battlefield, FALSE, TRUE, FALSE));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("creatures")));
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CLukkaWaywardBonderEmblemToken::SetEnterContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CLukkaWaywardBonderEmblemToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CLukkaWaywardBonderEmblemToken::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || !pCard || !pCard->GetCardType().IsCreature())
+		return false;
+
+	triggerContext.nValue1 = (DWORD)pCard;
+	return true;
+}
+
+bool CLukkaWaywardBonderEmblemToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CTriggeredAbility<>::TriggeredActionType* pTriggeredAction = dynamic_cast<CTriggeredAbility<>::TriggeredActionType*>(pAction);
+	if (!pTriggeredAction)
+		return false;
+
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>((CCard*)pTriggeredAction->GetTriggerContext().nValue1);
+	if (!pCreature)
+		return false;
+
+	int nDamage = (pCreature->GetZoneId() == ZoneId::Battlefield) ? (int)pCreature->GetPower() : (int)pCreature->GetLastKnownPower();
+	if (nDamage <= 0)
+		return false;
+
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	if (pPlayer)
+	{
+		CLifeModifier(Life(-nDamage), pCreature, PreventableType::Preventable,
+			DamageType::AbilityDamage | DamageType::NonCombatDamage).ApplyTo(pPlayer);
+		return false;
+	}
+
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (!pTarget || pTarget->GetZoneId() != ZoneId::Battlefield)
+		return false;
+
+	if (pTarget->GetCardType().IsCreature())
+		CLifeModifier(Life(-nDamage), pCreature, PreventableType::Preventable,
+			DamageType::AbilityDamage | DamageType::NonCombatDamage).ApplyTo((CCreatureCard*)pTarget);
+	else if (pTarget->GetCardType().IsPlaneswalker())
+		CCardCounterModifier(LOYALTY_COUNTER, -nDamage).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CRowanScholarOfSparksEmblemToken::CRowanScholarOfSparksEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Rowan, Scholar of Sparks Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever you cast an instant or sorcery spell, you may pay {2}. If you do, copy that spell. You may choose new targets for
+	// the copy. (as Chandra, the Firebrand Effect, without its end of turn)
+	typedef
+		TTriggeredAbility< CTriggeredCopyCastAbility1, CWhenSpellCastAny > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Instant | CardType::Sorcery, false));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CRowanScholarOfSparksEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionCost(_T("2"));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CRowanScholarOfSparksEmblemToken::SetTriggerContext(CTriggeredCopyCastAbility1::TriggerContextType& triggerContext,
+	CCard* pCard)
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects)
+		return false;
+
+	triggerContext.m_pCard = pCard;
+
+	const CStack& stack = m_pGame->GetStack();
+	for (int l = 0; l < stack.GetStackSize(); ++l)
+	{
+		triggerContext.m_pStackAction = const_cast<CStackAbilityAction*>(stack.GetStackAction(l).GetPointer());
+		if (triggerContext.m_pStackAction->IsSpell() && (triggerContext.m_pStackAction->GetAbility()->GetCard() == pCard))
+			break;
+	}
 	return true;
 }
 

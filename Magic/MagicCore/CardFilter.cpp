@@ -1376,6 +1376,8 @@ void CCardFilter::AddPredefinedFilters()
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("an aura card"), _T("aura cards"), new CardTypeComparer(CardType::_Aura, false))));
 		// sorcery cards
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a sorcery card"), _T("sorcery cards"), new CardTypeComparer(CardType::Sorcery, false))));
+		// spell type Lesson (Strixhaven)
+		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Lesson card"), _T("Lesson cards"), new CardTypeComparer(CardType::Lesson, false))));
 		// instant cards
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("an instant card"), _T("instant cards"), new CardTypeComparer(CardType::Instant, false))));
 		// Planeswalkers
