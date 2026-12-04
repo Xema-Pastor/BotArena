@@ -71,6 +71,9 @@ CPlayer::CPlayer(CGame* pGame)
 	, m_nEnergyCounters(0)
 	, m_nPermanentsLeftBattlefieldThisTurn(0)
 	, m_bCityBlessing(FALSE)
+	, m_DungeonSelection(pGame, CSelectionSupport::SelectionCallback(this, &CPlayer::OnDungeonSelected))
+	, m_nCompletedDungeons(0)
+	, m_dwCompletedDungeons(0)
 	, s_hTypes()
 	, s_hfromZones()
 	, s_htoZones()
@@ -1222,6 +1225,25 @@ void CPlayer::AddEnergyCounters(int nCount)
 {
 	int nEnergy = m_nEnergyCounters + nCount;
 	m_nEnergyCounters = nEnergy < 0 ? 0 : nEnergy;
+}
+
+void CPlayer::AddCompletedDungeon(int nDungeonId)
+{
+	int nCount = m_nCompletedDungeons;
+	m_nCompletedDungeons = nCount + 1;
+
+	DWORD dwCompleted = m_dwCompletedDungeons;
+	m_dwCompletedDungeons = dwCompleted | (1 << nDungeonId);
+}
+
+void CPlayer::RequestDungeonSelection(const std::vector<SelectionEntry>& entries, DWORD dwContext1, DWORD dwContext2)
+{
+	m_DungeonSelection.AddSelectionRequest(entries, 1, 1, NULL, this, dwContext1, dwContext2);
+}
+
+void CPlayer::OnDungeonSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer, DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	CDungeonSupport::OnSelection(this, selection, dwContext1, dwContext2);
 }
 
 void CPlayer::GiveCityBlessing()

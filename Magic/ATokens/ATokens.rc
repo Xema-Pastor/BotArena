@@ -279,6 +279,16 @@ BEGIN
     IDS_STRING64176         "Raiders' Karve (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nWhenever this Vehicle attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped.\n4/4"
     IDS_STRING64177         "The Omenkeel (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\n\n3/3"
     IDS_STRING64178         "Fractal (B)\n{GU}\nCreature - Fractal\nToken\n\n0/0"
+    IDS_STRING64179         "Dragon (AFR)\n{W}\nCreature - Dragon\nToken\nFlying\n3/4"
+    IDS_STRING64180         "Goblin (AFR)\n{R}\nCreature - Goblin\nToken\nWhenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\n3/2"
+    IDS_STRING64181         "Giant (AFR)\n{U}\nCreature - Giant\nToken\nWard {3}\n7/7"
+    IDS_STRING64182         "Beholder (AFR)\n{B}\nCreature - Beholder\nToken\nMenace\rWhenever this creature attacks, exile target card from defending player's graveyard.\n3/3"
+    IDS_STRING64183         "Hydra (AFR)\n{G}\nCreature - Hydra\nToken\n\n0/0"
+    IDS_STRING64184         "Bahamut (AFR)\n{W}\nLegendary Creature - Dragon God\nToken\nFlying, indestructible\n7/7"
+    IDS_STRING64185         "Animated Land (AFR)\n\nCreature\nToken\nHaste\rThis creature's power and toughness are each equal to the number of lands you control.\n0/0"
+    IDS_STRING64186         "Construct (AFR)\n\nArtifact Creature - Construct\nToken\nFlying, ward {1}\n2/1"
+    IDS_STRING64187         "Shapeshifter (AFR)\n\nArtifact Creature - Shapeshifter\nToken\n\n3/3"
+    IDS_STRING64188         "Animated Artifact (AFR)\n\nArtifact Creature\nToken\n\n4/4"
 END
 
 

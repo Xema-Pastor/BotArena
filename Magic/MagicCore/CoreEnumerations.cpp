@@ -576,7 +576,13 @@ const LPCTSTR SingleCreatureType::s_Text[SingleCreatureType::_SingleTypeCount] =
 	_T("Otter"),
 	_T("Inkling"),
 	_T("Fractal"),
-	_T("Book")
+	_T("Book"),
+	_T("Bard"),
+	_T("Beholder"),
+	_T("Gnoll"),
+	_T("Halfling"),
+	_T("Hamster"),
+	_T("Tiefling")
 };
 
 //____________________________________________________________________________
@@ -634,7 +640,12 @@ const LPCTSTR PlaneswalkerType::s_Text[PlaneswalkerType::_SubtypeCount] =
 	_T("Lukka"),
 	_T("Basri"),
 	_T("Niko"),
-	_T("Tyvar")
+	_T("Tyvar"),
+	_T("Lolth"),
+	_T("Bahamut"),
+	_T("Zariel"),
+	_T("Mordenkainen"),
+	_T("Ellywick")
 };
 //____________________________________________________________________________
 //

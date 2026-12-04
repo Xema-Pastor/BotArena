@@ -1314,3 +1314,79 @@ class CFractalBToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CDragonAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDragonAFRToken);
+};
+
+//____________________________________________________________________________
+//
+class CGoblinAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGoblinAFRToken);
+
+protected:
+	bool BeforeGoblin(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGiantAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGiantAFRToken);
+};
+
+//____________________________________________________________________________
+//
+class CBeholderAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBeholderAFRToken);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CHydraAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHydraAFRToken);
+};
+
+//____________________________________________________________________________
+//
+class CBahamutAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBahamutAFRToken);
+};
+
+//____________________________________________________________________________
+//
+class CAnimatedLandAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAnimatedLandAFRToken);
+};
+
+//____________________________________________________________________________
+//
+class CConstructAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CConstructAFRToken);
+};
+
+//____________________________________________________________________________
+//
+class CShapeshifterAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CShapeshifterAFRToken);
+};
+
+//____________________________________________________________________________
+//
+class CAnimatedArtifactAFRToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAnimatedArtifactAFRToken);
+};
+
+//____________________________________________________________________________
+//

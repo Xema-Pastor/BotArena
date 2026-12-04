@@ -1170,6 +1170,7 @@ CWardSupport::CWardSupport(CCard* pCard)
 	, m_pDiscardFilter(NULL)
 	, m_nSacrificeCount(0)
 	, m_pSacrificeFilter(NULL)
+	, m_bCreatureOnly(FALSE)
 {
 	GetWardSupports()[pCard] = this;
 
@@ -1244,6 +1245,9 @@ bool CWardSupport::SetTargetedContext(CTriggeredAbility<>::TriggerContextType& t
 	if (!pByPlayer || pByPlayer == m_pCard->GetController() || m_pCard->GetZoneId() != ZoneId::Battlefield)
 		return false;
 
+	if (m_bCreatureOnly && !m_pCard->GetCardType().IsCreature() && !m_pCard->GetIsAlsoA())
+		return false;
+
 	CStack& stack = m_pCard->GetGame()->GetStack();
 	if (!stack.GetStackSize())
 		return false;
@@ -1314,6 +1318,433 @@ bool CWardSupport::BeforeCounter(CTriggeredAbility<>::TriggeredActionType* pActi
 			break;
 		}
 	return true;
+}
+
+//____________________________________________________________________________
+//
+// Every dungeon card registers its support here (see Find)
+static std::map<const CCard*, CDungeonSupport*>& GetDungeonSupports()
+{
+	static std::map<const CCard*, CDungeonSupport*> dungeonSupports;
+	return dungeonSupports;
+}
+
+static void DungeonMessage(CPlayer* pPlayer, LPCTSTR strMessage)
+{
+	CGame* pGame = pPlayer->GetGame();
+	if (pGame->IsThinking())
+		return;
+
+	pGame->Message(
+		strMessage,
+		pPlayer->IsComputer() ? pGame->GetComputerImage() : pGame->GetHumanImage(),
+		MessageImportance::High
+		);
+}
+
+CDungeonSupport::CDungeonSupport(CCard* pDungeon, int nDungeonId)
+	: m_pDungeon(pDungeon)
+	, m_nDungeonId(nDungeonId)
+	, m_nRoom(-1)
+{
+	GetDungeonSupports()[pDungeon] = this;
+}
+
+CDungeonSupport::~CDungeonSupport()
+{
+	std::map<const CCard*, CDungeonSupport*>::iterator it = GetDungeonSupports().find(m_pDungeon);
+	if (it != GetDungeonSupports().end() && it->second == this)
+		GetDungeonSupports().erase(it);
+}
+
+CDungeonSupport* CDungeonSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CDungeonSupport*>::const_iterator it = GetDungeonSupports().find(pCard);
+	return it != GetDungeonSupports().end() ? it->second : NULL;
+}
+
+void CDungeonSupport::AddRoomAbility(CAbility* pAbility, int nRoom, LPCTSTR strName, int nNext1, int nNext2, CAbility::ResolutionStartedCallback callback)
+{
+	Room room;
+	room.pAbility = pAbility;
+	room.nRoom = nRoom;
+	room.strName = strName;
+	room.nNext1 = nNext1;
+	room.nNext2 = nNext2;
+	room.callback = callback;
+	m_Rooms.push_back(room);
+}
+
+CAbility* CDungeonSupport::AddRoom(int nRoom, LPCTSTR strName, int nNext1, int nNext2, CAbility::ResolutionStartedCallback callback)
+{
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CSpecialTrigger > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(m_pDungeon));
+
+	cpAbility->GetTrigger().SetTriggerIndex(DUNGEON_ROOM_TRIGGER_ID + nRoom);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new SpecificCardComparer(m_pDungeon));
+	cpAbility->GetTrigger().SetTriggerinZone(ZoneId::_Effects);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CDungeonSupport::OnRoomResolving));
+	cpAbility->SetAbilityText(strName);
+
+	m_pDungeon->AddAbility(cpAbility.GetPointer());
+	AddRoomAbility(cpAbility.GetPointer(), nRoom, strName, nNext1, nNext2, callback);
+	return cpAbility.GetPointer();
+}
+
+CTargeting* CDungeonSupport::AddRoomTarget(int nRoom, LPCTSTR strName, int nNext1, int nNext2, CAbility::ResolutionStartedCallback callback,
+	Characteristic characteristic)
+{
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CSpecialTrigger > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(m_pDungeon));
+
+	cpAbility->GetTrigger().SetTriggerIndex(DUNGEON_ROOM_TRIGGER_ID + nRoom);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new SpecificCardComparer(m_pDungeon));
+	cpAbility->GetTrigger().SetTriggerinZone(ZoneId::_Effects);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(characteristic);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CDungeonSupport::OnRoomResolving));
+	cpAbility->SetAbilityText(strName);
+
+	m_pDungeon->AddAbility(cpAbility.GetPointer());
+	AddRoomAbility(cpAbility.GetPointer(), nRoom, strName, nNext1, nNext2, callback);
+	return &cpAbility->GetTargeting();
+}
+
+const CDungeonSupport::Room* CDungeonSupport::FindRoom(int nRoom) const
+{
+	for (size_t i = 0; i < m_Rooms.size(); ++i)
+		if (m_Rooms[i].nRoom == nRoom)
+			return &m_Rooms[i];
+	return NULL;
+}
+
+LPCTSTR CDungeonSupport::GetDungeonName(int nDungeonId)
+{
+	switch (nDungeonId)
+	{
+	case DUNGEON_ID_LOST_MINE_OF_PHANDELVER:	return LOST_MINE_OF_PHANDELVER_NAME;
+	case DUNGEON_ID_DUNGEON_OF_THE_MAD_MAGE:	return DUNGEON_OF_THE_MAD_MAGE_NAME;
+	case DUNGEON_ID_TOMB_OF_ANNIHILATION:		return TOMB_OF_ANNIHILATION_NAME;
+	}
+	return _T("");
+}
+
+UINT CDungeonSupport::GetDungeonTokenId(int nDungeonId)
+{
+	switch (nDungeonId)
+	{
+	case DUNGEON_ID_LOST_MINE_OF_PHANDELVER:	return LOST_MINE_OF_PHANDELVER_TOKEN_ID;
+	case DUNGEON_ID_DUNGEON_OF_THE_MAD_MAGE:	return DUNGEON_OF_THE_MAD_MAGE_TOKEN_ID;
+	case DUNGEON_ID_TOMB_OF_ANNIHILATION:		return TOMB_OF_ANNIHILATION_TOKEN_ID;
+	}
+	return 0;
+}
+
+CCard* CDungeonSupport::GetDungeon(CPlayer* pPlayer)
+{
+	CZone* pEffects = pPlayer->GetZoneById(ZoneId::_Effects);
+	if (!pEffects)
+		return NULL;
+
+	for (int i = 0; i < pEffects->GetSize(); ++i)
+	{
+		CDungeonSupport* pSupport = Find(pEffects->GetAt(i));
+		if (pSupport && pSupport->GetCurrentRoom() >= 0)
+			return pEffects->GetAt(i);
+	}
+	return NULL;
+}
+
+BOOL CDungeonSupport::HasCompletedDungeon(const CPlayer* pPlayer)
+{
+	return pPlayer->GetCompletedDungeonCount() > 0;
+}
+
+BOOL CDungeonSupport::HasCompleted(const CPlayer* pPlayer, int nDungeonId)
+{
+	return (pPlayer->GetCompletedDungeons() & (1 << nDungeonId)) != 0;
+}
+
+int CDungeonSupport::CountCompletedDungeons(const CPlayer* pPlayer)
+{
+	return pPlayer->GetCompletedDungeonCount();
+}
+
+int CDungeonSupport::CountDifferentCompletedDungeons(const CPlayer* pPlayer)
+{
+	int nCount = 0;
+	for (int i = 0; i < DUNGEON_ID_COUNT; ++i)
+		if (HasCompleted(pPlayer, i))
+			++nCount;
+	return nCount;
+}
+
+// The last turn each player ventured into the dungeon (Keen-Eared Sentry)
+static std::map<const CPlayer*, int>& GetLastVentureTurns()
+{
+	static std::map<const CPlayer*, int> lastTurns;
+	return lastTurns;
+}
+
+// Keen-Eared Sentry (Adventures in the Forgotten Realms): "Each opponent can't venture into the dungeon more than once each
+// turn." (checked by name)
+static BOOL IsVentureLimited(CPlayer* pPlayer)
+{
+	CGame* pGame = pPlayer->GetGame();
+	for (int ip = 0; ip < pGame->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pOpponent = pGame->GetPlayer(ip);
+		if (pOpponent == pPlayer)
+			continue;
+		const CCountedCardContainer& battlefield = pOpponent->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+		for (int i = 0; i < battlefield.GetSize(); ++i)
+			if (battlefield.GetAt(i)->GetCardName(FALSE) == _T("Keen-Eared Sentry"))
+				return TRUE;
+	}
+	return FALSE;
+}
+
+void CDungeonSupport::Venture(CPlayer* pPlayer)
+{
+	// (not while the computer is thinking: the record isn't part of the game state)
+	if (!pPlayer->GetGame()->IsThinking())
+	{
+		int nTurn = pPlayer->GetGame()->GetGameTurnNumber();
+		std::map<const CPlayer*, int>::const_iterator itTurn = GetLastVentureTurns().find(pPlayer);
+		if (itTurn != GetLastVentureTurns().end() && itTurn->second == nTurn && IsVentureLimited(pPlayer))
+			return;
+		GetLastVentureTurns()[pPlayer] = nTurn;
+	}
+
+	CCard* pDungeon = GetDungeon(pPlayer);
+	if (pDungeon)
+	{
+		CDungeonSupport* pSupport = Find(pDungeon);
+		const Room* pRoom = pSupport->FindRoom(pSupport->GetCurrentRoom());
+		if (pRoom && pRoom->nNext1 >= 0)
+		{
+			// The venture marker moves to the next room (the player chooses if there are two)
+			if (pRoom->nNext2 < 0)
+			{
+				pSupport->EnterRoom(pRoom->nNext1);
+				return;
+			}
+
+			std::vector<SelectionEntry> entries;
+			int nNext[2] = { pRoom->nNext1, pRoom->nNext2 };
+			for (int i = 0; i < 2; ++i)
+			{
+				const Room* pNext = pSupport->FindRoom(nNext[i]);
+				SelectionEntry entry;
+				entry.dwContext = (DWORD)nNext[i];
+				entry.strText.Format(_T("Venture into %s"), pNext ? (LPCTSTR)pNext->strName : _T("the next room"));
+				entries.push_back(entry);
+			}
+			pPlayer->RequestDungeonSelection(entries, DUNGEON_SELECTION_ROOM, (DWORD)pDungeon);
+			return;
+		}
+
+		// The venture marker is on the bottommost room (its ability is still on the stack): the player completes the dungeon
+		// and enters a new one
+		pSupport->Complete();
+	}
+
+	// The player chooses a dungeon and enters its first room
+	std::vector<SelectionEntry> entries;
+	for (int i = 0; i < DUNGEON_ID_COUNT; ++i)
+	{
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)i;
+		entry.strText.Format(_T("Venture into %s"), GetDungeonName(i));
+		entries.push_back(entry);
+	}
+	pPlayer->RequestDungeonSelection(entries, DUNGEON_SELECTION_DUNGEON, 0);
+}
+
+void CDungeonSupport::OnSelection(CPlayer* pPlayer, const std::vector<SelectionEntry>& selection, DWORD dwContext1, DWORD dwContext2)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+
+		if (dwContext1 == DUNGEON_SELECTION_ROOM)
+		{
+			CCard* pDungeon = (CCard*)dwContext2;
+			CDungeonSupport* pSupport = Find(pDungeon);
+			if (pSupport && pDungeon->GetZoneId() == ZoneId::_Effects)
+				pSupport->EnterRoom((int)it->dwContext);
+			return;
+		}
+
+		// A new dungeon in the player's _Effects zone
+		int nDungeonId = (int)it->dwContext;
+		CCountedCardContainer created;
+		CTokenCreationModifier pModifier = CTokenCreationModifier(pPlayer->GetGame(), GetDungeonName(nDungeonId),
+			GetDungeonTokenId(nDungeonId), 1, FALSE, ZoneId::_Effects, &created);
+		pModifier.SetDoubling(false);
+		pModifier.ApplyTo(pPlayer);
+
+		for (int i = 0; i < created.GetSize(); ++i)
+		{
+			CDungeonSupport* pSupport = Find(created.GetAt(i));
+			if (pSupport)
+			{
+				pSupport->EnterRoom(0);
+				break;
+			}
+		}
+		return;
+	}
+}
+
+void CDungeonSupport::EnterRoom(int nRoom)
+{
+	const Room* pRoom = FindRoom(nRoom);
+	if (!pRoom)
+		return;
+
+	m_nRoom = nRoom;
+	CPlayer* pPlayer = m_pDungeon->GetController();
+
+	CString strMessage;
+	strMessage.Format(_T("%s ventures into %s (%s)"), (LPCTSTR)pPlayer->GetPlayerName(), (LPCTSTR)pRoom->strName,
+		GetDungeonName(m_nDungeonId));
+	DungeonMessage(pPlayer, strMessage);
+
+	// "Whenever you venture into the dungeon"
+	CSpecialEffectModifier pVenture(m_pDungeon, VENTURE_TRIGGER_ID);
+	pVenture.ApplyTo(m_pDungeon);
+
+	// The room ability triggers (an additional time for each Hama Pashar, Ruin Seeker its owner controls)
+	int nTimes = 1;
+	const CCountedCardContainer& battlefield = pPlayer->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+	for (int i = 0; i < battlefield.GetSize(); ++i)
+		if (battlefield.GetAt(i)->GetCardName(FALSE) == _T("Hama Pashar, Ruin Seeker"))
+			++nTimes;
+
+	for (int i = 0; i < nTimes; ++i)
+	{
+		CSpecialEffectModifier pRoomTrigger(m_pDungeon, DUNGEON_ROOM_TRIGGER_ID + nRoom);
+		pRoomTrigger.ApplyTo(m_pDungeon);
+	}
+}
+
+void CDungeonSupport::Complete()
+{
+	if (m_nRoom < 0 || m_pDungeon->GetZoneId() != ZoneId::_Effects)
+		return;
+
+	CPlayer* pPlayer = m_pDungeon->GetController();
+	m_nRoom = -1;
+	pPlayer->AddCompletedDungeon(m_nDungeonId);
+
+	CString strMessage;
+	strMessage.Format(_T("%s completes %s"), (LPCTSTR)pPlayer->GetPlayerName(), GetDungeonName(m_nDungeonId));
+	DungeonMessage(pPlayer, strMessage);
+
+	// "Whenever you complete a dungeon"
+	CSpecialEffectModifier pCompleted(m_pDungeon, DUNGEON_COMPLETED_TRIGGER_ID);
+	pCompleted.ApplyTo(m_pDungeon);
+
+	// The dungeon is removed from the game
+	CMoveCardModifier pRemove = CMoveCardModifier(ZoneId::_Effects, ZoneId::Exile, TRUE, MoveType::Others);
+	pRemove.ApplyTo(m_pDungeon);
+}
+
+bool CDungeonSupport::OnRoomResolving(CAbilityAction* pAction)
+{
+	bool bResult = true;
+	const Room* pRoom = NULL;
+	for (size_t i = 0; i < m_Rooms.size(); ++i)
+		if (m_Rooms[i].pAbility == pAction->GetAbility())
+		{
+			pRoom = &m_Rooms[i];
+			if (!pRoom->callback.empty())
+				bResult = pRoom->callback(pAction);
+			break;
+		}
+
+	// After the ability of the bottommost room resolves, the player completes the dungeon
+	if (pRoom && pRoom->nNext1 < 0 && m_nRoom == pRoom->nRoom)
+		Complete();
+	return bResult;
+}
+
+//____________________________________________________________________________
+//
+// The result of the last die each player rolled (read by the context functions of the "whenever you roll" triggers)
+static std::map<const CPlayer*, int>& GetLastDieResults()
+{
+	static std::map<const CPlayer*, int> lastResults;
+	return lastResults;
+}
+
+int CDiceSupport::RollDie(CPlayer* pPlayer, int nSides, CCard* pSource)
+{
+	if (nSides < 1)
+		nSides = 1;
+
+	// Barbarian Class and Pixie Guide: roll one more die and ignore the lowest roll
+	int nDice = 1;
+	const CCountedCardContainer& battlefield = pPlayer->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+	for (int i = 0; i < battlefield.GetSize(); ++i)
+	{
+		CString strName = battlefield.GetAt(i)->GetCardName(FALSE);
+		if (strName == _T("Barbarian Class") || strName == _T("Pixie Guide"))
+			++nDice;
+	}
+
+	int nResult = 0;
+	CGame* pGame = pPlayer->GetGame();
+	if (pGame->IsThinking())
+		nResult = (nSides + 1) / 2;		// no random numbers while thinking: the average
+	else
+	{
+		for (int i = 0; i < nDice; ++i)
+		{
+			int nRoll = (int)(pPlayer->GetRand() % nSides) + 1;
+			if (nRoll > nResult)
+				nResult = nRoll;
+		}
+
+		CString strMessage;
+		if (nDice > 1)
+			strMessage.Format(_T("%s rolls %d d%d and keeps %d"), (LPCTSTR)pPlayer->GetPlayerName(), nDice, nSides, nResult);
+		else
+			strMessage.Format(_T("%s rolls a d%d: %d"), (LPCTSTR)pPlayer->GetPlayerName(), nSides, nResult);
+		pGame->Message(
+			strMessage,
+			pPlayer->IsComputer() ? pGame->GetComputerImage() : pGame->GetHumanImage(),
+			MessageImportance::High
+			);
+	}
+
+	GetLastDieResults()[pPlayer] = nResult;
+
+	// "Whenever you roll one or more dice"
+	if (pSource)
+	{
+		CSpecialEffectModifier pRolled(pSource, DIE_ROLL_TRIGGER_ID);
+		pRolled.ApplyTo(pSource);
+	}
+	return nResult;
+}
+
+int CDiceSupport::GetLastResult(const CPlayer* pPlayer)
+{
+	std::map<const CPlayer*, int>::const_iterator it = GetLastDieResults().find(pPlayer);
+	return it != GetLastDieResults().end() ? it->second : 0;
 }
 
 //____________________________________________________________________________

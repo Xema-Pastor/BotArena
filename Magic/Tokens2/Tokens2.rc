@@ -302,6 +302,15 @@ BEGIN
     IDS_STRING55199         "Spirit (U)\n{RW}\nCreature - Spirit\nToken\n\n3/2"
     IDS_STRING55200         "Pest (A)\n{BG}\nCreature - Pest\nToken\nWhen this token dies, you gain 1 life.\n1/1"
     IDS_STRING55201         "Avatar (B)\n{BR}\nCreature - Avatar\nToken\nHaste\rWhenever this token attacks, it deals 3 damage to each opponent.\n3/6"
+    IDS_STRING55202         "Skeleton (C)\n{B}\nCreature - Skeleton\nToken\n\n1/1"
+    IDS_STRING55203         "The Atropal\n{B}\nLegendary Creature - God Horror\nToken\nDeathtouch\n4/4"
+    IDS_STRING55204         "Dog Illusion (A)\n{U}\nCreature - Dog Illusion\nToken\nThis token's power and toughness are each equal to twice the number of cards in your hand.\n0/0"
+    IDS_STRING55205         "Spider (F)\n{B}\nCreature - Spider\nToken\nReach, menace\n2/1"
+    IDS_STRING55206         "Vecna\n{B}\nLegendary Creature - Zombie God\nToken\nIndestructible\rWhen Vecna enters, you draw a card and you lose 2 life.\rAt the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life.\rAt the beginning of combat on your turn, Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.\rAt the beginning of your end step, if you lost 2 or more life this turn, create a 2/2 black Zombie creature token.\n8/8"
+    IDS_STRING55207         "Icingdeath, Frost Tongue\n{W}\nLegendary Artifact - Equipment\nToken\nEquipped creature gets +2/+0.\rWhenever equipped creature attacks, tap target creature defending player controls.\rEquip {2}\n"
+    IDS_STRING55208         "Faerie Dragon (A)\n{U}\nCreature - Faerie Dragon\nToken\nFlying\n1/1"
+    IDS_STRING55209         "Guenhwyvar\n{G}\nLegendary Creature - Cat\nToken\nTrample\n4/1"
+    IDS_STRING55210         "Boo\n{R}\nLegendary Creature - Hamster\nToken\nTrample, haste\n1/1"
 END
 
 #endif    // English (United States) resources

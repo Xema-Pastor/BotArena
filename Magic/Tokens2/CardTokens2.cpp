@@ -215,6 +215,15 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSpiritUToken);
 		DEFINE_TOKEN(CPestAToken);
 		DEFINE_TOKEN(CAvatarBToken);
+		DEFINE_TOKEN(CSkeletonCToken);
+		DEFINE_TOKEN(CTheAtropalToken);
+		DEFINE_TOKEN(CDogIllusionAToken);
+		DEFINE_TOKEN(CSpiderFToken);
+		DEFINE_TOKEN(CVecnaToken);
+		DEFINE_TOKEN(CIcingdeathFrostTongueToken);
+		DEFINE_TOKEN(CFaerieDragonAToken);
+		DEFINE_TOKEN(CGuenhwyvarToken);
+		DEFINE_TOKEN(CBooToken);
 	} while (false);
 
 	return cpCard;
@@ -3277,3 +3286,246 @@ bool CAvatarBToken::BeforeDamage(CAbilityAction* pAction)
 			pModifier.ApplyTo(GetGame()->GetPlayer(ip));
 	return true;
 }
+//____________________________________________________________________________
+//
+CSkeletonCToken::CSkeletonCToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Skeleton (C)"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Skeleton), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Adventures in the Forgotten Realms version: used by Muiral's Graveyard (Dungeon of the Mad Mage).
+}
+//____________________________________________________________________________
+//
+CTheAtropalToken::CTheAtropalToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("The Atropal"), CardType::Creature | CardType::Legendary | CardType::Token,
+		CREATURE_TYPE2(God, Horror), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddDeathtouch(FALSE);
+// Adventures in the Forgotten Realms version: used by Cradle of the Death God (Tomb of Annihilation).
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CDogIllusionAToken::CDogIllusionAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dog Illusion"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Dog, Illusion), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+
+	// This token's power and toughness are each equal to twice the number of cards in your hand.
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this, ZoneId::Hand, new TrueCardComparer));
+	cpAbility->SetPowerMultiplier(Power(2));
+	cpAbility->SetToughnessMultiplier(Life(2));
+	AddAbility(cpAbility.GetPointer());
+// Adventures in the Forgotten Realms version: used by Mordenkainen.
+}
+//____________________________________________________________________________
+//
+CSpiderFToken::CSpiderFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spider"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spider), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddReach(FALSE);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Adventures in the Forgotten Realms version: used by Lolth, Spider Queen.
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CVecnaToken::CVecnaToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vecna"), CardType::Creature | CardType::Legendary | CardType::Token,
+		CREATURE_TYPE2(Zombie, God), nID,
+		_T(""),
+		Power(8), Life(8))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddIndestructible(FALSE);
+
+	// When Vecna enters, you draw a card and you lose 2 life. (Eye of Vecna)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenSelfInplay,
+							   CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetEnterEventCallback > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVecnaToken::BeforeDraw));
+		AddAbility(cpAbility.GetPointer());
+	}
+	// At the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life. (Eye of Vecna)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UpkeepStep));
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+		cpAbility->SetResolutionCost(_T("2"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVecnaToken::BeforeDraw));
+		AddAbility(cpAbility.GetPointer());
+	}
+	// At the beginning of combat on your turn, Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.
+	// (Hand of Vecna)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::BeginningOfCombatStep));
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVecnaToken::BeforePump));
+		AddAbility(cpAbility.GetPointer());
+	}
+	// At the beginning of your end step, if you lost 2 or more life this turn, create a 2/2 black Zombie creature token.
+	// (The Book of Vile Darkness)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::EndStep));
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CVecnaToken::SetEndStepContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVecnaToken::BeforeZombie));
+		AddAbility(cpAbility.GetPointer());
+	}
+// Adventures in the Forgotten Realms: created by The Book of Vile Darkness.
+}
+
+bool CVecnaToken::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CDrawCardModifier(GetGame(), MinimumValue(1), MaximumValue(1)).ApplyTo(pController);
+	CLifeModifier(Life(-2), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pController);
+	return true;
+}
+
+bool CVecnaToken::BeforePump(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+
+	int nX = pAction->GetController()->GetZoneById(ZoneId::Hand)->GetSize();
+	CPowerModifier(Power(nX)).ApplyTo(this);
+	CLifeModifier(Life(nX), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(this);
+	return true;
+}
+
+bool CVecnaToken::SetEndStepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GET_INTEGER(GetController()->GetLifeLossTakenThisTurn()) >= 2;
+}
+
+bool CVecnaToken::BeforeZombie(CAbilityAction* pAction)
+{
+	CTokenCreationModifier(GetGame(), _T("Zombie (P)"), 55009, 1).ApplyTo(pAction->GetController());
+	return true;
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CIcingdeathFrostTongueToken::CIcingdeathFrostTongueToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Icingdeath, Frost Tongue"), CardType::Artifact | CardType::Equipment | CardType::Legendary | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+
+	// Equipped creature gets +2/+0. Equip {2}
+	{
+		counted_ptr<CEquipAbility> cpAbility(::CreateObject<CEquipAbility>(this, _T("2")));
+		cpAbility->AddCreatureModifier(new CPowerModifier(Power(+2), FALSE));
+		cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Whenever equipped creature attacks, tap target creature defending player controls.
+	{
+		typedef
+			TTriggeredTargetAbility< CTriggeredAbility<>, CWhenAttackedBlocked,
+									 CWhenAttackedBlocked::PlayerEventCallback, &CWhenAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+		cpAbility->GetTargeting().SetIncludeNonControllerCardsOnly();
+		cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CIcingdeathFrostTongueToken::SetAttackContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CIcingdeathFrostTongueToken::BeforeTap));
+		AddAbility(cpAbility.GetPointer());
+	}
+// Adventures in the Forgotten Realms: created by Icingdeath, Frost Tyrant.
+}
+
+bool CIcingdeathFrostTongueToken::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCreatureCard* pCreature, AttackSubject attacked) const
+{
+	return pCreature && EquippedByComparer(this)(pCreature);
+}
+
+bool CIcingdeathFrostTongueToken::BeforeTap(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+		CCardOrientationModifier(TRUE).ApplyTo(pCard);
+	return false;
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CFaerieDragonAToken::CFaerieDragonAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Faerie Dragon"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Faerie, Dragon), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Adventures in the Forgotten Realms version: used by Feywild Trickster.
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CGuenhwyvarToken::CGuenhwyvarToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Guenhwyvar"), CardType::Creature | CardType::Legendary | CardType::Token,
+		CREATURE_TYPE(Cat), nID,
+		_T(""),
+		Power(4), Life(1))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Adventures in the Forgotten Realms: created by Drizzt Do'Urden.
+}
+//____________________________________________________________________________
+//
+CBooToken::CBooToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Boo"), CardType::Creature | CardType::Legendary | CardType::Token,
+		CREATURE_TYPE(Hamster), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Adventures in the Forgotten Realms: created by Minsc, Beloved Ranger.
+}
+//____________________________________________________________________________
+//

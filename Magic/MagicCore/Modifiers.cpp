@@ -3230,6 +3230,15 @@ void CTokenCreationModifier::ApplyTo(CPlayer* pPlayer) const
 	// for Primal Vigor (always doubles tokens i.e. ignores status of m_bDoubling)  
 	if (target->GetPlayerEffect().HasPlayerEffectSum(PlayerEffectType::DoubleTokensAlways, nMultiplier, FALSE) && m_pZoneId == ZoneId::Battlefield)
 			nTokenCount <<= nMultiplier;
+	// Xorn (Adventures in the Forgotten Realms): "If you would create one or more Treasure tokens, instead create those tokens plus
+	// an additional Treasure token." (checked by name)
+	if (m_pZoneId == ZoneId::Battlefield && nTokenCount > 0 && CString(m_strTokenName) == _T("Treasure"))
+	{
+		const CCountedCardContainer& battlefield = target->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+		for (int i = 0; i < battlefield.GetSize(); ++i)
+			if (battlefield.GetAt(i)->GetCardName(FALSE) == _T("Xorn"))
+				++nTokenCount;
+	}
 
 	for (int i = 0; i < nTokenCount; ++i)
 	{

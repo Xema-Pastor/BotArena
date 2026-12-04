@@ -1567,6 +1567,12 @@ struct CORE_EXPORT SingleCreatureType
 		Inkling,
 		Fractal,
 		Book,
+		Bard,
+		Beholder,
+		Gnoll,
+		Halfling,
+		Hamster,
+		Tiefling,
 
 		_SingleTypeCount,
 	};
@@ -1644,6 +1650,11 @@ struct CORE_EXPORT PlaneswalkerType
 		Basri,
 		Niko,
 		Tyvar,
+		Lolth,
+		Bahamut,
+		Zariel,
+		Mordenkainen,
+		Ellywick,
 
 		_SubtypeCount,
 	};

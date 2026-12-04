@@ -110,7 +110,11 @@ bool PhasingCardNameComparer::operator()(const CCard* pCard) const
 		    _T("Vodalian Illusionist") == pCard->GetPrintedCardName() ||
 		   // Core Set 2021
 		   _T("Teferi, Master of Time") == pCard->GetPrintedCardName() ||
-		   _T("Teferi, Timeless Voyager") == pCard->GetPrintedCardName())
+		   _T("Teferi, Timeless Voyager") == pCard->GetPrintedCardName() ||
+		   // Adventures in the Forgotten Realms
+		   _T("Divine Smite") == pCard->GetPrintedCardName() ||
+		   _T("Blink Dog") == pCard->GetPrintedCardName() ||
+		   _T("Guardian of Faith") == pCard->GetPrintedCardName())
 		;
 }
 

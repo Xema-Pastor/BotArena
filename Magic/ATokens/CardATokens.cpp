@@ -192,6 +192,16 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CRaidersKarveVehicleToken);
 		DEFINE_TOKEN(CTheOmenkeelVehicleToken);
 		DEFINE_TOKEN(CFractalBToken);
+		DEFINE_TOKEN(CDragonAFRToken);
+		DEFINE_TOKEN(CGoblinAFRToken);
+		DEFINE_TOKEN(CGiantAFRToken);
+		DEFINE_TOKEN(CBeholderAFRToken);
+		DEFINE_TOKEN(CHydraAFRToken);
+		DEFINE_TOKEN(CBahamutAFRToken);
+		DEFINE_TOKEN(CAnimatedLandAFRToken);
+		DEFINE_TOKEN(CConstructAFRToken);
+		DEFINE_TOKEN(CShapeshifterAFRToken);
+		DEFINE_TOKEN(CAnimatedArtifactAFRToken);
 						
 	} while (false);
 
@@ -2984,6 +2994,179 @@ CFractalBToken::CFractalBToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
 // Animation of STX Emergent Sequence (its +1/+1 counters are on the land)
+}
+
+//____________________________________________________________________________
+//
+CDragonAFRToken::CDragonAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dragon"), CardType::Creature,
+		CREATURE_TYPE(Dragon), nID,
+		_T(""),
+		Power(3), Life(4))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Animation of AFR Cave of the Frost Dragon
+}
+
+//____________________________________________________________________________
+//
+CGoblinAFRToken::CGoblinAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Goblin"), CardType::Creature,
+		CREATURE_TYPE(Goblin), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+
+	// Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking.
+	// Partial: a token can't enter attacking; it's created tapped.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGoblinAFRToken::BeforeGoblin));
+	AddAbility(cpAbility.GetPointer());
+// Animation of AFR Den of the Bugbear
+}
+
+bool CGoblinAFRToken::BeforeGoblin(CAbilityAction* pAction)
+{
+	CCountedCardContainer tokens;
+	CTokenCreationModifier pModifier = CTokenCreationModifier(GetGame(), _T("Goblin (C)"), 2702, 1, FALSE, ZoneId::Battlefield, &tokens);
+	pModifier.ApplyTo(pAction->GetController());
+	for (int i = 0; i < tokens.GetSize(); ++i)
+		CCardOrientationModifier(TRUE).ApplyTo(tokens.GetAt(i));
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CGiantAFRToken::CGiantAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Giant"), CardType::Creature,
+		CREATURE_TYPE(Giant), nID,
+		_T(""),
+		Power(7), Life(7))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Animation of AFR Hall of Storm Giants (its ward {3} is on the land: CWardSupport::SetCreatureOnly)
+}
+
+//____________________________________________________________________________
+//
+CBeholderAFRToken::CBeholderAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Beholder"), CardType::Creature,
+		CREATURE_TYPE(Beholder), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+
+	// Whenever this creature attacks, exile target card from defending player's graveyard.
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+								 CWhenSelfAttackedBlocked::AttackEventCallback,
+								 &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new TrueCardComparer);
+	cpAbility->GetTargeting().SetSubjectZoneId(ZoneId::Graveyard);
+	cpAbility->GetTargeting().SetIncludeNonControllerCardsOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CBeholderAFRToken::BeforeExile));
+	AddAbility(cpAbility.GetPointer());
+// Animation of AFR Hive of the Eye Tyrant
+}
+
+bool CBeholderAFRToken::BeforeExile(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Exile, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CHydraAFRToken::CHydraAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Hydra"), CardType::Creature,
+		CREATURE_TYPE(Hydra), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Animation of AFR Lair of the Hydra (X/X with SetPrintedPower and SetPrintedToughness)
+}
+
+//____________________________________________________________________________
+//
+CBahamutAFRToken::CBahamutAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bahamut"), CardType::Creature | CardType::Legendary,
+		CREATURE_TYPE2(Dragon, God), nID,
+		_T(""),
+		Power(7), Life(7))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// AFR Grand Master of Flowers with seven or more loyalty counters
+}
+
+//____________________________________________________________________________
+//
+CAnimatedLandAFRToken::CAnimatedLandAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Animated Land"), CardType::Creature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+	// This creature's power and toughness are each equal to the number of lands you control.
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this, ZoneId::Battlefield,
+			new CardTypeComparer(CardType::_Land, false)));
+	AddAbility(cpAbility.GetPointer());
+// Animation of AFR Druid Class (level 3)
+}
+
+//____________________________________________________________________________
+//
+CConstructAFRToken::CConstructAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Construct"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Construct), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Animation of AFR Dancing Sword (its ward {1} is on the card)
+}
+
+//____________________________________________________________________________
+//
+CShapeshifterAFRToken::CShapeshifterAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Shapeshifter"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Shapeshifter), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Animation of AFR Mimic (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CAnimatedArtifactAFRToken::CAnimatedArtifactAFRToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Animated Artifact"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+// Animation of AFR The Blackstaff of Waterdeep (as long as it remains tapped)
 }
 
 //____________________________________________________________________________

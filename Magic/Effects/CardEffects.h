@@ -2367,3 +2367,131 @@ protected:
 
 //____________________________________________________________________________
 //
+class CLostMineofPhandelverToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CLostMineofPhandelverToken);
+
+protected:
+	bool BeforeCaveEntrance(CAbilityAction* pAction);
+	bool BeforeGoblinLair(CAbilityAction* pAction);
+	bool BeforeMineTunnels(CAbilityAction* pAction);
+	bool BeforeStoreroom(CAbilityAction* pAction);
+	bool BeforeDarkPool(CAbilityAction* pAction);
+	bool BeforeFungiCavern(CAbilityAction* pAction);
+	bool BeforeTempleOfDumathoin(CAbilityAction* pAction);
+
+	CDungeonSupport m_Dungeon;
+};
+
+//____________________________________________________________________________
+//
+class CDungeonoftheMadMageToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CDungeonoftheMadMageToken);
+
+protected:
+	bool BeforeYawningPortal(CAbilityAction* pAction);
+	bool BeforeDungeonLevel(CAbilityAction* pAction);
+	bool BeforeGoblinBazaar(CAbilityAction* pAction);
+	bool BeforeTwistedCaverns(CAbilityAction* pAction);
+	bool BeforeLostLevel(CAbilityAction* pAction);
+	bool BeforeRunestoneCaverns(CAbilityAction* pAction);
+	bool BeforeMuiralsGraveyard(CAbilityAction* pAction);
+	bool BeforeDeepMines(CAbilityAction* pAction);
+	bool BeforeMadWizardsLair(CAbilityAction* pAction);
+
+	CDungeonSupport m_Dungeon;
+};
+
+//____________________________________________________________________________
+//
+class CTombofAnnihilationToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CTombofAnnihilationToken);
+
+protected:
+	enum
+	{
+		SELECTION_DISCARD_OR_LIFE = 1,
+		SELECTION_SACRIFICE_OR_LIFE,
+		SELECTION_DISCARD,
+		SELECTION_SACRIFICE
+	};
+
+	bool BeforeTrappedEntry(CAbilityAction* pAction);
+	bool BeforeVeilsOfFear(CAbilityAction* pAction);
+	bool BeforeSandfallCell(CAbilityAction* pAction);
+	bool BeforeOubliette(CAbilityAction* pAction);
+	bool BeforeCradleOfTheDeathGod(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer, DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CDungeonSupport m_Dungeon;
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+// "You've completed at least N differently named dungeons" (Ellywick Tumblestrum Emblem)
+struct CompletedDungeonsComparer : public CardComparer
+{
+	CompletedDungeonsComparer(int nCount) : m_nCount(nCount) {}
+
+	virtual bool operator()(const CCard* pCard) const
+	{
+		return pCard->GetController() && CDungeonSupport::CountDifferentCompletedDungeons(pCard->GetController()) >= m_nCount;
+	}
+
+	virtual CompletedDungeonsComparer* Clone() const
+	{
+		return new CompletedDungeonsComparer(m_nCount);
+	}
+
+	int m_nCount;
+};
+
+//____________________________________________________________________________
+//
+class CEllywickTumblestrumEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CEllywickTumblestrumEmblemToken);
+};
+
+//____________________________________________________________________________
+//
+class CLolthSpiderQueenEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CLolthSpiderQueenEmblemToken);
+
+protected:
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenDamageDealtAny,
+						   CWhenDamageDealtAny::PlayerEventCallback,
+						   &CWhenDamageDealtAny::SetPlayerEventCallback > TriggeredAbility;
+
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pFromCard, CPlayer* pToPlayer, Damage damage) const;
+	bool BeforeLoseLife(TriggeredAbility::TriggeredActionType* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMordenkainenEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CMordenkainenEmblemToken);
+};
+
+//____________________________________________________________________________
+//
+class CZarielArchdukeofAvernusEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CZarielArchdukeofAvernusEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeUntap(CAbilityAction* pAction);
+
+	mutable int m_nLastTurn;	// the turn of the last trigger (only the first combat phase)
+};
+
+//____________________________________________________________________________
+//

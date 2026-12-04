@@ -627,6 +627,8 @@ public:
 	void SetLifeCost(int nLife)									{ m_nLife = nLife; }
 	void SetDiscardCost(int nCount, const CCardFilter* pFilter)	{ m_nDiscardCount = nCount; m_pDiscardFilter = pFilter; }
 	void SetSacrificeCost(int nCount, const CCardFilter* pFilter)	{ m_nSacrificeCount = nCount; m_pSacrificeFilter = pFilter; }
+	// Ward only while the permanent is a creature (a land animated by an IsAlsoA token: Hall of Storm Giants)
+	void SetCreatureOnly(BOOL bCreatureOnly)						{ m_bCreatureOnly = bCreatureOnly; }
 	void SetCostCallback(CostCallback callback)					{ m_CostCallback = callback; }
 
 	// The stack action (spell or ability) with that action ID, or NULL if it isn't on the stack anymore
@@ -647,6 +649,126 @@ protected:
 	int m_nSacrificeCount;
 	const CCardFilter* m_pSacrificeFilter;
 	CostCallback m_CostCallback;
+	BOOL m_bCreatureOnly;
+};
+
+//____________________________________________________________________________
+//
+// Dungeons and "venture into the dungeon" (Adventures in the Forgotten Realms, rule 309).
+// A dungeon is a card of the Effects module (a CEffectCard in its owner's _Effects zone, as the emblems) with a member
+// CDungeonSupport m_Dungeon(this, DUNGEON_ID_...) and one m_Dungeon.AddRoom / AddRoomTarget for each room: its index (0 is the
+// topmost room), its name, the indexes of the rooms below it (-1 if there's none: the bottommost room) and the callback of its
+// room ability. Each room ability is a real triggered ability (it uses the stack and chooses its targets when it triggers): it
+// listens to DUNGEON_ROOM_TRIGGER_ID + index, fired on the dungeon card when the venture marker enters the room (as the Saga
+// chapters). AddRoomTarget returns the CTargeting (creatures by default); its callback does the effect and returns false.
+// - CDungeonSupport::Venture(player): "venture into the dungeon". Without a dungeon, the player chooses one of the three AFR
+//   dungeons (it's created in their _Effects zone) and enters its first room; otherwise the venture marker moves to the next
+//   room (the player chooses when there are two). The choice uses the player's selection (CPlayer::RequestDungeonSelection).
+// - When the ability of the bottommost room resolves (or the player ventures while the marker is on it), the player completes
+//   the dungeon: CPlayer::AddCompletedDungeon, DUNGEON_COMPLETED_TRIGGER_ID is fired on the dungeon and the dungeon is exiled.
+// - Each venture fires VENTURE_TRIGGER_ID on the dungeon card ("whenever you venture into the dungeon": a CSpecialTrigger with
+//   SetTriggerIndex and SetFromControllerOnly, as "whenever you exert"). "Whenever you complete a dungeon":
+//   DUNGEON_COMPLETED_TRIGGER_ID in the same way.
+// - "If you've completed a dungeon": HasCompletedDungeon(player); "if you haven't completed Tomb of Annihilation":
+//   HasCompleted(player, DUNGEON_ID_TOMB_OF_ANNIHILATION); "for each different dungeon you've completed":
+//   CountDifferentCompletedDungeons(player).
+// - Hama Pashar, Ruin Seeker ("Room abilities of dungeons you own trigger an additional time") and Keen-Eared Sentry ("Each
+//   opponent can't venture into the dungeon more than once each turn") are checked by name.
+// Limitations: the venture marker isn't shown (a message says which room the player enters); the dungeon is completed when the
+// last room ability resolves, not when it leaves the stack otherwise (countered).
+#define VENTURE_TRIGGER_ID				60362	// fired on the dungeon card each time its owner ventures into it
+#define DUNGEON_COMPLETED_TRIGGER_ID	60363	// fired on the dungeon card when its owner completes it
+#define DUNGEON_ROOM_TRIGGER_ID			60370	// + the room index (60370-60389)
+
+#define DUNGEON_ID_LOST_MINE_OF_PHANDELVER	0
+#define DUNGEON_ID_DUNGEON_OF_THE_MAD_MAGE	1
+#define DUNGEON_ID_TOMB_OF_ANNIHILATION		2
+#define DUNGEON_ID_COUNT					3
+
+#define LOST_MINE_OF_PHANDELVER_NAME		_T("Lost Mine of Phandelver")
+#define LOST_MINE_OF_PHANDELVER_TOKEN_ID	61173
+#define DUNGEON_OF_THE_MAD_MAGE_NAME		_T("Dungeon of the Mad Mage")
+#define DUNGEON_OF_THE_MAD_MAGE_TOKEN_ID	61174
+#define TOMB_OF_ANNIHILATION_NAME			_T("Tomb of Annihilation")
+#define TOMB_OF_ANNIHILATION_TOKEN_ID		61175
+
+// The context of the player's dungeon selections (dwContext1 of CPlayer::RequestDungeonSelection)
+#define DUNGEON_SELECTION_DUNGEON		1	// choose the dungeon to enter
+#define DUNGEON_SELECTION_ROOM			2	// choose the next room (dwContext2: the dungeon card)
+
+class CORE_EXPORT CDungeonSupport
+{
+public:
+	CDungeonSupport(CCard* pDungeon, int nDungeonId);
+	virtual ~CDungeonSupport();
+
+	// The dungeon support of a card (NULL if the card isn't a dungeon)
+	static CDungeonSupport* Find(const CCard* pCard);
+
+	// Room abilities (nNext1 and nNext2: the rooms below it, -1 if there's none)
+	CAbility* AddRoom(int nRoom, LPCTSTR strName, int nNext1, int nNext2, CAbility::ResolutionStartedCallback callback);
+	CTargeting* AddRoomTarget(int nRoom, LPCTSTR strName, int nNext1, int nNext2, CAbility::ResolutionStartedCallback callback,
+		Characteristic characteristic);
+
+	// "Venture into the dungeon"
+	static void Venture(CPlayer* pPlayer);
+	// Called by CPlayer when the player chooses a dungeon or a room
+	static void OnSelection(CPlayer* pPlayer, const std::vector<SelectionEntry>& selection, DWORD dwContext1, DWORD dwContext2);
+
+	// The dungeon the player is in (NULL if none)
+	static CCard* GetDungeon(CPlayer* pPlayer);
+	// Has the player completed a dungeon (any) / that dungeon?
+	static BOOL HasCompletedDungeon(const CPlayer* pPlayer);
+	static BOOL HasCompleted(const CPlayer* pPlayer, int nDungeonId);
+	// The number of dungeons the player has completed, and of different dungeons
+	static int CountCompletedDungeons(const CPlayer* pPlayer);
+	static int CountDifferentCompletedDungeons(const CPlayer* pPlayer);
+
+	// The name and token ID of a dungeon
+	static LPCTSTR GetDungeonName(int nDungeonId);
+	static UINT GetDungeonTokenId(int nDungeonId);
+
+	int GetDungeonId() const	{ return m_nDungeonId; }
+	int GetCurrentRoom() const	{ return m_nRoom; }		// -1: the venture marker isn't on the dungeon
+
+protected:
+	struct Room
+	{
+		CAbility* pAbility;
+		int nRoom;
+		CString strName;
+		int nNext1;
+		int nNext2;
+		CAbility::ResolutionStartedCallback callback;
+	};
+
+	const Room* FindRoom(int nRoom) const;
+	void AddRoomAbility(CAbility* pAbility, int nRoom, LPCTSTR strName, int nNext1, int nNext2, CAbility::ResolutionStartedCallback callback);
+	void EnterRoom(int nRoom);
+	void Complete();
+	bool OnRoomResolving(CAbilityAction* pAction);
+
+	CCard* m_pDungeon;
+	int m_nDungeonId;
+	int_ m_nRoom;
+	std::vector<Room> m_Rooms;
+};
+
+//____________________________________________________________________________
+//
+// Rolling dice (Adventures in the Forgotten Realms). CDiceSupport::RollDie(player, sides, source) rolls a die and returns its
+// result; it fires DIE_ROLL_TRIGGER_ID on the source card ("whenever you roll one or more dice": a CSpecialTrigger with
+// SetTriggerIndex and SetFromControllerOnly; GetLastResult(player) in its context function gives the result).
+// Barbarian Class and Pixie Guide ("if you would roll one or more dice, instead roll that many dice plus one and ignore the
+// lowest roll") are checked by name. While the computer is thinking (no random numbers), the result is the average.
+#define DIE_ROLL_TRIGGER_ID		60364
+
+class CORE_EXPORT CDiceSupport
+{
+public:
+	static int RollDie(CPlayer* pPlayer, int nSides, CCard* pSource);
+	// The result of the last die the player rolled (0 if none)
+	static int GetLastResult(const CPlayer* pPlayer);
 };
 
 //____________________________________________________________________________

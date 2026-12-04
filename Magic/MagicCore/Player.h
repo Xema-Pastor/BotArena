@@ -384,6 +384,13 @@ public:
 	BOOL HasCityBlessing() const						{ return m_bCityBlessing; }
 	void GiveCityBlessing();
 
+	// Dungeons (Adventures in the Forgotten Realms, see CDungeonSupport): the dungeons the player has completed
+	void AddCompletedDungeon(int nDungeonId);
+	int GetCompletedDungeonCount() const				{ return m_nCompletedDungeons; }
+	DWORD GetCompletedDungeons() const					{ return m_dwCompletedDungeons; }	// a bit (1 << id) per dungeon
+	// The player chooses a dungeon or a room (the selection calls CDungeonSupport::OnSelection)
+	void RequestDungeonSelection(const std::vector<SelectionEntry>& entries, DWORD dwContext1, DWORD dwContext2);
+
 	void AddLifeLossTakenThisTurn(Life pLifeLost);
 	void AddLifeGainThisTurn(Life pLifeGained);
 
@@ -544,6 +551,7 @@ public:
 protected:
 	void  OnDamageRedirectionSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer, DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
 	void  OnPlaneswalkerSelected	 (const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer, DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+	void  OnDungeonSelected			 (const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer, DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
 	void  OnReplacementSelected		 (const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer, DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
 	void  OnCurrentNodeChanged		 (CNode* pToNode);
 
@@ -662,6 +670,9 @@ protected:
 	int_	m_nEnergyCounters;	// at the end of the class, so that the layout of the other members doesn't change
 	int_	m_nPermanentsLeftBattlefieldThisTurn;	// Revolt (Aether Revolt), reset every turn
 	BOOL_	m_bCityBlessing;	// Ascend (Rivals of Ixalan), never removed
+	CSelectionSupport	m_DungeonSelection;		// Venture into the dungeon (Adventures in the Forgotten Realms)
+	int_	m_nCompletedDungeons;	// the number of dungeons completed
+	DWORD_	m_dwCompletedDungeons;	// a bit (1 << id) for each dungeon completed
 };
 
 //____________________________________________________________________________

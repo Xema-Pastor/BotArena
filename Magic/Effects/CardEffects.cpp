@@ -198,6 +198,13 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CTyvarKellEmblemToken);
 		DEFINE_TOKEN(CLukkaWaywardBonderEmblemToken);
 		DEFINE_TOKEN(CRowanScholarOfSparksEmblemToken);
+		DEFINE_TOKEN(CLostMineofPhandelverToken);
+		DEFINE_TOKEN(CDungeonoftheMadMageToken);
+		DEFINE_TOKEN(CTombofAnnihilationToken);
+		DEFINE_TOKEN(CEllywickTumblestrumEmblemToken);
+		DEFINE_TOKEN(CLolthSpiderQueenEmblemToken);
+		DEFINE_TOKEN(CMordenkainenEmblemToken);
+		DEFINE_TOKEN(CZarielArchdukeofAvernusEmblemToken);
 
 		
 	} while (false);
@@ -12652,6 +12659,511 @@ bool CRowanScholarOfSparksEmblemToken::SetTriggerContext(CTriggeredCopyCastAbili
 			break;
 	}
 	return true;
+}
+
+//____________________________________________________________________________
+//
+// Helpers of the dungeon rooms (Adventures in the Forgotten Realms)
+static void DungeonScry(CCard* pDungeon, CPlayer* pPlayer, int nCount)
+{
+	CScryModifier pModifier = CScryModifier(pDungeon->GetGame(), nCount, pDungeon);
+	pModifier.ApplyTo(pPlayer);
+}
+
+static void DungeonDraw(CCard* pDungeon, CPlayer* pPlayer, int nCount)
+{
+	CDrawCardModifier pModifier = CDrawCardModifier(pDungeon->GetGame(), MinimumValue(nCount), MaximumValue(nCount));
+	pModifier.ApplyTo(pPlayer);
+}
+
+static void DungeonTokens(CCard* pDungeon, CPlayer* pPlayer, LPCTSTR strName, UINT uID, int nCount)
+{
+	CTokenCreationModifier pModifier = CTokenCreationModifier(pDungeon->GetGame(), strName, uID, nCount);
+	pModifier.ApplyTo(pPlayer);
+}
+
+static void DungeonLife(CCard* pDungeon, CPlayer* pPlayer, int nDelta)
+{
+	if (pPlayer && nDelta != 0)
+		CLifeModifier(Life(nDelta), pDungeon, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pPlayer);
+}
+
+// A creature modifier until the next turn of pController (as Gideon of the Trials)
+static void DungeonUntilYourNextTurn(CCard* pCard, CCreatureModifier* pModifier, CPlayer* pController)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (!pCreature || pCreature->GetZoneId() != ZoneId::Battlefield)
+	{
+		delete pModifier;
+		return;
+	}
+
+	CScheduledCreatureModifier pScheduled = CScheduledCreatureModifier(pCard->GetGame(), pModifier,
+		TurnNumberDelta(-1), NodeId::UntapStep, true, CScheduledCreatureModifier::Operation::ApplyToNowRemoveLater,
+		CScheduledCreatureModifier::DeltaOption::CustomPlayerTurn, pController);
+	pScheduled.ApplyTo(pCreature);
+}
+
+// The cards of the player's zone that match the card type (any of the types), as selection entries
+static void AddDungeonCardEntries(std::vector<SelectionEntry>& entries, CPlayer* pPlayer, ZoneId zoneId, BOOL bAnyCard,
+	CardType cardType, LPCTSTR strVerb)
+{
+	CZone* pZone = pPlayer->GetZoneById(zoneId);
+	for (int i = 0; i < pZone->GetSize(); ++i)
+	{
+		CCard* pCard = pZone->GetAt(i);
+		if (!bAnyCard && !(pCard->GetCardType() & cardType).Any())
+			continue;
+
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)pCard;
+		entry.cpAssociatedCard = pCard;
+		entry.strText.Format(_T("%s %s"), strVerb, (LPCTSTR)pCard->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+}
+
+//____________________________________________________________________________
+//
+CLostMineofPhandelverToken::CLostMineofPhandelverToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Lost Mine of Phandelver"), CardType::GlobalEnchantment, nID)
+	, m_Dungeon(this, DUNGEON_ID_LOST_MINE_OF_PHANDELVER)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	m_Dungeon.AddRoom(0, _T("Cave Entrance"), 1, 2,
+		CAbility::ResolutionStartedCallback(this, &CLostMineofPhandelverToken::BeforeCaveEntrance));
+	m_Dungeon.AddRoom(1, _T("Goblin Lair"), 3, 4,
+		CAbility::ResolutionStartedCallback(this, &CLostMineofPhandelverToken::BeforeGoblinLair));
+	m_Dungeon.AddRoom(2, _T("Mine Tunnels"), 4, 5,
+		CAbility::ResolutionStartedCallback(this, &CLostMineofPhandelverToken::BeforeMineTunnels));
+	m_Dungeon.AddRoomTarget(3, _T("Storeroom"), 6, -1,
+		CAbility::ResolutionStartedCallback(this, &CLostMineofPhandelverToken::BeforeStoreroom), Characteristic::Positive);
+	m_Dungeon.AddRoom(4, _T("Dark Pool"), 6, -1,
+		CAbility::ResolutionStartedCallback(this, &CLostMineofPhandelverToken::BeforeDarkPool));
+	m_Dungeon.AddRoomTarget(5, _T("Fungi Cavern"), 6, -1,
+		CAbility::ResolutionStartedCallback(this, &CLostMineofPhandelverToken::BeforeFungiCavern), Characteristic::Negative);
+	m_Dungeon.AddRoom(6, _T("Temple of Dumathoin"), -1, -1,
+		CAbility::ResolutionStartedCallback(this, &CLostMineofPhandelverToken::BeforeTempleOfDumathoin));
+}
+
+bool CLostMineofPhandelverToken::BeforeCaveEntrance(CAbilityAction* pAction)
+{
+	DungeonScry(this, pAction->GetController(), 1);
+	return true;
+}
+
+bool CLostMineofPhandelverToken::BeforeGoblinLair(CAbilityAction* pAction)
+{
+	DungeonTokens(this, pAction->GetController(), _T("Goblin (C)"), 2702, 1);
+	return true;
+}
+
+bool CLostMineofPhandelverToken::BeforeMineTunnels(CAbilityAction* pAction)
+{
+	DungeonTokens(this, pAction->GetController(), _T("Treasure"), 55102, 1);
+	return true;
+}
+
+bool CLostMineofPhandelverToken::BeforeStoreroom(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(pCard);
+	return false;
+}
+
+bool CLostMineofPhandelverToken::BeforeDarkPool(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	for (int i = 0; i < GetGame()->GetPlayerCount(); ++i)
+		if (GetGame()->GetPlayer(i) != pController)
+			DungeonLife(this, GetGame()->GetPlayer(i), -1);
+	DungeonLife(this, pController, +1);
+	return true;
+}
+
+bool CLostMineofPhandelverToken::BeforeFungiCavern(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard)
+		DungeonUntilYourNextTurn(pCard, new CPowerModifier(Power(-4), FALSE), pAction->GetController());
+	return false;
+}
+
+bool CLostMineofPhandelverToken::BeforeTempleOfDumathoin(CAbilityAction* pAction)
+{
+	DungeonDraw(this, pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CDungeonoftheMadMageToken::CDungeonoftheMadMageToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Dungeon of the Mad Mage"), CardType::GlobalEnchantment, nID)
+	, m_Dungeon(this, DUNGEON_ID_DUNGEON_OF_THE_MAD_MAGE)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	m_Dungeon.AddRoom(0, _T("Yawning Portal"), 1, -1,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeYawningPortal));
+	m_Dungeon.AddRoom(1, _T("Dungeon Level"), 2, 3,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeDungeonLevel));
+	m_Dungeon.AddRoom(2, _T("Goblin Bazaar"), 4, -1,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeGoblinBazaar));
+	m_Dungeon.AddRoomTarget(3, _T("Twisted Caverns"), 4, -1,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeTwistedCaverns), Characteristic::Negative);
+	m_Dungeon.AddRoom(4, _T("Lost Level"), 5, 6,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeLostLevel));
+	m_Dungeon.AddRoom(5, _T("Runestone Caverns"), 7, -1,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeRunestoneCaverns));
+	m_Dungeon.AddRoom(6, _T("Muiral's Graveyard"), 7, -1,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeMuiralsGraveyard));
+	m_Dungeon.AddRoom(7, _T("Deep Mines"), 8, -1,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeDeepMines));
+	m_Dungeon.AddRoom(8, _T("Mad Wizard's Lair"), -1, -1,
+		CAbility::ResolutionStartedCallback(this, &CDungeonoftheMadMageToken::BeforeMadWizardsLair));
+}
+
+bool CDungeonoftheMadMageToken::BeforeYawningPortal(CAbilityAction* pAction)
+{
+	DungeonLife(this, pAction->GetController(), +1);
+	return true;
+}
+
+bool CDungeonoftheMadMageToken::BeforeDungeonLevel(CAbilityAction* pAction)
+{
+	DungeonScry(this, pAction->GetController(), 1);
+	return true;
+}
+
+bool CDungeonoftheMadMageToken::BeforeGoblinBazaar(CAbilityAction* pAction)
+{
+	DungeonTokens(this, pAction->GetController(), _T("Treasure"), 55102, 1);
+	return true;
+}
+
+bool CDungeonoftheMadMageToken::BeforeTwistedCaverns(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard)
+	{
+		CCreatureKeywordModifier* pModifier = new CCreatureKeywordModifier();
+		pModifier->GetModifier().SetOneTurnOnly(FALSE);
+		pModifier->GetModifier().SetToAdd(CreatureKeyword::CantAttack);
+		DungeonUntilYourNextTurn(pCard, pModifier, pAction->GetController());
+	}
+	return false;
+}
+
+bool CDungeonoftheMadMageToken::BeforeLostLevel(CAbilityAction* pAction)
+{
+	DungeonScry(this, pAction->GetController(), 2);
+	return true;
+}
+
+bool CDungeonoftheMadMageToken::BeforeRunestoneCaverns(CAbilityAction* pAction)
+{
+	// Partial: the cards can't be played from exile, so the top two cards are put into the player's hand
+	CPlayer* pController = pAction->GetController();
+	CZone* pLibrary = pController->GetZoneById(ZoneId::Library);
+	for (int n = 0; n < 2 && pLibrary->GetSize() > 0; ++n)
+	{
+		CCard* pCard = pLibrary->GetAt(pLibrary->GetSize() - 1);
+		CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Library, ZoneId::Hand, TRUE, MoveType::Others, pController);
+		pModifier.ApplyTo(pCard);
+	}
+	return true;
+}
+
+bool CDungeonoftheMadMageToken::BeforeMuiralsGraveyard(CAbilityAction* pAction)
+{
+	DungeonTokens(this, pAction->GetController(), _T("Skeleton (C)"), 55202, 2);
+	return true;
+}
+
+bool CDungeonoftheMadMageToken::BeforeDeepMines(CAbilityAction* pAction)
+{
+	DungeonScry(this, pAction->GetController(), 3);
+	return true;
+}
+
+bool CDungeonoftheMadMageToken::BeforeMadWizardsLair(CAbilityAction* pAction)
+{
+	// Partial: the player draws three cards (a card can't be cast without paying its mana cost)
+	DungeonDraw(this, pAction->GetController(), 3);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CTombofAnnihilationToken::CTombofAnnihilationToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Tomb of Annihilation"), CardType::GlobalEnchantment, nID)
+	, m_Dungeon(this, DUNGEON_ID_TOMB_OF_ANNIHILATION)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CTombofAnnihilationToken::OnSelected))
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	m_Dungeon.AddRoom(0, _T("Trapped Entry"), 1, 3,
+		CAbility::ResolutionStartedCallback(this, &CTombofAnnihilationToken::BeforeTrappedEntry));
+	m_Dungeon.AddRoom(1, _T("Veils of Fear"), 2, -1,
+		CAbility::ResolutionStartedCallback(this, &CTombofAnnihilationToken::BeforeVeilsOfFear));
+	m_Dungeon.AddRoom(2, _T("Sandfall Cell"), 4, -1,
+		CAbility::ResolutionStartedCallback(this, &CTombofAnnihilationToken::BeforeSandfallCell));
+	m_Dungeon.AddRoom(3, _T("Oubliette"), 4, -1,
+		CAbility::ResolutionStartedCallback(this, &CTombofAnnihilationToken::BeforeOubliette));
+	m_Dungeon.AddRoom(4, _T("Cradle of the Death God"), -1, -1,
+		CAbility::ResolutionStartedCallback(this, &CTombofAnnihilationToken::BeforeCradleOfTheDeathGod));
+}
+
+bool CTombofAnnihilationToken::BeforeTrappedEntry(CAbilityAction* pAction)
+{
+	for (int i = 0; i < GetGame()->GetPlayerCount(); ++i)
+		DungeonLife(this, GetGame()->GetPlayer(i), -1);
+	return true;
+}
+
+bool CTombofAnnihilationToken::BeforeVeilsOfFear(CAbilityAction* pAction)
+{
+	// Each player chooses a card to discard or to lose 2 life
+	for (int i = 0; i < GetGame()->GetPlayerCount(); ++i)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(i);
+		std::vector<SelectionEntry> entries;
+		AddDungeonCardEntries(entries, pPlayer, ZoneId::Hand, TRUE, CardType::Artifact, _T("Discard"));
+		if (entries.empty())
+		{
+			DungeonLife(this, pPlayer, -2);
+			continue;
+		}
+
+		SelectionEntry entry;
+		entry.dwContext = 0;
+		entry.strText = _T("Lose 2 life");
+		entries.push_back(entry);
+		m_Selection.AddSelectionRequest(entries, 1, 1, this, pPlayer, SELECTION_DISCARD_OR_LIFE);
+	}
+	return true;
+}
+
+bool CTombofAnnihilationToken::BeforeSandfallCell(CAbilityAction* pAction)
+{
+	// Each player chooses an artifact, a creature or a land to sacrifice, or to lose 2 life
+	for (int i = 0; i < GetGame()->GetPlayerCount(); ++i)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(i);
+		std::vector<SelectionEntry> entries;
+		AddDungeonCardEntries(entries, pPlayer, ZoneId::Battlefield, FALSE, CardType::Artifact | CardType::Creature | CardType::_Land,
+			_T("Sacrifice"));
+		if (entries.empty())
+		{
+			DungeonLife(this, pPlayer, -2);
+			continue;
+		}
+
+		SelectionEntry entry;
+		entry.dwContext = 0;
+		entry.strText = _T("Lose 2 life");
+		entries.push_back(entry);
+		m_Selection.AddSelectionRequest(entries, 1, 1, this, pPlayer, SELECTION_SACRIFICE_OR_LIFE);
+	}
+	return true;
+}
+
+bool CTombofAnnihilationToken::BeforeOubliette(CAbilityAction* pAction)
+{
+	// Discard a card and sacrifice an artifact, a creature, and a land
+	CPlayer* pController = pAction->GetController();
+	std::vector<SelectionEntry> entries;
+	AddDungeonCardEntries(entries, pController, ZoneId::Hand, TRUE, CardType::Artifact, _T("Discard"));
+	if (!entries.empty())
+		m_Selection.AddSelectionRequest(entries, 1, 1, this, pController, SELECTION_DISCARD);
+
+	CardType types[3] = { CardType::Artifact, CardType::Creature, CardType::_Land };
+	for (int i = 0; i < 3; ++i)
+	{
+		entries.clear();
+		AddDungeonCardEntries(entries, pController, ZoneId::Battlefield, FALSE, types[i], _T("Sacrifice"));
+		if (!entries.empty())
+			m_Selection.AddSelectionRequest(entries, 1, 1, this, pController, SELECTION_SACRIFICE);
+	}
+	return true;
+}
+
+bool CTombofAnnihilationToken::BeforeCradleOfTheDeathGod(CAbilityAction* pAction)
+{
+	DungeonTokens(this, pAction->GetController(), _T("The Atropal"), 55203, 1);
+	return true;
+}
+
+void CTombofAnnihilationToken::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer, DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+
+		CCard* pCard = (CCard*)it->dwContext;
+		if (!pCard)
+		{
+			DungeonLife(this, pSelectionPlayer, -2);
+			return;
+		}
+
+		if (dwContext1 == SELECTION_DISCARD_OR_LIFE || dwContext1 == SELECTION_DISCARD)
+		{
+			if (pCard->GetZoneId() == ZoneId::Hand)
+				CMoveCardModifier(ZoneId::Hand, ZoneId::Graveyard, TRUE, MoveType::Discard, pSelectionPlayer).ApplyTo(pCard);
+		}
+		else
+		{
+			if (pCard->GetZoneId() == ZoneId::Battlefield)
+				CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, pSelectionPlayer).ApplyTo(pCard);
+		}
+		return;
+	}
+}
+
+//____________________________________________________________________________
+//
+CEllywickTumblestrumEmblemToken::CEllywickTumblestrumEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Ellywick Tumblestrum Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Creatures you control have trample and haste
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AnyCreatureComparer,
+				Power(+0), Life(+0), CreatureKeyword::Trample | CreatureKeyword::Haste));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+		AddAbility(cpAbility.GetPointer());
+	}
+	// and get +2/+2 for each differently named dungeon you've completed. (one +2/+2 bonus for each number of dungeons)
+	for (int n = 1; n <= DUNGEON_ID_COUNT; ++n)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AnyCreatureComparer,
+				Power(+2), Life(+2)));
+		cpAbility->GetEnchantmentCardFilter().AddComparer(new CompletedDungeonsComparer(n));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+//____________________________________________________________________________
+//
+CLolthSpiderQueenEmblemToken::CLolthSpiderQueenEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Lolth, Spider Queen Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever an opponent is dealt combat damage by one or more creatures you control, if that player lost less than 8 life
+	// this turn, they lose life equal to the difference. (one trigger for each creature: after the first one, the player has
+	// lost at least 8 life)
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().SetCombatDamageOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CLolthSpiderQueenEmblemToken::SetTriggerContext));
+	cpAbility->SetBeforeResolveSelectionCallback(TriggeredAbility::BeforeResolveSelectionCallback(this, &CLolthSpiderQueenEmblemToken::BeforeLoseLife));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CLolthSpiderQueenEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pFromCard, CPlayer* pToPlayer, Damage damage) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || !pFromCard || !pToPlayer || !pFromCard->GetCardType().IsCreature() ||
+		pToPlayer == GetController())
+		return false;
+
+	triggerContext.nValue1 = (DWORD)pToPlayer;
+	return true;
+}
+
+bool CLolthSpiderQueenEmblemToken::BeforeLoseLife(TriggeredAbility::TriggeredActionType* pAction)
+{
+	CPlayer* pPlayer = (CPlayer*)pAction->GetTriggerContext().nValue1;
+	if (!pPlayer)
+		return true;
+
+	int nLost = GET_INTEGER(pPlayer->GetLifeLossTakenThisTurn());
+	if (nLost < 8)
+		CLifeModifier(Life(nLost - 8), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pPlayer);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMordenkainenEmblemToken::CMordenkainenEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Mordenkainen Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// You have no maximum hand size. (as Praetor's Counsel Effect)
+	counted_ptr<CPlayerEffectEnchantment> cpAbility(
+		::CreateObject<CPlayerEffectEnchantment>(this,
+			PlayerEffectType::NoMaximumHandSize));
+	cpAbility->SetAffectControllerOnly();
+	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CZarielArchdukeofAvernusEmblemToken::CZarielArchdukeofAvernusEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Zariel, Archduke of Avernus Emblem"), CardType::GlobalEnchantment, nID)
+	, m_nLastTurn(-1)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an
+	// additional combat phase.
+	// Partial: the additional combat phase comes after the main phase (as Relentless Assault: CMainNode::IncreaseMaxCombatCount).
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::EndOfCombatStep, FALSE));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CZarielArchdukeofAvernusEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CZarielArchdukeofAvernusEmblemToken::BeforeUntap));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CZarielArchdukeofAvernusEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || GetGame()->GetActivePlayer() != GetController())
+		return false;
+
+	// Only the first combat phase of the turn
+	int nTurn = GetGame()->GetGameTurnNumber();
+	if (nTurn == m_nLastTurn)
+		return false;
+	m_nLastTurn = nTurn;
+	return true;
+}
+
+bool CZarielArchdukeofAvernusEmblemToken::BeforeUntap(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+		CCardOrientationModifier(FALSE).ApplyTo(pCard);
+
+	CMainNode* pMainNode = (CMainNode*)pAction->GetController()->GetGraph()->GetNodeById(NodeId::MainPhaseStep);
+	pMainNode->IncreaseMaxCombatCount(1, TRUE);
+	return false;
 }
 
 //____________________________________________________________________________

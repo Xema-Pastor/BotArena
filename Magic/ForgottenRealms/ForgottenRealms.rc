@@ -1,0 +1,370 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#include ""..\\MagicCore\\MagicCore.rc2""\r\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MODULE              ICON                    "ForgottenRealms.ico"
+IDI_LARGE_MODULE        ICON                    "ForgottenRealmsLarge.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_EXPANSION           "Adventures in the Forgotten Realms"
+    IDS_EXPANSION_ABBREV    "AFR"
+    IDS_FIRST_CARD          "44056"
+    IDS_TOTAL_CARD          "298"
+    IDS_WHITE_BORDER        "0"
+    IDS_MODULE_ICON_ID      "44354"
+    IDS_MODULE_LARGE_ICON_ID "44355"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ALT_IMG_METHOD      "0"
+    IDS_RELEASE_DATE        "23-07-2021"
+    IDS_MWS_FOLDER          "MWS\\AFR\\"
+    IDS_PRODUCT_LIST        """Adventures in the Forgotten Realms Starter Box"":R-3:U-10:C-32:BL-30,""Adventures in the Forgotten Realms Booster Pack"":R-1:U-3:C-11"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_STRING44056         "Cave of the Frost Dragon\n\nLand\nAFR,R\nIf you control two or more other lands, this land enters tapped.\r{T}: Add {W}.\r{4}{W}: This land becomes a 3/4 white Dragon creature with flying until end of turn. It's still a land."
+    IDS_STRING44057         "Den of the Bugbear\n\nLand\nAFR,R\nIf you control two or more other lands, this land enters tapped.\r{T}: Add {R}.\r{3}{R}: Until end of turn, this land becomes a 3/2 red Goblin creature with ""Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking."" It's still a land."
+    IDS_STRING44058         "Dungeon Descent\n\nLand\nAFR,R\nThis land enters tapped.\r{T}: Add {C}.\r{4}, {T}, Tap an untapped legendary creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)"
+    IDS_STRING44059         "Evolving Wilds\n\nLand\nAFR,C\n{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+    IDS_STRING44060         "Hall of Storm Giants\n\nLand\nAFR,R\nIf you control two or more other lands, this land enters tapped.\r{T}: Add {U}.\r{5}{U}: Until end of turn, this land becomes a 7/7 blue Giant creature with ward {3}. It's still a land. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)"
+    IDS_STRING44061         "Hive of the Eye Tyrant\n\nLand\nAFR,R\nIf you control two or more other lands, this land enters tapped.\r{T}: Add {B}.\r{3}{B}: Until end of turn, this land becomes a 3/3 black Beholder creature with menace and ""Whenever this creature attacks, exile target card from defending player's graveyard."" It's still a land."
+    IDS_STRING44062         "Lair of the Hydra\n\nLand\nAFR,R\nIf you control two or more other lands, this land enters tapped.\r{T}: Add {G}.\r{X}{G}: Until end of turn, this land becomes an X/X green Hydra creature. It's still a land. X can't be 0."
+    IDS_STRING44063         "Temple of the Dragon Queen\n\nLand\nAFR,U\nAs this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.\rAs this land enters, choose a color.\r{T}: Add one mana of the chosen color."
+    IDS_STRING44064         "Treasure Vault\n\nArtifact Land\nAFR,R\n{T}: Add {C}.\r{X}{X}, {T}, Sacrifice this land: Create X Treasure tokens."
+    IDS_STRING44065         "Plains\n\nBasic Land - Plains\nAFR,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING44066         "Plains\n\nBasic Land - Plains\nAFR,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING44067         "Plains\n\nBasic Land - Plains\nAFR,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING44068         "Plains\n\nBasic Land - Plains\nAFR,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING44069         "Island\n\nBasic Land - Island\nAFR,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING44070         "Island\n\nBasic Land - Island\nAFR,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING44071         "Island\n\nBasic Land - Island\nAFR,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING44072         "Island\n\nBasic Land - Island\nAFR,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING44073         "Swamp\n\nBasic Land - Swamp\nAFR,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING44074         "Swamp\n\nBasic Land - Swamp\nAFR,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING44075         "Swamp\n\nBasic Land - Swamp\nAFR,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING44076         "Swamp\n\nBasic Land - Swamp\nAFR,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING44077         "Mountain\n\nBasic Land - Mountain\nAFR,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING44078         "Mountain\n\nBasic Land - Mountain\nAFR,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING44079         "Mountain\n\nBasic Land - Mountain\nAFR,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING44080         "Mountain\n\nBasic Land - Mountain\nAFR,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING44081         "Forest\n\nBasic Land - Forest\nAFR,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING44082         "Forest\n\nBasic Land - Forest\nAFR,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING44083         "Forest\n\nBasic Land - Forest\nAFR,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING44084         "Forest\n\nBasic Land - Forest\nAFR,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING44085         "Ellywick Tumblestrum\n{2GG}\nPlaneswalker - Ellywick\nAFR,MR\n[+1]: Venture into the dungeon. (Enter the first room or advance to the next room.)\r[-2]: Look at the top six cards of your library. You may reveal a creature card from among them and put it into your hand. If it's legendary, you gain 3 life. Put the rest on the bottom of your library in a random order.\r[-7]: You get an emblem with ""Creatures you control have trample and haste and get +2/+2 for each differently named dungeon you've completed.""\n4"
+    IDS_STRING44086         "Grand Master of Flowers\n{2WW}\nPlaneswalker - Bahamut\nAFR,MR\nAs long as Grand Master of Flowers has seven or more loyalty counters on him, he's a 7/7 Dragon God creature with flying and indestructible.\r[+1]: Target creature without first strike, double strike, or vigilance can't attack or block until your next turn.\r[+1]: Search your library and/or graveyard for a card named Monk of the Open Hand, reveal it, and put it into your hand. If you search your library this way, shuffle.\n3"
+    IDS_STRING44087         "Lolth, Spider Queen\n{3BB}\nPlaneswalker - Lolth\nAFR,MR\nWhenever a creature you control dies, put a loyalty counter on Lolth.\r[0]: You draw a card and you lose 1 life.\r[-3]: Create two 2/1 black Spider creature tokens with reach and menace.\r[-8]: You get an emblem with ""Whenever an opponent is dealt combat damage by one or more creatures you control, if that player lost less than 8 life this turn, they lose life equal to the difference.""\n4"
+    IDS_STRING44088         "Mordenkainen\n{4UU}\nPlaneswalker - Mordenkainen\nAFR,MR\n[+2]: Draw two cards, then put a card from your hand on the bottom of your library.\r[-2]: Create a blue Dog Illusion creature token with ""This token's power and toughness are each equal to twice the number of cards in your hand.""\r[-10]: Exchange your hand and library, then shuffle. You get an emblem with ""You have no maximum hand size.""\n5"
+    IDS_STRING44089         "Zariel, Archduke of Avernus\n{2RR}\nPlaneswalker - Zariel\nAFR,MR\n[+1]: Creatures you control get +1/+0 and gain haste until end of turn.\r[0]: Create a 1/1 red Devil creature token with ""When this token dies, it deals 1 damage to any target.""\r[-6]: You get an emblem with ""At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase.""\n4"
+    IDS_STRING44090         "Barbarian Class\n{R}\nEnchantment - Class\nAFR,U\n(Gain the next level as a sorcery to add its ability.)\rIf you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.\r{1}{R}: Level 2\rWhenever you roll one or more dice, target creature you control gets +2/+0 and gains menace until end of turn.\r{2}{R}: Level 3\rCreatures you control have haste."
+    IDS_STRING44091         "Bard Class\n{RG}\nEnchantment - Class\nAFR,R\n(Gain the next level as a sorcery to add its ability.)\rLegendary creatures you control enter with an additional +1/+1 counter on them.\r{R}{G}: Level 2\rLegendary spells you cast cost {R}{G} less to cast. This effect reduces only the amount of colored mana you pay.\r{3}{R}{G}: Level 3\rWhenever you cast a legendary spell, exile the top two cards of your library. You may play them this turn."
+    IDS_STRING44092         "Charmed Sleep\n{1UU}\nEnchantment - Aura\nAFR,C\nEnchant creature\rWhen this Aura enters, tap enchanted creature.\rEnchanted creature doesn't untap during its controller's untap step."
+    IDS_STRING44093         "Cleric Class\n{W}\nEnchantment - Class\nAFR,U\n(Gain the next level as a sorcery to add its ability.)\rIf you would gain life, you gain that much life plus 1 instead.\r{3}{W}: Level 2\rWhenever you gain life, put a +1/+1 counter on target creature you control.\r{4}{W}: Level 3\rWhen this Class becomes level 3, return target creature card from your graveyard to the battlefield. You gain life equal to that creature's toughness."
+    IDS_STRING44094         "Druid Class\n{1G}\nEnchantment - Class\nAFR,U\n(Gain the next level as a sorcery to add its ability.)\rLandfall - Whenever a land you control enters, you gain 1 life.\r{2}{G}: Level 2\rYou may play an additional land on each of your turns.\r{4}{G}: Level 3\rWhen this Class becomes level 3, target land you control becomes a creature with haste and ""This creature's power and toughness are each equal to the number of lands you control."" It's still a land."
+    IDS_STRING44095         "Fighter Class\n{RW}\nEnchantment - Class\nAFR,R\n(Gain the next level as a sorcery to add its ability.)\rWhen this Class enters, search your library for an Equipment card, reveal it, put it into your hand, then shuffle.\r{1}{R}{W}: Level 2\rEquip abilities you activate cost {2} less to activate.\r{3}{R}{W}: Level 3\rWhenever a creature you control attacks, up to one target creature blocks it this combat if able."
+    IDS_STRING44096         "Find the Path\n{2G}\nEnchantment - Aura\nAFR,C\nEnchant land\rWhen this Aura enters, venture into the dungeon. (Enter the first room or advance to the next room.)\rEnchanted land has ""{T}: Add {G}{G}."""
+    IDS_STRING44097         "Fly\n{U}\nEnchantment - Aura\nAFR,U\nEnchant creature\rEnchanted creature has flying and ""Whenever this creature deals combat damage to a player, venture into the dungeon."" (Enter the first room or advance to the next room.)"
+    IDS_STRING44098         "Monk Class\n{WU}\nEnchantment - Class\nAFR,R\n(Gain the next level as a sorcery to add its ability.)\rThe second spell you cast each turn costs {1} less to cast.\r{W}{U}: Level 2\rWhen this Class becomes level 2, return up to one target nonland permanent to its owner's hand.\r{1}{W}{U}: Level 3\rAt the beginning of your upkeep, exile the top card of your library. For as long as it remains exiled, it has ""You may cast this card from exile as long as you've cast another spell this turn."""
+    IDS_STRING44099         "Paladin Class\n{W}\nEnchantment - Class\nAFR,R\n(Gain the next level as a sorcery to add its ability.)\rSpells your opponents cast during your turn cost {1} more to cast.\r{2}{W}: Level 2\rCreatures you control get +1/+1.\r{4}{W}: Level 3\rWhenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking creature and gains double strike."
+    IDS_STRING44100         "Precipitous Drop\n{2B}\nEnchantment - Aura\nAFR,C\nEnchant creature\rWhen this Aura enters, venture into the dungeon. (Enter the first room or advance to the next room.)\rEnchanted creature gets -2/-2. It gets -5/-5 instead as long as you've completed a dungeon."
+    IDS_STRING44101         "Ranger Class\n{1G}\nEnchantment - Class\nAFR,R\n(Gain the next level as a sorcery to add its ability.)\rWhen this Class enters, create a 2/2 green Wolf creature token.\r{1}{G}: Level 2\rWhenever you attack, put a +1/+1 counter on target attacking creature.\r{3}{G}: Level 3\rYou may look at the top card of your library any time.\rYou may cast creature spells from the top of your library."
+    IDS_STRING44102         "Ray of Frost\n{1U}\nEnchantment - Aura\nAFR,U\nFlash\rEnchant creature\rWhen this Aura enters, if enchanted creature is red, tap it.\rAs long as enchanted creature is red, it loses all abilities.\rEnchanted creature doesn't untap during its controller's untap step."
+    IDS_STRING44103         "Rogue Class\n{UB}\nEnchantment - Class\nAFR,R\n(Gain the next level as a sorcery to add its ability.)\rWhenever a creature you control deals combat damage to a player, exile the top card of that player's library face down. You may look at it for as long as it remains exiled.\r{1}{U}{B}: Level 2\rCreatures you control have menace.\r{2}{U}{B}: Level 3\rYou may play cards exiled with this Class, and you may spend mana as though it were mana of any color to cast those spells."
+    IDS_STRING44104         "Skeletal Swarming\n{3BG}\nEnchantment\nAFR,R\nEach Skeleton you control has trample, attacks each combat if able, and gets +X/+0, where X is the number of other Skeletons you control.\rAt the beginning of your end step, create a tapped 1/1 black Skeleton creature token. If a creature died this turn, create two of those tokens instead."
+    IDS_STRING44105         "Sorcerer Class\n{UR}\nEnchantment - Class\nAFR,R\n(Gain the next level as a sorcery to add its ability.)\rWhen this Class enters, draw two cards, then discard two cards.\r{U}{R}: Level 2\rCreatures you control have ""{T}: Add {U} or {R}. Spend this mana only to cast an instant or sorcery spell or to gain a Class level.""\r{3}{U}{R}: Level 3\rWhenever you cast an instant or sorcery spell, that spell deals damage to each opponent equal to the number of instant and sorcery spells you've cast this turn."
+    IDS_STRING44106         "Teleportation Circle\n{3W}\nEnchantment\nAFR,R\nAt the beginning of your end step, exile up to one target artifact or creature you control, then return that card to the battlefield under its owner's control."
+    IDS_STRING44107         "Warlock Class\n{B}\nEnchantment - Class\nAFR,U\n(Gain the next level as a sorcery to add its ability.)\rAt the beginning of your end step, if a creature died this turn, each opponent loses 1 life.\r{1}{B}: Level 2\rWhen this Class becomes level 2, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.\r{6}{B}: Level 3\rAt the beginning of your end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)"
+    IDS_STRING44108         "Wizard Class\n{U}\nEnchantment - Class\nAFR,U\n(Gain the next level as a sorcery to add its ability.)\rYou have no maximum hand size.\r{2}{U}: Level 2\rWhen this Class becomes level 2, draw two cards.\r{4}{U}: Level 3\rWhenever you draw a card, put a +1/+1 counter on target creature you control."
+    IDS_STRING44109         "+2 Mace\n{1W}\nArtifact - Equipment\nAFR,C\nEquipped creature gets +2/+2.\rEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44110         "Bag of Holding\n{1}\nArtifact\nAFR,U\nWhenever you discard a card, exile that card from your graveyard.\r{2}, {T}: Draw a card, then discard a card.\r{4}, {T}, Sacrifice this artifact: Return all cards exiled with this artifact to their owner's hand."
+    IDS_STRING44111         "Boots of Speed\n{R}\nArtifact - Equipment\nAFR,C\nEquipped creature gets +1/+0 and has haste.\rEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44112         "Dancing Sword\n{1W}\nArtifact - Equipment\nAFR,R\nEquipped creature gets +2/+1.\rWhen equipped creature dies, you may have this Equipment become a 2/1 Construct artifact creature with flying and ward {1}. If you do, it isn't an Equipment.\rEquip {1}"
+    IDS_STRING44113         "Delver's Torch\n{1W}\nArtifact - Equipment\nAFR,C\nEquipped creature gets +1/+1.\rWhenever equipped creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\rEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44114         "Dueling Rapier\n{R}\nArtifact - Equipment\nAFR,C\nFlash\rWhen this Equipment enters, attach it to target creature you control.\rEquipped creature gets +2/+0.\rEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44115         "Dungeon Map\n{3}\nArtifact\nAFR,U\n{T}: Add {C}.\r{3}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)"
+    IDS_STRING44116         "Eye of Vecna\n{2}\nLegendary Artifact\nAFR,R\nWhen Eye of Vecna enters, you draw a card and you lose 2 life.\rAt the beginning of your upkeep, you may pay {2}. If you do, you draw a card and you lose 2 life."
+    IDS_STRING44117         "Fifty Feet of Rope\n{1}\nArtifact\nAFR,U\nClimb Over - {T}: Target Wall can't block this turn.\rTie Up - {3}, {T}: Target creature doesn't untap during its controller's next untap step.\rRappel Down - {4}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)"
+    IDS_STRING44118         "Goblin Morningstar\n{1R}\nArtifact - Equipment\nAFR,U\nEquipped creature gets +1/+0 and has trample.\rEquip {1}{R}\rWhen this Equipment enters, roll a d20.\r1-9 | Create a 1/1 red Goblin creature token.\r10-20 | Create a 1/1 red Goblin creature token, then attach this Equipment to it."
+    IDS_STRING44119         "Greataxe\n{1}\nArtifact - Equipment\nAFR,C\nEquipped creature gets +4/+0.\rEquip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44120         "Hand of Vecna\n{3}\nLegendary Artifact - Equipment\nAFR,R\nAt the beginning of combat on your turn, equipped creature or a creature you control named Vecna gets +X/+X until end of turn, where X is the number of cards in your hand.\rEquip-Pay 1 life for each card in your hand.\rEquip {2}"
+    IDS_STRING44121         "Instrument of the Bards\n{G}\nLegendary Artifact\nAFR,R\nAt the beginning of your upkeep, you may put a harmony counter on Instrument of the Bards.\r{3}{G}, {T}: Search your library for a creature card with mana value equal to the number of harmony counters on Instrument of the Bards, reveal it, and put it into your hand. If that card is legendary, create a Treasure token. Then shuffle."
+    IDS_STRING44122         "Leather Armor\n{1}\nArtifact - Equipment\nAFR,C\nEquipped creature gets +0/+1 and has ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\rEquip {0}. Activate only once each turn."
+    IDS_STRING44123         "Mimic\n{2}\nArtifact - Treasure\nAFR,C\n{T}, Sacrifice this artifact: Add one mana of any color.\r{2}: This artifact becomes a Shapeshifter artifact creature with base power and toughness 3/3 until end of turn."
+    IDS_STRING44124         "Orb of Dragonkind\n{1R}\nArtifact\nAFR,R\n{1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons.\r{R}, {T}, Sacrifice this artifact: Look at the top seven cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+    IDS_STRING44125         "Paladin's Shield\n{1W}\nArtifact - Equipment\nAFR,C\nFlash\rWhen this Equipment enters, attach it to target creature you control.\rEquipped creature gets +0/+2.\rEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44126         "Plate Armor\n{2W}\nArtifact - Equipment\nAFR,U\nEquipped creature gets +3/+3 and has ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\rEquip {3}. This ability costs {1} less to activate for each other Equipment you control. ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44127         "Portable Hole\n{W}\nArtifact\nAFR,U\nWhen this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield."
+    IDS_STRING44128         "Potion of Healing\n{1W}\nArtifact\nAFR,C\nWhen this artifact enters, draw a card.\r{W}, {T}, Sacrifice this artifact: You gain 3 life."
+    IDS_STRING44129         "Ranger's Longbow\n{1G}\nArtifact - Equipment\nAFR,C\nEquipped creature gets +2/+1 and has reach.\rEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44130         "Reaper's Talisman\n{B}\nArtifact - Equipment\nAFR,U\nWhenever equipped creature attacks, it gains deathtouch until end of turn.\rWhenever equipped creature attacks alone, defending player loses 2 life and you gain 2 life.\rEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44131         "Spare Dagger\n{1}\nArtifact - Equipment\nAFR,C\nEquipped creature gets +1/+0 and has ""Whenever this creature attacks, you may sacrifice Spare Dagger. When you do, this creature deals 1 damage to any target.""\rEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44132         "Sphere of Annihilation\n{XB}\nArtifact\nAFR,R\nThis artifact enters with X void counters on it.\rAt the beginning of your upkeep, exile this artifact, all creatures and planeswalkers with mana value less than or equal to the number of void counters on it, and all creature and planeswalker cards in graveyards with mana value less than or equal to the number of void counters on it."
+    IDS_STRING44133         "Spiked Pit Trap\n{1}\nArtifact\nAFR,C\nFlash\r{5}, {T}, Sacrifice this artifact: Choose target creature, then roll a d20.\r1-9 | This artifact deals 5 damage to that creature.\r10-20 | This artifact deals 5 damage to that creature. Create a Treasure token."
+    IDS_STRING44134         "The Blackstaff of Waterdeep\n{U}\nLegendary Artifact\nAFR,R\nYou may choose not to untap The Blackstaff of Waterdeep during your untap step.\rAnimate Walking Statue - {1}{U}, {T}: Another target nontoken artifact you control becomes a 4/4 artifact creature for as long as The Blackstaff of Waterdeep remains tapped. Activate only as a sorcery."
+    IDS_STRING44135         "The Book of Exalted Deeds\n{WWW}\nLegendary Artifact - Book\nAFR,MR\nAt the beginning of your end step, if you gained 3 or more life this turn, create a 3/3 white Angel creature token with flying.\r{W}{W}{W}, {T}, Exile The Book of Exalted Deeds: Put an enlightened counter on target Angel. It gains ""You can't lose the game and your opponents can't win the game."" Activate only as a sorcery."
+    IDS_STRING44136         "The Book of Vile Darkness\n{BBB}\nLegendary Artifact - Book\nAFR,MR\nAt the beginning of your end step, if you lost 2 or more life this turn, create a 2/2 black Zombie creature token.\r{T}, Exile The Book of Vile Darkness and artifacts you control named Eye of Vecna and Hand of Vecna: Create Vecna, a legendary 8/8 black Zombie God creature token with indestructible and all triggered abilities of the exiled cards."
+    IDS_STRING44137         "The Deck of Many Things\n{5}\nLegendary Artifact\nAFR,MR\n{2}, {T}: Roll a d20 and subtract the number of cards in your hand. If the result is 0 or less, discard your hand.\r1-9 | Return a card at random from your graveyard to your hand.\r10-19 | Draw two cards.\r20 | Put a creature card from any graveyard onto the battlefield under your control. When that creature dies, its owner loses the game."
+    IDS_STRING44138         "Thieves' Tools\n{1B}\nArtifact - Equipment\nAFR,C\nWhen this Equipment enters, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\rEquipped creature can't be blocked as long as its power is 3 or less.\rEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING44139         "Treasure Chest\n{3}\nArtifact\nAFR,R\n{4}, Sacrifice this artifact: Roll a d20.\r1 | Trapped! - You lose 3 life.\r2-9 | Create five Treasure tokens.\r10-19 | You gain 3 life and draw three cards.\r20 | Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle."
+    IDS_STRING44140         "Trickster's Talisman\n{U}\nArtifact - Equipment\nAFR,U\nInvoke Duplicity - Equipped creature gets +1/+1 and has ""Whenever this creature deals combat damage to a player, you may sacrifice Trickster's Talisman. If you do, create a token that's a copy of this creature.""\rEquip {2}"
+    IDS_STRING44141         "Vorpal Sword\n{B}\nArtifact - Equipment\nAFR,R\nEquipped creature gets +2/+0 and has deathtouch.\r{5}{B}{B}{B}: Until end of turn, this Equipment gains ""Whenever equipped creature deals combat damage to a player, that player loses the game.""\rEquip {B}{B}"
+    IDS_STRING44142         "Check for Traps\n{1B}\nSorcery\nAFR,U\nTarget opponent reveals their hand. You choose a nonland card from it. Exile that card. If an instant card or a card with flash is exiled this way, they lose 1 life. Otherwise, you lose 1 life."
+    IDS_STRING44143         "Compelled Duel\n{1G}\nSorcery\nAFR,C\nTarget creature gets +3/+3 until end of turn and must be blocked this turn if able."
+    IDS_STRING44144         "Demogorgon's Clutches\n{2B}\nSorcery\nAFR,U\nTarget opponent discards two cards, mills two cards, and loses 2 life. (To mill a card, a player puts the top card of their library into their graveyard.)"
+    IDS_STRING44145         "Devour Intellect\n{B}\nSorcery\nAFR,C\nTarget opponent discards a card. If mana from a Treasure was spent to cast this spell, instead that player reveals their hand, you choose a nonland card from it, then that player discards that card."
+    IDS_STRING44146         "Fates' Reversal\n{1B}\nSorcery\nAFR,C\nReturn up to one target creature card from your graveyard to your hand. Venture into the dungeon. (Enter the first room or advance to the next room.)"
+    IDS_STRING44147         "Grim Bounty\n{2BB}\nSorcery\nAFR,C\nDestroy target creature or planeswalker. Create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")"
+    IDS_STRING44148         "Improvised Weaponry\n{2R}\nSorcery\nAFR,C\nImprovised Weaponry deals 2 damage to any target. Create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")"
+    IDS_STRING44149         "Kick in the Door\n{R}\nSorcery\nAFR,C\nPut a +1/+1 counter on target creature. That creature gains haste until end of turn and can't be blocked by Walls this turn. Venture into the dungeon. (Enter the first room or advance to the next room.)"
+    IDS_STRING44150         "Long Rest\n{XGGG}\nSorcery\nAFR,R\nReturn X target cards with different mana values from your graveyard to your hand. If eight or more cards were returned to your hand this way, your life total becomes equal to your starting life total. Exile Long Rest."
+    IDS_STRING44151         "Magic Missile\n{1RR}\nSorcery\nAFR,U\nThis spell can't be countered.\rMagic Missile deals 3 damage divided as you choose among one, two, or three targets."
+    IDS_STRING44152         "Meteor Swarm\n{XRRR}\nSorcery\nAFR,R\nMeteor Swarm deals 8 damage divided as you choose among X target creatures and/or planeswalkers."
+    IDS_STRING44153         "Power of Persuasion\n{2U}\nSorcery\nAFR,U\nChoose target creature an opponent controls, then roll a d20.\r1-9 | Return it to its owner's hand.\r10-19 | Its owner puts it on their choice of the top or bottom of their library.\r20 | Gain control of it until the end of your next turn."
+    IDS_STRING44154         "Price of Loyalty\n{2R}\nSorcery\nAFR,C\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If mana from a Treasure was spent to cast this spell, that creature gets +2/+0 until end of turn."
+    IDS_STRING44155         "Split the Party\n{3UU}\nSorcery\nAFR,U\nChoose target player. Return half the creatures they control to their owner's hand, rounded up."
+    IDS_STRING44156         "Tasha's Hideous Laughter\n{1UU}\nSorcery\nAFR,R\nEach opponent exiles cards from the top of their library until that player has exiled cards with total mana value 20 or greater."
+    IDS_STRING44157         "Wish\n{2R}\nSorcery\nAFR,R\nYou may play a card you own from outside the game this turn."
+    IDS_STRING44158         "You Find a Cursed Idol\n{1G}\nSorcery\nAFR,C\nChoose one -\r* Smash It - Destroy target artifact.\r* Lift the Curse - Destroy target enchantment.\r* Steal Its Eyes - Create a Treasure token and venture into the dungeon. (Enter the first room or advance to the next room.)"
+    IDS_STRING44159         "You Meet in a Tavern\n{2GG}\nSorcery\nAFR,U\nChoose one -\r* Form a Party - Look at the top five cards of your library. You may reveal any number of creature cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order.\r* Start a Brawl - Creatures you control get +2/+2 until end of turn."
+    IDS_STRING44160         "Bar the Gate\n{2U}\nInstant\nAFR,C\nCounter target creature or planeswalker spell. Venture into the dungeon. (Enter the first room or advance to the next room.)"
+    IDS_STRING44161         "Bull's Strength\n{1G}\nInstant\nAFR,C\nTarget creature gets +2/+2 and gains trample until end of turn. Untap it."
+    IDS_STRING44162         "Burning Hands\n{1R}\nInstant\nAFR,U\nBurning Hands deals 2 damage to target creature or planeswalker. If that permanent is green, Burning Hands deals 6 damage instead."
+    IDS_STRING44163         "Choose Your Weapon\n{2G}\nInstant\nAFR,U\nChoose one -\r* Two-Weapon Fighting - Double target creature's power and toughness until end of turn.\r* Archery - This spell deals 5 damage to target creature with flying."
+    IDS_STRING44164         "Contact Other Plane\n{3U}\nInstant\nAFR,C\nRoll a d20.\r1-9 | Draw two cards.\r10-19 | Scry 2, then draw two cards.\r20 | Scry 3, then draw three cards."
+    IDS_STRING44165         "Critical Hit\n{1R}\nInstant\nAFR,U\nTarget creature gains double strike until end of turn.\rWhen you roll a natural 20, return this card from your graveyard to your hand. (A natural 20 is a roll that displays 20 on the die.)"
+    IDS_STRING44166         "Deadly Dispute\n{1B}\nInstant\nAFR,C\nAs an additional cost to cast this spell, sacrifice an artifact or creature.\rDraw two cards and create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")"
+    IDS_STRING44167         "Divine Smite\n{1W}\nInstant\nAFR,U\nTarget creature or planeswalker an opponent controls phases out. If that permanent is black, exile it instead. (If it phases out, treat it and anything attached to it as though they don't exist until its controller's next turn.)"
+    IDS_STRING44168         "Dragon's Fire\n{1R}\nInstant\nAFR,C\nAs an additional cost to cast this spell, you may reveal a Dragon card from your hand or choose a Dragon you control.\rDragon's Fire deals 3 damage to target creature or planeswalker. If you revealed a Dragon card or chose a Dragon as you cast this spell, Dragon's Fire deals damage equal to the power of that card or creature instead."
+    IDS_STRING44169         "Eyes of the Beholder\n{4BB}\nInstant\nAFR,C\nTarget creature gets -11/-11 until end of turn."
+    IDS_STRING44170         "Farideh's Fireball\n{3RR}\nInstant\nAFR,C\nFarideh's Fireball deals 5 damage to target creature or planeswalker. Roll a d20.\r1-9 | Farideh's Fireball deals 2 damage to each player.\r10-20 | Farideh's Fireball deals 2 damage to each opponent."
+    IDS_STRING44171         "Feign Death\n{B}\nInstant\nAFR,C\nUntil end of turn, target creature gains ""When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it."""
+    IDS_STRING44172         "Hunter's Mark\n{3G}\nInstant\nAFR,U\nThis spell costs {3} less to cast if it targets a blue permanent you don't control.\rThis spell can't be countered.\rTarget creature you control gets +1/+1 until end of turn. Then it deals damage equal to its power to target creature or planeswalker you don't control."
+    IDS_STRING44173         "Mordenkainen's Polymorph\n{1U}\nInstant\nAFR,C\nUntil end of turn, target creature becomes a Dragon with base power and toughness 4/4 and gains flying. (It loses all other creature types.)"
+    IDS_STRING44174         "Plummet\n{1G}\nInstant\nAFR,C\nDestroy target creature with flying."
+    IDS_STRING44175         "Power Word Kill\n{1B}\nInstant\nAFR,U\nDestroy target non-Angel, non-Demon, non-Devil, non-Dragon creature."
+    IDS_STRING44176         "Rally Maneuver\n{2W}\nInstant\nAFR,U\nTarget creature gets +2/+0 and gains first strike until end of turn. Up to one other target creature gets +0/+2 and gains lifelink until end of turn."
+    IDS_STRING44177         "Ray of Enfeeblement\n{B}\nInstant\nAFR,U\nTarget creature gets -4/-1 until end of turn. If that creature is white, it gets -4/-4 until end of turn instead."
+    IDS_STRING44178         "Shocking Grasp\n{1U}\nInstant\nAFR,C\nTarget creature gets -2/-0 until end of turn.\rDraw a card."
+    IDS_STRING44179         "Spoils of the Hunt\n{2G}\nInstant\nAFR,C\nTarget creature you control gets +1/+0 until end of turn for each mana from a Treasure that was spent to cast this spell. Then that creature deals damage equal to its power to target creature an opponent controls."
+    IDS_STRING44180         "Sudden Insight\n{4UU}\nInstant\nAFR,U\nDraw a card for each different mana value among nonland cards in your graveyard."
+    IDS_STRING44181         "Unexpected Windfall\n{2RR}\nInstant\nAFR,C\nAs an additional cost to cast this spell, discard a card.\rDraw two cards and create two Treasure tokens. (They're artifacts with ""{T}, Sacrifice this token: Add one mana of any color."")"
+    IDS_STRING44182         "Wild Shape\n{G}\nInstant\nAFR,U\nChoose one. Until end of turn, target creature you control has that base power and toughness, becomes that creature type, and gains that ability.\r* 1/3 Turtle with hexproof.\r* 1/5 Spider with reach.\r* 3/3 Elephant with trample."
+    IDS_STRING44183         "You Come to a River\n{1U}\nInstant\nAFR,C\nChoose one -\r* Fight the Current - Return target nonland permanent to its owner's hand.\r* Find a Crossing - Target creature gets +1/+0 until end of turn and can't be blocked this turn."
+    IDS_STRING44184         "You Come to the Gnoll Camp\n{1R}\nInstant\nAFR,C\nChoose one -\r* Intimidate Them - Up to two target creatures can't block this turn.\r* Fend Them Off - Target creature gets +3/+1 until end of turn."
+    IDS_STRING44185         "You Find Some Prisoners\n{1R}\nInstant\nAFR,U\nChoose one -\r* Break Their Chains - Destroy target artifact.\r* Interrogate Them - Exile the top three cards of target opponent's library. Choose one of them. Until the end of your next turn, you may play that card, and you may spend mana as though it were mana of any color to cast it."
+    IDS_STRING44186         "You Find the Villains' Lair\n{1UU}\nInstant\nAFR,C\nChoose one -\r* Foil Their Scheme - Counter target spell.\r* Learn Their Secrets - Draw two cards, then discard two cards."
+    IDS_STRING44187         "You Happen On a Glade\n{2G}\nInstant\nAFR,U\nChoose one -\r* Journey On - Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\r* Make Camp - Return target permanent card from your graveyard to your hand."
+    IDS_STRING44188         "You Hear Something on Watch\n{1W}\nInstant\nAFR,C\nChoose one -\r* Rouse the Party - Creatures you control get +1/+1 until end of turn.\r* Set Off Traps - This spell deals 5 damage to target attacking creature."
+    IDS_STRING44189         "You're Ambushed on the Road\n{W}\nInstant\nAFR,C\nChoose one -\r* Make a Retreat - Return target creature you control to its owner's hand.\r* Stand and Fight - Target creature gets +1/+3 until end of turn."
+    IDS_STRING44190         "You See a Guard Approach\n{U}\nInstant\nAFR,C\nChoose one -\r* Distract the Guard - Tap target creature.\r* Hide - Target creature you control gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)"
+    IDS_STRING44191         "You See a Pair of Goblins\n{2R}\nInstant\nAFR,U\nChoose one -\r* Charge Them - Creatures you control get +2/+0 until end of turn.\r* Befriend Them - Create two 1/1 red Goblin creature tokens."
+    IDS_STRING44192         "Arborea Pegasus\n{3W}\nCreature - Pegasus\nAFR,C\nFlying\rWhen this creature enters, target creature gets +1/+1 and gains flying until end of turn.\n2/3"
+    IDS_STRING44193         "Blink Dog\n{2W}\nCreature - Dog\nAFR,U\nDouble strike\rTeleport - {3}{W}: This creature phases out. (Treat it and anything attached to it as though they don't exist until your next turn.)\n1/1"
+    IDS_STRING44194         "Celestial Unicorn\n{2W}\nCreature - Unicorn\nAFR,C\nWhenever you gain life, put a +1/+1 counter on this creature.\n3/2"
+    IDS_STRING44195         "Cloister Gargoyle\n{2W}\nArtifact Creature - Gargoyle\nAFR,U\nWhen this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\rAs long as you've completed a dungeon, this creature gets +3/+0 and has flying.\n0/4"
+    IDS_STRING44196         "Dawnbringer Cleric\n{1W}\nCreature - Human Cleric\nAFR,C\nWhen this creature enters, choose one -\r* Cure Wounds - You gain 2 life.\r* Dispel Magic - Destroy target enchantment.\r* Gentle Repose - Exile target card from a graveyard.\n1/3"
+    IDS_STRING44197         "Devoted Paladin\n{4W}\nCreature - Orc Knight\nAFR,C\nBeacon of Hope - When this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn.\n4/4"
+    IDS_STRING44198         "Dragon's Disciple\n{1W}\nCreature - Human Monk\nAFR,U\nAs this creature enters, you may reveal a Dragon card from your hand. If you do or if you control a Dragon, this creature enters with a +1/+1 counter on it.\rDragons you control have ward {1}. (Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\n1/3"
+    IDS_STRING44199         "Dwarfhold Champion\n{1W}\nCreature - Dwarf Warrior\nAFR,C\nAs long as this creature is equipped, it gets +0/+2.\n3/1"
+    IDS_STRING44200         "Flumph\n{1W}\nCreature - Jellyfish\nAFR,R\nDefender, flying\rWhenever this creature is dealt damage, you and target opponent each draw a card.\n0/4"
+    IDS_STRING44201         "Gloom Stalker\n{2W}\nCreature - Dwarf Ranger\nAFR,C\nAs long as you've completed a dungeon, this creature has double strike.\n2/3"
+    IDS_STRING44202         "Guardian of Faith\n{1WW}\nCreature - Spirit Knight\nAFR,R\nFlash\rVigilance\rWhen this creature enters, any number of other target creatures you control phase out. (Treat them and anything attached to them as though they don't exist until their controller's next turn.)\n3/2"
+    IDS_STRING44203         "Half-Elf Monk\n{3W}\nCreature - Human Elf Monk\nAFR,C\nVigilance\rStunning Strike - {1}{W}, {T}: Tap target creature.\n1/4"
+    IDS_STRING44204         "Icingdeath, Frost Tyrant\n{2WW}\nLegendary Creature - Dragon\nAFR,MR\nFlying, vigilance\rWhen Icingdeath, Frost Tyrant dies, create Icingdeath, Frost Tongue, a legendary white Equipment artifact token with ""Equipped creature gets +2/+0,"" ""Whenever equipped creature attacks, tap target creature defending player controls,"" and equip {2}.\n4/3"
+    IDS_STRING44205         "Ingenious Smith\n{1W}\nCreature - Human Artificer\nAFR,U\nWhen this creature enters, look at the top four cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\rWhenever one or more artifacts you control enter, put a +1/+1 counter on this creature. This ability triggers only once each turn.\n1/1"
+    IDS_STRING44206         "Keen-Eared Sentry\n{1W}\nCreature - Human Soldier\nAFR,U\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)\rEach opponent can't venture into the dungeon more than once each turn.\n2/1"
+    IDS_STRING44207         "Loyal Warhound\n{1W}\nCreature - Dog\nAFR,R\nVigilance\rWhen this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.\n3/1"
+    IDS_STRING44208         "Monk of the Open Hand\n{W}\nCreature - Elf Monk\nAFR,U\nFlurry of Blows - Whenever you cast your second spell each turn, put a +1/+1 counter on this creature.\n1/1"
+    IDS_STRING44209         "Moon-Blessed Cleric\n{2W}\nCreature - Human Elf Cleric\nAFR,U\nDivine Intervention - When this creature enters, you may search your library for an enchantment card, reveal it, then shuffle and put that card on top.\n3/2"
+    IDS_STRING44210         "Nadaar, Selfless Paladin\n{2W}\nLegendary Creature - Dragon Knight\nAFR,R\nVigilance\rWhenever Nadaar enters or attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\rOther creatures you control get +1/+1 as long as you've completed a dungeon.\n3/3"
+    IDS_STRING44211         "Oswald Fiddlebender\n{1W}\nLegendary Creature - Gnome Artificer\nAFR,R\nMagical Tinkering - {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.\n2/2"
+    IDS_STRING44212         "Planar Ally\n{3WW}\nCreature - Angel\nAFR,C\nFlying\rWhenever this creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\n3/3"
+    IDS_STRING44213         "Priest of Ancient Lore\n{2W}\nCreature - Dwarf Cleric\nAFR,C\nWhen this creature enters, you gain 1 life and draw a card.\n2/1"
+    IDS_STRING44214         "Ranger's Hawk\n{W}\nCreature - Bird\nAFR,C\nFlying\r{3}, {T}, Tap another untapped creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)\n1/1"
+    IDS_STRING44215         "Steadfast Paladin\n{1W}\nCreature - Dwarf Knight\nAFR,C\nLifelink\n2/2"
+    IDS_STRING44216         "Veteran Dungeoneer\n{3W}\nCreature - Human Warrior\nAFR,C\nWhen this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\n3/4"
+    IDS_STRING44217         "White Dragon\n{4WW}\nCreature - Dragon\nAFR,U\nFlying\rCold Breath - When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.\n4/4"
+    IDS_STRING44218         "Bulette\n{3G}\nCreature - Beast\nAFR,C\nAt the beginning of your end step, if a creature died this turn, put a +1/+1 counter on this creature.\n3/3"
+    IDS_STRING44219         "Circle of Dreams Druid\n{GGG}\nCreature - Elf Druid\nAFR,R\n{T}: Add {G} for each creature you control.\n2/1"
+    IDS_STRING44220         "Circle of the Moon Druid\n{2G}\nCreature - Human Elf Druid\nAFR,C\nBear Form - During your turn, this creature is a Bear with base power and toughness 4/2. (It loses all other creature types.)\n2/4"
+    IDS_STRING44221         "Dire Wolf Prowler\n{2G}\nCreature - Wolf\nAFR,C\n{1}{G}: This creature gets +2/+2 and gains haste until end of turn. Activate only once each turn.\n2/2"
+    IDS_STRING44222         "Elturgard Ranger\n{4G}\nCreature - Human Elf Ranger\nAFR,C\nReach\rWhen this creature enters, create a 2/2 green Wolf creature token.\n4/1"
+    IDS_STRING44223         "Froghemoth\n{3GG}\nCreature - Frog Horror\nAFR,R\nTrample, haste\rWhenever this creature deals combat damage to a player, exile up to that many target cards from their graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way. You gain 1 life for each noncreature card exiled this way.\n4/4"
+    IDS_STRING44224         "Gnoll Hunter\n{1G}\nCreature - Gnoll\nAFR,C\nPack tactics - Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, put a +1/+1 counter on this creature.\n2/2"
+    IDS_STRING44225         "Green Dragon\n{4GG}\nCreature - Dragon\nAFR,U\nFlying\rPoison Breath - When this creature enters, until end of turn, whenever a creature an opponent controls is dealt damage, destroy it.\n4/4"
+    IDS_STRING44226         "Hill Giant Herdgorger\n{4GG}\nCreature - Giant\nAFR,C\nWhen this creature enters, you gain 3 life.\n7/6"
+    IDS_STRING44227         "Inspiring Bard\n{3G}\nCreature - Elf Bard\nAFR,C\nWhen this creature enters, choose one -\r* Bardic Inspiration - Target creature gets +2/+2 until end of turn.\r* Song of Rest - You gain 3 life.\n3/3"
+    IDS_STRING44228         "Intrepid Outlander\n{1G}\nCreature - Orc Ranger\nAFR,U\nReach\rPack tactics - Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, venture into the dungeon. (Enter the first room or advance to the next room.)\n2/3"
+    IDS_STRING44229         "Loathsome Troll\n{3GG}\nCreature - Troll\nAFR,U\n{3}{G}: Roll a d20. Activate only if this card is in your graveyard.\r1-9 | Put this card on top of your library.\r10-19 | Return this card to your hand.\r20 | Return this card to the battlefield tapped.\n6/2"
+    IDS_STRING44230         "Lurking Roper\n{2G}\nCreature - Horror\nAFR,U\nThis creature doesn't untap during your untap step.\rWhenever you gain life, untap this creature.\n4/5"
+    IDS_STRING44231         "Neverwinter Dryad\n{G}\nCreature - Dryad\nAFR,C\n{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.\n1/1"
+    IDS_STRING44232         "Ochre Jelly\n{XG}\nCreature - Ooze\nAFR,R\nTrample\rThis creature enters with X +1/+1 counters on it.\rSplit - When this creature dies, if it had two or more +1/+1 counters on it, create a token that's a copy of it at the beginning of the next end step. The token enters with half that many +1/+1 counters on it, rounded down.\n0/0"
+    IDS_STRING44233         "Old Gnawbone\n{5GG}\nLegendary Creature - Dragon\nAFR,MR\nFlying\rWhenever a creature you control deals combat damage to a player, create that many Treasure tokens.\n7/7"
+    IDS_STRING44234         "Owlbear\n{3GG}\nCreature - Bird Bear\nAFR,C\nTrample\rKeen Senses - When this creature enters, draw a card.\n4/4"
+    IDS_STRING44235         "Prosperous Innkeeper\n{1G}\nCreature - Halfling Citizen\nAFR,U\nWhen this creature enters, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\rWhenever another creature you control enters, you gain 1 life.\n1/1"
+    IDS_STRING44236         "Purple Worm\n{5GG}\nCreature - Worm\nAFR,U\nThis spell costs {2} less to cast if a creature died this turn.\rWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\n8/7"
+    IDS_STRING44237         "Scaled Herbalist\n{1G}\nCreature - Lizard Druid\nAFR,C\n{T}: You may put a land card from your hand onto the battlefield.\n1/3"
+    IDS_STRING44238         "Sylvan Shepherd\n{2G}\nCreature - Human Druid\nAFR,C\nVigilance\rWhenever this creature attacks, roll a d20.\r1-9 | You gain 1 life.\r10-19 | You gain 2 life.\r20 | You gain 5 life.\n2/3"
+    IDS_STRING44239         "The Tarrasque\n{6GGG}\nLegendary Creature - Dinosaur\nAFR,MR\nThe Tarrasque has haste and ward {10} as long as it was cast.\rWhenever The Tarrasque attacks, it fights target creature defending player controls.\n10/10"
+    IDS_STRING44240         "Underdark Basilisk\n{1G}\nCreature - Basilisk\nAFR,C\nDeathtouch\n1/2"
+    IDS_STRING44241         "Varis, Silverymoon Ranger\n{1GG}\nLegendary Creature - Human Elf Ranger\nAFR,R\nReach, ward {1}\rWhenever you cast a creature or planeswalker spell, venture into the dungeon. This ability triggers only once each turn. (To venture into the dungeon, enter the first room or advance to the next room.)\rWhenever you complete a dungeon, create a 2/2 green Wolf creature token.\n3/3"
+    IDS_STRING44242         "Wandering Troubadour\n{3G}\nCreature - Dragon Bard\nAFR,U\nAt the beginning of your end step, if you had a land enter the battlefield under your control this turn, venture into the dungeon. (Enter the first room or advance to the next room.)\n4/2"
+    IDS_STRING44243         "Werewolf Pack Leader\n{GG}\nCreature - Human Werewolf\nAFR,R\nPack tactics - Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, draw a card.\r{3}{G}: Until end of turn, this creature has base power and toughness 5/3, gains trample, and isn't a Human.\n3/3"
+    IDS_STRING44244         "Armory Veteran\n{1R}\nCreature - Orc Warrior\nAFR,C\nAs long as this creature is equipped, it has menace. (It can't be blocked except by two or more creatures.)\n2/2"
+    IDS_STRING44245         "Battle Cry Goblin\n{1R}\nCreature - Goblin\nAFR,U\n{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn.\rPack tactics - Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, create a 1/1 red Goblin creature token that's tapped and attacking.\n2/2"
+    IDS_STRING44246         "Brazen Dwarf\n{1R}\nCreature - Dwarf Shaman\nAFR,C\nWhenever you roll one or more dice, this creature deals 1 damage to each opponent.\n1/3"
+    IDS_STRING44247         "Earth-Cult Elemental\n{4RR}\nCreature - Elemental\nAFR,C\nSiege Monster - When this creature enters, roll a d20.\r1-9 | Each player sacrifices a permanent of their choice.\r10-19 | Each opponent sacrifices a permanent of their choice.\r20 | Each opponent sacrifices two permanents of their choice.\n6/6"
+    IDS_STRING44248         "Flameskull\n{1RR}\nCreature - Skeleton\nAFR,MR\nFlying\rThis creature can't block.\rRejuvenation - When this creature dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play one of those cards. (If you cast Flameskull this way, you can't play the other card, and vice versa.)\n3/1"
+    IDS_STRING44249         "Goblin Javelineer\n{R}\nCreature - Goblin Warrior\nAFR,C\nHaste\rWhenever this creature becomes blocked, it deals 1 damage to target creature blocking it.\n1/1"
+    IDS_STRING44250         "Hoarding Ogre\n{3R}\nCreature - Ogre\nAFR,C\nWhenever this creature attacks, roll a d20.\r1-9 | Create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\r10-19 | Create two Treasure tokens.\r20 | Create three Treasure tokens.\n3/3"
+    IDS_STRING44251         "Hobgoblin Bandit Lord\n{1RR}\nCreature - Goblin Rogue\nAFR,R\nOther Goblins you control get +1/+1.\r{R}, {T}: This creature deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target.\n2/3"
+    IDS_STRING44252         "Hobgoblin Captain\n{1R}\nCreature - Goblin Barbarian\nAFR,C\nPack tactics - Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, this creature gains first strike until end of turn.\n3/1"
+    IDS_STRING44253         "Hulking Bugbear\n{1RR}\nCreature - Goblin\nAFR,U\nHaste\n3/3"
+    IDS_STRING44254         "Inferno of the Star Mounts\n{4RR}\nLegendary Creature - Dragon\nAFR,MR\nThis spell can't be countered.\rFlying, haste\r{R}: Inferno of the Star Mounts gets +1/+0 until end of turn. When its power becomes 20 this way, it deals 20 damage to any target.\n6/6"
+    IDS_STRING44255         "Jaded Sell-Sword\n{3R}\nCreature - Dragon Warrior\nAFR,C\nWhen this creature enters, if mana from a Treasure was spent to cast it, it gains first strike and haste until end of turn.\n4/3"
+    IDS_STRING44256         "Minion of the Mighty\n{R}\nCreature - Kobold\nAFR,R\nMenace\rPack tactics - Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may put a Dragon creature card from your hand onto the battlefield tapped and attacking.\n0/1"
+    IDS_STRING44257         "Plundering Barbarian\n{2R}\nCreature - Dwarf Barbarian\nAFR,C\nWhen this creature enters, choose one -\r* Smash the Chest - Destroy target artifact.\r* Pry It Open - Create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\n2/2"
+    IDS_STRING44258         "Red Dragon\n{4RR}\nCreature - Dragon\nAFR,U\nFlying\rFire Breath - When this creature enters, it deals 4 damage to each opponent.\n4/4"
+    IDS_STRING44259         "Rust Monster\n{2R}\nCreature - Beast\nAFR,U\nFirst strike\rSacrifice an artifact: This creature gets +2/+0 until end of turn.\n2/1"
+    IDS_STRING44260         "Swarming Goblins\n{4R}\nCreature - Goblin\nAFR,C\nWhen this creature enters, roll a d20.\r1-9 | Create a 1/1 red Goblin creature token.\r10-19 | Create two of those tokens.\r20 | Create three of those tokens.\n4/3"
+    IDS_STRING44261         "Tiger-Tribe Hunter\n{3RR}\nCreature - Human Barbarian\nAFR,U\nTrample\rPack tactics - Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may sacrifice another creature. When you do, this creature deals damage equal to the sacrificed creature's power to target creature.\n4/4"
+    IDS_STRING44262         "Valor Singer\n{2R}\nCreature - Tiefling Bard\nAFR,C\nCombat Inspiration - At the beginning of combat on your turn, target creature you control gets +1/+0 until end of turn.\n2/3"
+    IDS_STRING44263         "Xorn\n{2R}\nCreature - Elemental\nAFR,R\nIf you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.\n3/2"
+    IDS_STRING44264         "Zalto, Fire Giant Duke\n{3RR}\nLegendary Creature - Giant Barbarian\nAFR,R\nTrample\rWhenever Zalto is dealt damage, venture into the dungeon. (Enter the first room or advance to the next room.)\n7/3"
+    IDS_STRING44265         "Acererak the Archlich\n{2B}\nLegendary Creature - Zombie Wizard\nAFR,MR\nWhen Acererak enters, if you haven't completed Tomb of Annihilation, return Acererak to its owner's hand and venture into the dungeon.\rWhenever Acererak attacks, for each opponent, you create a 2/2 black Zombie creature token unless that player sacrifices a creature of their choice.\n5/5"
+    IDS_STRING44266         "Baleful Beholder\n{4BB}\nCreature - Beholder\nAFR,C\nWhen this creature enters, choose one -\r* Antimagic Cone - Each opponent sacrifices an enchantment of their choice.\r* Fear Ray - Creatures you control gain menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)\n6/5"
+    IDS_STRING44267         "Black Dragon\n{5BB}\nCreature - Dragon\nAFR,U\nFlying\rAcid Breath - When this creature enters, target creature an opponent controls gets -3/-3 until end of turn.\n4/4"
+    IDS_STRING44268         "Clattering Skeletons\n{3B}\nCreature - Skeleton\nAFR,C\nWhen this creature dies, venture into the dungeon. (Enter the first room or advance to the next room.)\n4/3"
+    IDS_STRING44269         "Death-Priest of Myrkul\n{2BB}\nCreature - Tiefling Cleric\nAFR,U\nSkeletons, Vampires, and Zombies you control get +1/+1.\rAt the beginning of your end step, if a creature died this turn, you may pay {1}. If you do, create a 1/1 black Skeleton creature token.\n2/2"
+    IDS_STRING44270         "Drider\n{4B}\nCreature - Elf Spider\nAFR,U\nReach\rWhenever this creature deals combat damage to a player, create a 2/1 black Spider creature token with reach and menace.\n4/3"
+    IDS_STRING44271         "Dungeon Crawler\n{B}\nCreature - Zombie\nAFR,U\nThis creature enters tapped.\rWhenever you complete a dungeon, you may return this card from your graveyard to your hand.\n2/1"
+    IDS_STRING44272         "Ebondeath, Dracolich\n{2BB}\nLegendary Creature - Zombie Dragon\nAFR,MR\nFlash\rFlying\rEbondeath enters tapped.\rYou may cast this card from your graveyard if a creature not named Ebondeath, Dracolich died this turn.\n5/2"
+    IDS_STRING44273         "Forsworn Paladin\n{B}\nCreature - Human Knight\nAFR,R\nMenace\r{1}{B}, {T}, Pay 1 life: Create a Treasure token.\r{2}{B}: Target creature gets +2/+0 until end of turn. If mana from a Treasure was spent to activate this ability, that creature also gains deathtouch until end of turn.\n1/1"
+    IDS_STRING44274         "Gelatinous Cube\n{2BB}\nCreature - Ooze\nAFR,R\nEngulf - When this creature enters, exile target non-Ooze creature an opponent controls until this creature leaves the battlefield.\rDissolve - {X}{B}: Put target creature card with mana value X exiled with this creature into its owner's graveyard.\n4/3"
+    IDS_STRING44275         "Grim Wanderer\n{1B}\nCreature - Goblin Warlock\nAFR,U\nFlash\rTragic Backstory - Cast this spell only if a creature died this turn.\n5/3"
+    IDS_STRING44276         "Herald of Hadar\n{4B}\nCreature - Human Warlock\nAFR,C\nCircle of Death - {5}{B}: Roll a d20.\r1-9 | Each opponent loses 2 life.\r10-19 | Each opponent loses 2 life and you gain 2 life.\r20 | Each opponent loses 2 life and you gain 2 life. Create two Treasure tokens. (They're artifacts with ""{T}, Sacrifice this token: Add one mana of any color."")\n4/4"
+    IDS_STRING44277         "Hired Hexblade\n{1B}\nCreature - Elf Warlock\nAFR,C\nWhen this creature enters, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life.\n2/2"
+    IDS_STRING44278         "Hoard Robber\n{1B}\nCreature - Tiefling Rogue\nAFR,C\nWhenever this creature deals combat damage to a player, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\n1/3"
+    IDS_STRING44279         "Lightfoot Rogue\n{1B}\nCreature - Halfling Rogue\nAFR,U\nSneak Attack - Whenever this creature attacks, roll a d20.\r1-9 | This creature gains deathtouch until end of turn.\r10-19 | It gets +1/+0 and gains deathtouch until end of turn.\r20 | It gets +3/+0 and gains first strike and deathtouch until end of turn.\n2/1"
+    IDS_STRING44280         "Manticore\n{3B}\nCreature - Manticore\nAFR,C\nFlash\rFlying\rTail Spikes - When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.\n2/1"
+    IDS_STRING44281         "Sepulcher Ghoul\n{1B}\nCreature - Zombie\nAFR,C\nSacrifice another creature: This creature gets +2/+2 until end of turn. Activate only once each turn.\n2/1"
+    IDS_STRING44282         "Shambling Ghast\n{B}\nCreature - Zombie\nAFR,C\nWhen this creature dies, choose one -\r* Target creature an opponent controls gets -1/-1 until end of turn.\r* Create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\n1/1"
+    IDS_STRING44283         "Skullport Merchant\n{2B}\nCreature - Dwarf Citizen\nAFR,U\nWhen this creature enters, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\r{1}{B}, Sacrifice another creature or a Treasure: Draw a card.\n1/4"
+    IDS_STRING44284         "Vampire Spawn\n{2B}\nCreature - Vampire\nAFR,C\nWhen this creature enters, each opponent loses 2 life and you gain 2 life.\n2/3"
+    IDS_STRING44285         "Westgate Regent\n{3BB}\nCreature - Vampire\nAFR,R\nFlying\rWard-Discard a card. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player discards a card.)\rWhenever this creature deals combat damage to a player, put that many +1/+1 counters on it.\n4/4"
+    IDS_STRING44286         "Wight\n{1B}\nCreature - Zombie Soldier\nAFR,R\nThis creature enters tapped.\rLife Drain - Whenever a creature dealt damage by this creature this turn dies, create a tapped 2/2 black Zombie creature token and exile that card.\n3/2"
+    IDS_STRING44287         "Yuan-Ti Fang-Blade\n{2B}\nCreature - Snake Rogue\nAFR,C\nDeathtouch\rWhenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)\n2/2"
+    IDS_STRING44288         "Zombie Ogre\n{3BB}\nCreature - Zombie Ogre\nAFR,C\nAt the beginning of your end step, if a creature died this turn, venture into the dungeon. (Enter the first room or advance to the next room.)\n3/5"
+    IDS_STRING44289         "Aberrant Mind Sorcerer\n{4U}\nCreature - Human Elf Shaman Sorcerer\nAFR,U\nPsionic Spells - When this creature enters, choose target instant or sorcery card in your graveyard, then roll a d20.\r1-9 | You may put that card on top of your library.\r10-20 | Return that card to your hand.\n3/4"
+    IDS_STRING44290         "Air-Cult Elemental\n{4UU}\nCreature - Elemental\nAFR,C\nFlying\rWhirlwind - When this creature enters, return up to one other target creature to its owner's hand.\n2/5"
+    IDS_STRING44291         "Arcane Investigator\n{1U}\nCreature - Elf Wizard\nAFR,C\nSearch the Room - {5}{U}: Roll a d20.\r1-9 | Draw a card.\r10-20 | Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\n2/1"
+    IDS_STRING44292         "Blue Dragon\n{5UU}\nCreature - Dragon\nAFR,U\nFlying\rLightning Breath - When this creature enters, until your next turn, target creature an opponent controls gets -3/-0, up to one other target creature gets -2/-0, and up to one other target creature gets -1/-0.\n5/5"
+    IDS_STRING44293         "Clever Conjurer\n{2U}\nCreature - Gnome Wizard\nAFR,C\nMage Hand - {T}: Untap target permanent not named Clever Conjurer. Activate only as a sorcery.\n2/3"
+    IDS_STRING44294         "Displacer Beast\n{2U}\nCreature - Cat Beast\nAFR,U\nWhen this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\rDisplacement - {3}{U}: Return this creature to its owner's hand.\n3/2"
+    IDS_STRING44295         "Djinni Windseer\n{3U}\nCreature - Djinn\nAFR,C\nFlying\rWhen this creature enters, roll a d20.\r1-9 | Scry 1.\r10-19 | Scry 2.\r20 | Scry 3.\n3/3"
+    IDS_STRING44296         "Dragon Turtle\n{1UU}\nCreature - Dragon Turtle\nAFR,R\nFlash\rDrag Below - When this creature enters, tap it and up to one target creature an opponent controls. They don't untap during their controllers' next untap steps.\n3/5"
+    IDS_STRING44297         "Eccentric Apprentice\n{2U}\nCreature - Tiefling Wizard\nAFR,U\nFlying\rWhen this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\rAt the beginning of combat on your turn, if you've completed a dungeon, up to one target creature becomes a Bird with base power and toughness 1/1 and flying until end of turn.\n2/2"
+    IDS_STRING44298         "Feywild Trickster\n{2U}\nCreature - Gnome Warlock\nAFR,U\nWhenever you roll one or more dice, create a 1/1 blue Faerie Dragon creature token with flying.\n2/2"
+    IDS_STRING44299         "Grazilaxx, Illithid Scholar\n{1UU}\nLegendary Creature - Horror\nAFR,R\nWhenever a creature you control becomes blocked, you may return it to its owner's hand.\rWhenever one or more creatures you control deal combat damage to a player, draw a card.\n3/2"
+    IDS_STRING44300         "Guild Thief\n{1U}\nCreature - Orc Rogue\nAFR,U\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.\rCunning Action - {3}{U}: This creature can't be blocked this turn.\n1/1"
+    IDS_STRING44301         "Iymrith, Desert Doom\n{3UU}\nLegendary Creature - Dragon\nAFR,MR\nFlying\rIymrith has ward {4} as long as it's untapped.\rWhenever Iymrith deals combat damage to a player, draw a card. Then if you have fewer than three cards in hand, draw cards equal to the difference.\n5/5"
+    IDS_STRING44302         "Mind Flayer\n{3UU}\nCreature - Horror\nAFR,R\nDominate Monster - When this creature enters, gain control of target creature for as long as you control this creature.\n3/3"
+    IDS_STRING44303         "Pixie Guide\n{1U}\nCreature - Faerie\nAFR,C\nFlying\rGrant an Advantage - If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.\n1/3"
+    IDS_STRING44304         "Rimeshield Frost Giant\n{3UU}\nCreature - Giant Warrior\nAFR,C\nWard {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)\n4/5"
+    IDS_STRING44305         "Scion of Stygia\n{2U}\nCreature - Tiefling Shaman\nAFR,C\nFlash\rCone of Cold - When this creature enters, choose target creature an opponent controls, then roll a d20.\r1-9 | Tap that creature.\r10-20 | Tap that creature. It doesn't untap during its controller's next untap step.\n2/1"
+    IDS_STRING44306         "Secret Door\n{U}\nArtifact Creature - Wall\nAFR,C\nDefender\r{4}{U}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)\n0/4"
+    IDS_STRING44307         "Shortcut Seeker\n{3U}\nCreature - Human Rogue\nAFR,C\nWhenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)\n2/5"
+    IDS_STRING44308         "Silver Raven\n{U}\nArtifact Creature - Bird\nAFR,C\nFlying\rWhen this creature enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n1/1"
+    IDS_STRING44309         "Soulknife Spy\n{2U}\nCreature - Elf Rogue\nAFR,C\nWhenever this creature deals combat damage to a player, draw a card.\n3/2"
+    IDS_STRING44310         "Yuan-Ti Malison\n{1U}\nCreature - Snake Rogue\nAFR,R\nThis creature can't be blocked as long as it's attacking alone.\rWhenever this creature deals combat damage to a player, venture into the dungeon. (Enter the first room or advance to the next room.)\n2/1"
+    IDS_STRING44311         "Adult Gold Dragon\n{3RW}\nCreature - Dragon\nAFR,R\nFlying, lifelink, haste\n4/3"
+    IDS_STRING44312         "Barrowin of Clan Undurr\n{2WB}\nLegendary Creature - Dwarf Cleric\nAFR,U\nWhen Barrowin enters, venture into the dungeon. (Enter the first room or advance to the next room.)\rWhenever Barrowin attacks, return up to one creature card with mana value 3 or less from your graveyard to the battlefield if you've completed a dungeon.\n3/3"
+    IDS_STRING44313         "Bruenor Battlehammer\n{2RW}\nLegendary Creature - Dwarf Warrior\nAFR,U\nEach creature you control gets +2/+0 for each Equipment attached to it.\rYou may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.\n5/3"
+    IDS_STRING44314         "Drizzt Do'Urden\n{3GW}\nLegendary Creature - Elf Ranger\nAFR,R\nDouble strike\rWhen Drizzt enters, create Guenhwyvar, a legendary 4/1 green Cat creature token with trample.\rWhenever a creature dies, if it had power greater than Drizzt's power, put a number of +1/+1 counters on Drizzt equal to the difference.\n3/3"
+    IDS_STRING44315         "Farideh, Devil's Chosen\n{2UR}\nLegendary Creature - Tiefling Warlock\nAFR,U\nDark One's Own Luck - Whenever you roll one or more dice, Farideh gains flying and menace until end of turn. If any of those results was 10 or higher, draw a card.\n3/3"
+    IDS_STRING44316         "Gretchen Titchwillow\n{GU}\nLegendary Creature - Halfling Druid\nAFR,U\n{2}{G}{U}: Draw a card. You may put a land card from your hand onto the battlefield.\n0/4"
+    IDS_STRING44317         "Hama Pashar, Ruin Seeker\n{1WU}\nLegendary Creature - Human Wizard\nAFR,U\nRoom abilities of dungeons you own trigger an additional time.\n2/3"
+    IDS_STRING44318         "Iron Golem\n{4}\nArtifact Creature - Golem\nAFR,U\nVigilance\rThis creature attacks or blocks each combat if able.\n5/3"
+    IDS_STRING44319         "Kalain, Reclusive Painter\n{BR}\nLegendary Creature - Human Elf Bard\nAFR,U\nWhen Kalain enters, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\rOther creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.\n1/2"
+    IDS_STRING44320         "Krydle of Baldur's Gate\n{UB}\nLegendary Creature - Human Elf Rogue\nAFR,U\nWhenever Krydle deals combat damage to a player, that player loses 1 life and mills a card, then you gain 1 life and scry 1.\rWhenever you attack, you may pay {2}. If you do, target creature can't be blocked this turn.\n1/3"
+    IDS_STRING44321         "Minsc, Beloved Ranger\n{RGW}\nLegendary Creature - Human Ranger\nAFR,MR\nWhen Minsc enters, create Boo, a legendary 1/1 red Hamster creature token with trample and haste.\r{X}: Until end of turn, target creature you control has base power and toughness X/X and becomes a Giant in addition to its other types. Activate only as a sorcery.\n3/3"
+    IDS_STRING44322         "Orcus, Prince of Undeath\n{X2BR}\nLegendary Creature - Demon\nAFR,R\nFlying, trample\rWhen Orcus enters, choose one -\r* Each other creature gets -X/-X until end of turn. You lose X life.\r* Return up to X target creature cards with total mana value X or less from your graveyard to the battlefield. They gain haste until end of turn.\n5/3"
+    IDS_STRING44323         "Shessra, Death's Whisper\n{2BG}\nLegendary Creature - Human Elf Warlock\nAFR,U\nBewitching Whispers - When Shessra enters, target creature blocks this turn if able.\rWhispers of the Grave - At the beginning of your end step, if a creature died this turn, you may pay 2 life. If you do, draw a card.\n1/3"
+    IDS_STRING44324         "Targ Nar, Demon-Fang Gnoll\n{RG}\nLegendary Creature - Gnoll\nAFR,U\nPack tactics - Whenever Targ Nar attacks, if you attacked with creatures with total power 6 or greater this combat, attacking creatures get +1/+0 until end of turn.\r{2}{R}{G}: Double Targ Nar's power and toughness until end of turn.\n2/2"
+    IDS_STRING44325         "Tiamat\n{2WUBRG}\nLegendary Creature - Dragon God\nAFR,MR\nFlying\rWhen Tiamat enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names, reveal them, put them into your hand, then shuffle.\n7/7"
+    IDS_STRING44326         "Trelasarra, Moon Dancer\n{GW}\nLegendary Creature - Elf Cleric\nAFR,U\nWhenever you gain life, put a +1/+1 counter on Trelasarra and scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n2/2"
+    IDS_STRING44327         "Triumphant Adventurer\n{WB}\nCreature - Human Knight\nAFR,R\nDeathtouch\rDuring your turn, this creature has first strike.\rWhenever this creature attacks, venture into the dungeon. (Enter the first room or advance to the next room.)\n1/1"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#include "..\MagicCore\MagicCore.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

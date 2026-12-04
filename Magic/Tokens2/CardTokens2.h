@@ -1475,3 +1475,88 @@ class CAvatarBToken : public CTokenCreature
 protected:
 	bool BeforeDamage(CAbilityAction* pAction);
 };
+//____________________________________________________________________________
+//
+class CSkeletonCToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSkeletonCToken);
+};
+
+//____________________________________________________________________________
+//
+class CTheAtropalToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTheAtropalToken);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CDogIllusionAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDogIllusionAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiderFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiderFToken);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CVecnaToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVecnaToken);
+
+protected:
+	bool BeforeDraw(CAbilityAction* pAction);
+	bool BeforePump(CAbilityAction* pAction);
+	bool SetEndStepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeZombie(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CIcingdeathFrostTongueToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CIcingdeathFrostTongueToken);
+
+protected:
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeTap(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CFaerieDragonAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFaerieDragonAToken);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CGuenhwyvarToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGuenhwyvarToken);
+};
+
+//____________________________________________________________________________
+//
+class CBooToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBooToken);
+};
+
+//____________________________________________________________________________
+//
