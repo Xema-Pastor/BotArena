@@ -2495,3 +2495,33 @@ protected:
 
 //____________________________________________________________________________
 //
+class CArlinnthePacksHopeEffectToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CArlinnthePacksHopeEffectToken);
+
+protected:
+	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+};
+
+//____________________________________________________________________________
+//
+class CTeferiWhoSlowstheSunsetEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CTeferiWhoSlowstheSunsetEmblemToken);
+
+protected:
+	bool SetUntapContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool SetDrawContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CWrennandSevenEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CWrennandSevenEmblemToken);
+};
+
+//____________________________________________________________________________
+//

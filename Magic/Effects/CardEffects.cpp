@@ -205,6 +205,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CLolthSpiderQueenEmblemToken);
 		DEFINE_TOKEN(CMordenkainenEmblemToken);
 		DEFINE_TOKEN(CZarielArchdukeofAvernusEmblemToken);
+		DEFINE_TOKEN(CArlinnthePacksHopeEffectToken);
+		DEFINE_TOKEN(CTeferiWhoSlowstheSunsetEmblemToken);
+		DEFINE_TOKEN(CWrennandSevenEmblemToken);
 
 		
 	} while (false);
@@ -13164,6 +13167,146 @@ bool CZarielArchdukeofAvernusEmblemToken::BeforeUntap(CAbilityAction* pAction)
 	CMainNode* pMainNode = (CMainNode*)pAction->GetController()->GetGraph()->GetNodeById(NodeId::MainPhaseStep);
 	pMainNode->IncreaseMaxCombatCount(1, TRUE);
 	return false;
+}
+
+//____________________________________________________________________________
+//
+CArlinnthePacksHopeEffectToken::CArlinnthePacksHopeEffectToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Arlinn, the Pack's Hope Effect"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// You may cast creature spells as though they had flash (as Scout's Warning Effect)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new CardTypeComparer(CardType::Creature, false),
+				Power(+0), Life(+0), CreatureKeyword::Null));
+
+		cpAbility->GetCardKeywordMod().GetModifier().SetToAdd(CardKeyword::Pflash);
+		cpAbility->GetCardKeywordMod().GetModifier().SetOneTurnOnly(FALSE);
+		cpAbility->SetAffectCardsInTheseZones(ZoneId::Hand | ZoneId::Stack | ZoneId::Graveyard | ZoneId::Library | ZoneId::Exile | ZoneId::_ExileFaceDown | ZoneId::_Effects);
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+		AddAbility(cpAbility.GetPointer());
+	}
+	// Each creature you control enters with an additional +1/+1 counter on it (put as it enters, without the stack)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(
+			::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield, FALSE, TRUE, FALSE));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CArlinnthePacksHopeEffectToken::SetEnterContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+	// Until your next turn: exiled at the beginning of your next untap step
+	{
+		typedef
+			TTriggeredAbility< CTriggeredMoveCardAbility, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(
+			::CreateObject<TriggeredAbility>(this, NodeId::UntapStep, FALSE));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->GetMoveCardModifier().SetFromZone(ZoneId::_Effects);
+		cpAbility->GetMoveCardModifier().SetToZone(ZoneId::Exile);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->AddAbilityTag(AbilityTag(ZoneId::_Effects, ZoneId::Exile));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CArlinnthePacksHopeEffectToken::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || !pCard || !pCard->GetCardType().IsCreature() ||
+		pCard->GetController() != GetController() || !pFromZone || pFromZone->GetZoneId() == ZoneId::Battlefield)
+		return false;
+
+	CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(pCard);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CTeferiWhoSlowstheSunsetEmblemToken::CTeferiWhoSlowstheSunsetEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Teferi, Who Slows the Sunset Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	// Untap all permanents you control during each opponent's untap step. (done as the untap step begins, without the stack)
+	{
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UntapStep, FALSE));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CTeferiWhoSlowstheSunsetEmblemToken::SetUntapContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+	// You draw a card during each opponent's draw step. (a triggered ability)
+	{
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::DrawStep2, FALSE));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CTeferiWhoSlowstheSunsetEmblemToken::SetDrawContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTeferiWhoSlowstheSunsetEmblemToken::BeforeDraw));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CTeferiWhoSlowstheSunsetEmblemToken::SetUntapContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || GetGame()->GetActivePlayer() == GetController())
+		return false;
+
+	CZone* pBattlefield = GetController()->GetZoneById(ZoneId::Battlefield);
+	CCountedCardContainer permanents;
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetOrientation()->IsTapped())
+			permanents.AddCard(pBattlefield->GetAt(i), CardPlacement::Top);
+	for (int i = 0; i < permanents.GetSize(); ++i)
+		CCardOrientationModifier(FALSE).ApplyTo(permanents.GetAt(i));
+	return false;
+}
+
+bool CTeferiWhoSlowstheSunsetEmblemToken::SetDrawContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects && GetGame()->GetActivePlayer() != GetController();
+}
+
+bool CTeferiWhoSlowstheSunsetEmblemToken::BeforeDraw(CAbilityAction* pAction)
+{
+	CDrawCardModifier(GetGame(), MinimumValue(1), MaximumValue(1)).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CWrennandSevenEmblemToken::CWrennandSevenEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Wrenn and Seven Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// You have no maximum hand size. (as Mordenkainen Emblem)
+	counted_ptr<CPlayerEffectEnchantment> cpAbility(
+		::CreateObject<CPlayerEffectEnchantment>(this,
+			PlayerEffectType::NoMaximumHandSize));
+	cpAbility->SetAffectControllerOnly();
+	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+	AddAbility(cpAbility.GetPointer());
 }
 
 //____________________________________________________________________________

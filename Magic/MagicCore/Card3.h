@@ -677,6 +677,7 @@ protected:
 
 	friend CFaceTransformModifier;
 	friend CGraveyardFaceTransformModifier;
+	friend class CDayNightSupport;
 	void FirstFace();
 	void SecondFace(BOOL bFireTransformTrigger = TRUE);	// melding is not transforming: no transform trigger
 

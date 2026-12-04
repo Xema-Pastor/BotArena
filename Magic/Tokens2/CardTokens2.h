@@ -1560,3 +1560,70 @@ class CBooToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+//____________________________________________________________________________
+//
+class CTreefolkAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTreefolkAToken);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CZombieWToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CZombieWToken);
+
+protected:
+	bool BeforeSchedule(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBirdNToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBirdNToken);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CVampireFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVampireFToken);
+};
+
+//____________________________________________________________________________
+//
+class CInsectMToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CInsectMToken);
+};
+
+//____________________________________________________________________________
+//
+class CBeastTToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBeastTToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBFToken);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CZombieXToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CZombieXToken);
+};
+
+//____________________________________________________________________________
+//

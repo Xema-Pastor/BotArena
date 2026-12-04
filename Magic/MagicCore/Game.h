@@ -97,6 +97,10 @@ public:
 	int GetGameMorphNumber()								{ return m_nGameMorphNumber;	 }
 	void IncreaseGameMorphNumber();
 
+	// Day and night (Innistrad: Midnight Hunt): DAY_NIGHT_NEITHER, DAY_NIGHT_DAY or DAY_NIGHT_NIGHT (Card4.h)
+	int GetDayNight()							const		{ return m_nDayNight;			 }
+	void SetDayNight(int nDayNight)							{ m_nDayNight = nDayNight;		 }
+
 	int GetGameDrawNumber()						const		{ return m_nGameDrawNumber;		 }
 	void IncreaseGameDrawNumber();
 
@@ -870,6 +874,7 @@ protected:
 	int_							m_nGameDrawNumber;
 	int_							m_nActionNumber;
 	int_							m_nGameMorphNumber;
+	int_							m_nDayNight;						// Innistrad: Midnight Hunt
 	CStateSupportCountedPtrType<const CAction> m_cpLastPerformedAction;
 	//BOOL_							m_bSuspendAllCreatures;
 	int_							m_nUniqueId;

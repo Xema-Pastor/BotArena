@@ -1749,3 +1749,253 @@ int CDiceSupport::GetLastResult(const CPlayer* pPlayer)
 
 //____________________________________________________________________________
 //
+// Day and night (Innistrad: Midnight Hunt)
+
+static std::map<const CCard*, CDayNightSupport*>& GetDayNightSupports()
+{
+	static std::map<const CCard*, CDayNightSupport*> dayNightSupports;
+	return dayNightSupports;
+}
+
+static void DayNightMessage(CGame* pGame, LPCTSTR strMessage)
+{
+	if (pGame->IsThinking())
+		return;
+
+	CPlayer* pPlayer = pGame->GetActivePlayer();
+	pGame->Message(
+		strMessage,
+		pPlayer && pPlayer->IsComputer() ? pGame->GetComputerImage() : pGame->GetHumanImage(),
+		MessageImportance::High
+		);
+}
+
+CDayNightSupport::CDayNightSupport(CCard* pCard, BOOL bDaybound)
+	: m_pCard(pCard)
+	, m_bDaybound(bDaybound)
+{
+	GetDayNightSupports()[pCard] = this;
+}
+
+CDayNightSupport::~CDayNightSupport()
+{
+	std::map<const CCard*, CDayNightSupport*>::iterator it = GetDayNightSupports().find(m_pCard);
+	if (it != GetDayNightSupports().end() && it->second == this)
+		GetDayNightSupports().erase(it);
+}
+
+BOOL CDayNightSupport::HasDaybound(const CCard* pCard)
+{
+	std::map<const CCard*, CDayNightSupport*>::const_iterator it = GetDayNightSupports().find(pCard);
+	return it != GetDayNightSupports().end() && it->second->m_bDaybound;
+}
+
+BOOL CDayNightSupport::IsDay(const CGame* pGame)
+{
+	return pGame->GetDayNight() == DAY_NIGHT_DAY;
+}
+
+BOOL CDayNightSupport::IsNight(const CGame* pGame)
+{
+	return pGame->GetDayNight() == DAY_NIGHT_NIGHT;
+}
+
+BOOL CDayNightSupport::IsNeither(const CGame* pGame)
+{
+	return pGame->GetDayNight() == DAY_NIGHT_NEITHER;
+}
+
+void CDayNightSupport::BecomeDay(CGame* pGame, CCard* pSource)
+{
+	SetDayNight(pGame, DAY_NIGHT_DAY, pSource);
+}
+
+void CDayNightSupport::BecomeNight(CGame* pGame, CCard* pSource)
+{
+	SetDayNight(pGame, DAY_NIGHT_NIGHT, pSource);
+}
+
+void CDayNightSupport::TransformTo(CCard* pCard, BOOL bBackFace, BOOL bFireTransformTrigger)
+{
+	if (pCard->GetOrientation()->IsSecondFaced() == (bBackFace != FALSE))
+		return;
+
+	CDoubleFacedCreatureCard* pCreature = dynamic_cast<CDoubleFacedCreatureCard*>(pCard);
+	if (pCreature)
+	{
+		if (bBackFace)
+			pCreature->SecondFace(bFireTransformTrigger);
+		else
+			pCreature->FirstFace();
+		return;
+	}
+
+	CDoubleFacedPlaneswalkerCard* pPlaneswalker = dynamic_cast<CDoubleFacedPlaneswalkerCard*>(pCard);
+	if (pPlaneswalker)
+	{
+		if (bBackFace)
+			pPlaneswalker->SecondFace();
+		else
+			pPlaneswalker->FirstFace();
+	}
+}
+
+void CDayNightSupport::SetDayNight(CGame* pGame, int nDayNight, CCard* pSource)
+{
+	int nPrevious = pGame->GetDayNight();
+	if (nPrevious == nDayNight)
+		return;
+
+	pGame->SetDayNight(nDayNight);
+	DayNightMessage(pGame, nDayNight == DAY_NIGHT_DAY ? _T("It becomes day") : _T("It becomes night"));
+
+	// Daybound permanents transform as it becomes night, nightbound permanents as it becomes day
+	CCountedCardContainer permanents;
+	for (int ip = 0; ip < pGame->GetPlayerCount(); ++ip)
+	{
+		const CCountedCardContainer& battlefield = pGame->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+		for (int i = 0; i < battlefield.GetSize(); ++i)
+			if (HasDaybound(battlefield.GetAt(i)))
+				permanents.AddCard(battlefield.GetAt(i), CardPlacement::Top);
+	}
+	for (int i = 0; i < permanents.GetSize(); ++i)
+		TransformTo(permanents.GetAt(i), nDayNight == DAY_NIGHT_NIGHT, TRUE);
+
+	// "Whenever day becomes night or night becomes day"
+	if (nPrevious == DAY_NIGHT_NEITHER)
+		return;
+
+	if (!pSource)
+	{
+		for (int ip = 0; ip < pGame->GetPlayerCount() && !pSource; ++ip)
+		{
+			CZone* pBattlefield = pGame->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield);
+			if (pBattlefield->GetSize() > 0)
+				pSource = pBattlefield->GetAt(0);
+		}
+	}
+	if (pSource)
+	{
+		CSpecialEffectModifier modifier(pSource, DAY_NIGHT_TRIGGER_ID);
+		modifier.ApplyTo(pSource);
+	}
+}
+
+void CDayNightSupport::CheckUntapStep(CGame* pGame)
+{
+	int nDayNight = pGame->GetDayNight();
+	if (nDayNight == DAY_NIGHT_NEITHER)
+		return;
+
+	// The previous turn's active player: the player whose next player is the active player
+	CPlayer* pActive = pGame->GetActivePlayer();
+	CPlayer* pPrevious = NULL;
+	for (int ip = 0; ip < pGame->GetPlayerCount(); ++ip)
+		if (pGame->GetNextPlayer(pGame->GetPlayer(ip)) == pActive)
+			pPrevious = pGame->GetPlayer(ip);
+	if (!pPrevious)
+		return;
+
+	int nSpells = pPrevious->GetLastTurnCastedSpellCount();
+	if (nDayNight == DAY_NIGHT_DAY && nSpells == 0)
+		BecomeNight(pGame);
+	else if (nDayNight == DAY_NIGHT_NIGHT && nSpells >= 2)
+		BecomeDay(pGame);
+}
+
+void CDayNightSupport::OnEnteringBattlefield(CCard* pCard)
+{
+	CGame* pGame = pCard->GetGame();
+	if (!pGame)
+		return;
+
+	// Disturb: the spell enters the battlefield with its back face up
+	if (CDisturbSupport::IsCastWithDisturb(pCard))
+		TransformTo(pCard, TRUE, FALSE);
+
+	std::map<const CCard*, CDayNightSupport*>::const_iterator it = GetDayNightSupports().find(pCard);
+	if (it == GetDayNightSupports().end())
+		return;
+
+	// "If it's neither day nor night, it becomes day" (daybound, and the cards with that ability)
+	if (IsNeither(pGame))
+	{
+		SetDayNight(pGame, DAY_NIGHT_DAY, pCard);
+		return;
+	}
+
+	// "If it is night and this permanent is represented by a double-faced card, it enters transformed"
+	if (it->second->m_bDaybound && IsNight(pGame))
+		TransformTo(pCard, TRUE, FALSE);
+}
+
+//____________________________________________________________________________
+//
+// Disturb (Innistrad: Midnight Hunt)
+
+static std::map<const CCard*, CDisturbSupport*>& GetDisturbSupports()
+{
+	static std::map<const CCard*, CDisturbSupport*> disturbSupports;
+	return disturbSupports;
+}
+
+CDisturbSupport::CDisturbSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_bDisturbed(FALSE)
+{
+	GetDisturbSupports()[pCard] = this;
+}
+
+CDisturbSupport::~CDisturbSupport()
+{
+	std::map<const CCard*, CDisturbSupport*>::iterator it = GetDisturbSupports().find(m_pCard);
+	if (it != GetDisturbSupports().end() && it->second == this)
+		GetDisturbSupports().erase(it);
+}
+
+CDisturbSupport* CDisturbSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CDisturbSupport*>::const_iterator it = GetDisturbSupports().find(pCard);
+	return it != GetDisturbSupports().end() ? it->second : NULL;
+}
+
+CSpell* CDisturbSupport::AddDisturbSpell(LPCTSTR strCost)
+{
+	// Cast only from the graveyard (as Escape and Oathsworn Vampire), transformed
+	counted_ptr<CSpell> cpSpell(
+		::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(), strCost, TRUE));
+	cpSpell->SetGraveyardOnly();
+	cpSpell->SetMainSpell(FALSE);
+	cpSpell->SetAbilityName(DISTURB_ABILITY_NAME);
+	cpSpell->SetAbilityText(_T("Disturb (cast transformed). Casts"));
+	m_pCard->AddSpell(cpSpell.GetPointer());
+	return cpSpell.GetPointer();
+}
+
+BOOL CDisturbSupport::IsCastWithDisturb(const CCard* pCard)
+{
+	CDisturbSupport* pSupport = Find(pCard);
+	return pSupport && pSupport->m_bDisturbed;
+}
+
+void CDisturbSupport::OnCast(CCard* pCard)
+{
+	CDisturbSupport* pSupport = Find(pCard);
+	if (pSupport)
+		pSupport->m_bDisturbed = TRUE;
+}
+
+void CDisturbSupport::OnZoneChanged(CCard* pCard, ZoneId toZone)
+{
+	// The card is no longer the disturbed spell or permanent once it goes to another zone (the stack keeps it: Stack.cpp
+	// marks it after moving it there)
+	if (toZone == ZoneId::Battlefield || toZone == ZoneId::Stack)
+		return;
+
+	CDisturbSupport* pSupport = Find(pCard);
+	if (pSupport && pSupport->m_bDisturbed)
+		pSupport->m_bDisturbed = FALSE;
+}
+
+//____________________________________________________________________________
+//

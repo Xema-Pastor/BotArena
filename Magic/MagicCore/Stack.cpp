@@ -66,6 +66,8 @@ void CStack::AddAction(CStackAbilityAction* pAction)
 			if (pFaces)
 				pFaces->TurnToBackFace();
 		}
+		else if (pAbility->GetAbilityName() == DISTURB_ABILITY_NAME)
+			CDisturbSupport::OnCast(pCard);	// Disturb (Innistrad: Midnight Hunt): cast transformed
 		else if (pAction->IsFlashback() || pAbility->GetAbilityName() == _T("Flashback") ||
 				 pAbility->GetAbilityName() == AFTERMATH_ABILITY_NAME)	// Aftermath (Amonkhet): exiled like Flashback
 			pCard->GetReplacementKeyword()->AddFlashback(TRUE);

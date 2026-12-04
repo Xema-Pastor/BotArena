@@ -224,6 +224,14 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CFaerieDragonAToken);
 		DEFINE_TOKEN(CGuenhwyvarToken);
 		DEFINE_TOKEN(CBooToken);
+		DEFINE_TOKEN(CTreefolkAToken);
+		DEFINE_TOKEN(CZombieWToken);
+		DEFINE_TOKEN(CBirdNToken);
+		DEFINE_TOKEN(CVampireFToken);
+		DEFINE_TOKEN(CInsectMToken);
+		DEFINE_TOKEN(CBeastTToken);
+		DEFINE_TOKEN(CElementalBFToken);
+		DEFINE_TOKEN(CZombieXToken);
 	} while (false);
 
 	return cpCard;
@@ -3526,6 +3534,150 @@ CBooToken::CBooToken(CGame* pGame, UINT nID)
 	GetCreatureKeyword()->AddTrample(FALSE);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Adventures in the Forgotten Realms: created by Minsc, Beloved Ranger.
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CTreefolkAToken::CTreefolkAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Treefolk"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Treefolk), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddReach(FALSE);
+
+	// This token's power and toughness are each equal to the number of lands you control.
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this, ZoneId::Battlefield, new CardTypeComparer(CardType::_Land, false)));
+	AddAbility(cpAbility.GetPointer());
+// Innistrad: Midnight Hunt version: used by Wrenn and Seven.
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CZombieWToken::CZombieWToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Zombie"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Zombie), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+
+	// Decayed: this creature can't block.
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+
+	// When it attacks, sacrifice it at end of combat.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CZombieWToken::BeforeSchedule));
+	AddAbility(cpAbility.GetPointer());
+// Innistrad: Midnight Hunt version (decayed): used by Ghoulish Procession and other cards.
+}
+
+bool CZombieWToken::BeforeSchedule(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+
+	CScheduledCardModifier pModifier = CScheduledCardModifier(GetGame(),
+		new CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice),
+		TurnNumberDelta(+0), NodeId::EndOfCombatStep, true, CScheduledCardModifier::Operation::ApplyToLater,
+		CScheduledCardModifier::DeltaOption::ActivePlayerTurn);
+	pModifier.ApplyTo(this);
+	return true;
+}
+//____________________________________________________________________________
+//
+CBirdNToken::CBirdNToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bird"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Bird), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddCanOnlyBlockFlying(FALSE);
+// Innistrad: Midnight Hunt version: used by Ominous Roost.
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CVampireFToken::CVampireFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vampire"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Vampire), nID,
+		_T(""),
+		Power(3), Life(1))
+{
+	AddCardType(CardType::Black | CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Innistrad: Midnight Hunt version: used by Hungry for More.
+}
+//____________________________________________________________________________
+//
+CInsectMToken::CInsectMToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Insect"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Insect), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Innistrad: Midnight Hunt version: used by Rise of the Ants.
+}
+//____________________________________________________________________________
+//
+CBeastTToken::CBeastTToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Beast"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Beast), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Innistrad: Midnight Hunt version: used by Shadowbeast Sighting.
+}
+//____________________________________________________________________________
+//
+CElementalBFToken::CElementalBFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+
+	// This token's power and toughness are each equal to the number of instant and sorcery cards in your graveyard plus the
+	// number of cards with flashback you own in exile.
+	// Partial: the cards with flashback in exile aren't counted.
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this, ZoneId::Graveyard,
+			new CardTypeComparer(CardType::Instant | CardType::Sorcery, false)));
+	AddAbility(cpAbility.GetPointer());
+// Innistrad: Midnight Hunt version: used by Seize the Storm.
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CZombieXToken::CZombieXToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Zombie"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Zombie), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue | CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Innistrad: Midnight Hunt version (X/X with +1/+1 counters): used by Corpse Cobble.
 }
 //____________________________________________________________________________
 //

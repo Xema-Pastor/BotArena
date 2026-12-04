@@ -1390,3 +1390,24 @@ class CAnimatedArtifactAFRToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CArlinntheMoonsFuryWerewolfToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CArlinntheMoonsFuryWerewolfToken);
+};
+
+//____________________________________________________________________________
+//
+class CStuffedBearBearToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CStuffedBearBearToken);
+};
+
+//____________________________________________________________________________
+//
+class CWolfMIDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWolfMIDToken);
+};
+
+//____________________________________________________________________________
+//

@@ -979,6 +979,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Forgotten Realms", "Forgott
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ForgottenRealms", "..\ForgottenRealms\ForgottenRealms.vcxproj", "{3BA752C0-00D5-4556-ABA6-E2415CEB335A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Midnight Hunt", "Midnight Hunt", "{D7E57219-754A-4297-972E-56556B53EC2C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MidnightHunt", "..\MidnightHunt\MidnightHunt.vcxproj", "{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1832,6 +1836,12 @@ Global
 		{3BA752C0-00D5-4556-ABA6-E2415CEB335A}.Release|Win32.Build.0 = Release|Win32
 		{3BA752C0-00D5-4556-ABA6-E2415CEB335A}.Template|Win32.ActiveCfg = Release|Win32
 		{3BA752C0-00D5-4556-ABA6-E2415CEB335A}.Template|Win32.Build.0 = Release|Win32
+		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Debug|Win32.ActiveCfg = Debug|Win32
+		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Debug|Win32.Build.0 = Debug|Win32
+		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Release|Win32.ActiveCfg = Release|Win32
+		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Release|Win32.Build.0 = Release|Win32
+		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Template|Win32.ActiveCfg = Release|Win32
+		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2024,6 +2034,8 @@ Global
 		{4E541D80-0706-43B7-8ED8-35D3665F8DB2} = {22A05208-ADA2-40B0-A9E4-CC50647F7925}
 		{61901A28-DDF1-48CB-9F76-AA13B008E215} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{3BA752C0-00D5-4556-ABA6-E2415CEB335A} = {61901A28-DDF1-48CB-9F76-AA13B008E215}
+		{D7E57219-754A-4297-972E-56556B53EC2C} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF} = {D7E57219-754A-4297-972E-56556B53EC2C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

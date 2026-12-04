@@ -223,6 +223,9 @@ void CUntapNode::OnAfterEntry()
 		m_CardFlagModifier.ApplyTo(phase_in1.GetAt(ic));
 	}
 	}
+	// Day and night (Innistrad: Midnight Hunt, rule 730.2): after phasing, before untapping
+	CDayNightSupport::CheckUntapStep(m_pGame);
+
 	__super::OnAfterEntry();
 }
 BOOL CUntapNode::OnBeforeExit()

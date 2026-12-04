@@ -929,6 +929,10 @@ void CCard::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, Ca
 	if (GetReplacementKeyword()->HasFlashback() && pPreviousZone->GetZoneId() == ZoneId::Stack)
 		m_pGoingToZone = pToZone->GetPlayer()->GetZoneById(ZoneId::Exile);
 
+	// Disturb (Innistrad: Midnight Hunt): the back face "If it would be put into a graveyard from anywhere, exile it instead"
+	if (CDisturbSupport::IsCastWithDisturb(this) && pToZone->GetZoneId() == ZoneId::Graveyard)
+		m_pGoingToZone = pToZone->GetPlayer()->GetZoneById(ZoneId::Exile);
+
 	if ((moveType == MoveType::Sacrifice) && pByPlayer && (pByPlayer != GetController()))
 		return;
 

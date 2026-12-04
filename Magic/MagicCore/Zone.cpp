@@ -207,6 +207,13 @@ BOOL CZone::AddCard(CCard* pCard, const CPlayer* pByPlayer, MoveType moveType, C
 	if (GetZoneId() == ZoneId::Battlefield && moveType != MoveType::Morph)
 		CAscendSupport::CheckPermanents(GetPlayer());
 
+	// Day and night, disturb (Innistrad: Midnight Hunt): a card can enter the battlefield transformed (before the "enters"
+	// events); a card cast with disturb is no longer it in another zone
+	if (GetZoneId() == ZoneId::Battlefield && moveType != MoveType::Morph && moveType != MoveType::Phasing)
+		CDayNightSupport::OnEnteringBattlefield(pCard);
+	else if (GetZoneId() != ZoneId::Battlefield)
+		CDisturbSupport::OnZoneChanged(pCard, GetZoneId());
+
 	pOrientation->AddListener(m_cpOListener.GetPointer());
 
 	{ // Post-movement events

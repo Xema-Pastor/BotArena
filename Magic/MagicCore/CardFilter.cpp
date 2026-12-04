@@ -114,7 +114,9 @@ bool PhasingCardNameComparer::operator()(const CCard* pCard) const
 		   // Adventures in the Forgotten Realms
 		   _T("Divine Smite") == pCard->GetPrintedCardName() ||
 		   _T("Blink Dog") == pCard->GetPrintedCardName() ||
-		   _T("Guardian of Faith") == pCard->GetPrintedCardName())
+		   _T("Guardian of Faith") == pCard->GetPrintedCardName() ||
+		   // Innistrad: Midnight Hunt
+		   _T("Spectral Adversary") == pCard->GetPrintedCardName())
 		;
 }
 

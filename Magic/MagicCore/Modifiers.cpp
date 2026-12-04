@@ -1210,6 +1210,7 @@ void CFaceTransformModifier::ApplyTo(CCard* pCard) const
 	if (pCard->GetCardType().IsToken()) return;
 	if (pCard->GetZoneId() == ZoneId::Graveyard) return;
 	if ((pCard->GetCardFlag()->Get() & CardFlag::CantTransform).Any()) return;
+	if (CDayNightSupport::HasDaybound(pCard)) return;	// daybound/nightbound (Innistrad: Midnight Hunt)
 
 	CDoubleFacedCreatureCard* pDFCreature = dynamic_cast<CDoubleFacedCreatureCard*>(pCard);
 	if (pDFCreature)
@@ -1254,6 +1255,7 @@ void CGraveyardFaceTransformModifier::ApplyTo(CCard* pCard) const
 	if (pCard->GetCardType().IsToken()) return;
 	if (pCard->GetZoneId() != ZoneId::Graveyard) return;
 	if ((pCard->GetCardFlag()->Get() & CardFlag::CantTransform).Any()) return;
+	if (CDayNightSupport::HasDaybound(pCard)) return;	// daybound/nightbound (Innistrad: Midnight Hunt)
 
 	CDoubleFacedCreatureCard* pDFCreature = dynamic_cast<CDoubleFacedCreatureCard*>(pCard);
 	if (pDFCreature)

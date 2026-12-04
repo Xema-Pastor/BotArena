@@ -289,6 +289,9 @@ BEGIN
     IDS_STRING64186         "Construct (AFR)\n\nArtifact Creature - Construct\nToken\nFlying, ward {1}\n2/1"
     IDS_STRING64187         "Shapeshifter (AFR)\n\nArtifact Creature - Shapeshifter\nToken\n\n3/3"
     IDS_STRING64188         "Animated Artifact (AFR)\n\nArtifact Creature\nToken\n\n4/4"
+    IDS_STRING64189         "Arlinn, the Moon's Fury (Werewolf)\n{2RG}\nCreature - Werewolf\nToken\nTrample, indestructible, haste\n5/5"
+    IDS_STRING64190         "Stuffed Bear (Bear)\n{2}\nArtifact Creature - Bear\nToken\n\n4/4"
+    IDS_STRING64191         "Wolf (MID)\n\nCreature - Wolf\nToken\nHaste\n3/3"
 END
 
 

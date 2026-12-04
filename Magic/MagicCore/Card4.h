@@ -72,6 +72,7 @@ protected:
 private:
 	friend CFaceTransformModifier;
 	friend CGraveyardFaceTransformModifier;
+	friend class CDayNightSupport;
 	void FirstFace();
 	void SecondFace();
 
@@ -769,6 +770,101 @@ public:
 	static int RollDie(CPlayer* pPlayer, int nSides, CCard* pSource);
 	// The result of the last die the player rolled (0 if none)
 	static int GetLastResult(const CPlayer* pPlayer);
+};
+
+//____________________________________________________________________________
+//
+// Day and night (Innistrad: Midnight Hunt, rules 702.145 and 730). The game's designation is CGame::GetDayNight()
+// (DAY_NIGHT_NEITHER, DAY_NIGHT_DAY or DAY_NIGHT_NIGHT), part of the game state; once it's day or night it never goes back
+// to neither.
+// - A double-faced permanent with daybound (front face) and nightbound (back face) has a member CDayNightSupport m_DayNight
+//   (m_DayNight(this)). The card is a CDoubleFacedCreatureCard or a CDoubleFacedPlaneswalkerCard.
+// - As it enters the battlefield (CZone::AddCard, before the "enters" events): if it's neither day nor night it becomes day;
+//   if it's night it enters transformed (without the transform trigger: its front face's "enters" abilities don't trigger).
+// - "If it's neither day nor night, it becomes day as this creature enters" (cards that aren't double-faced): a member
+//   CDayNightSupport m_DayNight(this, FALSE).
+// - CheckUntapStep (called by CUntapNode after phasing, rule 730.2): if it's day and the previous turn's active player cast no
+//   spells, it becomes night; if it's night and they cast two or more spells, it becomes day.
+// - BecomeDay / BecomeNight ("it becomes day / night"): sets the designation, transforms the daybound and nightbound
+//   permanents (immediately, without the stack) and, if day became night or night became day, fires DAY_NIGHT_TRIGGER_ID
+//   ("whenever day becomes night or night becomes day": a CSpecialTrigger with SetTriggerIndex(DAY_NIGHT_TRIGGER_ID); the
+//   source card is any card, so don't filter it).
+// - Permanents with daybound or nightbound can't transform except due to those abilities (CFaceTransformModifier ignores them).
+// Limitation: the designation isn't shown in the interface (a message says when it changes).
+#define DAY_NIGHT_TRIGGER_ID	60365
+
+#define DAY_NIGHT_NEITHER		0
+#define DAY_NIGHT_DAY			1
+#define DAY_NIGHT_NIGHT			2
+
+class CORE_EXPORT CDayNightSupport
+{
+public:
+	CDayNightSupport(CCard* pCard, BOOL bDaybound = TRUE);
+	virtual ~CDayNightSupport();
+
+	// Does the card have daybound / nightbound?
+	static BOOL HasDaybound(const CCard* pCard);
+
+	static BOOL IsDay(const CGame* pGame);
+	static BOOL IsNight(const CGame* pGame);
+	static BOOL IsNeither(const CGame* pGame);
+
+	// "It becomes day / night". pSource: the card that does it (the source of DAY_NIGHT_TRIGGER_ID; any card if NULL)
+	static void BecomeDay(CGame* pGame, CCard* pSource = NULL);
+	static void BecomeNight(CGame* pGame, CCard* pSource = NULL);
+
+	// The day/night check of the untap step (rule 730.2)
+	static void CheckUntapStep(CGame* pGame);
+
+	// Called by CZone::AddCard as a card enters the battlefield (before the "enters" events): day/night and entering
+	// transformed (daybound at night, disturb)
+	static void OnEnteringBattlefield(CCard* pCard);
+
+protected:
+	static void SetDayNight(CGame* pGame, int nDayNight, CCard* pSource);
+	static void TransformTo(CCard* pCard, BOOL bBackFace, BOOL bFireTransformTrigger);
+	friend class CDisturbSupport;
+
+	CCard* m_pCard;
+	BOOL m_bDaybound;
+};
+
+//____________________________________________________________________________
+//
+// Disturb (Innistrad: Midnight Hunt, rule 702.146): "You may cast this card transformed from your graveyard by paying [cost]
+// rather than its mana cost." The card (a CDoubleFacedCreatureCard) has a member CDisturbSupport m_Disturb (m_Disturb(this))
+// and calls m_Disturb.AddDisturbSpell(cost): a spell castable only from the graveyard, named DISTURB_ABILITY_NAME.
+// - Stack.cpp marks the card when it's cast with disturb; the resolving spell enters the battlefield with its back face up
+//   (CDayNightSupport::OnEnteringBattlefield, without the transform trigger).
+// - "If it would be put into a graveyard from anywhere, exile it instead" (the back face): CCard::Move exiles a card cast with
+//   disturb that would go to a graveyard from the stack (countered) or the battlefield.
+// - IsCastWithDisturb(card): the permanent (or spell) was cast with disturb.
+// Limitation: on the stack the spell has the front face's characteristics.
+#define DISTURB_ABILITY_NAME	_T("Disturb")
+
+class CORE_EXPORT CDisturbSupport
+{
+public:
+	CDisturbSupport(CCard* pCard);
+	virtual ~CDisturbSupport();
+
+	// The disturb support of a card (NULL if the card doesn't have disturb)
+	static CDisturbSupport* Find(const CCard* pCard);
+
+	// Disturb [cost]
+	CSpell* AddDisturbSpell(LPCTSTR strCost);
+
+	// Was the card (on the stack or on the battlefield) cast with disturb?
+	static BOOL IsCastWithDisturb(const CCard* pCard);
+
+	// Called by Stack.cpp as the card is cast with disturb, and by CZone::AddCard as it moves to another zone
+	static void OnCast(CCard* pCard);
+	static void OnZoneChanged(CCard* pCard, ZoneId toZone);
+
+protected:
+	CCard* m_pCard;
+	BOOL_ m_bDisturbed;
 };
 
 //____________________________________________________________________________

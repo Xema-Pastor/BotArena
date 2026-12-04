@@ -202,6 +202,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CConstructAFRToken);
 		DEFINE_TOKEN(CShapeshifterAFRToken);
 		DEFINE_TOKEN(CAnimatedArtifactAFRToken);
+		DEFINE_TOKEN(CArlinntheMoonsFuryWerewolfToken);
+		DEFINE_TOKEN(CStuffedBearBearToken);
+		DEFINE_TOKEN(CWolfMIDToken);
 						
 	} while (false);
 
@@ -3167,6 +3170,46 @@ CAnimatedArtifactAFRToken::CAnimatedArtifactAFRToken(CGame* pGame, UINT nID)
 		Power(4), Life(4))
 {
 // Animation of AFR The Blackstaff of Waterdeep (as long as it remains tapped)
+}
+
+//____________________________________________________________________________
+//
+CArlinntheMoonsFuryWerewolfToken::CArlinntheMoonsFuryWerewolfToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Arlinn, the Moon's Fury (Werewolf)"), CardType::Creature,
+		CREATURE_TYPE(Werewolf), nID,
+		_T("2") RED_MANA_TEXT GREEN_MANA_TEXT,
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Red | CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+	GetCardKeyword()->AddIndestructible(FALSE);
+// Animation of MID Arlinn, the Moon's Fury (as the Gideons of Amonkhet)
+}
+
+//____________________________________________________________________________
+//
+CStuffedBearBearToken::CStuffedBearBearToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Stuffed Bear (Bear)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Bear), nID,
+		_T("2"),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Animation of MID Stuffed Bear (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CWolfMIDToken::CWolfMIDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wolf"), CardType::Creature,
+		CREATURE_TYPE(Wolf), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Animation of MID Primal Adversary (a 3/3 Wolf with haste that's still a land)
 }
 
 //____________________________________________________________________________

@@ -311,6 +311,14 @@ BEGIN
     IDS_STRING55208         "Faerie Dragon (A)\n{U}\nCreature - Faerie Dragon\nToken\nFlying\n1/1"
     IDS_STRING55209         "Guenhwyvar\n{G}\nLegendary Creature - Cat\nToken\nTrample\n4/1"
     IDS_STRING55210         "Boo\n{R}\nLegendary Creature - Hamster\nToken\nTrample, haste\n1/1"
+    IDS_STRING55211         "Treefolk (A)\n{G}\nCreature - Treefolk\nToken\nReach\rThis token's power and toughness are each equal to the number of lands you control.\n0/0"
+    IDS_STRING55212         "Zombie (W)\n{B}\nCreature - Zombie\nToken\nDecayed (This creature can't block. When it attacks, sacrifice it at end of combat.)\n2/2"
+    IDS_STRING55213         "Bird (N)\n{U}\nCreature - Bird\nToken\nFlying\rThis token can block only creatures with flying.\n1/1"
+    IDS_STRING55214         "Vampire (F)\n{BR}\nCreature - Vampire\nToken\nTrample, lifelink, haste\n3/1"
+    IDS_STRING55215         "Insect (M)\n{G}\nCreature - Insect\nToken\n\n3/3"
+    IDS_STRING55216         "Beast (T)\n{G}\nCreature - Beast\nToken\n\n4/4"
+    IDS_STRING55217         "Elemental (BF)\n{R}\nCreature - Elemental\nToken\nTrample\rThis token's power and toughness are each equal to the number of instant and sorcery cards in your graveyard plus the number of cards with flashback you own in exile.\n0/0"
+    IDS_STRING55218         "Zombie (X)\n{UB}\nCreature - Zombie\nToken\nMenace\n0/0"
 END
 
 #endif    // English (United States) resources

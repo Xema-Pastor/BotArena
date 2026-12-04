@@ -1655,6 +1655,7 @@ struct CORE_EXPORT PlaneswalkerType
 		Zariel,
 		Mordenkainen,
 		Ellywick,
+		Wrenn,
 
 		_SubtypeCount,
 	};
