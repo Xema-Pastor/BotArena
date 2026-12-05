@@ -983,6 +983,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Midnight Hunt", "Midnight H
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MidnightHunt", "..\MidnightHunt\MidnightHunt.vcxproj", "{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Crimson Vow", "Crimson Vow", "{AC8ED644-1362-4C76-9E3A-07E4017CB8FC}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CrimsonVow", "..\CrimsonVow\CrimsonVow.vcxproj", "{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1842,6 +1846,12 @@ Global
 		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Release|Win32.Build.0 = Release|Win32
 		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Template|Win32.ActiveCfg = Release|Win32
 		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF}.Template|Win32.Build.0 = Release|Win32
+		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Debug|Win32.ActiveCfg = Debug|Win32
+		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Debug|Win32.Build.0 = Debug|Win32
+		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Release|Win32.ActiveCfg = Release|Win32
+		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Release|Win32.Build.0 = Release|Win32
+		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Template|Win32.ActiveCfg = Release|Win32
+		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2036,6 +2046,8 @@ Global
 		{3BA752C0-00D5-4556-ABA6-E2415CEB335A} = {61901A28-DDF1-48CB-9F76-AA13B008E215}
 		{D7E57219-754A-4297-972E-56556B53EC2C} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF} = {D7E57219-754A-4297-972E-56556B53EC2C}
+		{AC8ED644-1362-4C76-9E3A-07E4017CB8FC} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F} = {AC8ED644-1362-4C76-9E3A-07E4017CB8FC}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

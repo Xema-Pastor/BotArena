@@ -232,6 +232,15 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CBeastTToken);
 		DEFINE_TOKEN(CElementalBFToken);
 		DEFINE_TOKEN(CZombieXToken);
+		DEFINE_TOKEN(CVampireGToken);
+		DEFINE_TOKEN(CSpiritClericAToken);
+		DEFINE_TOKEN(CBoarDToken);
+		DEFINE_TOKEN(CWolfNToken);
+		DEFINE_TOKEN(CDragonIllusionAToken);
+		DEFINE_TOKEN(CSlugAToken);
+		DEFINE_TOKEN(CZombieYToken);
+		DEFINE_TOKEN(CVampireHToken);
+		DEFINE_TOKEN(CHumanSoldierBToken);
 	} while (false);
 
 	return cpCard;
@@ -3679,5 +3688,155 @@ CZombieXToken::CZombieXToken(CGame* pGame, UINT nID)
 	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
 // Innistrad: Midnight Hunt version (X/X with +1/+1 counters): used by Corpse Cobble.
 }
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CVampireGToken::CVampireGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vampire"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Vampire), nID,
+		_T(""),
+		Power(2), Life(3))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Innistrad: Crimson Vow version: used by Sorin the Mirthless.
+}
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+CSpiritClericAToken::CSpiritClericAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit Cleric"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Spirit, Cleric), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+
+	// This token's power and toughness are each equal to the number of Spirits you control.
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this, ZoneId::Battlefield, new CreatureTypeComparer(CREATURE_TYPE(Spirit), false)));
+	AddAbility(cpAbility.GetPointer());
+// Innistrad: Crimson Vow version: used by Hallowed Haunting.
+}
+//____________________________________________________________________________
+//
+CBoarDToken::CBoarDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Boar"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Boar), nID,
+		_T(""),
+		Power(3), Life(1))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Innistrad: Crimson Vow version: used by Rural Recruit.
+}
+
+//____________________________________________________________________________
+//
+CWolfNToken::CWolfNToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wolf"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Wolf), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+
+// Innistrad: Crimson Vow version: used by Kessig Wolfrider.
+}
+
+//____________________________________________________________________________
+//
+CDragonIllusionAToken::CDragonIllusionAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dragon Illusion"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Dragon, Illusion), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Innistrad: Crimson Vow version: used by Manaform Hellkite (it becomes X/X).
+}
+
+//____________________________________________________________________________
+//
+CSlugAToken::CSlugAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Slug"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Slug), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Innistrad: Crimson Vow version: used by Toxrill, the Corrosive.
+}
+
+//____________________________________________________________________________
+//
+CZombieYToken::CZombieYToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Zombie"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Zombie), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Innistrad: Crimson Vow version: used by Geralf, Visionary Stitcher (it becomes X/X).
+}
+
+//____________________________________________________________________________
+//
+CVampireHToken::CVampireHToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vampire"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Vampire), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White | CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Innistrad: Crimson Vow version: used by Edgar Markov's Coffin.
+}
+
+//____________________________________________________________________________
+//
+CHumanSoldierBToken::CHumanSoldierBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Human Soldier"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Human, Soldier), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
+
+	// Training (an attack trigger that checks the other attackers as it resolves)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CHumanSoldierBToken::BeforeTraining));
+	AddAbility(cpAbility.GetPointer());
+// Innistrad: Crimson Vow version (training): used by Torens, Fist of the Angels.
+}
+
+bool CHumanSoldierBToken::BeforeTraining(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield || !IsAttacking())
+		return true;
+	int nPower = GET_INTEGER(GetPower());
+	const CCountedCardContainer& battlefield = GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+	for (int i = 0; i < battlefield.GetSize(); ++i)
+	{
+		CCreatureCard* pOther = dynamic_cast<CCreatureCard*>(battlefield.GetAt(i));
+		if (pOther && pOther != this && pOther->IsAttacking() && GET_INTEGER(pOther->GetPower()) > nPower)
+		{
+			CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(this);
+			break;
+		}
+	}
+	return true;
+}
+
 //____________________________________________________________________________
 //

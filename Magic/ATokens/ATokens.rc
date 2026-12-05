@@ -292,6 +292,9 @@ BEGIN
     IDS_STRING64189         "Arlinn, the Moon's Fury (Werewolf)\n{2RG}\nCreature - Werewolf\nToken\nTrample, indestructible, haste\n5/5"
     IDS_STRING64190         "Stuffed Bear (Bear)\n{2}\nArtifact Creature - Bear\nToken\n\n4/4"
     IDS_STRING64191         "Wolf (MID)\n\nCreature - Wolf\nToken\nHaste\n3/3"
+    IDS_STRING64192         "Honeymoon Hearse (Vehicle)\n{2R}\nArtifact Creature - Vehicle\nToken\nTrample\n5/5"
+    IDS_STRING64193         "Sanguine Statuette (Vampire)\n{1R}\nArtifact Creature - Vampire\nToken\nHaste\n3/3"
+    IDS_STRING64194         "Blood (Bat)\n{B}\nArtifact Creature - Bat\nToken\nFlying, Haste\n2/2"
 END
 
 

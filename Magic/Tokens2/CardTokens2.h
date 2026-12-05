@@ -1627,3 +1627,73 @@ class CZombieXToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+//____________________________________________________________________________
+//
+class CVampireGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVampireGToken);
+};
+
+//____________________________________________________________________________
+//
+//____________________________________________________________________________
+//
+class CSpiritClericAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritClericAToken);
+};
+
+//____________________________________________________________________________
+//
+class CBoarDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBoarDToken);
+};
+
+//____________________________________________________________________________
+//
+class CWolfNToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWolfNToken);
+};
+
+//____________________________________________________________________________
+//
+class CDragonIllusionAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDragonIllusionAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSlugAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSlugAToken);
+};
+
+//____________________________________________________________________________
+//
+class CZombieYToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CZombieYToken);
+};
+
+//____________________________________________________________________________
+//
+class CVampireHToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVampireHToken);
+};
+
+//____________________________________________________________________________
+//
+class CHumanSoldierBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHumanSoldierBToken);
+
+protected:
+	bool BeforeTraining(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

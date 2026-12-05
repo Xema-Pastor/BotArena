@@ -208,6 +208,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CArlinnthePacksHopeEffectToken);
 		DEFINE_TOKEN(CTeferiWhoSlowstheSunsetEmblemToken);
 		DEFINE_TOKEN(CWrennandSevenEmblemToken);
+		DEFINE_TOKEN(CChandraDressedtoKillEmblemToken);
 
 		
 	} while (false);
@@ -13307,6 +13308,60 @@ CWrennandSevenEmblemToken::CWrennandSevenEmblemToken(CGame* pGame, UINT nID)
 	cpAbility->SetAffectControllerOnly();
 	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
 	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CChandraDressedtoKillEmblemToken::CChandraDressedtoKillEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Chandra, Dressed to Kill Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever you cast a red spell, this emblem deals X damage to any target, where X is the amount of mana spent to cast that
+	// spell. (CWhenSpellCastAny listens in any zone, as the emblems of Guilds of Ravnica)
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Red, false));
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CChandraDressedtoKillEmblemToken::SetCastContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CChandraDressedtoKillEmblemToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CChandraDressedtoKillEmblemToken::SetCastContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || !pCard)
+		return false;
+	triggerContext.nValue1 = (DWORD)pCard->GetLastCastingManaCost().GetTotal();
+	return true;
+}
+
+bool CChandraDressedtoKillEmblemToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CTriggeredAbility<>::TriggeredActionType* pTriggeredAction = dynamic_cast<CTriggeredAbility<>::TriggeredActionType*>(pAction);
+	int nX = pTriggeredAction ? (int)pTriggeredAction->GetTriggerContext().nValue1 : 0;
+	if (nX <= 0)
+		return false;
+
+	CLifeModifier pModifier = CLifeModifier(Life(-nX), this, PreventableType::Preventable,
+		DamageType::AbilityDamage | DamageType::NonCombatDamage);
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+	{
+		if (pCard->GetCardType().IsCreature())
+			pModifier.ApplyTo((CCreatureCard*)pCard);
+		else if (pCard->GetCardType().IsPlaneswalker())
+			CCardCounterModifier(LOYALTY_COUNTER, -nX).ApplyTo(pCard);
+	}
+	else if (pAction->GetAssociatedPlayer())
+		pModifier.ApplyTo(pAction->GetAssociatedPlayer());
+	return false;
 }
 
 //____________________________________________________________________________

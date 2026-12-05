@@ -205,6 +205,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CArlinntheMoonsFuryWerewolfToken);
 		DEFINE_TOKEN(CStuffedBearBearToken);
 		DEFINE_TOKEN(CWolfMIDToken);
+		DEFINE_TOKEN(CHoneymoonHearseVehicleToken);
+		DEFINE_TOKEN(CSanguineStatuetteVampireToken);
+		DEFINE_TOKEN(CBloodBatToken);
 						
 	} while (false);
 
@@ -3210,6 +3213,46 @@ CWolfMIDToken::CWolfMIDToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Green, CardType::_ColorMask);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Animation of MID Primal Adversary (a 3/3 Wolf with haste that's still a land)
+}
+
+//____________________________________________________________________________
+//
+CHoneymoonHearseVehicleToken::CHoneymoonHearseVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Honeymoon Hearse (Vehicle)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T("2") RED_MANA_TEXT,
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Animation of VOW Honeymoon Hearse (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CSanguineStatuetteVampireToken::CSanguineStatuetteVampireToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Sanguine Statuette (Vampire)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Vampire), nID,
+		_T("1") RED_MANA_TEXT,
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Animation of VOW Sanguine Statuette (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CBloodBatToken::CBloodBatToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Blood (Bat)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Bat), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Animation of VOW Bloodbat Summoner (a Blood token becomes a 2/2 black Bat with flying and haste)
 }
 
 //____________________________________________________________________________

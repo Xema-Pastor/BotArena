@@ -2525,3 +2525,17 @@ class CWrennandSevenEmblemToken : public CEffectCard
 
 //____________________________________________________________________________
 //
+class CChandraDressedtoKillEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CChandraDressedtoKillEmblemToken);
+
+protected:
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSpellCastAny > TriggeredAbility;
+
+	bool SetCastContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

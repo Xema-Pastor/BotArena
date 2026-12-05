@@ -1411,3 +1411,24 @@ class CWolfMIDToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CHoneymoonHearseVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHoneymoonHearseVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CSanguineStatuetteVampireToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSanguineStatuetteVampireToken);
+};
+
+//____________________________________________________________________________
+//
+class CBloodBatToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBloodBatToken);
+};
+
+//____________________________________________________________________________
+//
