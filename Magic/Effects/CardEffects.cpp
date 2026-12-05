@@ -209,6 +209,8 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CTeferiWhoSlowstheSunsetEmblemToken);
 		DEFINE_TOKEN(CWrennandSevenEmblemToken);
 		DEFINE_TOKEN(CChandraDressedtoKillEmblemToken);
+		DEFINE_TOKEN(CSarkhantheDragonspeakerEmblemToken);
+		DEFINE_TOKEN(CSorinSolemnVisitorEmblemToken);
 
 		
 	} while (false);
@@ -13362,6 +13364,107 @@ bool CChandraDressedtoKillEmblemToken::BeforeDamage(CAbilityAction* pAction)
 	else if (pAction->GetAssociatedPlayer())
 		pModifier.ApplyTo(pAction->GetAssociatedPlayer());
 	return false;
+}
+
+//____________________________________________________________________________
+//
+CSarkhantheDragonspeakerEmblemToken::CSarkhantheDragonspeakerEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Sarkhan, the Dragonspeaker Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	// At the beginning of your draw step, draw two additional cards.
+	{
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::DrawStep2, FALSE));
+
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CSarkhantheDragonspeakerEmblemToken::SetTriggerContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSarkhantheDragonspeakerEmblemToken::BeforeDraw));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// At the beginning of your end step, discard your hand.
+	{
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::EndStep, FALSE));
+
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CSarkhantheDragonspeakerEmblemToken::SetTriggerContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSarkhantheDragonspeakerEmblemToken::BeforeDiscard));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CSarkhantheDragonspeakerEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CSarkhantheDragonspeakerEmblemToken::BeforeDraw(CAbilityAction* pAction)
+{
+	CDrawCardModifier(GetGame(), MinimumValue(2), MaximumValue(2)).ApplyTo(pAction->GetController());
+	return true;
+}
+
+bool CSarkhantheDragonspeakerEmblemToken::BeforeDiscard(CAbilityAction* pAction)
+{
+	CZone* pHand = pAction->GetController()->GetZoneById(ZoneId::Hand);
+	CCountedCardContainer cards;
+	for (int i = 0; i < pHand->GetSize(); ++i)
+		cards.AddCard(pHand->GetAt(i), CardPlacement::Top);
+	for (int i = 0; i < cards.GetSize(); ++i)
+		CMoveCardModifier(ZoneId::Hand, ZoneId::Graveyard, TRUE, MoveType::Discard).ApplyTo(cards.GetAt(i));
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSorinSolemnVisitorEmblemToken::CSorinSolemnVisitorEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Sorin, Solemn Visitor Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// At the beginning of each opponent's upkeep, that player sacrifices a creature.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UpkeepStep, FALSE));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CSorinSolemnVisitorEmblemToken::SetUpkeepContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSorinSolemnVisitorEmblemToken::BeforeSacrifice));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSorinSolemnVisitorEmblemToken::SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects && GetGame()->GetActivePlayer() != GetController();
+}
+
+bool CSorinSolemnVisitorEmblemToken::BeforeSacrifice(CAbilityAction* pAction)
+{
+	// (as ChooseAndMove of the card modules)
+	CPlayer* pPlayer = GetGame()->GetActivePlayer();
+	const CCardFilter* pFilter = CCardFilter::GetFilter(_T("creatures"));
+	if (!pPlayer || pPlayer == GetController() || pFilter->CountIncluded(pPlayer->GetZoneById(ZoneId::Battlefield)->GetCardContainer()) == 0)
+		return true;
+
+	CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Battlefield, SpecialNumber::All,
+		CZoneModifier::RoleType::PrimaryPlayer,
+		CardPlacement::Top, CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.AddSelection(MinimumValue(1), MaximumValue(1),
+		CZoneModifier::RoleType::PrimaryPlayer, CZoneModifier::RoleType::AllPlayers, pFilter,
+		ZoneId::Graveyard, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, MoveType::Sacrifice,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.ApplyTo(pPlayer);
+	return true;
 }
 
 //____________________________________________________________________________

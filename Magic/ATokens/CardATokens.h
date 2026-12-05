@@ -1432,3 +1432,10 @@ class CBloodBatToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CAnimatedSarkhantheDragonspeakerToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAnimatedSarkhantheDragonspeakerToken);
+};
+
+//____________________________________________________________________________
+//

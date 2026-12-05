@@ -2539,3 +2539,26 @@ protected:
 
 //____________________________________________________________________________
 //
+class CSarkhantheDragonspeakerEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CSarkhantheDragonspeakerEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+	bool BeforeDiscard(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSorinSolemnVisitorEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CSorinSolemnVisitorEmblemToken);
+
+protected:
+	bool SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeSacrifice(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

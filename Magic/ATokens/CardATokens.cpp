@@ -208,6 +208,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CHoneymoonHearseVehicleToken);
 		DEFINE_TOKEN(CSanguineStatuetteVampireToken);
 		DEFINE_TOKEN(CBloodBatToken);
+		DEFINE_TOKEN(CAnimatedSarkhantheDragonspeakerToken);
 						
 	} while (false);
 
@@ -3253,6 +3254,28 @@ CBloodBatToken::CBloodBatToken(CGame* pGame, UINT nID)
 	GetCreatureKeyword()->AddFlying(FALSE);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Animation of VOW Bloodbat Summoner (a Blood token becomes a 2/2 black Bat with flying and haste)
+}
+
+//____________________________________________________________________________
+//
+CAnimatedSarkhantheDragonspeakerToken::CAnimatedSarkhantheDragonspeakerToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Animated Sarkhan, the Dragonspeaker"), CardType::Creature | CardType::Legendary,
+		CREATURE_TYPE(Dragon), nID,
+		_T("3") RED_MANA_TEXT RED_MANA_TEXT,
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+
+	Life prevent(PreventionType::PreventAllDamage);
+	CDamagePreventionEntry entry(prevent);
+	entry.SetOneTurnOnly(FALSE);
+
+	GetDamagePrevention().AddDamagePreventionEntry(entry);
+	GetCardKeyword()->AddIndestructible(FALSE);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+// Animation of KTK Sarkhan, the Dragonspeaker (as Animated Gideon of the Trials)
 }
 
 //____________________________________________________________________________

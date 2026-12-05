@@ -294,6 +294,8 @@ BEGIN
     IDS_STRING61181         "Teferi, Who Slows the Sunset Emblem\n\nEmblem\nToken\nUntap all permanents you control during each opponent's untap step.\rYou draw a card during each opponent's draw step."
     IDS_STRING61182         "Wrenn and Seven Emblem\n\nEmblem\nToken\nYou have no maximum hand size."
     IDS_STRING61183         "Chandra, Dressed to Kill Emblem\n\nEmblem\nToken\nWhenever you cast a red spell, this emblem deals X damage to any target, where X is the amount of mana spent to cast that spell."
+    IDS_STRING61184         "Sarkhan, the Dragonspeaker Emblem\n\nEmblem\nToken\nAt the beginning of your draw step, draw two additional cards.\rAt the beginning of your end step, discard your hand."
+    IDS_STRING61185         "Sorin, Solemn Visitor Emblem\n\nEmblem\nToken\nAt the beginning of each opponent's upkeep, that player sacrifices a creature."
 //	IDS_STRING61040          "Chancellor of the Annex Effect\n\nEffect\nToken\nWhen each opponent casts his or her first spell of the game, counter that spell unless that player pays {1}."
 END
 #endif    // English (United States) resources
