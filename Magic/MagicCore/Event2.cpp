@@ -44,8 +44,12 @@ BOOL COrientation::Tap()
 	return Set(Orientation::Tap, Orientation::_TapMask);
 }
 
-BOOL COrientation::Untap()
+BOOL COrientation::Untap(BOOL bStunCheck)
 {
+	// Stun counter (Dominaria United, rule 122.1d): if it would become untapped, instead remove a stun counter from it
+	if (bStunCheck && m_pCard && m_pCard->RemoveStunCounter())
+		return FALSE;
+
 	m_nUntapCount = m_nUntapCount + 1;
 	return Set(Orientation::Untap, Orientation::_TapMask);
 }

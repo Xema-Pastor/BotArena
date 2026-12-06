@@ -993,6 +993,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "New Capenna", "New Capenna"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StreetsOfNewCapenna", "..\StreetsOfNewCapenna\StreetsOfNewCapenna.vcxproj", "{E84C0780-FF1C-48B5-8354-BD192D199497}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DominariaUnited", "..\DominariaUnited\DominariaUnited.vcxproj", "{02413B15-5776-4186-8640-C2E38BE4EC92}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1870,6 +1872,12 @@ Global
 		{E84C0780-FF1C-48B5-8354-BD192D199497}.Release|Win32.Build.0 = Release|Win32
 		{E84C0780-FF1C-48B5-8354-BD192D199497}.Template|Win32.ActiveCfg = Release|Win32
 		{E84C0780-FF1C-48B5-8354-BD192D199497}.Template|Win32.Build.0 = Release|Win32
+		{02413B15-5776-4186-8640-C2E38BE4EC92}.Debug|Win32.ActiveCfg = Debug|Win32
+		{02413B15-5776-4186-8640-C2E38BE4EC92}.Debug|Win32.Build.0 = Debug|Win32
+		{02413B15-5776-4186-8640-C2E38BE4EC92}.Release|Win32.ActiveCfg = Release|Win32
+		{02413B15-5776-4186-8640-C2E38BE4EC92}.Release|Win32.Build.0 = Release|Win32
+		{02413B15-5776-4186-8640-C2E38BE4EC92}.Template|Win32.ActiveCfg = Release|Win32
+		{02413B15-5776-4186-8640-C2E38BE4EC92}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2069,6 +2077,7 @@ Global
 		{7F5875A1-066C-4C89-B343-3C94246D41F8} = {99FE5828-E9BE-43EF-9442-0DC79D6925A6}
 		{DFAC5FAD-7CD2-40BB-9882-9572B695EF7E} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{E84C0780-FF1C-48B5-8354-BD192D199497} = {DFAC5FAD-7CD2-40BB-9882-9572B695EF7E}
+		{02413B15-5776-4186-8640-C2E38BE4EC92} = {1284E4D6-FB84-4F51-AF43-89BFB5CF2F39}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

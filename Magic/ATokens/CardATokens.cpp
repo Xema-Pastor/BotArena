@@ -216,6 +216,8 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CGetawayCarVehicleToken);
 		DEFINE_TOKEN(CHoardHaulerVehicleToken);
 		DEFINE_TOKEN(CMysteriousLimousineVehicleToken);
+		DEFINE_TOKEN(CGoldenArgosyVehicleToken);
+		DEFINE_TOKEN(CWeatherlightCompleatedVehicleToken);
 						
 	} while (false);
 
@@ -3448,6 +3450,29 @@ CMysteriousLimousineVehicleToken::CMysteriousLimousineVehicleToken(CGame* pGame,
 		Power(4), Life(4))
 {
 // Used by SNC Mysterious Limousine (the creature it becomes when crewed, see CCrewSupport; the attack trigger is on the card)
+}
+
+//____________________________________________________________________________
+//
+CGoldenArgosyVehicleToken::CGoldenArgosyVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Golden Argosy"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(6))
+{
+// Used by DMU Golden Argosy (the creature it becomes when crewed, see CCrewSupport; the attack trigger is on the card)
+}
+
+//____________________________________________________________________________
+//
+CWeatherlightCompleatedVehicleToken::CWeatherlightCompleatedVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Weatherlight Compleated"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Phyrexian), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DMU Weatherlight Compleated (the creature it is with four or more phyresis counters)
 }
 
 //____________________________________________________________________________

@@ -182,7 +182,7 @@ public:
 	BOOL IsMorphed() const;
 
 	BOOL Tap();
-	BOOL Untap();
+	BOOL Untap(BOOL bStunCheck = TRUE);	// bStunCheck: a stun counter is removed instead (Dominaria United)
 	BOOL NoTapStance();
 
 	BOOL IsFaceDown() const;

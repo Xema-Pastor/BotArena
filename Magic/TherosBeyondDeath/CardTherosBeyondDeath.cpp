@@ -3710,8 +3710,12 @@ CElspethConquersDeathCard::CElspethConquersDeathCard(CGame* pGame, UINT nID)
 
 	// III - Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter or a
 	// loyalty counter on it.
-	// Partial: the card is chosen on resolution (it isn't a target).
-	SAGA_CHAPTER(3, CElspethConquersDeathCard, BeforeChapter3);
+	pTargeting = m_Saga.AddChapterTarget(3,
+		CAbility::ResolutionStartedCallback(this, &CElspethConquersDeathCard::BeforeChapter3), Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	pTargeting->SetSubjectZoneId(ZoneId::Graveyard);
+	pTargeting->SetIncludeControllerCardsOnly();
 }
 
 BOOL CElspethConquersDeathCard::IsTaxActive() const
@@ -3736,26 +3740,18 @@ bool CElspethConquersDeathCard::BeforeChapter2(CAbilityAction* pAction)
 
 bool CElspethConquersDeathCard::BeforeChapter3(CAbilityAction* pAction)
 {
-	CPlayer* pController = pAction->GetController();
-	CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
-	CCountedCardContainer before;
-	for (int i = 0; i < pBattlefield->GetSize(); ++i)
-		before.AddCard(pBattlefield->GetAt(i), CardPlacement::Top);
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (!pCard || pCard->GetZoneId() != ZoneId::Graveyard)
+		return false;
 
-	ChooseAndMove(GetGame(), pController, ZoneId::Graveyard, 1, 1, &m_ReturnFilter, ZoneId::Battlefield, MoveType::Others);
-
-	for (int i = 0; i < pBattlefield->GetSize(); ++i)
-	{
-		CCard* pCard = pBattlefield->GetAt(i);
-		if (before.HasCard(pCard))
-			continue;
-		if (pCard->GetCardType().IsCreature())
-			AddPlusCounter(pCard, 1);
-		else if (pCard->GetCardType().IsPlaneswalker())
-			CCardCounterModifier(LOYALTY_COUNTER, +1).ApplyTo(pCard);
-		break;
-	}
-	return true;
+	CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	if (pCard->GetZoneId() != ZoneId::Battlefield)
+		return false;
+	if (pCard->GetCardType().IsCreature())
+		AddPlusCounter(pCard, 1);
+	else if (pCard->GetCardType().IsPlaneswalker())
+		CCardCounterModifier(LOYALTY_COUNTER, +1).ApplyTo(pCard);
+	return false;
 }
 
 //____________________________________________________________________________
@@ -4670,20 +4666,25 @@ CTheBindingOfTheTitansCard::CTheBindingOfTheTitansCard(CGame* pGame, UINT nID)
 	: CInPlaySpellCard(pGame, _T("The Binding of the Titans"), CardType::GlobalEnchantment, nID,
 		_T("1") GREEN_MANA_TEXT, AbilityType::Enchantment)
 	, m_Saga(this, 3)
-	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CTheBindingOfTheTitansCard::OnCardsSelected))
-	, m_ReturnFilter(_T("a creature or land card"), _T("creature or land cards"),
-		new CardTypeComparer(CardType::Creature | CardType::_Land, false))
 {
 	// I - Each player mills three cards.
 	SAGA_CHAPTER(1, CTheBindingOfTheTitansCard, BeforeChapter1);
 
 	// II - Exile up to two target cards from graveyards. For each creature card exiled this way, you gain 1 life.
-	// Partial: the cards are chosen on resolution (they aren't targets).
-	SAGA_CHAPTER(2, CTheBindingOfTheTitansCard, BeforeChapter2);
+	CTargeting* pTargeting = m_Saga.AddChapterTarget(2,
+		CAbility::ResolutionStartedCallback(this, &CTheBindingOfTheTitansCard::BeforeChapter2), Characteristic::Negative);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new TrueCardComparer);
+	pTargeting->SetSubjectZoneId(ZoneId::Graveyard);
+	pTargeting->SetSubjectCount(0, 2);
 
 	// III - Return target creature or land card from your graveyard to your hand.
-	// Partial: the card is chosen on resolution (it isn't a target).
-	SAGA_CHAPTER(3, CTheBindingOfTheTitansCard, BeforeChapter3);
+	pTargeting = m_Saga.AddChapterTarget(3,
+		CAbility::ResolutionStartedCallback(this, &CTheBindingOfTheTitansCard::BeforeChapter3), Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature | CardType::_Land, false));
+	pTargeting->SetSubjectZoneId(ZoneId::Graveyard);
+	pTargeting->SetIncludeControllerCardsOnly();
 }
 
 bool CTheBindingOfTheTitansCard::BeforeChapter1(CAbilityAction* pAction)
@@ -4695,47 +4696,34 @@ bool CTheBindingOfTheTitansCard::BeforeChapter1(CAbilityAction* pAction)
 
 bool CTheBindingOfTheTitansCard::BeforeChapter2(CAbilityAction* pAction)
 {
-	std::vector<SelectionEntry> entries;
-	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
-	{
-		CZone* pGraveyard = GetGame()->GetPlayer(ip)->GetZoneById(ZoneId::Graveyard);
-		for (int i = 0; i < pGraveyard->GetSize(); ++i)
-		{
-			CCard* pCard = pGraveyard->GetAt(i);
-			SelectionEntry entry;
-			entry.dwContext = (DWORD)pCard;
-			entry.cpAssociatedCard = pCard;
-			entry.strText.Format(_T("Exile %s"), pCard->GetCardName(TRUE));
-			entries.push_back(entry);
-		}
-	}
-	if (!entries.empty())
-		m_Selection.AddSelectionRequest(entries, 0, 2, NULL, pAction->GetController());
-	return true;
-}
+	// (the targets of the trigger, as GetActionCardTargets of Midnight Hunt)
+	CCountedCardContainer targets;
+	CTargetActionCommon* pTargetAction = dynamic_cast<CTargetActionCommon*>(pAction);
+	if (pTargetAction)
+		pTargetAction->GetTargetGroup().GetCardSubjects(targets);
 
-void CTheBindingOfTheTitansCard::OnCardsSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
-	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
-{
 	int nCreatures = 0;
-	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	for (int i = 0; i < targets.GetSize(); ++i)
 	{
-		CCard* pCard = (CCard*)it->dwContext;
-		if (!it->bSelected || pCard->GetZoneId() != ZoneId::Graveyard)
+		CCard* pCard = targets.GetAt(i);
+		if (pCard->GetZoneId() != ZoneId::Graveyard)
 			continue;
 		BOOL bCreature = pCard->GetCardType().IsCreature();
-		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Exile, TRUE, MoveType::Others, pSelectionPlayer).ApplyTo(pCard);
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Exile, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
 		if (bCreature && pCard->GetZoneId() == ZoneId::Exile)
 			++nCreatures;
 	}
 	if (nCreatures > 0)
-		GainLife(this, pSelectionPlayer, nCreatures);
+		GainLife(this, pAction->GetController(), nCreatures);
+	return false;
 }
 
 bool CTheBindingOfTheTitansCard::BeforeChapter3(CAbilityAction* pAction)
 {
-	ChooseAndMove(GetGame(), pAction->GetController(), ZoneId::Graveyard, 1, 1, &m_ReturnFilter, ZoneId::Hand, MoveType::Others);
-	return true;
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	return false;
 }
 
 //____________________________________________________________________________
@@ -8939,8 +8927,6 @@ CUnderworldRageHoundCard::CUnderworldRageHoundCard(CGame* pGame, UINT nID)
 
 //____________________________________________________________________________
 //
-#define GOAT_A_TOKEN_NAME				_T("Goat (A)")
-#define GOAT_A_TOKEN_ID					55163
 #define ZOMBIE_P_TOKEN_NAME_THB			_T("Zombie (P)")
 #define ZOMBIE_P_TOKEN_ID_THB			55009
 

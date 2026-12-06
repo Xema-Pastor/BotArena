@@ -262,8 +262,6 @@ typedef
 #define ELEMENTAL_BA_TOKEN_ID			64161
 #define SATYR_A_TOKEN_NAME				_T("Satyr (A)")
 #define SATYR_A_TOKEN_ID				55160
-#define GOAT_A_TOKEN_NAME				_T("Goat (A)")
-#define GOAT_A_TOKEN_ID					55163
 #define ZOMBIE_P_TOKEN_NAME_THB			_T("Zombie (P)")
 #define ZOMBIE_P_TOKEN_ID_THB			55009
 #define REFLECTION_C_TOKEN_NAME			_T("Reflection (C)")

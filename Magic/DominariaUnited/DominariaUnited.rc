@@ -1,0 +1,373 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#include ""..\\MagicCore\\MagicCore.rc2""\r\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MODULE              ICON                    "DominariaUnited.ico"
+IDI_LARGE_MODULE        ICON                    "DominariaUnitedLarge.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_EXPANSION           "Dominaria United"
+    IDS_EXPANSION_ABBREV    "DMU"
+    IDS_FIRST_CARD          "45676"
+    IDS_TOTAL_CARD          "298"
+    IDS_WHITE_BORDER        "0"
+    IDS_MODULE_ICON_ID      "45974"
+    IDS_MODULE_LARGE_ICON_ID "45975"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ALT_IMG_METHOD      "0"
+    IDS_RELEASE_DATE        "09-09-2022"
+    IDS_MWS_FOLDER          "MWS\\DMU\\"
+    IDS_PRODUCT_LIST        """Dominaria United Starter Box"":R-3:U-10:C-32:BL-30,""Dominaria United Booster Pack"":R-1:U-3:C-11"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_STRING45676         "Adarkar Wastes\n\nLand\nDMU,R\n{T}: Add {C}.\r{T}: Add {W} or {U}. This land deals 1 damage to you."
+    IDS_STRING45677         "Caves of Koilos\n\nLand\nDMU,R\n{T}: Add {C}.\r{T}: Add {W} or {B}. This land deals 1 damage to you."
+    IDS_STRING45678         "Contaminated Aquifer\n\nLand - Island Swamp\nDMU,C\n({T}: Add {U} or {B}.)\rThis land enters tapped."
+    IDS_STRING45679         "Crystal Grotto\n\nLand\nDMU,C\nWhen this land enters, scry 1.\r{T}: Add {C}.\r{1}, {T}: Add one mana of any color."
+    IDS_STRING45680         "Geothermal Bog\n\nLand - Swamp Mountain\nDMU,C\n({T}: Add {B} or {R}.)\rThis land enters tapped."
+    IDS_STRING45681         "Haunted Mire\n\nLand - Swamp Forest\nDMU,C\n({T}: Add {B} or {G}.)\rThis land enters tapped."
+    IDS_STRING45682         "Idyllic Beachfront\n\nLand - Plains Island\nDMU,C\n({T}: Add {W} or {U}.)\rThis land enters tapped."
+    IDS_STRING45683         "Karplusan Forest\n\nLand\nDMU,R\n{T}: Add {C}.\r{T}: Add {R} or {G}. This land deals 1 damage to you."
+    IDS_STRING45684         "Molten Tributary\n\nLand - Island Mountain\nDMU,C\n({T}: Add {U} or {R}.)\rThis land enters tapped."
+    IDS_STRING45685         "Plaza of Heroes\n\nLand\nDMU,R\n{T}: Add {C}.\r{T}: Add one mana of any color. Spend this mana only to cast a legendary spell.\r{T}: Add one mana of any color among legendary permanents you control.\r{3}, {T}, Exile this land: Target legendary creature gains hexproof and indestructible until end of turn."
+    IDS_STRING45686         "Radiant Grove\n\nLand - Forest Plains\nDMU,C\n({T}: Add {G} or {W}.)\rThis land enters tapped."
+    IDS_STRING45687         "Sacred Peaks\n\nLand - Mountain Plains\nDMU,C\n({T}: Add {R} or {W}.)\rThis land enters tapped."
+    IDS_STRING45688         "Shivan Reef\n\nLand\nDMU,R\n{T}: Add {C}.\r{T}: Add {U} or {R}. This land deals 1 damage to you."
+    IDS_STRING45689         "Sulfurous Springs\n\nLand\nDMU,R\n{T}: Add {C}.\r{T}: Add {B} or {R}. This land deals 1 damage to you."
+    IDS_STRING45690         "Sunlit Marsh\n\nLand - Plains Swamp\nDMU,C\n({T}: Add {W} or {B}.)\rThis land enters tapped."
+    IDS_STRING45691         "Tangled Islet\n\nLand - Forest Island\nDMU,C\n({T}: Add {G} or {U}.)\rThis land enters tapped."
+    IDS_STRING45692         "Thran Portal\n\nLand - Gate\nDMU,R\nThis land enters tapped unless you control two or fewer other lands.\rAs this land enters, choose a basic land type.\rThis land is the chosen type in addition to its other types.\rMana abilities of this land cost an additional 1 life to activate."
+    IDS_STRING45693         "Wooded Ridgeline\n\nLand - Mountain Forest\nDMU,C\n({T}: Add {R} or {G}.)\rThis land enters tapped."
+    IDS_STRING45694         "Yavimaya Coast\n\nLand\nDMU,R\n{T}: Add {C}.\r{T}: Add {G} or {U}. This land deals 1 damage to you."
+    IDS_STRING45695         "Plains\n\nBasic Land - Plains\nDMU,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING45696         "Plains\n\nBasic Land - Plains\nDMU,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING45697         "Plains\n\nBasic Land - Plains\nDMU,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING45698         "Plains\n\nBasic Land - Plains\nDMU,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING45699         "Island\n\nBasic Land - Island\nDMU,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING45700         "Island\n\nBasic Land - Island\nDMU,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING45701         "Island\n\nBasic Land - Island\nDMU,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING45702         "Island\n\nBasic Land - Island\nDMU,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING45703         "Swamp\n\nBasic Land - Swamp\nDMU,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING45704         "Swamp\n\nBasic Land - Swamp\nDMU,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING45705         "Swamp\n\nBasic Land - Swamp\nDMU,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING45706         "Swamp\n\nBasic Land - Swamp\nDMU,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING45707         "Mountain\n\nBasic Land - Mountain\nDMU,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING45708         "Mountain\n\nBasic Land - Mountain\nDMU,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING45709         "Mountain\n\nBasic Land - Mountain\nDMU,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING45710         "Mountain\n\nBasic Land - Mountain\nDMU,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING45711         "Forest\n\nBasic Land - Forest\nDMU,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING45712         "Forest\n\nBasic Land - Forest\nDMU,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING45713         "Forest\n\nBasic Land - Forest\nDMU,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING45714         "Forest\n\nBasic Land - Forest\nDMU,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING45715         "Ajani, Sleeper Agent\n{1GG/W/PW}\nPlaneswalker - Ajani\nDMU,MR\nCompleated ({G/W/P} can be paid with {G}, {W}, or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\r[+1]: Reveal the top card of your library. If it's a creature or planeswalker card, put it into your hand. Otherwise, you may put it on the bottom of your library.\r[-3]: Distribute three +1/+1 counters among up to three target creatures. They gain vigilance until end of turn.\r[-6]: You get an emblem with ""Whenever you cast a creature or planeswalker spell, target opponent gets two poison counters.""\n4"
+    IDS_STRING45716         "Jaya, Fiery Negotiator\n{2RR}\nPlaneswalker - Jaya\nDMU,MR\n[+1]: Create a 1/1 red Monk creature token with prowess.\r[-1]: Exile the top two cards of your library. Choose one of them. You may play that card this turn.\r[-2]: Choose target creature an opponent controls. Whenever you attack this turn, Jaya deals damage equal to the number of attacking creatures to that creature.\r[-8]: You get an emblem with ""Whenever you cast a red instant or sorcery spell, copy it twice. You may choose new targets for the copies.""\n4"
+    IDS_STRING45717         "Karn, Living Legacy\n{4}\nPlaneswalker - Karn\nDMU,MR\n[+1]: Create a tapped Powerstone token. (It's an artifact with ""{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."")\r[-1]: Pay any amount of mana. Look at that many cards from the top of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order.\r[-7]: You get an emblem with ""Tap an untapped artifact you control: This emblem deals 1 damage to any target.""\n4"
+    IDS_STRING45718         "Liliana of the Veil\n{1BB}\nPlaneswalker - Liliana\nDMU,MR\n[+1]: Each player discards a card.\r[-2]: Target player sacrifices a creature.\r[-6]: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.\n3"
+    IDS_STRING45719         "Braids's Frightful Return\n{2B}\nEnchantment - Saga\nDMU,U\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI - You may sacrifice a creature. If you do, each opponent discards a card.\rII - Return target creature card from your graveyard to your hand.\rIII - Target opponent may sacrifice a nonland, nontoken permanent of their choice. If they don't, they lose 2 life and you draw a card."
+    IDS_STRING45720         "Citizen's Arrest\n{1WW}\nEnchantment\nDMU,C\nWhen this enchantment enters, exile target creature or planeswalker an opponent controls until this enchantment leaves the battlefield."
+    IDS_STRING45721         "Combat Research\n{U}\nEnchantment - Aura\nDMU,U\nEnchant creature\rEnchanted creature has ""Whenever this creature deals combat damage to a player, draw a card.""\rAs long as enchanted creature is legendary, it gets +1/+1 and has ward {1}. (Whenever enchanted creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)"
+    IDS_STRING45722         "Hammerhand\n{R}\nEnchantment - Aura\nDMU,C\nEnchant creature\rWhen this Aura enters, target creature can't block this turn.\rEnchanted creature gets +1/+1 and has haste."
+    IDS_STRING45723         "Leyline Binding\n{5W}\nEnchantment\nDMU,R\nFlash\rDomain - This spell costs {1} less to cast for each basic land type among lands you control.\rWhen this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
+    IDS_STRING45724         "Love Song of Night and Day\n{2W}\nEnchantment - Saga\nDMU,U\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI - You and target opponent each draw two cards.\rII - Create a 1/1 white Bird creature token with flying.\rIII - Put a +1/+1 counter on each of up to two target creatures."
+    IDS_STRING45725         "Prayer of Binding\n{3W}\nEnchantment\nDMU,U\nFlash\rWhen this enchantment enters, exile up to one target nonland permanent an opponent controls until this enchantment leaves the battlefield. You gain 2 life."
+    IDS_STRING45726         "Stronghold Arena\n{1B}\nEnchantment\nDMU,R\nKicker {G} and/or {W} (You may pay an additional {G} and/or {W} as you cast this spell.)\rWhen this enchantment enters, you gain 3 life for each time it was kicked.\rWhenever one or more creatures you control deal combat damage to a player, you may reveal the top card of your library and put it into your hand. If you do, you lose life equal to its mana value."
+    IDS_STRING45727         "Temporary Lockdown\n{1WW}\nEnchantment\nDMU,R\nWhen this enchantment enters, exile each nonland permanent with mana value 2 or less until this enchantment leaves the battlefield."
+    IDS_STRING45728         "The Cruelty of Gix\n{3BB}\nEnchantment - Saga\nDMU,R\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI - Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.\rII - Search your library for a card, put that card into your hand, then shuffle. You lose 3 life.\rIII - Put target creature card from a graveyard onto the battlefield under your control."
+    IDS_STRING45729         "The Elder Dragon War\n{2RR}\nEnchantment - Saga\nDMU,R\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI - This Saga deals 2 damage to each creature and each opponent.\rII - Discard any number of cards, then draw that many cards.\rIII - Create a 4/4 red Dragon creature token with flying."
+    IDS_STRING45730         "The Phasing of Zhalfir\n{2UU}\nEnchantment - Saga\nDMU,R\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI, II - Another target nonland permanent phases out. It can't phase in for as long as you control this Saga.\rIII - Destroy all creatures. For each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token."
+    IDS_STRING45731         "The Weatherseed Treaty\n{2G}\nEnchantment - Saga\nDMU,U\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI - Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\rII - Create a 1/1 green Saproling creature token.\rIII - Domain - Target creature you control gets +X/+X and gains trample until end of turn, where X is the number of basic land types among lands you control."
+    IDS_STRING45732         "The World Spell\n{5GG}\nEnchantment - Saga\nDMU,MR\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI, II - Look at the top seven cards of your library. You may reveal a non-Saga permanent card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\rIII - Put up to two non-Saga permanent cards from your hand onto the battlefield."
+    IDS_STRING45733         "Urza Assembles the Titans\n{3WW}\nEnchantment - Saga\nDMU,R\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI - Scry 4, then you may reveal the top card of your library. If a planeswalker card is revealed this way, put it into your hand.\rII - You may put a planeswalker card with mana value 6 or less from your hand onto the battlefield.\rIII - You may activate the loyalty abilities of planeswalkers you control twice this turn rather than only once."
+    IDS_STRING45734         "Vesuvan Duplimancy\n{3U}\nEnchantment\nDMU,MR\nWhenever you cast a spell that targets only a single artifact or creature you control, create a token that's a copy of that artifact or creature, except it's not legendary."
+    IDS_STRING45735         "Yotia Declares War\n{1R}\nEnchantment - Saga\nDMU,U\nRead ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\rI - Create a 0/2 colorless Thopter artifact creature token with flying named Ornithopter.\rII - Tap any number of untapped artifacts you control. When you do, this Saga deals that much damage to target creature or planeswalker.\rIII - Up to one target artifact you control becomes an artifact creature with base power and toughness 4/4 until end of turn."
+    IDS_STRING45736         "Golden Argosy\n{4}\nLegendary Artifact - Vehicle\nDMU,R\nWhenever Golden Argosy attacks, exile each creature that crewed it this turn. Return them to the battlefield tapped under their owner's control at the beginning of the next end step.\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/6"
+    IDS_STRING45737         "Hero's Heirloom\n{2}\nArtifact - Equipment\nDMU,U\nEquipped creature gets +2/+1.\rAs long as equipped creature is legendary, it has trample and haste.\rEquip {2}"
+    IDS_STRING45738         "Inscribed Tablet\n{1}\nArtifact\nDMU,U\n{1}, {T}, Sacrifice this artifact: Reveal the top five cards of your library. Put a land card from among them into your hand and the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, draw a card."
+    IDS_STRING45739         "Jodah's Codex\n{5}\nArtifact - Book\nDMU,U\nDomain - {5}, {T}: Draw a card. This ability costs {1} less to activate for each basic land type among lands you control."
+    IDS_STRING45740         "Karn's Sylex\n{3}\nLegendary Artifact\nDMU,MR\nKarn's Sylex enters tapped.\rPlayers can't pay life to cast spells or to activate abilities that aren't mana abilities.\r{X}, {T}, Exile Karn's Sylex: Destroy each nonland permanent with mana value X or less. Activate only as a sorcery."
+    IDS_STRING45741         "Meteorite\n{5}\nArtifact\nDMU,C\nWhen this artifact enters, it deals 2 damage to any target.\r{T}: Add one mana of any color."
+    IDS_STRING45742         "Relic of Legends\n{3}\nArtifact\nDMU,U\n{T}: Add one mana of any color.\rTap an untapped legendary creature you control: Add one mana of any color."
+    IDS_STRING45743         "Timeless Lotus\n{5}\nLegendary Artifact\nDMU,MR\nTimeless Lotus enters tapped.\r{T}: Add {W}{U}{B}{R}{G}."
+    IDS_STRING45744         "Vanquisher's Axe\n{1}\nArtifact - Equipment\nDMU,C\nEquipped creature gets +2/+0.\rEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING45745         "Weatherlight Compleated\n{2}\nLegendary Artifact - Vehicle\nDMU,MR\nFlying\rAs long as Weatherlight Compleated has four or more phyresis counters on it, it's a Phyrexian creature in addition to its other types.\rWhenever a creature you control dies, put a phyresis counter on Weatherlight Compleated. Then draw a card if it has seven or more phyresis counters on it. If it doesn't, scry 1.\n5/5"
+    IDS_STRING45746         "Aggressive Sabotage\n{2B}\nSorcery\nDMU,C\nKicker {R} (You may pay an additional {R} as you cast this spell.)\rTarget player discards two cards. If this spell was kicked, it deals 3 damage to that player."
+    IDS_STRING45747         "Bone Splinters\n{B}\nSorcery\nDMU,C\nAs an additional cost to cast this spell, sacrifice a creature.\rDestroy target creature."
+    IDS_STRING45748         "Captain's Call\n{3W}\nSorcery\nDMU,C\nCreate three 1/1 white Soldier creature tokens."
+    IDS_STRING45749         "Chaotic Transformation\n{5R}\nSorcery\nDMU,R\nExile up to one target artifact, up to one target creature, up to one target enchantment, up to one target planeswalker, and/or up to one target land. For each permanent exiled this way, its controller reveals cards from the top of their library until they reveal a card that shares a card type with it, puts that card onto the battlefield, then shuffles."
+    IDS_STRING45750         "Choking Miasma\n{1BB}\nSorcery\nDMU,U\nKicker {G} (You may pay an additional {G} as you cast this spell.)\rIf this spell was kicked, put a +1/+1 counter on a creature you control.\rAll creatures get -2/-2 until end of turn."
+    IDS_STRING45751         "Cosmic Epiphany\n{4UU}\nSorcery\nDMU,R\nDraw cards equal to the number of instant and sorcery cards in your graveyard."
+    IDS_STRING45752         "Drag to the Bottom\n{2BB}\nSorcery\nDMU,R\nDomain - Each creature gets -X/-X until end of turn, where X is 1 plus the number of basic land types among lands you control."
+    IDS_STRING45753         "Herd Migration\n{6G}\nSorcery\nDMU,R\nDomain - Create a 3/3 green Beast creature token for each basic land type among lands you control.\r{1}{G}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle. You gain 3 life."
+    IDS_STRING45754         "Impede Momentum\n{1U}\nSorcery\nDMU,C\nTap target creature and put three stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\rScry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+    IDS_STRING45755         "In Thrall to the Pit\n{3R}\nSorcery\nDMU,C\nKicker {2}{B} (You may pay an additional {2}{B} as you cast this spell.)\rGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If this spell was kicked, sacrifice that creature at the beginning of the next end step."
+    IDS_STRING45756         "Jaya's Firenado\n{4R}\nSorcery\nDMU,C\nJaya's Firenado deals 5 damage to target creature or planeswalker. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+    IDS_STRING45757         "Phyrexian Espionage\n{2U}\nSorcery\nDMU,C\nKicker {1}{B} (You may pay an additional {1}{B} as you cast this spell.)\rDraw two cards. If this spell was kicked, each opponent discards a card."
+    IDS_STRING45758         "Pilfer\n{1B}\nSorcery\nDMU,U\nTarget opponent reveals their hand. You choose a nonland card from it. That player discards that card."
+    IDS_STRING45759         "Runic Shot\n{W}\nSorcery\nDMU,U\nKicker {U} (You may pay an additional {U} as you cast this spell.)\rDestroy target tapped creature. If this spell was kicked, scry 2."
+    IDS_STRING45760         "Scout the Wilderness\n{2G}\nSorcery\nDMU,C\nKicker {1}{W} (You may pay an additional {1}{W} as you cast this spell.)\rSearch your library for a basic land card, put it onto the battlefield tapped, then shuffle. If this spell was kicked, create two 1/1 white Soldier creature tokens."
+    IDS_STRING45761         "Sheoldred's Restoration\n{3B}\nSorcery\nDMU,U\nKicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\rReturn target creature card from your graveyard to the battlefield. If this spell was kicked, you gain life equal to that card's mana value. Otherwise, you lose that much life.\rExile Sheoldred's Restoration."
+    IDS_STRING45762         "Silver Scrutiny\n{XUU}\nSorcery\nDMU,R\nYou may cast this spell as though it had flash if X is 3 or less.\rDraw X cards."
+    IDS_STRING45763         "Slimefoot's Survey\n{4G}\nSorcery\nDMU,U\nDomain - Search your library for up to two land cards that each have a basic land type, put them onto the battlefield tapped, then shuffle. Look at the top X cards of your library, where X is the number of basic land types among lands you control. Put up to one of them on top of your library and the rest on the bottom of your library in a random order."
+    IDS_STRING45764         "Smash to Dust\n{1R}\nSorcery\nDMU,C\nChoose one -\r* Destroy target artifact.\r* Destroy target creature with defender.\r* Smash to Dust deals 1 damage to each creature your opponents control."
+    IDS_STRING45765         "Temporal Firestorm\n{3RR}\nSorcery\nDMU,R\nKicker {1}{W} and/or {1}{U} (You may pay an additional {1}{W} and/or {1}{U} as you cast this spell.)\rChoose up to X creatures and/or planeswalkers you control, where X is the number of times this spell was kicked. Those permanents phase out.\rTemporal Firestorm deals 5 damage to each creature and each planeswalker."
+    IDS_STRING45766         "Threats Undetected\n{2G}\nSorcery\nDMU,R\nSearch your library for up to four creature cards with different powers and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand."
+    IDS_STRING45767         "Tolarian Geyser\n{2U}\nSorcery\nDMU,C\nKicker {W} (You may pay an additional {W} as you cast this spell.)\rReturn target creature to its owner's hand. Draw a card. If this spell was kicked, you gain 3 life."
+    IDS_STRING45768         "Urborg Repossession\n{B}\nSorcery\nDMU,C\nKicker {1}{G} (You may pay an additional {1}{G} as you cast this spell.)\rReturn target creature card from your graveyard to your hand. You gain 2 life. If this spell was kicked, return another target permanent card from your graveyard to your hand."
+    IDS_STRING45769         "Artillery Blast\n{1W}\nInstant\nDMU,C\nDomain - Artillery Blast deals X damage to target tapped creature, where X is 1 plus the number of basic land types among lands you control."
+    IDS_STRING45770         "Battle-Rage Blessing\n{1B}\nInstant\nDMU,C\nTarget creature gains deathtouch and indestructible until end of turn. (Damage and effects that say ""destroy"" don't destroy it.)"
+    IDS_STRING45771         "Bite Down\n{1G}\nInstant\nDMU,C\nTarget creature you control deals damage equal to its power to target creature or planeswalker you don't control."
+    IDS_STRING45772         "Broken Wings\n{2G}\nInstant\nDMU,C\nDestroy target artifact, enchantment, or creature with flying."
+    IDS_STRING45773         "Colossal Growth\n{1G}\nInstant\nDMU,C\nKicker {R} (You may pay an additional {R} as you cast this spell.)\rTarget creature gets +3/+3 until end of turn. If this spell was kicked, instead that creature gets +4/+4 and gains trample and haste until end of turn."
+    IDS_STRING45774         "Cut Down\n{B}\nInstant\nDMU,U\nDestroy target creature with total power and toughness 5 or less."
+    IDS_STRING45775         "Destroy Evil\n{1W}\nInstant\nDMU,C\nChoose one -\r* Destroy target creature with toughness 4 or greater.\r* Destroy target enchantment."
+    IDS_STRING45776         "Ertai's Scorn\n{1UU}\nInstant\nDMU,U\nThis spell costs {U} less to cast if an opponent cast two or more spells this turn.\rCounter target spell."
+    IDS_STRING45777         "Essence Scatter\n{1U}\nInstant\nDMU,C\nCounter target creature spell."
+    IDS_STRING45778         "Extinguish the Light\n{2BB}\nInstant\nDMU,C\nDestroy target creature or planeswalker. If its mana value was 3 or less, you gain 3 life."
+    IDS_STRING45779         "Fires of Victory\n{1R}\nInstant\nDMU,U\nKicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\rIf this spell was kicked, draw a card. Fires of Victory deals damage to target creature or planeswalker equal to the number of cards in your hand."
+    IDS_STRING45780         "Flowstone Infusion\n{R}\nInstant\nDMU,C\nTarget creature gets +2/-2 until end of turn."
+    IDS_STRING45781         "Furious Bellow\n{1R}\nInstant\nDMU,C\nTarget creature gets +3/+0 and gains first strike until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+    IDS_STRING45782         "Gaea's Might\n{G}\nInstant\nDMU,C\nDomain - Target creature gets +1/+1 until end of turn for each basic land type among lands you control."
+    IDS_STRING45783         "Heroic Charge\n{2WW}\nInstant\nDMU,C\nKicker {1}{R} (You may pay an additional {1}{R} as you cast this spell.)\rCreatures you control get +2/+1 until end of turn. If this spell was kicked, those creatures also gain trample until end of turn."
+    IDS_STRING45784         "Hurloon Battle Hymn\n{2R}\nInstant\nDMU,U\nKicker {W} (You may pay an additional {W} as you cast this spell.)\rHurloon Battle Hymn deals 4 damage to target creature or planeswalker. If this spell was kicked, you gain 4 life."
+    IDS_STRING45785         "Impulse\n{1U}\nInstant\nDMU,C\nLook at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order."
+    IDS_STRING45786         "Join Forces\n{2W}\nInstant\nDMU,U\nUntap up to two target creatures. They each get +2/+2 until end of turn."
+    IDS_STRING45787         "Joint Exploration\n{1U}\nInstant\nDMU,U\nKicker {G} (You may pay an additional {G} as you cast this spell.)\rScry 2, then draw a card. If this spell was kicked, you may put a land card from your hand onto the battlefield."
+    IDS_STRING45788         "Lightning Strike\n{1R}\nInstant\nDMU,C\nLightning Strike deals 3 damage to any target."
+    IDS_STRING45789         "Negate\n{1U}\nInstant\nDMU,C\nCounter target noncreature spell."
+    IDS_STRING45790         "Protect the Negotiators\n{1U}\nInstant\nDMU,U\nKicker {W} (You may pay an additional {W} as you cast this spell.)\rIf this spell was kicked, create a 1/1 white Soldier creature token.\rCounter target spell unless its controller pays {1} for each creature you control."
+    IDS_STRING45791         "Rona's Vortex\n{U}\nInstant\nDMU,U\nKicker {2}{B} (You may pay an additional {2}{B} as you cast this spell.)\rReturn target creature or planeswalker you don't control to its owner's hand. If this spell was kicked, put that permanent on the bottom of its owner's library instead."
+    IDS_STRING45792         "Shadow Prophecy\n{2B}\nInstant\nDMU,C\nDomain - Look at the top X cards of your library, where X is the number of basic land types among lands you control. Put up to two of them into your hand and the rest into your graveyard. You lose 2 life."
+    IDS_STRING45793         "Shore Up\n{U}\nInstant\nDMU,C\nTarget creature you control gets +1/+1 and gains hexproof until end of turn. Untap it. (It can't be the target of spells or abilities your opponents control.)"
+    IDS_STRING45794         "Stall for Time\n{2W}\nInstant\nDMU,C\nKicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\rTap up to two target creatures. If this spell was kicked, put a stun counter on each of those creatures. (If a permanent with a stun counter would become untapped, remove one from it instead.)\rDraw a card."
+    IDS_STRING45795         "Strength of the Coalition\n{G}\nInstant\nDMU,U\nKicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)\rTarget creature you control gets +2/+2 until end of turn. If this spell was kicked, put a +1/+1 counter on each creature you control."
+    IDS_STRING45796         "Tail Swipe\n{G}\nInstant\nDMU,U\nChoose target creature you control and target creature you don't control. If you cast this spell during your main phase, the creature you control gets +1/+1 until end of turn. Then those creatures fight each other. (Each deals damage equal to its power to the other.)"
+    IDS_STRING45797         "Take Up the Shield\n{1W}\nInstant\nDMU,C\nPut a +1/+1 counter on target creature. It gains lifelink and indestructible until end of turn. (Damage and effects that say ""destroy"" don't destroy it.)"
+    IDS_STRING45798         "Tear Asunder\n{1G}\nInstant\nDMU,U\nKicker {1}{B} (You may pay an additional {1}{B} as you cast this spell.)\rExile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead."
+    IDS_STRING45799         "Thrill of Possibility\n{1R}\nInstant\nDMU,C\nAs an additional cost to cast this spell, discard a card.\rDraw two cards."
+    IDS_STRING45800         "Timely Interference\n{U}\nInstant\nDMU,C\nKicker {1}{R} (You may pay an additional {1}{R} as you cast this spell.)\rTarget creature gets -1/-0 until end of turn. If this spell was kicked, that creature blocks this turn if able.\rDraw a card."
+    IDS_STRING45801         "Tribute to Urborg\n{1B}\nInstant\nDMU,C\nKicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\rTarget creature gets -2/-2 until end of turn. If this spell was kicked, that creature gets an additional -1/-1 until end of turn for each instant and sorcery card in your graveyard."
+    IDS_STRING45802         "Twinferno\n{1R}\nInstant\nDMU,U\nChoose one -\r* When you cast your next instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\r* Target creature you control gains double strike until end of turn. (It deals both first-strike and regular combat damage.)"
+    IDS_STRING45803         "Warhost's Frenzy\n{2R}\nInstant\nDMU,U\nKicker {B} (You may pay an additional {B} as you cast this spell.)\rCreatures you control get +2/+0 until end of turn. If this spell was kicked, whenever a creature you control dies this turn, draw a card."
+    IDS_STRING45804         "Archangel of Wrath\n{2WW}\nCreature - Angel\nDMU,R\nKicker {B} and/or {R} (You may pay an additional {B} and/or {R} as you cast this spell.)\rFlying, lifelink\rWhen this creature enters, if it was kicked, it deals 2 damage to any target.\rWhen this creature enters, if it was kicked twice, it deals 2 damage to any target.\n3/4"
+    IDS_STRING45805         "Argivian Cavalier\n{2W}\nCreature - Orc Knight\nDMU,C\nEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\rWhen this creature enters, create a 1/1 white Soldier creature token.\n2/2"
+    IDS_STRING45806         "Argivian Phalanx\n{5W}\nCreature - Human Kor Soldier\nDMU,C\nAffinity for creatures (This spell costs {1} less to cast for each creature you control.)\rVigilance (Attacking doesn't cause this creature to tap.)\n4/4"
+    IDS_STRING45807         "Benalish Faithbonder\n{1W}\nCreature - Human Cleric\nDMU,C\nVigilance\rEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\n1/3"
+    IDS_STRING45808         "Benalish Sleeper\n{1W}\nCreature - Phyrexian Human Soldier\nDMU,C\nKicker {B} (You may pay an additional {B} as you cast this spell.)\rWhen this creature enters, if it was kicked, each player sacrifices a creature of their choice.\n3/1"
+    IDS_STRING45809         "Charismatic Vanguard\n{2W}\nCreature - Dwarf Soldier\nDMU,C\n{4}{W}: Creatures you control get +1/+1 until end of turn.\n3/2"
+    IDS_STRING45810         "Cleaving Skyrider\n{2W}\nCreature - Human Warrior\nDMU,U\nFlash\rKicker {2}{R} (You may pay an additional {2}{R} as you cast this spell.)\rFlying\rWhen this creature enters, if it was kicked, it deals X damage to any target, where X is the number of attacking creatures.\n2/2"
+    IDS_STRING45811         "Clockwork Drawbridge\n{W}\nArtifact Creature - Wall\nDMU,C\nDefender\r{2}{W}, {T}: Tap target creature.\n0/3"
+    IDS_STRING45812         "Coalition Skyknight\n{3W}\nCreature - Human Knight\nDMU,U\nFlying\rEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\n2/2"
+    IDS_STRING45813         "Danitha, Benalia's Hope\n{4W}\nLegendary Creature - Human Knight\nDMU,R\nFirst strike, vigilance, lifelink\rWhen Danitha enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha.\n4/4"
+    IDS_STRING45814         "Defiler of Faith\n{3WW}\nCreature - Phyrexian Human\nDMU,R\nVigilance\rAs an additional cost to cast white permanent spells, you may pay 2 life. Those spells cost {W} less to cast if you paid life this way. This effect reduces only the amount of white mana you pay.\rWhenever you cast a white permanent spell, create a 1/1 white Soldier creature token.\n5/5"
+    IDS_STRING45815         "Griffin Protector\n{3W}\nCreature - Griffin\nDMU,C\nFlying\rWhenever another creature you control enters, this creature gets +1/+1 until end of turn.\n2/3"
+    IDS_STRING45816         "Guardian of New Benalia\n{1W}\nCreature - Human Soldier\nDMU,R\nEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\rWhenever this creature enlists a creature, scry 2.\rDiscard a card: This creature gains indestructible until end of turn. Tap it.\n2/2"
+    IDS_STRING45817         "Juniper Order Rootweaver\n{1W}\nCreature - Human Druid\nDMU,C\nKicker {G} (You may pay an additional {G} as you cast this spell.)\rWhen this creature enters, if it was kicked, put a +1/+1 counter on target creature you control.\n2/2"
+    IDS_STRING45818         "Knight of Dawn's Light\n{1W}\nCreature - Human Knight\nDMU,U\nFirst strike\rIf you would gain life, you gain that much life plus 1 instead.\r{1}{W}: This creature gets +1/+1 until end of turn.\n2/2"
+    IDS_STRING45819         "Mesa Cavalier\n{2W}\nCreature - Human Knight\nDMU,C\nFlying\rWhen this creature enters, you gain 2 life.\n2/1"
+    IDS_STRING45820         "Phyrexian Missionary\n{1W}\nCreature - Phyrexian Human Cleric\nDMU,U\nKicker {1}{B} (You may pay an additional {1}{B} as you cast this spell.)\rLifelink\rWhen this creature enters, if it was kicked, return target creature card from your graveyard to your hand.\n2/3"
+    IDS_STRING45821         "Resolute Reinforcements\n{1W}\nCreature - Human Soldier\nDMU,U\nFlash (You may cast this spell any time you could cast an instant.)\rWhen this creature enters, create a 1/1 white Soldier creature token.\n1/1"
+    IDS_STRING45822         "Samite Herbalist\n{1W}\nCreature - Human Cleric\nDMU,C\nWhenever this creature becomes tapped, you gain 1 life and scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n2/1"
+    IDS_STRING45823         "Serra Redeemer\n{3WW}\nCreature - Angel Soldier\nDMU,R\nFlying\rWhenever another creature you control with power 2 or less enters, put two +1/+1 counters on that creature.\n2/4"
+    IDS_STRING45824         "Shalai's Acolyte\n{4W}\nCreature - Angel\nDMU,U\nKicker {1}{G} (You may pay an additional {1}{G} as you cast this spell.)\rFlying\rIf this creature was kicked, it enters with two +1/+1 counters on it.\n3/4"
+    IDS_STRING45825         "Valiant Veteran\n{1W}\nCreature - Kor Soldier\nDMU,R\nOther Soldiers you control get +1/+1.\r{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control.\n2/2"
+    IDS_STRING45826         "Wingmantle Chaplain\n{3W}\nCreature - Human Cleric\nDMU,U\nDefender\rWhen this creature enters, create a 1/1 white Bird creature token with flying for each creature with defender you control.\rWhenever another creature you control with defender enters, create a 1/1 white Bird creature token with flying.\n0/3"
+    IDS_STRING45827         "Barkweave Crusher\n{3G}\nCreature - Elemental Warrior\nDMU,C\nEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\n2/5"
+    IDS_STRING45828         "Bog Badger\n{2G}\nCreature - Badger\nDMU,C\nKicker {B} (You may pay an additional {B} as you cast this spell.)\rWhen this creature enters, if it was kicked, creatures you control gain menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)\n3/3"
+    IDS_STRING45829         "Briar Hydra\n{5G}\nCreature - Plant Hydra\nDMU,R\nTrample\rDomain - Whenever this creature deals combat damage to a player, put X +1/+1 counters on target creature you control, where X is the number of basic land types among lands you control.\n6/6"
+    IDS_STRING45830         "Deathbloom Gardener\n{2G}\nCreature - Elf Druid\nDMU,C\nDeathtouch\r{T}: Add one mana of any color.\n1/1"
+    IDS_STRING45831         "Defiler of Vigor\n{3GG}\nCreature - Phyrexian Wurm\nDMU,R\nTrample\rAs an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G} less to cast if you paid life this way. This effect reduces only the amount of green mana you pay.\rWhenever you cast a green permanent spell, put a +1/+1 counter on each creature you control.\n6/6"
+    IDS_STRING45832         "Elfhame Wurm\n{4G}\nCreature - Wurm\nDMU,C\nVigilance, trample\n5/4"
+    IDS_STRING45833         "Elvish Hydromancer\n{2G}\nCreature - Elf Wizard\nDMU,U\nKicker {3}{U} (You may pay an additional {3}{U} as you cast this spell.)\rWhen this creature enters, if it was kicked, create a token that's a copy of target creature you control.\n3/2"
+    IDS_STRING45834         "Floriferous Vinewall\n{1G}\nCreature - Plant Wall\nDMU,C\nDefender\rWhen this creature enters, look at the top six cards of your library. You may reveal a land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\n0/2"
+    IDS_STRING45835         "Hexbane Tortoise\n{2G}\nCreature - Turtle\nDMU,C\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\rEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\n3/2"
+    IDS_STRING45836         "Leaf-Crowned Visionary\n{GG}\nCreature - Elf Druid\nDMU,R\nOther Elves you control get +1/+1.\rWhenever you cast an Elf spell, you may pay {G}. If you do, draw a card.\n1/1"
+    IDS_STRING45837         "Linebreaker Baloth\n{3GG}\nCreature - Beast\nDMU,U\nEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\rThis creature can't be blocked by creatures with power 2 or less.\n4/5"
+    IDS_STRING45838         "Llanowar Greenwidow\n{2G}\nCreature - Spider\nDMU,R\nReach, trample\rDomain - {7}{G}: Return this card from your graveyard to the battlefield tapped. It gains ""If this permanent would leave the battlefield, exile it instead of putting it anywhere else."" This ability costs {1} less to activate for each basic land type among lands you control.\n4/3"
+    IDS_STRING45839         "Llanowar Loamspeaker\n{1G}\nCreature - Elf Druid\nDMU,R\n{T}: Add one mana of any color.\r{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery.\n1/3"
+    IDS_STRING45840         "Llanowar Stalker\n{G}\nCreature - Elf Warrior\nDMU,C\nWhenever another creature you control enters, this creature gets +1/+0 until end of turn.\n1/1"
+    IDS_STRING45841         "Magnigoth Sentry\n{3G}\nCreature - Treefolk\nDMU,C\nReach (This creature can block creatures with flying.)\n4/4"
+    IDS_STRING45842         "Mossbeard Ancient\n{5GG}\nCreature - Treefolk\nDMU,U\nTrample\rWhen this creature enters, you gain 5 life.\n7/7"
+    IDS_STRING45843         "Nishoba Brawler\n{1G}\nCreature - Cat Warrior\nDMU,U\nTrample\rDomain - Nishoba Brawler's power is equal to the number of basic land types among lands you control.\n*/3"
+    IDS_STRING45844         "Quirion Beastcaller\n{1G}\nCreature - Dryad Warrior\nDMU,R\nWhenever you cast a creature spell, put a +1/+1 counter on this creature.\rWhen this creature dies, distribute X +1/+1 counters among any number of target creatures you control, where X is the number of +1/+1 counters on this creature.\n2/2"
+    IDS_STRING45845         "Silverback Elder\n{2GGG}\nCreature - Ape Shaman\nDMU,MR\nWhenever you cast a creature spell, choose one -\r* Destroy target artifact or enchantment.\r* Look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.\r* You gain 4 life.\n5/7"
+    IDS_STRING45846         "Snarespinner\n{1G}\nCreature - Spider\nDMU,C\nReach\rWhenever this creature blocks a creature with flying, this creature gets +2/+0 until end of turn.\n1/3"
+    IDS_STRING45847         "Sunbathing Rootwalla\n{1G}\nCreature - Lizard\nDMU,C\nDomain - {3}{G}: Until end of turn, this creature gets +1/+1 for each basic land type among lands you control. Activate only once each turn.\n2/2"
+    IDS_STRING45848         "Territorial Maro\n{4G}\nCreature - Elemental\nDMU,U\nDomain - Territorial Maro's power and toughness are each equal to twice the number of basic land types among lands you control.\n*/*"
+    IDS_STRING45849         "Urborg Lhurgoyf\n{1G}\nCreature - Lhurgoyf\nDMU,R\nKicker {U} and/or {B} (You may pay an additional {U} and/or {B} as you cast this spell.)\rAs this creature enters, mill three cards for each time it was kicked.\rUrborg Lhurgoyf's power is equal to the number of creature cards in your graveyard and its toughness is equal to that number plus 1.\n*/1+*"
+    IDS_STRING45850         "Vineshaper Prodigy\n{1G}\nCreature - Elf Druid\nDMU,C\nKicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)\rWhen this creature enters, if it was kicked, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\n2/2"
+    IDS_STRING45851         "Yavimaya Iconoclast\n{1G}\nCreature - Elf\nDMU,U\nKicker {R} (You may pay an additional {R} as you cast this spell.)\rTrample\rWhen this creature enters, if it was kicked, it gets +1/+1 and gains haste until end of turn.\n3/2"
+    IDS_STRING45852         "Yavimaya Sojourner\n{7G}\nCreature - Treefolk\nDMU,C\nDomain - This spell costs {1} less to cast for each basic land type among lands you control.\n4/6"
+    IDS_STRING45853         "Balduvian Berserker\n{2R}\nCreature - Kor Berserker\nDMU,U\nEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\rWhen this creature dies, it deals damage equal to its power to any target.\n1/3"
+    IDS_STRING45854         "Coalition Warbrute\n{3R}\nCreature - Minotaur Berserker\nDMU,C\nEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\rTrample\n3/4"
+    IDS_STRING45855         "Defiler of Instinct\n{2RR}\nCreature - Phyrexian Kavu\nDMU,R\nFirst strike\rAs an additional cost to cast red permanent spells, you may pay 2 life. Those spells cost {R} less to cast if you paid life this way. This effect reduces only the amount of red mana you pay.\rWhenever you cast a red permanent spell, this creature deals 1 damage to any target.\n4/4"
+    IDS_STRING45856         "Dragon Whelp\n{2RR}\nCreature - Dragon\nDMU,U\nFlying\r{R}: This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.\n2/3"
+    IDS_STRING45857         "Electrostatic Infantry\n{1R}\nCreature - Dwarf Wizard\nDMU,U\nTrample\rWhenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature.\n1/2"
+    IDS_STRING45858         "Flowstone Kavu\n{2R}\nCreature - Kavu\nDMU,C\nMenace (This creature can't be blocked except by two or more creatures.)\r{R}: This creature gets +1/-1 until end of turn.\n2/3"
+    IDS_STRING45859         "Ghitu Amplifier\n{1R}\nCreature - Human Wizard\nDMU,C\nKicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)\rWhen this creature enters, if it was kicked, return target creature an opponent controls to its owner's hand.\rWhenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.\n1/2"
+    IDS_STRING45860         "Goblin Picker\n{1R}\nCreature - Goblin\nDMU,C\n{R}, {T}, Discard a card: Draw a card.\n2/2"
+    IDS_STRING45861         "Hurler Cyclops\n{3RR}\nCreature - Cyclops\nDMU,U\n{1}, Sacrifice another creature: This creature deals 1 damage to any target.\n5/4"
+    IDS_STRING45862         "Keldon Strike Team\n{2R}\nCreature - Human Warrior\nDMU,C\nKicker {1}{W} (You may pay an additional {1}{W} as you cast this spell.)\rWhen this creature enters, if it was kicked, create two 1/1 white Soldier creature tokens.\rAs long as this creature entered this turn, creatures you control have haste.\n3/1"
+    IDS_STRING45863         "Meria's Outrider\n{4R}\nCreature - Elf Archer\nDMU,C\nReach\rDomain - When this creature enters, it deals damage to each opponent equal to the number of basic land types among lands you control.\n4/4"
+    IDS_STRING45864         "Molten Monstrosity\n{7R}\nCreature - Hellion\nDMU,C\nThis spell costs {X} less to cast, where X is the greatest power among creatures you control.\rTrample\n5/5"
+    IDS_STRING45865         "Phoenix Chick\n{R}\nCreature - Phoenix\nDMU,U\nFlying, haste\rThis creature can't block.\rWhenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.\n1/1"
+    IDS_STRING45866         "Radha's Firebrand\n{1R}\nCreature - Human Warrior\nDMU,R\nWhenever this creature attacks, target creature defending player controls with power less than this creature's power can't block this turn.\rDomain - {5}{R}: This creature gets +2/+2 until end of turn. This ability costs {1} less to activate for each basic land type among lands you control. Activate only once each turn.\n3/1"
+    IDS_STRING45867         "Ragefire Hellkite\n{4RR}\nCreature - Dragon\nDMU,R\nFlying\rWhenever this creature attacks, you may sacrifice another creature. If you do, this creature gains double strike until end of turn.\n5/3"
+    IDS_STRING45868         "Rundvelt Hordemaster\n{1R}\nCreature - Goblin Warrior\nDMU,R\nOther Goblins you control get +1/+1.\rWhenever this creature or another Goblin you control dies, exile the top card of your library. If it's a Goblin creature card, you may cast that card until the end of your next turn.\n1/1"
+    IDS_STRING45869         "Shivan Devastator\n{XR}\nCreature - Dragon Hydra\nDMU,MR\nFlying, haste\rThis creature enters with X +1/+1 counters on it.\n0/0"
+    IDS_STRING45870         "Sprouting Goblin\n{1R}\nCreature - Goblin Druid\nDMU,U\nKicker {G} (You may pay an additional {G} as you cast this spell.)\rWhen this creature enters, if it was kicked, search your library for a land card with a basic land type, reveal it, put it into your hand, then shuffle.\r{R}, {T}, Sacrifice a land: Draw a card.\n2/2"
+    IDS_STRING45871         "Squee, Dubious Monarch\n{2R}\nLegendary Creature - Goblin Noble\nDMU,R\nHaste\rWhenever Squee attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\rYou may cast this card from your graveyard by paying {3}{R} and exiling four other cards from your graveyard rather than paying its mana cost.\n2/2"
+    IDS_STRING45872         "Viashino Branchrider\n{R}\nCreature - Lizard Warrior\nDMU,C\nKicker {2}{G} (You may pay an additional {2}{G} as you cast this spell.)\rHaste\rIf this creature was kicked, it enters with two +1/+1 counters on it.\r{2}{R}: This creature gets +2/+0 until end of turn.\n1/1"
+    IDS_STRING45873         "Yavimaya Steelcrusher\n{1R}\nCreature - Ape Warrior\nDMU,C\nEnlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)\r{1}, Sacrifice this creature: Destroy target artifact.\n2/2"
+    IDS_STRING45874         "Balduvian Atrocity\n{2B}\nCreature - Phyrexian Berserker\nDMU,U\nKicker {R} (You may pay an additional {R} as you cast this spell.)\rMenace\rWhen this creature enters, if it was kicked, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains haste. Sacrifice it at the beginning of the next end step.\n2/3"
+    IDS_STRING45875         "Battlefly Swarm\n{B}\nCreature - Phyrexian Insect\nDMU,C\nFlying\r{B}: This creature gains deathtouch until end of turn.\n1/1"
+    IDS_STRING45876         "Blight Pile\n{1B}\nCreature - Phyrexian\nDMU,U\nDefender\r{2}{B}, {T}: Each opponent loses X life, where X is the number of creatures with defender you control.\n3/3"
+    IDS_STRING45877         "Braids, Arisen Nightmare\n{1BB}\nLegendary Creature - Nightmare\nDMU,R\nAt the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.\n3/3"
+    IDS_STRING45878         "Cult Conscript\n{B}\nCreature - Skeleton Warrior\nDMU,U\nThis creature enters tapped.\r{1}{B}: Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature died under your control this turn.\n2/1"
+    IDS_STRING45879         "Defiler of Flesh\n{2BB}\nCreature - Phyrexian Horror\nDMU,R\nMenace\rAs an additional cost to cast black permanent spells, you may pay 2 life. Those spells cost {B} less to cast if you paid life this way. This effect reduces only the amount of black mana you pay.\rWhenever you cast a black permanent spell, target creature you control gets +1/+1 and gains menace until end of turn.\n4/4"
+    IDS_STRING45880         "Eerie Soultender\n{2B}\nCreature - Spirit Cleric\nDMU,C\nWhen this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)\r{4}{B}, Exile this card from your graveyard: Return another target creature card from your graveyard to your hand.\n3/1"
+    IDS_STRING45881         "Evolved Sleeper\n{B}\nCreature - Human\nDMU,R\n{B}: This creature becomes a Human Cleric with base power and toughness 2/2.\r{1}{B}: If this creature is a Cleric, put a deathtouch counter on it and it becomes a Phyrexian Human Cleric with base power and toughness 3/3.\r{1}{B}{B}: If this creature is a Phyrexian, put a +1/+1 counter on it, then you draw a card and you lose 1 life.\n1/1"
+    IDS_STRING45882         "Gibbering Barricade\n{2B}\nCreature - Nightmare Wall\nDMU,C\nDefender\r{2}{B}, Sacrifice a creature: You gain 1 life and draw a card.\n2/4"
+    IDS_STRING45883         "Knight of Dusk's Shadow\n{1B}\nCreature - Human Knight\nDMU,U\nMenace (This creature can't be blocked except by two or more creatures.)\rYour opponents can't gain life.\r{1}{B}: This creature gets +1/+1 until end of turn.\n2/2"
+    IDS_STRING45884         "Monstrous War-Leech\n{3B}\nCreature - Leech Horror\nDMU,U\nKicker {U} (You may pay an additional {U} as you cast this spell.)\rAs this creature enters, if it was kicked, mill four cards. (To mill a card, put the top card of your library into your graveyard.)\rMonstrous War-Leech's power and toughness are each equal to the greatest mana value among cards in your graveyard.\n*/*"
+    IDS_STRING45885         "Phyrexian Rager\n{2B}\nCreature - Phyrexian Horror\nDMU,C\nWhen this creature enters, you draw a card and you lose 1 life.\n2/2"
+    IDS_STRING45886         "Phyrexian Vivisector\n{1B}\nCreature - Phyrexian Human\nDMU,C\nWhenever a creature you control dies, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n2/2"
+    IDS_STRING45887         "Phyrexian Warhorse\n{3B}\nCreature - Phyrexian Horse\nDMU,C\nKicker {W} (You may pay an additional {W} as you cast this spell.)\rWhen this creature enters, if it was kicked, create a 1/1 white Soldier creature token.\r{1}, Sacrifice another creature: This creature gets +2/+1 until end of turn.\n3/3"
+    IDS_STRING45888         "Sengir Connoisseur\n{3BB}\nCreature - Vampire\nDMU,U\nFlying\rWhenever one or more other creatures die, put a +1/+1 counter on this creature. This ability triggers only once each turn.\n3/3"
+    IDS_STRING45889         "Shadow-Rite Priest\n{1B}\nCreature - Human Cleric\nDMU,R\nOther Clerics you control get +1/+1.\r{3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black creature card, put it onto the battlefield, then shuffle.\n2/2"
+    IDS_STRING45890         "Sheoldred, the Apocalypse\n{2BB}\nLegendary Creature - Phyrexian Praetor\nDMU,MR\nDeathtouch\rWhenever you draw a card, you gain 2 life.\rWhenever an opponent draws a card, they lose 2 life.\n4/5"
+    IDS_STRING45891         "Splatter Goblin\n{1B}\nCreature - Phyrexian Goblin\nDMU,C\nWhen this creature dies, target creature an opponent controls gets -1/-1 until end of turn.\n2/1"
+    IDS_STRING45892         "Tattered Apparition\n{3B}\nCreature - Shade\nDMU,C\nFlying\r{1}{B}: This creature gets +1/+1 until end of turn.\n2/2"
+    IDS_STRING45893         "The Raven Man\n{1B}\nLegendary Creature - Human Wizard\nDMU,R\nAt the beginning of each end step, if a player discarded a card this turn, create a 1/1 black Bird creature token with flying and ""This token can't block.""\r{3}{B}, {T}: Each opponent discards a card. Activate only as a sorcery.\n2/1"
+    IDS_STRING45894         "Toxic Abomination\n{1B}\nCreature - Phyrexian Zombie\nDMU,C\nWhen this creature enters, you lose 2 life.\n3/2"
+    IDS_STRING45895         "Tyrannical Pitlord\n{4BB}\nCreature - Demon\nDMU,R\nFlying, trample\rAs this creature enters, choose another creature you control.\rThe chosen creature gets +3/+3 and has flying.\rWhen this creature leaves the battlefield, sacrifice the chosen creature.\n6/6"
+    IDS_STRING45896         "Writhing Necromass\n{6B}\nCreature - Zombie Giant\nDMU,C\nThis spell costs {1} less to cast for each creature card in your graveyard.\rDeathtouch\n5/5"
+    IDS_STRING45897         "Academy Wall\n{2U}\nCreature - Wall\nDMU,C\nDefender\rWhenever you cast an instant or sorcery spell, you may draw a card. If you do, discard a card. This ability triggers only once each turn.\n0/5"
+    IDS_STRING45898         "Aether Channeler\n{2U}\nCreature - Human Wizard\nDMU,R\nWhen this creature enters, choose one -\r* Create a 1/1 white Bird creature token with flying.\r* Return another target nonland permanent to its owner's hand.\r* Draw a card.\n2/1"
+    IDS_STRING45899         "Battlewing Mystic\n{1U}\nCreature - Bird Wizard\nDMU,U\nKicker {R} (You may pay an additional {R} as you cast this spell.)\rFlying\rWhen this creature enters, if it was kicked, discard your hand, then draw two cards.\n2/1"
+    IDS_STRING45900         "Coral Colony\n{1U}\nCreature - Wall\nDMU,U\nDefender\r{1}{U}, {T}: Target player mills X cards, where X is the number of creatures you control with defender. (To mill a card, a player puts the top card of their library into their graveyard.)\n1/4"
+    IDS_STRING45901         "Defiler of Dreams\n{3UU}\nCreature - Phyrexian Sphinx\nDMU,R\nFlying\rAs an additional cost to cast blue permanent spells, you may pay 2 life. Those spells cost {U} less to cast if you paid life this way. This effect reduces only the amount of blue mana you pay.\rWhenever you cast a blue permanent spell, draw a card.\n4/3"
+    IDS_STRING45902         "Djinn of the Fountain\n{4UU}\nCreature - Djinn\nDMU,U\nFlying\rWhenever you cast an instant or sorcery spell, choose one -\r* This creature gets +1/+1 until end of turn.\r* Exile this creature. Return it to the battlefield under its owner's control at the beginning of the next end step.\r* Scry 1.\n4/4"
+    IDS_STRING45903         "Frostfist Strider\n{3UU}\nCreature - Elemental Giant\nDMU,U\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\rWhen this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\n4/4"
+    IDS_STRING45904         "Haughty Djinn\n{1UU}\nCreature - Djinn\nDMU,R\nFlying\rHaughty Djinn's power is equal to the number of instant and sorcery cards in your graveyard.\rInstant and sorcery spells you cast cost {1} less to cast.\n*/4"
+    IDS_STRING45905         "Haunting Figment\n{1U}\nCreature - Illusion\nDMU,C\nVigilance\rThis creature can't be blocked as long as you've cast an instant or sorcery spell this turn.\n2/1"
+    IDS_STRING45906         "Micromancer\n{3U}\nCreature - Human Wizard\nDMU,U\nWhen this creature enters, you may search your library for an instant or sorcery card with mana value 1, reveal it, put it into your hand, then shuffle.\n3/3"
+    IDS_STRING45907         "Pixie Illusionist\n{U}\nCreature - Faerie Wizard\nDMU,C\nKicker {3}{G} (You may pay an additional {3}{G} as you cast this spell.)\rFlying\rIf this creature was kicked, it enters with two +1/+1 counters on it.\r{T}: Target land you control becomes the basic land type of your choice until end of turn.\n1/1"
+    IDS_STRING45908         "Soaring Drake\n{2U}\nCreature - Drake\nDMU,C\nFlying\n2/3"
+    IDS_STRING45909         "Sphinx of Clear Skies\n{3UU}\nCreature - Sphinx\nDMU,MR\nFlying, ward {2}\rDomain - Whenever this creature deals combat damage to a player, reveal the top X cards of your library, where X is the number of basic land types among lands you control. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard. (Piles can be empty.)\n5/5"
+    IDS_STRING45910         "Talas Lookout\n{2UU}\nCreature - Human Pirate\nDMU,C\nFlying\rWhen this creature dies, look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.\n3/2"
+    IDS_STRING45911         "Tidepool Turtle\n{3U}\nCreature - Turtle\nDMU,C\n{2}{U}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n2/5"
+    IDS_STRING45912         "Tolarian Terror\n{6U}\nCreature - Serpent\nDMU,C\nThis spell costs {1} less to cast for each instant and sorcery card in your graveyard.\rWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\n5/5"
+    IDS_STRING45913         "Vodalian Hexcatcher\n{1U}\nCreature - Merfolk Wizard\nDMU,R\nFlash\rOther Merfolk you control get +1/+1.\rSacrifice a Merfolk: Counter target noncreature spell unless its controller pays {1}.\n1/1"
+    IDS_STRING45914         "Vodalian Mindsinger\n{1UU}\nCreature - Merfolk Wizard\nDMU,R\nKicker {1}{R} and/or {1}{G}\rThis creature enters with two +1/+1 counters on it for each time it was kicked.\rWhen this creature enters, gain control of target creature with power less than this creature's power for as long as you control this creature.\n2/2"
+    IDS_STRING45915         "Voda Sea Scavenger\n{2U}\nCreature - Merfolk Rogue\nDMU,C\nDomain - When this creature enters, look at the top X cards of your library, where X is the number of basic land types among lands you control. You may put one of those cards on top of your library. Put the rest on the bottom of your library in a random order.\n3/2"
+    IDS_STRING45916         "Volshe Tideturner\n{1U}\nCreature - Merfolk Wizard\nDMU,C\n{T}: Add {U}. Spend this mana only to cast an instant or sorcery spell or a kicked spell.\n1/3"
+    IDS_STRING45917         "Aron, Benalia's Ruin\n{WWB}\nLegendary Creature - Phyrexian Human\nDMU,U\nMenace (This creature can't be blocked except by two or more creatures.)\r{W}{B}, {T}, Sacrifice another creature: Put a +1/+1 counter on each creature you control.\n3/3"
+    IDS_STRING45918         "Astor, Bearer of Blades\n{2RW}\nLegendary Creature - Human Warrior\nDMU,R\nWhen Astor enters, look at the top seven cards of your library. You may reveal an Equipment or Vehicle card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\rEquipment you control have equip {1}.\rVehicles you control have crew 1.\n4/4"
+    IDS_STRING45919         "Automatic Librarian\n{3}\nArtifact Creature - Construct\nDMU,C\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)\n3/2"
+    IDS_STRING45920         "Baird, Argivian Recruiter\n{RW}\nLegendary Creature - Human Soldier\nDMU,U\nAt the beginning of your end step, if you control a creature with power greater than its base power, create a 1/1 white Soldier creature token.\n2/2"
+    IDS_STRING45921         "Balmor, Battlemage Captain\n{UR}\nLegendary Creature - Bird Wizard\nDMU,U\nFlying\rWhenever you cast an instant or sorcery spell, creatures you control get +1/+0 and gain trample until end of turn.\n1/3"
+    IDS_STRING45922         "Bortuk Bonerattle\n{4BG}\nLegendary Creature - Troll Shaman\nDMU,U\nDomain - When Bortuk Bonerattle enters, if you cast it, choose target creature card in your graveyard. Return that card to the battlefield if its mana value is less than or equal to the number of basic land types among lands you control. Otherwise, put it into your hand.\n4/4"
+    IDS_STRING45923         "Elas il-Kor, Sadistic Pilgrim\n{WB}\nLegendary Creature - Phyrexian Kor Cleric\nDMU,U\nDeathtouch\rWhenever another creature you control enters, you gain 1 life.\rWhenever another creature you control dies, each opponent loses 1 life.\n2/2"
+    IDS_STRING45924         "Ertai Resurrected\n{2UB}\nLegendary Creature - Phyrexian Human Wizard\nDMU,R\nFlash\rWhen Ertai Resurrected enters, choose up to one -\r* Counter target spell, activated ability, or triggered ability. Its controller draws a card.\r* Destroy another target creature or planeswalker. Its controller draws a card.\n3/2"
+    IDS_STRING45925         "Garna, Bloodfist of Keld\n{1BRR}\nLegendary Creature - Human Berserker\nDMU,U\nWhenever another creature you control dies, draw a card if it was attacking. Otherwise, Garna deals 1 damage to each opponent.\n4/3"
+    IDS_STRING45926         "King Darien XLVIII\n{1GW}\nLegendary Creature - Human Soldier\nDMU,R\nOther creatures you control get +1/+1.\r{3}{G}{W}: Put a +1/+1 counter on King Darien and create a 1/1 white Soldier creature token.\rSacrifice King Darien: Creature tokens you control gain hexproof and indestructible until end of turn.\n2/3"
+    IDS_STRING45927         "Lagomos, Hand of Hatred\n{1BR}\nLegendary Creature - Human Shaman\nDMU,U\nAt the beginning of combat on your turn, create a 2/1 red Elemental creature token with trample and haste. Sacrifice it at the beginning of the next end step.\r{T}: Search your library for a card, put it into your hand, then shuffle. Activate only if five or more creatures died this turn.\n1/3"
+    IDS_STRING45928         "Meria, Scholar of Antiquity\n{1RG}\nLegendary Creature - Elf Artificer\nDMU,R\nTap an untapped nontoken artifact you control: Add {G}.\rTap two untapped nontoken artifacts you control: Exile the top card of your library. You may play it this turn.\n3/3"
+    IDS_STRING45929         "Nael, Avizoa Aeronaut\n{2GU}\nLegendary Creature - Elf Scout\nDMU,U\nFlying\rDomain - Whenever Nael deals combat damage to a player, look at the top X cards of your library, where X is the number of basic land types among lands you control. Put up to one of them on top of your library and the rest on the bottom in a random order. Then if there are five basic land types among lands you control, draw a card.\n2/4"
+    IDS_STRING45930         "Nemata, Primeval Warden\n{2BG}\nLegendary Creature - Treefolk\nDMU,R\nReach\rIf a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.\r{G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn.\r{1}{B}, Sacrifice two Saprolings: Draw a card.\n3/4"
+    IDS_STRING45931         "Queen Allenal of Ruadach\n{GWW}\nLegendary Creature - Elf Noble\nDMU,U\nQueen Allenal of Ruadach's power and toughness are each equal to the number of creatures you control.\rIf one or more creature tokens would be created under your control, those tokens plus a 1/1 white Soldier creature token are created instead.\n*/*"
+    IDS_STRING45932         "Radha, Coalition Warlord\n{2RG}\nLegendary Creature - Elf Warrior\nDMU,U\nDomain - Whenever Radha becomes tapped, another target creature you control gets +X/+X until end of turn, where X is the number of basic land types among lands you control.\n3/3"
+    IDS_STRING45933         "Raff, Weatherlight Stalwart\n{WU}\nLegendary Creature - Human Wizard\nDMU,U\nWhenever you cast an instant or sorcery spell, you may tap two untapped creatures you control. If you do, draw a card.\r{3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.\n1/3"
+    IDS_STRING45934         "Ratadrabik of Urborg\n{2WB}\nLegendary Creature - Zombie Wizard\nDMU,R\nVigilance, ward {2}\rOther Zombies you control have vigilance.\rWhenever another legendary creature you control dies, create a token that's a copy of that creature, except it's not legendary and it's a 2/2 black Zombie in addition to its other colors and types.\n3/3"
+    IDS_STRING45935         "Rona, Sheoldred's Faithful\n{1UBB}\nLegendary Creature - Human Wizard\nDMU,U\nWhenever you cast an instant or sorcery spell, each opponent loses 1 life.\rYou may cast this card from your graveyard by discarding two cards in addition to paying its other costs.\n3/4"
+    IDS_STRING45936         "Rulik Mons, Warren Chief\n{1RGG}\nLegendary Creature - Goblin\nDMU,U\nMenace (This creature can't be blocked except by two or more creatures.)\rWhenever Rulik Mons attacks, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. If you didn't put a card onto the battlefield this way, create a 1/1 red Goblin creature token.\n3/3"
+    IDS_STRING45937         "Salvaged Manaworker\n{2}\nArtifact Creature - Construct\nDMU,C\n{1}: Add one mana of any color. Activate only once each turn.\n1/3"
+    IDS_STRING45938         "Shield-Wall Sentinel\n{4}\nArtifact Creature - Golem\nDMU,C\nDefender\rWhen this creature enters, you may search your library for a creature card with defender, reveal it, put it into your hand, then shuffle.\n1/3"
+    IDS_STRING45939         "Sol'Kanar the Tainted\n{2UBR}\nLegendary Creature - Elemental Demon\nDMU,MR\nAt the beginning of your end step, choose one that hasn't been chosen -\r* Draw a card.\r* Each opponent loses 2 life and you gain 2 life.\r* Sol'Kanar deals 3 damage to up to one other target creature or planeswalker.\r* Exile Sol'Kanar, then return it to the battlefield under an opponent's control.\n5/5"
+    IDS_STRING45940         "Soul of Windgrace\n{1BRG}\nLegendary Creature - Cat Avatar\nDMU,MR\nWhenever Soul of Windgrace enters or attacks, you may put a land card from a graveyard onto the battlefield tapped under your control.\r{G}, Discard a land card: You gain 3 life.\r{1}{R}, Discard a land card: Draw a card.\r{2}{B}, Discard a land card: Soul of Windgrace gains indestructible until end of turn. Tap it.\n5/4"
+    IDS_STRING45941         "Stenn, Paranoid Partisan\n{WU}\nLegendary Creature - Human Wizard\nDMU,R\nAs Stenn enters, choose a card type other than creature or land.\rSpells you cast of the chosen type cost {1} less to cast.\r{1}{W}{U}: Exile Stenn. Return it to the battlefield under its owner's control at the beginning of the next end step.\n2/2"
+    IDS_STRING45942         "Tatyova, Steward of Tides\n{GGU}\nLegendary Creature - Merfolk Druid\nDMU,U\nLand creatures you control have flying.\rWhenever a land you control enters, if you control seven or more lands, up to one target land you control becomes a 3/3 Elemental creature with haste. It's still a land.\n3/3"
+    IDS_STRING45943         "Tori D'Avenant, Fury Rider\n{1RRW}\nLegendary Creature - Human Knight\nDMU,U\nVigilance, trample\rWhenever Tori D'Avenant attacks, all other attacking creatures you control get +1/+1 until end of turn. Other red attacking creatures you control gain trample until end of turn. Untap each other white attacking creature you control.\n3/3"
+    IDS_STRING45944         "Tura Kennerud, Skyknight\n{2WUU}\nLegendary Creature - Human Knight\nDMU,U\nFlying\rWhenever you cast an instant or sorcery spell, create a 1/1 white Soldier creature token.\n3/3"
+    IDS_STRING45945         "Uurg, Spawn of Turg\n{BBG}\nLegendary Creature - Frog Beast\nDMU,U\nUurg's power is equal to the number of land cards in your graveyard.\rAt the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\r{B}{G}, Sacrifice a land: You gain 2 life.\n*/5"
+    IDS_STRING45946         "Vohar, Vodalian Desecrator\n{UB}\nLegendary Creature - Phyrexian Merfolk Wizard\nDMU,U\n{T}: Draw a card, then discard a card. If you discarded an instant or sorcery card this way, each opponent loses 1 life and you gain 1 life.\r{2}, Sacrifice Vohar: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery.\n1/2"
+    IDS_STRING45947         "Walking Bulwark\n{1}\nArtifact Creature - Golem\nDMU,U\nDefender\r{2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery.\n0/3"
+    IDS_STRING45948         "Zar Ojanen, Scion of Efrava\n{3GW}\nLegendary Creature - Cat Warrior\nDMU,U\nDomain - Whenever Zar Ojanen becomes tapped, put a +1/+1 counter on each creature you control with toughness less than the number of basic land types among lands you control.\n4/4"
+    IDS_STRING45949         "Zur, Eternal Schemer\n{WUB}\nLegendary Creature - Human Wizard\nDMU,MR\nFlying\rEnchantment creatures you control have deathtouch, lifelink, and hexproof.\r{1}{W}: Target non-Aura enchantment you control becomes a creature in addition to its other types and has base power and base toughness each equal to its mana value.\n1/4"
+    IDS_STRING45950         "Jhoira, Ageless Innovator\n{UR}\nLegendary Creature - Human Artificer\nDMU,R\n{T}: Put two ingenuity counters on Jhoira, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on Jhoira.\n2/3"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#include "..\MagicCore\MagicCore.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

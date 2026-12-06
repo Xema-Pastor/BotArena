@@ -176,7 +176,6 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSatyrAToken);
 		DEFINE_TOKEN(CElementalZDToken);
 		DEFINE_TOKEN(CPegasusDToken);
-		DEFINE_TOKEN(CGoatAToken);
 		DEFINE_TOKEN(CReflectionCToken);
 		DEFINE_TOKEN(CTentacleAToken);
 		DEFINE_TOKEN(CSharkAToken);
@@ -263,6 +262,11 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(COgreWarriorAToken);
 		DEFINE_TOKEN(CWizardBToken);
 		DEFINE_TOKEN(CRogueAToken);
+		DEFINE_TOKEN(CMonkBToken);
+		DEFINE_TOKEN(CPhyrexianAToken);
+		DEFINE_TOKEN(COrnithopterToken);
+		DEFINE_TOKEN(CBirdOToken);
+		DEFINE_TOKEN(CElementalZEToken);
 	} while (false);
 
 	return cpCard;
@@ -2752,17 +2756,6 @@ CPegasusDToken::CPegasusDToken(CGame* pGame, UINT nID)
 }
 //____________________________________________________________________________
 //
-CGoatAToken::CGoatAToken(CGame* pGame, UINT nID)
-	: CTokenCreature(pGame, _T("Goat"), CardType::Creature | CardType::Token,
-		CREATURE_TYPE(Goat), nID,
-		_T(""),
-		Power(0), Life(1))
-{
-	AddCardType(CardType::White, CardType::_ColorMask);
-// Theros Beyond Death version: used by Discordant Piper and Woe Strider.
-}
-//____________________________________________________________________________
-//
 CReflectionCToken::CReflectionCToken(CGame* pGame, UINT nID)
 	: CTokenCreature(pGame, _T("Reflection"), CardType::Creature | CardType::Token,
 		CREATURE_TYPE(Reflection), nID,
@@ -4197,6 +4190,84 @@ CRogueAToken::CRogueAToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Black, CardType::_ColorMask);
 // Streets of New Capenna version: used by Girder Goons.
+}
+
+//____________________________________________________________________________
+//
+CMonkBToken::CMonkBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Monk"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Monk), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+
+	// Prowess (as Monk (A) of Fate Reforged)
+	typedef
+		TTriggeredAbility< CTriggeredModifyCreatureAbility, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("non-creatures")));
+	cpAbility->GetPowerModifier().SetPowerDelta(Power(+1));
+	cpAbility->GetLifeModifier().SetLifeDelta(Life(+1));
+	cpAbility->GetLifeModifier().SetPreventable(PreventableType::NotPreventable);
+	cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+	AddAbility(cpAbility.GetPointer());
+// Dominaria United version: used by Jaya, Fiery Negotiator.
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianAToken::CPhyrexianAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Phyrexian), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Dominaria United version: used by The Phasing of Zhalfir.
+}
+
+//____________________________________________________________________________
+//
+COrnithopterToken::COrnithopterToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ornithopter"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Thopter), nID,
+		_T(""),
+		Power(0), Life(2))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Dominaria United version: used by Yotia Declares War.
+}
+
+//____________________________________________________________________________
+//
+CBirdOToken::CBirdOToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bird"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Bird), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+// Dominaria United version: used by The Raven Man.
+}
+
+//____________________________________________________________________________
+//
+CElementalZEToken::CElementalZEToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Dominaria United version: used by Lagomos, Hand of Hatred.
 }
 
 //____________________________________________________________________________

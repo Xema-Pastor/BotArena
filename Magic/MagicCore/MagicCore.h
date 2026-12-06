@@ -159,6 +159,7 @@
 #define SCROLL_COUNTER		 _T("scroll counter")
 #define SHELL_COUNTER		 _T("shell counter")
 #define SHIELD_COUNTER		 _T("shield counter")
+#define STUN_COUNTER		 _T("stun counter")		// Dominaria United (rule 122.1d)
 #define SHRED_COUNTER		 _T("shred counter")
 #define SLEEP_COUNTER		 _T("sleep counter")
 #define SLEIGHT_COUNTER		 _T("sleight counter")

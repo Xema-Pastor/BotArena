@@ -287,6 +287,10 @@ public:
 	// one and returns TRUE (the damage or the destruction is replaced)
 	BOOL RemoveShieldCounter();
 
+	// Stun counters (Dominaria United, rule 122.1d): if this tapped permanent is on the battlefield with a stun counter, removes
+	// one and returns TRUE (it doesn't untap)
+	BOOL RemoveStunCounter();
+
 	// Location Properties
 
 	BOOL IsInplay()								 const;

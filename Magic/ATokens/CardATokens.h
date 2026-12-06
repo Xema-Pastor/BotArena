@@ -1495,3 +1495,17 @@ class CMysteriousLimousineVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CGoldenArgosyVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGoldenArgosyVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CWeatherlightCompleatedVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWeatherlightCompleatedVehicleToken);
+};
+
+//____________________________________________________________________________
+//

@@ -213,6 +213,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSorinSolemnVisitorEmblemToken);
 		DEFINE_TOKEN(CKaitoShizukiEmblemToken);
 		DEFINE_TOKEN(CTezzeretBetrayerofFleshEmblemToken);
+		DEFINE_TOKEN(CAjaniSleeperAgentEmblemToken);
+		DEFINE_TOKEN(CJayaFieryNegotiatorEmblemToken);
+		DEFINE_TOKEN(CKarnLivingLegacyEmblemToken);
 
 		
 	} while (false);
@@ -13549,6 +13552,115 @@ bool CTezzeretBetrayerofFleshEmblemToken::BeforeDraw(CAbilityAction* pAction)
 {
 	CDrawCardModifier(GetGame(), MinimumValue(1), MaximumValue(1)).ApplyTo(pAction->GetController());
 	return true;
+}
+
+//____________________________________________________________________________
+//
+CAjaniSleeperAgentEmblemToken::CAjaniSleeperAgentEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Ajani, Sleeper Agent Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever you cast a creature or planeswalker spell, target opponent gets two poison counters. (CWhenSpellCastAny listens in
+	// any zone, as the emblem of Ral, Izzet Viceroy)
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSpellCastAny > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(
+		new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new FalseCardComparer);
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetIncludeOpponentPlayersOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CAjaniSleeperAgentEmblemToken::SetCastContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CAjaniSleeperAgentEmblemToken::BeforePoison));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CAjaniSleeperAgentEmblemToken::SetCastContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CAjaniSleeperAgentEmblemToken::BeforePoison(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	if (pPlayer)
+		pPlayer->SetPoisonCounters(2, FALSE);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CJayaFieryNegotiatorEmblemToken::CJayaFieryNegotiatorEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Jaya, Fiery Negotiator Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever you cast a red instant or sorcery spell, copy it twice. You may choose new targets for the copies. (two copy
+	// triggers, as Chandra, the Firebrand Effect)
+	typedef
+		TTriggeredAbility< CTriggeredCopyCastAbility1, CWhenSpellCastAny > TriggeredAbility;
+
+	for (int i = 0; i < 2; ++i)
+	{
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Instant | CardType::Sorcery, false));
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Red, false));
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CJayaFieryNegotiatorEmblemToken::SetCopyContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CJayaFieryNegotiatorEmblemToken::SetCopyContext(CTriggeredCopyCastAbility1::TriggerContextType& triggerContext, CCard* pCard)
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects)
+		return false;
+
+	triggerContext.m_pCard = pCard;
+	triggerContext.m_pStackAction = NULL;
+	const CStack& stack = m_pGame->GetStack();
+	for (int l = 0; l < stack.GetStackSize(); ++l)
+	{
+		CStackAbilityAction* pStackAction = const_cast<CStackAbilityAction*>(stack.GetStackAction(l).GetPointer());
+		if (pStackAction->IsSpell() && pStackAction->GetAbility()->GetCard() == pCard)
+		{
+			triggerContext.m_pStackAction = pStackAction;
+			break;
+		}
+	}
+	return triggerContext.m_pStackAction != NULL;
+}
+
+//____________________________________________________________________________
+//
+CKarnLivingLegacyEmblemToken::CKarnLivingLegacyEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Karn, Living Legacy Emblem"), CardType::GlobalEnchantment, nID)
+	, m_ArtifactFilter(_T("an untapped artifact you control"), _T("untapped artifacts you control"),
+		new CardTypeComparer(CardType::Artifact, false))
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+	m_ArtifactFilter.AddNegateComparer(new TappedComparer);
+
+	// Tap an untapped artifact you control: This emblem deals 1 damage to any target. (activated from the effects zone)
+	// Partial: it can't target planeswalkers
+	counted_ptr<CActivatedAbility<CTargetChgLifeSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetChgLifeSpell>>(this, _T(""),
+			new AnyCreatureComparer, TRUE, Life(-1), PreventableType::Preventable));
+	cpAbility->GetCost().AddTapCardCost(1, &m_ArtifactFilter);
+	cpAbility->SetDamageType(DamageType::AbilityDamage | DamageType::NonCombatDamage);
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	AddAbility(cpAbility.GetPointer());
 }
 
 //____________________________________________________________________________

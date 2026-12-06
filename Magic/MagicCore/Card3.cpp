@@ -853,6 +853,8 @@ static std::map<const CCard*, CSagaSupport*>& GetSagaSupports()
 CSagaSupport::CSagaSupport(CCard* pSaga, int nFinalChapter)
 	: m_pSaga(pSaga)
 	, m_nFinalChapter(nFinalChapter)
+	, m_bReadAhead(FALSE)
+	, m_ReadAheadSelection(pSaga->GetGame(), CSelectionSupport::SelectionCallback(this, &CSagaSupport::OnReadAheadSelected))
 {
 	GetSagaSupports()[pSaga] = this;
 
@@ -866,7 +868,7 @@ CSagaSupport::CSagaSupport(CCard* pSaga, int nFinalChapter)
 
 		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
 		cpAbility->SetSkipStack(TRUE);
-		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSagaSupport::OnEntering));
+		cpAbility->SetBeforeResolveSelectionCallback(TriggeredAbility::BeforeResolveSelectionCallback(this, &CSagaSupport::OnEntering));
 		pSaga->AddAbility(cpAbility.GetPointer());
 	}
 	{
@@ -880,7 +882,7 @@ CSagaSupport::CSagaSupport(CCard* pSaga, int nFinalChapter)
 		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
 		cpAbility->SetSkipStack(TRUE);
 		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CSagaSupport::SetMainPhaseContext));
-		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSagaSupport::OnMainPhase));
+		cpAbility->SetBeforeResolveSelectionCallback(TriggeredAbility::BeforeResolveSelectionCallback(this, &CSagaSupport::OnMainPhase));
 		pSaga->AddAbility(cpAbility.GetPointer());
 	}
 }
@@ -961,7 +963,7 @@ int CSagaSupport::GetLoreCounters() const
 	return pCounter ? pCounter->GetCount() : 0;
 }
 
-void CSagaSupport::AddLoreCounters(int nCount)
+void CSagaSupport::AddLoreCounters(int nCount, int nFirstChapter)
 {
 	if (nCount <= 0 || m_pSaga->GetZoneId() != ZoneId::Battlefield)
 		return;
@@ -975,6 +977,8 @@ void CSagaSupport::AddLoreCounters(int nCount)
 	BOOL bTriggered = FALSE;
 	for (int n = nBefore + 1; n <= nAfter && n <= m_nFinalChapter; ++n)
 	{
+		if (n < nFirstChapter)		// read ahead: the skipped chapters don't trigger
+			continue;
 		CSpecialEffectModifier pChapter(m_pSaga, SAGA_CHAPTER_TRIGGER_ID + n);
 		pChapter.ApplyTo(m_pSaga);
 		bTriggered = TRUE;
@@ -988,10 +992,38 @@ void CSagaSupport::AddLoreCounters(int nCount)
 	}
 }
 
-bool CSagaSupport::OnEntering(CAbilityAction* pAction)
+bool CSagaSupport::OnEntering(CTriggeredAbility<>::TriggeredActionType* pAction)
 {
+	// Read ahead: the controller chooses the chapter (as the Saga enters)
+	if (m_bReadAhead && GetLoreCounters() == 0 && m_pSaga->GetController())
+	{
+		std::vector<SelectionEntry> entries;
+		for (int n = 1; n <= m_nFinalChapter; ++n)
+		{
+			SelectionEntry entry;
+			entry.dwContext = n;
+			entry.strText.Format(_T("Start %s with %d lore counter%s (chapter %d)"), m_pSaga->GetCardName(TRUE), n,
+				n == 1 ? _T("") : _T("s"), n);
+			entries.push_back(entry);
+		}
+		m_ReadAheadSelection.AddSelectionRequest(entries, 1, 1, m_pSaga, m_pSaga->GetController());
+		return true;
+	}
+
 	AddLoreCounters(1);
 	return true;
+}
+
+void CSagaSupport::OnReadAheadSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+		if (it->bSelected)
+		{
+			int n = (int)it->dwContext;
+			AddLoreCounters(n, n);
+			break;
+		}
 }
 
 bool CSagaSupport::SetMainPhaseContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
@@ -999,8 +1031,17 @@ bool CSagaSupport::SetMainPhaseContext(CTriggeredAbility<>::TriggerContextType& 
 	return m_pSaga->GetGame()->IsFirstMainPhase();
 }
 
-bool CSagaSupport::OnMainPhase(CAbilityAction* pAction)
+bool CSagaSupport::OnMainPhase(CTriggeredAbility<>::TriggeredActionType* pAction)
 {
+	// A Saga that already has as many lore counters as its final chapter and no chapter ability on the stack is sacrificed
+	// (rule 714.4): the final chapter couldn't trigger (no legal target) or was countered on resolution (illegal target)
+	if (GetLoreCounters() >= m_nFinalChapter && m_pSaga->GetZoneId() == ZoneId::Battlefield)
+	{
+		CMoveCardModifier pSacrifice = CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, m_pSaga->GetController());
+		pSacrifice.ApplyTo(m_pSaga);
+		return true;
+	}
+
 	AddLoreCounters(1);
 	return true;
 }

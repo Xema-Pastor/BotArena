@@ -456,14 +456,21 @@ public:
 	CAbility* AddChapter(int nChapter, CAbility::ResolutionStartedCallback callback);
 	CTargeting* AddChapterTarget(int nChapter, CAbility::ResolutionStartedCallback callback, Characteristic characteristic);
 
-	// Puts lore counters on the Saga and triggers the chapters they reach
-	void AddLoreCounters(int nCount);
+	// Puts lore counters on the Saga and triggers the chapters they reach (from nFirstChapter: read ahead skips the others)
+	void AddLoreCounters(int nCount, int nFirstChapter = 1);
+
+	// Read ahead (Dominaria United, rule 714.3b): as the Saga enters, its controller chooses a chapter number; it enters with
+	// that many lore counters and only that chapter triggers
+	void SetReadAhead() { m_bReadAhead = TRUE; }
 	int GetLoreCounters() const;
 	int GetFinalChapter() const { return m_nFinalChapter; }
 
 protected:
-	bool OnEntering(CAbilityAction* pAction);
-	bool OnMainPhase(CAbilityAction* pAction);
+	// (the turn-based actions skip the stack: BeforeResolveSelectionCallback, not ResolutionStartedCallback)
+	bool OnEntering(CTriggeredAbility<>::TriggeredActionType* pAction);
+	bool OnMainPhase(CTriggeredAbility<>::TriggeredActionType* pAction);
+	void OnReadAheadSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
 	bool SetMainPhaseContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
 	bool OnChapterResolving(CAbilityAction* pAction);
 	void AddChapterAbility(CAbility* pAbility, int nChapter, CAbility::ResolutionStartedCallback callback);
@@ -478,6 +485,8 @@ protected:
 	CCard* m_pSaga;
 	int m_nFinalChapter;
 	std::vector<Chapter> m_Chapters;
+	BOOL m_bReadAhead;
+	CSelectionSupport m_ReadAheadSelection;
 };
 
 //____________________________________________________________________________

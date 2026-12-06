@@ -298,6 +298,9 @@ BEGIN
     IDS_STRING61185         "Sorin, Solemn Visitor Emblem\n\nEmblem\nToken\nAt the beginning of each opponent's upkeep, that player sacrifices a creature."
     IDS_STRING61186         "Kaito Shizuki Emblem\n\nEmblem\nToken\nWhenever a creature you control deals combat damage to a player, search your library for a blue or black creature card, put it onto the battlefield, then shuffle."
     IDS_STRING61187         "Tezzeret, Betrayer of Flesh Emblem\n\nEmblem\nToken\nWhenever an artifact you control becomes tapped, draw a card."
+    IDS_STRING61188         "Ajani, Sleeper Agent Emblem\n\nEmblem\nToken\nWhenever you cast a creature or planeswalker spell, target opponent gets two poison counters."
+    IDS_STRING61189         "Jaya, Fiery Negotiator Emblem\n\nEmblem\nToken\nWhenever you cast a red instant or sorcery spell, copy it twice. You may choose new targets for the copies."
+    IDS_STRING61190         "Karn, Living Legacy Emblem\n\nEmblem\nToken\nTap an untapped artifact you control: This emblem deals 1 damage to any target."
 //	IDS_STRING61040          "Chancellor of the Annex Effect\n\nEffect\nToken\nWhen each opponent casts his or her first spell of the game, counter that spell unless that player pays {1}."
 END
 #endif    // English (United States) resources

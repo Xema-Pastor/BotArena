@@ -1487,6 +1487,6 @@ void CUndoManaProductionAction::SetUndoInfo(CCard* pUntapCard, CManaPool removeM
 
 void CUndoManaProductionAction::Undo() const
 {
-	m_pUntapCard->GetOrientation()->Untap();
+	m_pUntapCard->GetOrientation()->Untap(FALSE);	// (undo: not a real untap)
 	m_pUndoPlayer->GetManaPool().RemoveMana2(m_RemoveMana, true);
 }

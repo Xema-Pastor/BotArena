@@ -967,12 +967,8 @@ protected:
 	bool BeforeChapter1(CAbilityAction* pAction);
 	bool BeforeChapter2(CAbilityAction* pAction);
 	bool BeforeChapter3(CAbilityAction* pAction);
-	void OnCardsSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
-		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
 
 	CSagaSupport m_Saga;
-	CSelectionSupport m_Selection;
-	CCardFilter m_ReturnFilter;
 };
 
 //____________________________________________________________________________

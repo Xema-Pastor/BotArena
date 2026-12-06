@@ -255,8 +255,6 @@
 #define ELEMENTAL_BA_TOKEN_ID			64161
 #define SATYR_A_TOKEN_NAME				_T("Satyr (A)")
 #define SATYR_A_TOKEN_ID				55160
-#define GOAT_A_TOKEN_NAME				_T("Goat (A)")
-#define GOAT_A_TOKEN_ID					55163
 #define ZOMBIE_P_TOKEN_NAME_THB			_T("Zombie (P)")
 #define ZOMBIE_P_TOKEN_ID_THB			55009
 #define REFLECTION_C_TOKEN_NAME			_T("Reflection (C)")
@@ -6156,14 +6154,29 @@ CBattleOfFrostAndFireCard::CBattleOfFrostAndFireCard(CGame* pGame, UINT nID)
 	: CInPlaySpellCard(pGame, _T("Battle of Frost and Fire"), CardType::GlobalEnchantment, nID,
 		_T("3") BLUE_MANA_TEXT RED_MANA_TEXT, AbilityType::Enchantment)
 	, m_Saga(this, 3)
+	, m_nTurn(-1)
 {
 	// I - This Saga deals 4 damage to each non-Giant creature and each planeswalker.
 	SAGA_CHAPTER(1, CBattleOfFrostAndFireCard, BeforeChapter1);
 	// II - Scry 3.
 	SAGA_CHAPTER(2, CBattleOfFrostAndFireCard, BeforeChapter2);
 	// III - Whenever you cast a spell with mana value 5 or greater this turn, draw two cards, then discard a card.
-	// Not implemented: the Saga is sacrificed after this chapter, so it can't keep the ability for the turn.
+	// (the Saga is sacrificed after this chapter: a trigger that listens from any zone and works from the graveyard during the
+	// turn the chapter resolved, as the emblems of Effects)
 	SAGA_CHAPTER(3, CBattleOfFrostAndFireCard, BeforeChapter3);
+
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSpellCastAny > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new ConvertedManaCostComparer<std::greater_equal<int>>(5));
+	cpAbility->SetPlayableFrom(ZoneId::Graveyard);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CBattleOfFrostAndFireCard::SetCastContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CBattleOfFrostAndFireCard::BeforeLoot));
+	AddAbility(cpAbility.GetPointer());
 }
 
 bool CBattleOfFrostAndFireCard::BeforeChapter1(CAbilityAction* pAction)
@@ -6193,6 +6206,19 @@ bool CBattleOfFrostAndFireCard::BeforeChapter2(CAbilityAction* pAction)
 
 bool CBattleOfFrostAndFireCard::BeforeChapter3(CAbilityAction* pAction)
 {
+	m_nTurn = GetGame()->GetGameTurnNumber();
+	return true;
+}
+
+bool CBattleOfFrostAndFireCard::SetCastContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	return GetZoneId() == ZoneId::Graveyard && GetGame()->GetGameTurnNumber() == m_nTurn;
+}
+
+bool CBattleOfFrostAndFireCard::BeforeLoot(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 2);
+	DiscardCards(GetGame(), pAction->GetController(), 1);
 	return true;
 }
 
@@ -6357,14 +6383,31 @@ CHaraldUnitesTheElvesCard::CHaraldUnitesTheElvesCard(CGame* pGame, UINT nID)
 	, m_ElfFilter(_T("an Elf or Tyvar card"), _T("Elf or Tyvar cards"),
 		new OrCardComparer(new AndCardComparer(new CardTypeComparer(CardType::Creature, false), new CreatureTypeComparer(CREATURE_TYPE(Elf), false)),
 			new PlaneswalkerTypeComparer(PlaneswalkerType::Tyvar)))
+	, m_nTurn(-1)
 {
 	// I - Mill three cards. You may put an Elf or Tyvar card from your graveyard onto the battlefield.
 	SAGA_CHAPTER(1, CHaraldUnitesTheElvesCard, BeforeChapter1);
 	// II - Put a +1/+1 counter on each Elf you control.
 	SAGA_CHAPTER(2, CHaraldUnitesTheElvesCard, BeforeChapter2);
 	// III - Whenever an Elf you control attacks this turn, target creature an opponent controls gets -1/-1 until end of turn.
-	// Not implemented: the Saga is sacrificed after this chapter, so it can't keep the ability for the turn.
+	// (the Saga is sacrificed after this chapter: a trigger that listens from any zone and works from the graveyard during the
+	// turn the chapter resolved, as the emblems of Effects)
 	SAGA_CHAPTER(3, CHaraldUnitesTheElvesCard, BeforeChapter3);
+
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenAttackedBlockedAny,
+								 CWhenAttackedBlockedAny::PlayerEventCallback, &CWhenAttackedBlockedAny::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->GetTargeting().SetIncludeNonControllerCardsOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetPlayableFrom(ZoneId::Graveyard);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CHaraldUnitesTheElvesCard::SetAttackContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CHaraldUnitesTheElvesCard::BeforeShrink));
+	AddAbility(cpAbility.GetPointer());
 }
 
 bool CHaraldUnitesTheElvesCard::BeforeChapter1(CAbilityAction* pAction)
@@ -6387,7 +6430,23 @@ bool CHaraldUnitesTheElvesCard::BeforeChapter2(CAbilityAction* pAction)
 
 bool CHaraldUnitesTheElvesCard::BeforeChapter3(CAbilityAction* pAction)
 {
+	m_nTurn = GetGame()->GetGameTurnNumber();
 	return true;
+}
+
+bool CHaraldUnitesTheElvesCard::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature,
+	AttackSubject attacked) const
+{
+	return GetZoneId() == ZoneId::Graveyard && GetGame()->GetGameTurnNumber() == m_nTurn &&
+		pCreature && CreatureTypeComparer(CREATURE_TYPE(Elf), false)(pCreature);
+}
+
+bool CHaraldUnitesTheElvesCard::BeforeShrink(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+		PumpCreature(pCard, -1, -1);
+	return false;
 }
 
 //____________________________________________________________________________

@@ -1362,8 +1362,11 @@ protected:
 	bool BeforeChapter1(CAbilityAction* pAction);
 	bool BeforeChapter2(CAbilityAction* pAction);
 	bool BeforeChapter3(CAbilityAction* pAction);
+	bool SetCastContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforeLoot(CAbilityAction* pAction);
 
 	CSagaSupport m_Saga;
+	int m_nTurn;		// the turn chapter III resolved
 };
 
 class CBindingTheOldGodsCard : public CInPlaySpellCard
@@ -1421,9 +1424,12 @@ protected:
 	bool BeforeChapter1(CAbilityAction* pAction);
 	bool BeforeChapter2(CAbilityAction* pAction);
 	bool BeforeChapter3(CAbilityAction* pAction);
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeShrink(CAbilityAction* pAction);
 
 	CSagaSupport m_Saga;
 	CCardFilter m_ElfFilter;
+	int m_nTurn;		// the turn chapter III resolved
 };
 
 class CInvasionOfTheGiantsCard : public CInPlaySpellCard

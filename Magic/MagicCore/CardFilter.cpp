@@ -121,7 +121,10 @@ bool PhasingCardNameComparer::operator()(const CCard* pCard) const
 		   _T("Kaito Shizuki") == pCard->GetPrintedCardName() ||
 		   _T("March of Swirling Mist") == pCard->GetPrintedCardName() ||
 		   // Streets of New Capenna
-		   _T("Slip Out the Back") == pCard->GetPrintedCardName())
+		   _T("Slip Out the Back") == pCard->GetPrintedCardName() ||
+		   // Dominaria United
+		   _T("The Phasing of Zhalfir") == pCard->GetPrintedCardName() ||
+		   _T("Temporal Firestorm") == pCard->GetPrintedCardName())
 		;
 }
 

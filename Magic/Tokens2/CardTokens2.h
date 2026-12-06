@@ -1196,13 +1196,6 @@ class CPegasusDToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
-class CGoatAToken : public CTokenCreature
-{
-	DECLARE_CARD_CSTOR(CGoatAToken);
-};
-
-//____________________________________________________________________________
-//
 class CReflectionCToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CReflectionCToken);
@@ -1853,6 +1846,41 @@ class CWizardBToken : public CTokenCreature
 class CRogueAToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CRogueAToken);
+};
+
+//____________________________________________________________________________
+//
+class CMonkBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMonkBToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianAToken);
+};
+
+//____________________________________________________________________________
+//
+class COrnithopterToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COrnithopterToken);
+};
+
+//____________________________________________________________________________
+//
+class CBirdOToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBirdOToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalZEToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalZEToken);
 };
 
 //____________________________________________________________________________

@@ -2511,7 +2511,7 @@ void CCard::OnISAAOrientationChanged(COrientation* pOrientation, Orientation fro
 
 			ATLASSERT(m_cpIsAlsoA->GetPointer()->GetOrientation()->IsTapped());
 
-			m_cpIsAlsoA->GetPointer()->GetOrientation()->Untap();
+			m_cpIsAlsoA->GetPointer()->GetOrientation()->Untap(FALSE);
 		}
 		else
 		{
@@ -2519,7 +2519,7 @@ void CCard::OnISAAOrientationChanged(COrientation* pOrientation, Orientation fro
 
 			ATLASSERT(GetOrientation()->IsTapped());
 
-			GetOrientation()->Untap();
+			GetOrientation()->Untap(FALSE);
 		}
 	}
 
@@ -2715,6 +2715,31 @@ BOOL CCard::RemoveShieldCounter()
 	{
 		CString strMessage;
 		strMessage.Format(_T("%s removes a shield counter from %s"), GetController()->GetPlayerName(), GetCardName(TRUE));
+		m_pGame->Message(strMessage, GetController()->IsComputer() ? m_pGame->GetComputerImage() : m_pGame->GetHumanImage(),
+			MessageImportance::Normal);
+	}
+	return TRUE;
+}
+
+//____________________________________________________________________________
+//
+// Stun counters (Dominaria United, rule 122.1d): "If a permanent with a stun counter on it would become untapped, instead remove
+// a stun counter from it." Called by COrientation::Untap.
+BOOL CCard::RemoveStunCounter()
+{
+	if (GetZoneId() != ZoneId::Battlefield || !GetOrientation()->IsTapped())
+		return FALSE;
+	const Counter* pCounter = GetCounterContainer()->GetCounter(STUN_COUNTER);
+	if (!pCounter || pCounter->GetCount() <= 0)
+		return FALSE;
+
+	CCardCounterModifier(STUN_COUNTER, -1).ApplyTo(this);
+
+	if (m_pGame && !m_pGame->IsThinking() && GetController())
+	{
+		CString strMessage;
+		strMessage.Format(_T("%s removes a stun counter from %s instead of untapping it"), GetController()->GetPlayerName(),
+			GetCardName(TRUE));
 		m_pGame->Message(strMessage, GetController()->IsComputer() ? m_pGame->GetComputerImage() : m_pGame->GetHumanImage(),
 			MessageImportance::Normal);
 	}

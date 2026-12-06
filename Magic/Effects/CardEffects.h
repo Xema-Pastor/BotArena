@@ -2593,3 +2593,34 @@ protected:
 
 //____________________________________________________________________________
 //
+class CAjaniSleeperAgentEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CAjaniSleeperAgentEmblemToken);
+
+protected:
+	bool SetCastContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforePoison(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CJayaFieryNegotiatorEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CJayaFieryNegotiatorEmblemToken);
+
+protected:
+	bool SetCopyContext(CTriggeredCopyCastAbility1::TriggerContextType& triggerContext, CCard* pCard);
+};
+
+//____________________________________________________________________________
+//
+class CKarnLivingLegacyEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CKarnLivingLegacyEmblemToken);
+
+protected:
+	CCardFilter m_ArtifactFilter;
+};
+
+//____________________________________________________________________________
+//

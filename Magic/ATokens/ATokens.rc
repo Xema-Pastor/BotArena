@@ -303,6 +303,8 @@ BEGIN
     IDS_STRING64200         "Getaway Car (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nHaste\rWhenever this Vehicle attacks or blocks, return up to one target creature that crewed it this turn to its owner's hand.\n4/3"
     IDS_STRING64201         "Hoard Hauler (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nTrample\rWhenever this Vehicle deals combat damage to a player, create a Treasure token for each artifact they control.\n5/5"
     IDS_STRING64202         "Mysterious Limousine (Vehicle)\n\nArtifact Creature - Vehicle\nToken\n\n4/4"
+    IDS_STRING64203         "Golden Argosy (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\n\n3/6"
+    IDS_STRING64204         "Weatherlight Compleated (Vehicle)\n\nLegendary Artifact Creature - Phyrexian Vehicle\nToken\nFlying\n5/5"
 END
 
 
