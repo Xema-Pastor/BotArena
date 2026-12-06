@@ -1460,3 +1460,38 @@ class CSpiritALToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CCapennaExpressVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCapennaExpressVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CGetawayCarVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGetawayCarVehicleToken);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CHoardHaulerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHoardHaulerVehicleToken);
+
+protected:
+	bool SetDamageContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CPlayer* pPlayer, Damage damage) const;
+	bool BeforeTreasures(CTriggeredAbility<>::TriggeredActionType* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMysteriousLimousineVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMysteriousLimousineVehicleToken);
+};
+
+//____________________________________________________________________________
+//

@@ -582,7 +582,8 @@ const LPCTSTR SingleCreatureType::s_Text[SingleCreatureType::_SingleTypeCount] =
 	_T("Gnoll"),
 	_T("Halfling"),
 	_T("Hamster"),
-	_T("Tiefling")
+	_T("Tiefling"),
+	_T("Raccoon")
 };
 
 //____________________________________________________________________________

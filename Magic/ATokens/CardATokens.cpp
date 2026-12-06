@@ -212,6 +212,10 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSpiritAJToken);
 		DEFINE_TOKEN(CSpiritAKToken);
 		DEFINE_TOKEN(CSpiritALToken);
+		DEFINE_TOKEN(CCapennaExpressVehicleToken);
+		DEFINE_TOKEN(CGetawayCarVehicleToken);
+		DEFINE_TOKEN(CHoardHaulerVehicleToken);
+		DEFINE_TOKEN(CMysteriousLimousineVehicleToken);
 						
 	} while (false);
 
@@ -3319,6 +3323,131 @@ CSpiritALToken::CSpiritALToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Green, CardType::_ColorMask);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Land animated by NEO Roaring Earth's channel (a 0/0 green Spirit creature with haste that's still a land)
+}
+
+//____________________________________________________________________________
+//
+CCapennaExpressVehicleToken::CCapennaExpressVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Capenna Express"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(6))
+{
+// Used by SNC Capenna Express (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CGetawayCarVehicleToken::CGetawayCarVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Getaway Car"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+	// Whenever this Vehicle attacks or blocks, return up to one target creature that crewed it this turn to its owner's hand.
+	// Partial: up to one other target tapped creature you control (the creatures that crewed it are tapped)
+	{
+		typedef
+			TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+									 CWhenSelfAttackedBlocked::AttackEventCallback,
+									 &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new TappedComparer);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting().SetSubjectCount(0, 1);
+		cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGetawayCarVehicleToken::BeforeReturn));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		typedef
+			TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+									 CWhenSelfAttackedBlocked::BlockEventCallback,
+									 &CWhenSelfAttackedBlocked::SetBlockingEventCallback > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new TappedComparer);
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting().SetSubjectCount(0, 1);
+		cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGetawayCarVehicleToken::BeforeReturn));
+		AddAbility(cpAbility.GetPointer());
+	}
+// Used by SNC Getaway Car (the creature it becomes when crewed, see CCrewSupport)
+}
+
+bool CGetawayCarVehicleToken::BeforeReturn(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+		CMoveCardModifier(ZoneId::Battlefield, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CHoardHaulerVehicleToken::CHoardHaulerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Hoard Hauler"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	GetCreatureKeyword()->AddTrample(FALSE);
+
+	// Whenever this Vehicle deals combat damage to a player, create a Treasure token for each artifact they control.
+	// (the number of artifacts in nValue1, as Gishath)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfDamageDealt,
+						   CWhenSelfDamageDealt::PlayerEventCallback,
+						   &CWhenSelfDamageDealt::SetPlayerEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetCombatDamageOnly();
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CHoardHaulerVehicleToken::SetDamageContext));
+	cpAbility->SetBeforeResolveSelectionCallback(TriggeredAbility::BeforeResolveSelectionCallback(this, &CHoardHaulerVehicleToken::BeforeTreasures));
+	AddAbility(cpAbility.GetPointer());
+// Used by SNC Hoard Hauler (the creature it becomes when crewed, see CCrewSupport)
+}
+
+bool CHoardHaulerVehicleToken::SetDamageContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CPlayer* pPlayer, Damage damage) const
+{
+	CardTypeComparer artifacts(CardType::Artifact, false);
+	int nCount = 0;
+	CZone* pBattlefield = pPlayer->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (artifacts(pBattlefield->GetAt(i)))
+			++nCount;
+	triggerContext.nValue1 = (DWORD)nCount;
+	return nCount > 0;
+}
+
+bool CHoardHaulerVehicleToken::BeforeTreasures(CTriggeredAbility<>::TriggeredActionType* pAction)
+{
+	int nCount = (int)pAction->GetTriggerContext().nValue1;
+	if (nCount > 0)
+		CTokenCreationModifier(GetGame(), _T("Treasure"), 55102, nCount).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMysteriousLimousineVehicleToken::CMysteriousLimousineVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Mysterious Limousine"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+// Used by SNC Mysterious Limousine (the creature it becomes when crewed, see CCrewSupport; the attack trigger is on the card)
 }
 
 //____________________________________________________________________________

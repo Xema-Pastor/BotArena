@@ -343,6 +343,13 @@ BEGIN
     IDS_STRING55240         "Dragon Spirit (A)\n{R}\nCreature - Dragon Spirit\nToken\nFlying\n5/5"
     IDS_STRING55241         "Construct (G)\n{R}\nArtifact Creature - Construct\nToken\nHaste\n3/1"
     IDS_STRING55242         "Keimi\n{BG}\nLegendary Creature - Frog\nToken\nWhenever you cast an enchantment spell, each opponent loses 1 life and you gain 1 life.\n3/3"
+    IDS_STRING55243         "Rhino Warrior (A)\n{G}\nCreature - Rhino Warrior\nToken\n\n4/4"
+    IDS_STRING55244         "Citizen (C)\n{GW}\nCreature - Citizen\nToken\n\n1/1"
+    IDS_STRING55245         "Fish (A)\n{U}\nCreature - Fish\nToken\nThis token can't be blocked.\n1/1"
+    IDS_STRING55246         "Spirit (Z)\n{W}\nCreature - Spirit\nToken\nFlying\n2/2"
+    IDS_STRING55247         "Ogre Warrior (A)\n{B}\nCreature - Ogre Warrior\nToken\n\n4/3"
+    IDS_STRING55248         "Wizard (B)\n{U}\nCreature - Wizard\nToken\n{1}, Sacrifice this token: Counter target noncreature spell unless its controller pays {1}.\n1/1"
+    IDS_STRING55249         "Rogue (A)\n{B}\nCreature - Rogue\nToken\n\n2/2"
 END
 
 #endif    // English (United States) resources

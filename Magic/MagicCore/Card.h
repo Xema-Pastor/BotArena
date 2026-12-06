@@ -283,6 +283,10 @@ public:
 	CCard* GetEnchantedOn()						 const;
 	CCard* GetEquippedOn()						 const;
 
+	// Shield counters (Streets of New Capenna, rule 122.1c): if this permanent is on the battlefield with a shield counter, removes
+	// one and returns TRUE (the damage or the destruction is replaced)
+	BOOL RemoveShieldCounter();
+
 	// Location Properties
 
 	BOOL IsInplay()								 const;

@@ -1074,6 +1074,8 @@ void CCard::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, Ca
 		{
 			if (GetCardKeyword()->HasIndestructible() && !GetCardType().IsCreature())
 				return;
+			if (!GetCardType().IsCreature() && RemoveShieldCounter())	// shield counter (Streets of New Capenna)
+				return;
 			if (GetCardKeyword()->HasIndestructible() && GetCardType().IsCreature())
 				if (((CCreatureCard*)this)->GetToughness() > Life(0))
 					return;
@@ -2692,4 +2694,29 @@ CPlayer* CCard::CControlStack::RemoveControlAt(int nIndex)
 
 	RemoveAt(nIndex);
 	return pPreviousController;
+}
+
+//____________________________________________________________________________
+//
+// Shield counters (Streets of New Capenna, rule 122.1c): "If a permanent with a shield counter on it would be dealt damage or
+// destroyed, instead remove a shield counter from it." Called where the damage is dealt (CCreatureCard::ChangeLifeImpl) and
+// where a permanent is destroyed (CCreatureCard::Move, CCard::Move).
+BOOL CCard::RemoveShieldCounter()
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return FALSE;
+	const Counter* pCounter = GetCounterContainer()->GetCounter(SHIELD_COUNTER);
+	if (!pCounter || pCounter->GetCount() <= 0)
+		return FALSE;
+
+	CCardCounterModifier(SHIELD_COUNTER, -1).ApplyTo(this);
+
+	if (m_pGame && !m_pGame->IsThinking() && GetController())
+	{
+		CString strMessage;
+		strMessage.Format(_T("%s removes a shield counter from %s"), GetController()->GetPlayerName(), GetCardName(TRUE));
+		m_pGame->Message(strMessage, GetController()->IsComputer() ? m_pGame->GetComputerImage() : m_pGame->GetHumanImage(),
+			MessageImportance::Normal);
+	}
+	return TRUE;
 }

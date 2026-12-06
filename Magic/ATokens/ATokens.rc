@@ -299,6 +299,10 @@ BEGIN
     IDS_STRING64196         "Spirit (AJ)\n{R}\nCreature - Spirit\nToken\nHaste\n3/3"
     IDS_STRING64197         "Spirit (AK)\n{G}\nCreature - Spirit\nToken\nVigilance, haste\n4/5"
     IDS_STRING64198         "Spirit (AL)\n{G}\nCreature - Spirit\nToken\nHaste\n0/0"
+    IDS_STRING64199         "Capenna Express (Vehicle)\n\nArtifact Creature - Vehicle\nToken\n\n6/6"
+    IDS_STRING64200         "Getaway Car (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nHaste\rWhenever this Vehicle attacks or blocks, return up to one target creature that crewed it this turn to its owner's hand.\n4/3"
+    IDS_STRING64201         "Hoard Hauler (Vehicle)\n\nArtifact Creature - Vehicle\nToken\nTrample\rWhenever this Vehicle deals combat damage to a player, create a Treasure token for each artifact they control.\n5/5"
+    IDS_STRING64202         "Mysterious Limousine (Vehicle)\n\nArtifact Creature - Vehicle\nToken\n\n4/4"
 END
 
 

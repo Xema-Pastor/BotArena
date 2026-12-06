@@ -119,7 +119,9 @@ bool PhasingCardNameComparer::operator()(const CCard* pCard) const
 		   _T("Spectral Adversary") == pCard->GetPrintedCardName() ||
 		   // Kamigawa: Neon Dynasty
 		   _T("Kaito Shizuki") == pCard->GetPrintedCardName() ||
-		   _T("March of Swirling Mist") == pCard->GetPrintedCardName())
+		   _T("March of Swirling Mist") == pCard->GetPrintedCardName() ||
+		   // Streets of New Capenna
+		   _T("Slip Out the Back") == pCard->GetPrintedCardName())
 		;
 }
 

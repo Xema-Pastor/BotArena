@@ -1246,9 +1246,14 @@ protected:
 
 	OVERRIDE(BOOL, ResolveSelection)(CPlayer* pTriggeredPlayer, CTriggeredAction* pAction);
 
+public:
+	// Hideaway N: the number of cards looked at (4 by default, as Lorwyn; 5 in Streets of New Capenna)
+	void SetHideawayCount(int nCount) { m_nHideawayCount = nCount; }
+
 private:
 	CCardFlagModifier m_CardFlagModifier1;
 	CCardFlagModifier m_CardFlagModifier2;
+	int m_nHideawayCount;
 };
 //____________________________________________________________________________
 //

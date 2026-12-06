@@ -1573,6 +1573,7 @@ struct CORE_EXPORT SingleCreatureType
 		Halfling,
 		Hamster,
 		Tiefling,
+		Raccoon,
 
 		_SingleTypeCount,
 	};

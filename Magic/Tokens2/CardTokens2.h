@@ -1808,3 +1808,52 @@ protected:
 
 //____________________________________________________________________________
 //
+class CRhinoWarriorAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRhinoWarriorAToken);
+};
+
+//____________________________________________________________________________
+//
+class CCitizenCToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCitizenCToken);
+};
+
+//____________________________________________________________________________
+//
+class CFishAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFishAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritZToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritZToken);
+};
+
+//____________________________________________________________________________
+//
+class COgreWarriorAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COgreWarriorAToken);
+};
+
+//____________________________________________________________________________
+//
+class CWizardBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWizardBToken);
+};
+
+//____________________________________________________________________________
+//
+class CRogueAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRogueAToken);
+};
+
+//____________________________________________________________________________
+//

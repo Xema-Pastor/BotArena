@@ -2063,6 +2063,7 @@ BOOL CTriggeredAllCounterSpellAbility::ResolveSelection(CPlayer* pTriggeredPlaye
 //
 CTriggeredHideawayAbility::CTriggeredHideawayAbility(CCard* pCard)
 	: CTriggeredAbility(pCard)
+	, m_nHideawayCount(4)
 {
 	m_CardFlagModifier1.GetModifier().SetOneTurnOnly(FALSE);
 	m_CardFlagModifier1.GetModifier().SetToAdd(CardFlag::AbilityFlag);
@@ -2081,8 +2082,8 @@ BOOL CTriggeredHideawayAbility::ResolveSelection(CPlayer* pTriggeredPlayer, CTri
 	int libSize = pLib->GetSize();
 	int n;
 	
-	if (libSize >= 4) 
-		n=4; 
+	if (libSize >= m_nHideawayCount) 
+		n=m_nHideawayCount; 
 	else 
 		if (libSize == 0) 
 			return FALSE; 

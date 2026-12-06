@@ -256,6 +256,13 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CDragonSpiritAToken);
 		DEFINE_TOKEN(CConstructGToken);
 		DEFINE_TOKEN(CKeimiToken);
+		DEFINE_TOKEN(CRhinoWarriorAToken);
+		DEFINE_TOKEN(CCitizenCToken);
+		DEFINE_TOKEN(CFishAToken);
+		DEFINE_TOKEN(CSpiritZToken);
+		DEFINE_TOKEN(COgreWarriorAToken);
+		DEFINE_TOKEN(CWizardBToken);
+		DEFINE_TOKEN(CRogueAToken);
 	} while (false);
 
 	return cpCard;
@@ -4094,6 +4101,102 @@ bool CKeimiToken::BeforeDrain(CAbilityAction* pAction)
 			pLoss.ApplyTo(GetGame()->GetPlayer(ip));
 	CLifeModifier(Life(+1), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pController);
 	return true;
+}
+
+//____________________________________________________________________________
+//
+CRhinoWarriorAToken::CRhinoWarriorAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rhino Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Rhino, Warrior), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Streets of New Capenna version: used by Vivien on the Hunt.
+}
+
+//____________________________________________________________________________
+//
+CCitizenCToken::CCitizenCToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Citizen"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Citizen), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
+// Streets of New Capenna version: used by Rabble Rousing, Stimulus Package and other cards.
+}
+
+//____________________________________________________________________________
+//
+CFishAToken::CFishAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fish"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Fish), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddUnblockable(FALSE);
+// Streets of New Capenna version: used by Sleep with the Fishes.
+}
+
+//____________________________________________________________________________
+//
+CSpiritZToken::CSpiritZToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Streets of New Capenna version: used by Obscura Ascendancy.
+}
+
+//____________________________________________________________________________
+//
+COgreWarriorAToken::COgreWarriorAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ogre Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Ogre, Warrior), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Streets of New Capenna version: used by Join the Maestros.
+}
+
+//____________________________________________________________________________
+//
+CWizardBToken::CWizardBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wizard"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Wizard), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+
+	// {1}, Sacrifice this token: Counter target noncreature spell unless its controller pays {1}.
+	counted_ptr<CActivatedAbility<CCounterSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CCounterSpell>>(this,
+			_T("1"),
+			new NegateCardComparer(new CardTypeComparer(CardType::Creature, false))));
+	cpAbility->AddSacrificeCost();
+	cpAbility->SetCanBeDenied();
+	cpAbility->GetDenialCost().SetManaCost(_T("1"));
+	AddAbility(cpAbility.GetPointer());
+// Streets of New Capenna version: used by Mage's Attendant.
+}
+
+//____________________________________________________________________________
+//
+CRogueAToken::CRogueAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rogue"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Rogue), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Streets of New Capenna version: used by Girder Goons.
 }
 
 //____________________________________________________________________________

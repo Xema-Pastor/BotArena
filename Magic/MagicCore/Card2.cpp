@@ -1183,6 +1183,10 @@ void CCreatureCard::ChangeLifeImpl(Damage damage, BOOL bToBase)
 	if (damage.m_nLifeDelta >= Life(0))
 		return;
 
+	// Shield counter (Streets of New Capenna): if it would be dealt damage, instead remove a shield counter from it
+	if ((damage.m_DamageType & (DamageType::CombatDamage | DamageType::NonCombatDamage)).Any() && RemoveShieldCounter())
+		return;
+
 	/* moved to ChangeLife() to protect life gains also
 	if (HasProtectionFrom(damage.m_pSourceCard))
 		return;
@@ -2203,6 +2207,11 @@ void CCreatureCard::Move(CZone* pToZone,
 		if (((GetController()->GetPlayerEffect().HasPlayerEffect(PlayerEffectType::IndestructibleCreatures) || GetController()->GetPlayerEffect().HasPlayerEffect(PlayerEffectType::IndestructiblePermanents)) && GetToughness() > Life(0)))
 		return ;
 	}
+	// Shield counter (Streets of New Capenna): if it would be destroyed, instead remove a shield counter from it (a toughness of 0 or
+	// less isn't destruction)
+	if ((moveType == MoveType::Destroy || moveType == MoveType::DestroyWithoutRegeneration) &&
+		GetZoneId() == ZoneId::Battlefield && GetToughness() > Life(0) && RemoveShieldCounter())
+		return;
 	if (moveType == MoveType::Destroy)
 	{
 		ATLASSERT(pToZone->GetZoneId() == ZoneId::Graveyard && GetZoneId() == ZoneId::Battlefield);
