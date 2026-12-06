@@ -241,6 +241,21 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CZombieYToken);
 		DEFINE_TOKEN(CVampireHToken);
 		DEFINE_TOKEN(CHumanSoldierBToken);
+		DEFINE_TOKEN(CSpiritVToken);
+		DEFINE_TOKEN(CNinjaAToken);
+		DEFINE_TOKEN(CSamuraiAToken);
+		DEFINE_TOKEN(CTamiyosNotebookToken);
+		DEFINE_TOKEN(CHumanMonkAToken);
+		DEFINE_TOKEN(CGoblinShamanAToken);
+		DEFINE_TOKEN(CSpiritWToken);
+		DEFINE_TOKEN(CRatRogueAToken);
+		DEFINE_TOKEN(CPilotAToken);
+		DEFINE_TOKEN(CConstructFToken);
+		DEFINE_TOKEN(CSpiritXToken);
+		DEFINE_TOKEN(CSpiritYToken);
+		DEFINE_TOKEN(CDragonSpiritAToken);
+		DEFINE_TOKEN(CConstructGToken);
+		DEFINE_TOKEN(CKeimiToken);
 	} while (false);
 
 	return cpCard;
@@ -3835,6 +3850,249 @@ bool CHumanSoldierBToken::BeforeTraining(CAbilityAction* pAction)
 			break;
 		}
 	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSpiritVToken::CSpiritVToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+// Kamigawa: Neon Dynasty version (colorless): used by Sokenzan, Crucible of Defiance and other cards.
+}
+
+//____________________________________________________________________________
+//
+CNinjaAToken::CNinjaAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ninja"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Ninja), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddUnblockable(FALSE);
+// Kamigawa: Neon Dynasty version: used by Kaito Shizuki.
+}
+
+//____________________________________________________________________________
+//
+CSamuraiAToken::CSamuraiAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Samurai"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Samurai), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Kamigawa: Neon Dynasty version: used by The Wandering Emperor.
+}
+
+//____________________________________________________________________________
+//
+CTamiyosNotebookToken::CTamiyosNotebookToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Tamiyo's Notebook"), CardType::Artifact | CardType::Legendary | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	// Spells you cast cost {2} less to cast.
+	{
+		counted_ptr<CConsLessManaEnchantment> cpAbility(
+			::CreateObject<CConsLessManaEnchantment>(this, new TrueCardComparer, _T("2")));
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}: Draw a card.
+	{
+		counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T(""), 1));
+		cpAbility->AddTapCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+// Kamigawa: Neon Dynasty: created by Tamiyo, Compleated Sage.
+}
+
+//____________________________________________________________________________
+//
+CHumanMonkAToken::CHumanMonkAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Human Monk"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Human, Monk), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	// {T}: Add {G}.
+	counted_ptr<CManaProductionAbility> cpAbility(
+		::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, GREEN_MANA_TEXT));
+	cpAbility->AddTapCost();
+	AddAbility(cpAbility.GetPointer());
+// Kamigawa: Neon Dynasty version: used by Careful Cultivation and Jugan Defends the Temple.
+}
+
+//____________________________________________________________________________
+//
+CGoblinShamanAToken::CGoblinShamanAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Goblin Shaman"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Goblin, Shaman), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	// Whenever this token attacks, create a Treasure token.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGoblinShamanAToken::BeforeTreasure));
+	AddAbility(cpAbility.GetPointer());
+// Kamigawa: Neon Dynasty version: used by Fable of the Mirror-Breaker.
+}
+
+bool CGoblinShamanAToken::BeforeTreasure(CAbilityAction* pAction)
+{
+	CTokenCreationModifier(GetGame(), _T("Treasure"), 55102, 1).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSpiritWToken::CSpiritWToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	// Menace
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Kamigawa: Neon Dynasty version: used by Gift of Wrath.
+}
+
+//____________________________________________________________________________
+//
+CRatRogueAToken::CRatRogueAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rat Rogue"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Rat, Rogue), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Kamigawa: Neon Dynasty version: used by Tribute to Horobi.
+}
+
+//____________________________________________________________________________
+//
+CPilotAToken::CPilotAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Pilot"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Pilot), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	// This token crews Vehicles as though its power were 2 greater.
+	// Not implemented: the crew cost only counts the power.
+// Kamigawa: Neon Dynasty version: used by Born to Drive.
+}
+
+//____________________________________________________________________________
+//
+CConstructFToken::CConstructFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Construct"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Construct), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+// Kamigawa: Neon Dynasty version: used by Oni-Cult Anvil.
+}
+
+//____________________________________________________________________________
+//
+CSpiritXToken::CSpiritXToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(4), Life(5))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Kamigawa: Neon Dynasty version: used by Invoke the Ancients.
+}
+
+//____________________________________________________________________________
+//
+CSpiritYToken::CSpiritYToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Kamigawa: Neon Dynasty version: used by Kura, the Boundless Sky (X/X).
+}
+
+//____________________________________________________________________________
+//
+CDragonSpiritAToken::CDragonSpiritAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dragon Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Dragon, Spirit), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Kamigawa: Neon Dynasty version: used by Goro-Goro, Disciple of Ryusei.
+}
+
+//____________________________________________________________________________
+//
+CConstructGToken::CConstructGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Construct"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Construct), nID,
+		_T(""),
+		Power(3), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Kamigawa: Neon Dynasty version: used by Sokenzan Smelter.
+}
+
+//____________________________________________________________________________
+//
+CKeimiToken::CKeimiToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Keimi"), CardType::Creature | CardType::Token | CardType::Legendary,
+		CREATURE_TYPE(Frog), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
+
+	// Whenever you cast an enchantment spell, each opponent loses 1 life and you gain 1 life.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::_Enchantment, false));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKeimiToken::BeforeDrain));
+	AddAbility(cpAbility.GetPointer());
+// Kamigawa: Neon Dynasty version: used by Tatsunari, Toad Rider.
+}
+
+bool CKeimiToken::BeforeDrain(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CLifeModifier pLoss = CLifeModifier(Life(-1), this, PreventableType::NotPreventable, DamageType::NotDealingDamage);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pController)
+			pLoss.ApplyTo(GetGame()->GetPlayer(ip));
+	CLifeModifier(Life(+1), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pController);
 	return true;
 }
 

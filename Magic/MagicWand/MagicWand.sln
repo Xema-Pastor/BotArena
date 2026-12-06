@@ -987,6 +987,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Crimson Vow", "Crimson Vow"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CrimsonVow", "..\CrimsonVow\CrimsonVow.vcxproj", "{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NeonDynasty", "..\NeonDynasty\NeonDynasty.vcxproj", "{7F5875A1-066C-4C89-B343-3C94246D41F8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1852,6 +1854,12 @@ Global
 		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Release|Win32.Build.0 = Release|Win32
 		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Template|Win32.ActiveCfg = Release|Win32
 		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F}.Template|Win32.Build.0 = Release|Win32
+		{7F5875A1-066C-4C89-B343-3C94246D41F8}.Debug|Win32.ActiveCfg = Debug|Win32
+		{7F5875A1-066C-4C89-B343-3C94246D41F8}.Debug|Win32.Build.0 = Debug|Win32
+		{7F5875A1-066C-4C89-B343-3C94246D41F8}.Release|Win32.ActiveCfg = Release|Win32
+		{7F5875A1-066C-4C89-B343-3C94246D41F8}.Release|Win32.Build.0 = Release|Win32
+		{7F5875A1-066C-4C89-B343-3C94246D41F8}.Template|Win32.ActiveCfg = Release|Win32
+		{7F5875A1-066C-4C89-B343-3C94246D41F8}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2048,6 +2056,7 @@ Global
 		{B80F6FEE-F35B-4681-AEEC-B7E0887034CF} = {D7E57219-754A-4297-972E-56556B53EC2C}
 		{AC8ED644-1362-4C76-9E3A-07E4017CB8FC} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{A2CE5C3B-6581-4DC9-AB88-E1AE48C6D04F} = {AC8ED644-1362-4C76-9E3A-07E4017CB8FC}
+		{7F5875A1-066C-4C89-B343-3C94246D41F8} = {99FE5828-E9BE-43EF-9442-0DC79D6925A6}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

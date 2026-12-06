@@ -1656,6 +1656,7 @@ struct CORE_EXPORT PlaneswalkerType
 		Mordenkainen,
 		Ellywick,
 		Wrenn,
+		Kaito,
 
 		_SubtypeCount,
 	};

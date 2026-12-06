@@ -296,6 +296,9 @@ BEGIN
     IDS_STRING64193         "Sanguine Statuette (Vampire)\n{1R}\nArtifact Creature - Vampire\nToken\nHaste\n3/3"
     IDS_STRING64194         "Blood (Bat)\n{B}\nArtifact Creature - Bat\nToken\nFlying, Haste\n2/2"
     IDS_STRING64195         "Animated Sarkhan, the Dragonspeaker\n{3RR}\nLegendary Creature - Dragon\nToken\nFlying, indestructible, haste\rPrevent all damage that would be dealt to Sarkhan this turn.\n4/4"
+    IDS_STRING64196         "Spirit (AJ)\n{R}\nCreature - Spirit\nToken\nHaste\n3/3"
+    IDS_STRING64197         "Spirit (AK)\n{G}\nCreature - Spirit\nToken\nVigilance, haste\n4/5"
+    IDS_STRING64198         "Spirit (AL)\n{G}\nCreature - Spirit\nToken\nHaste\n0/0"
 END
 
 

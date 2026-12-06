@@ -646,7 +646,8 @@ const LPCTSTR PlaneswalkerType::s_Text[PlaneswalkerType::_SubtypeCount] =
 	_T("Zariel"),
 	_T("Mordenkainen"),
 	_T("Ellywick"),
-	_T("Wrenn")
+	_T("Wrenn"),
+	_T("Kaito")
 };
 //____________________________________________________________________________
 //

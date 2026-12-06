@@ -209,6 +209,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSanguineStatuetteVampireToken);
 		DEFINE_TOKEN(CBloodBatToken);
 		DEFINE_TOKEN(CAnimatedSarkhantheDragonspeakerToken);
+		DEFINE_TOKEN(CSpiritAJToken);
+		DEFINE_TOKEN(CSpiritAKToken);
+		DEFINE_TOKEN(CSpiritALToken);
 						
 	} while (false);
 
@@ -3276,6 +3279,46 @@ CAnimatedSarkhantheDragonspeakerToken::CAnimatedSarkhantheDragonspeakerToken(CGa
 	GetCreatureKeyword()->AddHaste(FALSE);
 
 // Animation of KTK Sarkhan, the Dragonspeaker (as Animated Gideon of the Trials)
+}
+
+//____________________________________________________________________________
+//
+CSpiritAJToken::CSpiritAJToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Land animated by NEO Crackling Emergence (a 3/3 red Spirit creature with haste that's still a land)
+}
+
+//____________________________________________________________________________
+//
+CSpiritAKToken::CSpiritAKToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(4), Life(5))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Land animated by NEO Harmonious Emergence (a 4/5 green Spirit creature with vigilance and haste that's still a land)
+}
+
+//____________________________________________________________________________
+//
+CSpiritALToken::CSpiritALToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Land animated by NEO Roaring Earth's channel (a 0/0 green Spirit creature with haste that's still a land)
 }
 
 //____________________________________________________________________________

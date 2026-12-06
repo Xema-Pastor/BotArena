@@ -210,6 +210,9 @@
 #define IDS_STRING64193                 64193
 #define IDS_STRING64194                 64194
 #define IDS_STRING64195                 64195
+#define IDS_STRING64196                 64196
+#define IDS_STRING64197                 64197
+#define IDS_STRING64198                 64198
 #define IDI_MODULE                      64998
 #define IDI_LARGE_MODULE                64999
 

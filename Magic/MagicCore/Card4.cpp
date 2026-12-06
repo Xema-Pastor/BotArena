@@ -1999,3 +1999,143 @@ void CDisturbSupport::OnZoneChanged(CCard* pCard, ZoneId toZone)
 
 //____________________________________________________________________________
 //
+
+//____________________________________________________________________________
+//
+static std::map<const CCard*, CReconfigureSupport*>& GetReconfigureSupports()
+{
+	static std::map<const CCard*, CReconfigureSupport*> reconfigureSupports;
+	return reconfigureSupports;
+}
+
+CReconfigureSupport::CReconfigureSupport(CCreatureCard* pCard)
+	: m_pCard(pCard)
+	, m_pEquip(NULL)
+{
+	GetReconfigureSupports()[pCard] = this;
+
+	// When the creature it's attached to leaves the battlefield, the card becomes a creature again (without the stack; the context
+	// function does it and returns false, as CDevotionGodSupport)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(pCard, ZoneId::Battlefield, ZoneId::_AllZones));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetSkipStack(TRUE);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CReconfigureSupport::SetMovedContext));
+	pCard->AddAbility(cpAbility.GetPointer());
+}
+
+CReconfigureSupport::~CReconfigureSupport()
+{
+	std::map<const CCard*, CReconfigureSupport*>::iterator it = GetReconfigureSupports().find(m_pCard);
+	if (it != GetReconfigureSupports().end() && it->second == this)
+		GetReconfigureSupports().erase(it);
+}
+
+CReconfigureSupport* CReconfigureSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CReconfigureSupport*>::iterator it = GetReconfigureSupports().find(pCard);
+	return it != GetReconfigureSupports().end() ? it->second : NULL;
+}
+
+CEquipAbility* CReconfigureSupport::AddReconfigureAbilities(LPCTSTR strCost)
+{
+	// The equip ability that attaches the card: never activated (reconfigure isn't an equip ability)
+	{
+		counted_ptr<CEquipAbility> cpEquip(::CreateObject<CEquipAbility>(m_pCard, _T("0")));
+		counted_ptr<CPlayableIfTrait> cpTrait(::CreateObject<CPlayableIfTrait>(cpEquip.GetPointer(),
+			CPlayableIfTrait::PlayableCallback(this, &CReconfigureSupport::CanNeverActivate)));
+		cpEquip->Add(cpTrait.GetPointer());
+		cpEquip->SetAbilityText(_T("(attached by reconfigure)"));
+		m_pCard->AddAbility(cpEquip.GetPointer());
+		m_pEquip = cpEquip.GetPointer();
+	}
+
+	// [Cost]: Attach this permanent to another target creature you control. Activate only as a sorcery.
+	{
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(m_pCard, strCost, new AnyCreatureComparer, FALSE));
+		cpAbility->GetTargeting()->GetSubjectCardFilter().AddComparer(new NegateCardComparer(new SpecificCardComparer(m_pCard)));
+		cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+		cpAbility->SetAbilityText(_T("Reconfigure - Attach this permanent to target creature you control. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CReconfigureSupport::BeforeAttach));
+		m_pCard->AddAbility(cpAbility.GetPointer());
+	}
+
+	// [Cost]: Unattach this permanent. Activate only if this permanent is attached to a creature and only as a sorcery.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(m_pCard, strCost));
+		counted_ptr<CPlayableIfTrait> cpTrait(::CreateObject<CPlayableIfTrait>(cpAbility.GetPointer(),
+			CPlayableIfTrait::PlayableCallback(this, &CReconfigureSupport::CanUnattach)));
+		cpAbility->Add(cpTrait.GetPointer());
+		cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+		cpAbility->SetAbilityText(_T("Reconfigure - Unattach this permanent. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CReconfigureSupport::BeforeUnattach));
+		m_pCard->AddAbility(cpAbility.GetPointer());
+	}
+
+	return m_pEquip;
+}
+
+CCreatureCard* CReconfigureSupport::GetAttachedCreature() const
+{
+	return m_pEquip ? m_pEquip->GetEquippedOnCreature() : NULL;
+}
+
+void CReconfigureSupport::Attach(CCreatureCard* pCreature)
+{
+	if (!m_pEquip || !pCreature || pCreature == m_pCard || m_pCard->GetZoneId() != ZoneId::Battlefield ||
+		pCreature->GetZoneId() != ZoneId::Battlefield || !pCreature->GetCardType().IsCreature())
+		return;
+
+	// It stops being a creature first (an equip ability unattaches an Equipment that is a creature), then it's attached
+	if (m_pCard->GetCardType().IsCreature())
+		CCardTypeModifier(CardType::Null, FALSE, CardType::Creature).ApplyTo(m_pCard);
+	m_pEquip->Equip(pCreature);
+}
+
+void CReconfigureSupport::Unattach()
+{
+	if (m_pEquip)
+		m_pEquip->Unequip();
+	BecomeCreature();
+}
+
+void CReconfigureSupport::BecomeCreature() const
+{
+	if (m_pCard->GetZoneId() == ZoneId::Battlefield && !m_pCard->GetCardType().IsCreature())
+		CCardTypeModifier(CardType::Creature, FALSE, CardType::Creature).ApplyTo(m_pCard);
+}
+
+BOOL CReconfigureSupport::CanUnattach(BOOL bIncludeTricks)
+{
+	return m_pCard->GetZoneId() == ZoneId::Battlefield && IsAttached();
+}
+
+bool CReconfigureSupport::BeforeAttach(CAbilityAction* pAction)
+{
+	Attach(dynamic_cast<CCreatureCard*>(pAction->GetAssociatedCard()));
+	return false;
+}
+
+bool CReconfigureSupport::BeforeUnattach(CAbilityAction* pAction)
+{
+	Unattach();
+	return true;
+}
+
+bool CReconfigureSupport::SetMovedContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	// The creature it's attached to leaves the battlefield (the equip ability unattaches it, before or after this)
+	if (m_pCard->GetZoneId() != ZoneId::Battlefield || m_pCard->GetCardType().IsCreature())
+		return false;
+	CCreatureCard* pAttached = GetAttachedCreature();
+	if (!pAttached || pAttached == pCard)
+		BecomeCreature();	// (becoming a creature unattaches the equip ability)
+	return false;
+}

@@ -116,7 +116,10 @@ bool PhasingCardNameComparer::operator()(const CCard* pCard) const
 		   _T("Blink Dog") == pCard->GetPrintedCardName() ||
 		   _T("Guardian of Faith") == pCard->GetPrintedCardName() ||
 		   // Innistrad: Midnight Hunt
-		   _T("Spectral Adversary") == pCard->GetPrintedCardName())
+		   _T("Spectral Adversary") == pCard->GetPrintedCardName() ||
+		   // Kamigawa: Neon Dynasty
+		   _T("Kaito Shizuki") == pCard->GetPrintedCardName() ||
+		   _T("March of Swirling Mist") == pCard->GetPrintedCardName())
 		;
 }
 

@@ -1439,3 +1439,24 @@ class CAnimatedSarkhantheDragonspeakerToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CSpiritAJToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritAJToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritAKToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritAKToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritALToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritALToken);
+};
+
+//____________________________________________________________________________
+//

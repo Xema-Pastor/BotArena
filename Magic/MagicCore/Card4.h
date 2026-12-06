@@ -869,3 +869,50 @@ protected:
 
 //____________________________________________________________________________
 //
+// Reconfigure (Kamigawa: Neon Dynasty, rule 702.151): "Reconfigure [cost]" means "[Cost]: Attach this permanent to another target
+// creature you control. Activate only as a sorcery" and "[Cost]: Unattach this permanent. Activate only if this permanent is
+// attached to a creature and only as a sorcery". While it's attached it isn't a creature (rule 702.151b): a temporary card type
+// entry removes Creature (it's discarded as the card changes zones). The card is a CCreatureCard with
+// CardType::_ArtifactCreature | CardType::Equipment and a member CReconfigureSupport m_Reconfigure (m_Reconfigure(this));
+// AddReconfigureAbilities(cost) adds the two abilities and returns the equip ability that attaches the card (it's never activated:
+// reconfigure isn't an equip ability), for the bonuses of the equipped creature (AddCreatureModifier / AddCardModifier).
+// There is no state of its own (for the AI): the state is whether the card is a creature and the creature its equip ability is
+// attached to. When that creature leaves the battlefield, the card becomes a creature again.
+// Limitation: it keeps its creature subtypes while attached.
+class CEquipAbility;
+
+class CORE_EXPORT CReconfigureSupport
+{
+public:
+	CReconfigureSupport(CCreatureCard* pCard);
+	virtual ~CReconfigureSupport();
+
+	// The reconfigure support of a card (NULL if the card doesn't have reconfigure)
+	static CReconfigureSupport* Find(const CCard* pCard);
+
+	// Reconfigure [cost]: adds the two abilities; returns the equip ability (for the bonuses)
+	CEquipAbility* AddReconfigureAbilities(LPCTSTR strCost);
+
+	// The creature it's attached to (NULL if it isn't attached)
+	CCreatureCard* GetAttachedCreature() const;
+	BOOL IsAttached() const { return GetAttachedCreature() != NULL; }
+
+	// Attaches the card to the creature (it stops being a creature) / unattaches it (it becomes a creature again)
+	void Attach(CCreatureCard* pCreature);
+	void Unattach();
+
+protected:
+	BOOL CanUnattach(BOOL bIncludeTricks);
+	BOOL CanNeverActivate(BOOL bIncludeTricks) { return FALSE; }
+	bool BeforeAttach(CAbilityAction* pAction);
+	bool BeforeUnattach(CAbilityAction* pAction);
+	bool SetMovedContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	void BecomeCreature() const;
+
+	CCreatureCard* m_pCard;
+	CEquipAbility* m_pEquip;
+};
+
+//____________________________________________________________________________
+//

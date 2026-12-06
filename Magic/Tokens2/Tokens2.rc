@@ -328,6 +328,21 @@ BEGIN
     IDS_STRING55225         "Zombie (Y)\n{U}\nCreature - Zombie\nToken\n\n0/0"
     IDS_STRING55226         "Vampire (H)\n{WB}\nCreature - Vampire\nToken\nLifelink\n1/1"
     IDS_STRING55227         "Human Soldier (B)\n{GW}\nCreature - Human Soldier\nToken\nTraining (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)\n1/1"
+    IDS_STRING55228         "Spirit (V)\n\nCreature - Spirit\nToken\n\n1/1"
+    IDS_STRING55229         "Ninja (A)\n{U}\nCreature - Ninja\nToken\nThis token can't be blocked.\n1/1"
+    IDS_STRING55230         "Samurai (A)\n{W}\nCreature - Samurai\nToken\nVigilance\n2/2"
+    IDS_STRING55231         "Tamiyo's Notebook\n\nLegendary Artifact - Book\nToken\nSpells you cast cost {2} less to cast.\r{T}: Draw a card."
+    IDS_STRING55232         "Human Monk (A)\n{G}\nCreature - Human Monk\nToken\n{T}: Add {G}.\n1/1"
+    IDS_STRING55233         "Goblin Shaman (A)\n{R}\nCreature - Goblin Shaman\nToken\nWhenever this token attacks, create a Treasure token.\n2/2"
+    IDS_STRING55234         "Spirit (W)\n{R}\nCreature - Spirit\nToken\nMenace\n2/2"
+    IDS_STRING55235         "Rat Rogue (A)\n{B}\nCreature - Rat Rogue\nToken\n\n1/1"
+    IDS_STRING55236         "Pilot (A)\n\nCreature - Pilot\nToken\nThis token crews Vehicles as though its power were 2 greater.\n1/1"
+    IDS_STRING55237         "Construct (F)\n\nArtifact Creature - Construct\nToken\n\n1/1"
+    IDS_STRING55238         "Spirit (X)\n{G}\nCreature - Spirit\nToken\n\n4/5"
+    IDS_STRING55239         "Spirit (Y)\n{G}\nCreature - Spirit\nToken\n\n0/0"
+    IDS_STRING55240         "Dragon Spirit (A)\n{R}\nCreature - Dragon Spirit\nToken\nFlying\n5/5"
+    IDS_STRING55241         "Construct (G)\n{R}\nArtifact Creature - Construct\nToken\nHaste\n3/1"
+    IDS_STRING55242         "Keimi\n{BG}\nLegendary Creature - Frog\nToken\nWhenever you cast an enchantment spell, each opponent loses 1 life and you gain 1 life.\n3/3"
 END
 
 #endif    // English (United States) resources

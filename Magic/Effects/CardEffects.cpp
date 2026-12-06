@@ -211,6 +211,8 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CChandraDressedtoKillEmblemToken);
 		DEFINE_TOKEN(CSarkhantheDragonspeakerEmblemToken);
 		DEFINE_TOKEN(CSorinSolemnVisitorEmblemToken);
+		DEFINE_TOKEN(CKaitoShizukiEmblemToken);
+		DEFINE_TOKEN(CTezzeretBetrayerofFleshEmblemToken);
 
 		
 	} while (false);
@@ -13464,6 +13466,88 @@ bool CSorinSolemnVisitorEmblemToken::BeforeSacrifice(CAbilityAction* pAction)
 		ZoneId::Graveyard, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, MoveType::Sacrifice,
 		CZoneModifier::RoleType::PrimaryPlayer);
 	pModifier.ApplyTo(pPlayer);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CKaitoShizukiEmblemToken::CKaitoShizukiEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Kaito Shizuki Emblem"), CardType::GlobalEnchantment, nID)
+	, m_CreatureFilter(_T("a blue or black creature card"), _T("blue or black creature cards"),
+		new CardTypeComparer(CardType::Creature, false))
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+	m_CreatureFilter.AddComparer(new CardTypeComparer(CardType::Blue | CardType::Black, false));
+
+	// Whenever a creature you control deals combat damage to a player, search your library for a blue or black creature card, put
+	// it onto the battlefield, then shuffle. (as the emblem of Vraska, Golgari Queen)
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().SetCombatDamageOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CKaitoShizukiEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKaitoShizukiEmblemToken::BeforeSearch));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CKaitoShizukiEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pFromCard, CPlayer* pToPlayer, Damage damage) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects && pFromCard && pToPlayer && pFromCard->GetCardType().IsCreature();
+}
+
+bool CKaitoShizukiEmblemToken::BeforeSearch(CAbilityAction* pAction)
+{
+	// (as SearchToBattlefield of the card modules)
+	CPlayer* pPlayer = pAction->GetController();
+	CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Library, SpecialNumber::All,
+		CZoneModifier::RoleType::PrimaryPlayer,
+		CardPlacement::Top, CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.AddSelection(MinimumValue(0), MaximumValue(1),
+		CZoneModifier::RoleType::PrimaryPlayer, CZoneModifier::RoleType::AllPlayers, &m_CreatureFilter,
+		ZoneId::Battlefield, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, MoveType::Others,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.ApplyTo(pPlayer);
+	pPlayer->GetZoneById(ZoneId::Library)->Shuffle();
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CTezzeretBetrayerofFleshEmblemToken::CTezzeretBetrayerofFleshEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Tezzeret, Betrayer of Flesh Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever an artifact you control becomes tapped, draw a card. (CWhenOrientationChangedAny listens in any zone, as the effect of
+	// Coffin Queen)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenOrientationChangedAny > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->GetTrigger().SetFromOrientation(Orientation::Untap);
+	cpAbility->GetTrigger().SetToOrientation(Orientation::Tap);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CTezzeretBetrayerofFleshEmblemToken::SetTapContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTezzeretBetrayerofFleshEmblemToken::BeforeDraw));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CTezzeretBetrayerofFleshEmblemToken::SetTapContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, Orientation fromOrientation, Orientation toOrientation) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects && pCard && pCard->GetCardType().IsArtifact() &&
+		pCard->GetController() == GetController();
+}
+
+bool CTezzeretBetrayerofFleshEmblemToken::BeforeDraw(CAbilityAction* pAction)
+{
+	CDrawCardModifier(GetGame(), MinimumValue(1), MaximumValue(1)).ApplyTo(pAction->GetController());
 	return true;
 }
 

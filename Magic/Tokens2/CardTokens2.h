@@ -1697,3 +1697,114 @@ protected:
 
 //____________________________________________________________________________
 //
+class CSpiritVToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritVToken);
+};
+
+//____________________________________________________________________________
+//
+class CNinjaAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CNinjaAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSamuraiAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSamuraiAToken);
+};
+
+//____________________________________________________________________________
+//
+class CTamiyosNotebookToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTamiyosNotebookToken);
+};
+
+//____________________________________________________________________________
+//
+class CHumanMonkAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHumanMonkAToken);
+};
+
+//____________________________________________________________________________
+//
+class CGoblinShamanAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGoblinShamanAToken);
+
+protected:
+	bool BeforeTreasure(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritWToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritWToken);
+};
+
+//____________________________________________________________________________
+//
+class CRatRogueAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRatRogueAToken);
+};
+
+//____________________________________________________________________________
+//
+class CPilotAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPilotAToken);
+};
+
+//____________________________________________________________________________
+//
+class CConstructFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CConstructFToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritXToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritXToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritYToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritYToken);
+};
+
+//____________________________________________________________________________
+//
+class CDragonSpiritAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDragonSpiritAToken);
+};
+
+//____________________________________________________________________________
+//
+class CConstructGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CConstructGToken);
+};
+
+//____________________________________________________________________________
+//
+class CKeimiToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKeimiToken);
+
+protected:
+	bool BeforeDrain(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

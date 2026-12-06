@@ -2562,3 +2562,34 @@ protected:
 
 //____________________________________________________________________________
 //
+class CKaitoShizukiEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CKaitoShizukiEmblemToken);
+
+protected:
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenDamageDealtAny,
+						   CWhenDamageDealtAny::PlayerEventCallback,
+						   &CWhenDamageDealtAny::SetPlayerEventCallback > TriggeredAbility;
+
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pFromCard, CPlayer* pToPlayer, Damage damage) const;
+	bool BeforeSearch(CAbilityAction* pAction);
+
+	CCardFilter m_CreatureFilter;
+};
+
+//____________________________________________________________________________
+//
+class CTezzeretBetrayerofFleshEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CTezzeretBetrayerofFleshEmblemToken);
+
+protected:
+	bool SetTapContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, Orientation fromOrientation, Orientation toOrientation) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
