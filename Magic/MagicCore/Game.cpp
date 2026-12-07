@@ -1722,6 +1722,31 @@ void CGame::CheckWorldCards(CCountedCardContainer& cardsToRemove)
 
 void CGame::CheckPlaneswalkerCards(CCountedCardContainer& cardsToRemove)
 {
+	// Battles (rule 310): the protector (310.10) and the defense (310.7; a Siege whose last defense counter was removed, 310.11b)
+	{
+		CCountedCardContainer battles;
+		for (int j = 0; j < m_Players.GetSize(); ++j)
+		{
+			CZone* pInplay = m_Players.GetAt(j)->GetZoneById(ZoneId::Battlefield);
+			for (int i = 0; i < pInplay->GetSize(); ++i)
+				if (pInplay->GetAt(i)->GetCardType().IsBattle() && dynamic_cast<CBattleCard*>(pInplay->GetAt(i)))
+					battles.AddCard(pInplay->GetAt(i), CardPlacement::Top);
+		}
+		for (int i = 0; i < battles.GetSize(); ++i)
+		{
+			CBattleCard* pBattle = (CBattleCard*)battles.GetAt(i);
+			if (!pBattle->IsInplay())
+				continue;
+			pBattle->CheckProtector();
+			if (pBattle->GetDefense() > 0)
+				continue;
+			if (pBattle->IsSiege())
+				pBattle->OnSiegeDefeated();
+			else
+				cardsToRemove.AddCard(pBattle, CardPlacement::Top);
+		}
+	}
+
 	std::set<PlaneswalkerType> planeswalkers;
 	PlaneswalkerType toRemove;
 	for (int j = 0; j < m_Players.GetSize(); ++j)

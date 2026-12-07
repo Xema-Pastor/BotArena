@@ -365,6 +365,14 @@ public:
 	int GetTargetedNumber()									const           { return m_nTargetedNumber;					  }
 	void SetTargetedNumber(int nCount)										{ m_nTargetedNumber = nCount;				  }
 
+	// Toxic (Phyrexia: All Will Be One, rule 702.164): the printed toxic value (SetToxic in the constructor) plus the toxic
+	// granted by effects (CToxicModifier); the total toxic value is GetToxic()
+	void SetToxic(int nToxic)												{ m_nPrintedToxic = nToxic;				  }
+	int GetPrintedToxic()									const			{ return m_nPrintedToxic;				  }
+	int GetToxic() const;
+	void AddToxicBonus(int nDelta);
+	void ResetToxicBonus()													{ m_nToxicBonus = 0;						  }
+
 	CCard* GetIsAlsoOf()									const           { return m_IsAlsoOf;	}
 	void SetIsAlsoOf(CCard* pCard)											{ m_IsAlsoOf = pCard;	}
 
@@ -626,6 +634,8 @@ protected:
 	int_                                    m_nLastKnownm11Counters;
 	int_                                    m_nLastKnownFungusCounters;
 	int_                                    m_nTargetedNumber;
+	int                                     m_nPrintedToxic;
+	int_                                    m_nToxicBonus;
 
 	counted_ptr<DamageDealEventSource>				m_cpDamageDealEventSource;
 	counted_ptr<BeforeDamageDealtEventSource>		m_cpBeforeDamageDealtEventSource;

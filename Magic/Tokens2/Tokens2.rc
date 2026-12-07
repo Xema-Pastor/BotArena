@@ -360,6 +360,9 @@ BEGIN
     IDS_STRING55258         "Forest Dryad (A)\n{G}\nLand Creature - Forest Dryad\nToken\n({T}: Add {G}.)\n1/1"
     IDS_STRING55259         "Soldier (AC)\n\nArtifact Creature - Soldier\nToken\n\n1/1"
     IDS_STRING55260         "Construct (H)\n\nArtifact Creature - Construct\nToken\n\n2/2"
+    IDS_STRING55261         "Rebel (A)\n{R}\nCreature - Rebel\nToken\n\n2/1"
+    IDS_STRING55262         "Phyrexian Mite (A)\n\nArtifact Creature - Phyrexian Mite\nToken\nToxic 1\rThis token can't block.\n1/1"
+    IDS_STRING55263         "Phyrexian Beast (A)\n{G}\nCreature - Phyrexian Beast\nToken\nToxic 1\n3/3"
 END
 
 #endif    // English (United States) resources

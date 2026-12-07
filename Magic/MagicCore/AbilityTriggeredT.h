@@ -70,7 +70,7 @@ struct TriggerParamHelper<AttackSubject>
 	{ 
 		if (attacked.pPlayer)
 			return attacked.pPlayer;
-		return attacked.cpPlaneswalker->GetController(); 
+		return attacked.cpPlaneswalker->GetDefendingPlayer();	// (the protector of a battle)
 	}
 };
 

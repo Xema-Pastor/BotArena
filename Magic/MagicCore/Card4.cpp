@@ -9,14 +9,15 @@ CPlaneswalkerCard::CPlaneswalkerCard(CGame* pGame, LPCTSTR strCardName, UINT uID
 					  LPCTSTR strCostText, 
 					  const PlaneswalkerType& subtype, int nLoyaltyCounter,
 					  CardType cardType, 
-					  AbilityType abilityType)
+					  AbilityType abilityType,
+					  LPCTSTR strLoyaltyCounter)
 	: CInPlaySpellCard(pGame, strCardName, cardType, uID, strCostText, abilityType)
 	, m_Subtype(subtype)
-	, m_pLoyaltyCounter(GetCounterContainer()->GetCounter(LOYALTY_COUNTER))
+	, m_pLoyaltyCounter(GetCounterContainer()->GetCounter(strLoyaltyCounter))
 	, m_nLoyaltyCounter(nLoyaltyCounter)
 	, m_bTurnAbilityUsed(FALSE)
 {
-	GetCounterContainer()->ScheduleCounter(LOYALTY_COUNTER, m_nLoyaltyCounter, true, ZoneId::_AllZones, ZoneId::Battlefield, true);
+	GetCounterContainer()->ScheduleCounter(strLoyaltyCounter, m_nLoyaltyCounter, true, ZoneId::_AllZones, ZoneId::Battlefield, true);
 
 	counted_ptr<CPlayableIfTrait> cpTrait(
 			::CreateObject<CPlayableIfTrait>(
@@ -105,10 +106,108 @@ void CPlaneswalkerCard::ResetTurnProperties()
 
 BOOL CPlaneswalkerCard::CanPlay(BOOL bIncludeTricks)
 {
+	if (!GetCardType().IsPlaneswalker())	// (a battle)
+		return TRUE;
+
 	if (!GetController()->IsComputer()) return true;
 
 	CCardFilter cardfilter(new PlaneswalkerTypeComparer(m_Subtype));
 	return cardfilter.CountIncluded(GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer()) == 0;
+}
+
+//____________________________________________________________________________
+//
+CBattleCard::CBattleCard(CGame* pGame, LPCTSTR strCardName, UINT uID, LPCTSTR strCostText, int nDefense, CardType battleType)
+	: CPlaneswalkerCard(pGame, strCardName, uID, strCostText, PlaneswalkerType::Null, nDefense,
+		CardType::Battle | battleType, AbilityType::Creature, DEFENSE_COUNTER)
+	, m_nProtector(-1)
+{
+}
+
+int CBattleCard::GetDefense() const
+{
+	return m_pLoyaltyCounter->GetCount();
+}
+
+BOOL CBattleCard::IsSiege() const
+{
+	return (GetCardType() & CardType::Siege).Any() ? TRUE : FALSE;
+}
+
+CPlayer* CBattleCard::GetProtector() const
+{
+	int nProtector = m_nProtector;
+	if (!m_pGame || nProtector < 0 || nProtector >= m_pGame->GetPlayerCount())
+		return NULL;
+	return m_pGame->GetPlayer(nProtector);
+}
+
+void CBattleCard::SetProtector(const CPlayer* pPlayer)
+{
+	m_nProtector = -1;
+	for (int ip = 0; ip < m_pGame->GetPlayerCount(); ++ip)
+		if (m_pGame->GetPlayer(ip) == pPlayer)
+			m_nProtector = ip;
+
+	CPlayer* pProtector = GetProtector();
+	if (pProtector && !m_pGame->IsThinking())
+	{
+		CString strMessage;
+		strMessage.Format(_T("%s protects %s"), pProtector->GetPlayerName(), GetCardName());
+		m_pGame->Message(strMessage, pProtector->IsComputer() ? m_pGame->GetComputerImage() : m_pGame->GetHumanImage(),
+			MessageImportance::Normal);
+	}
+}
+
+BOOL CBattleCard::CanBeProtectedBy(const CPlayer* pPlayer) const
+{
+	if (!pPlayer)
+		return FALSE;
+	if (IsSiege())
+		return pPlayer != GetController();	// rule 310.11a
+	return pPlayer == GetController();		// rule 310.8a
+}
+
+void CBattleCard::CheckProtector()
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return;
+	if (CanBeProtectedBy(GetProtector()))
+		return;
+	// (a two-player game: a Siege is protected by the next player)
+	SetProtector(IsSiege() ? m_pGame->GetNextPlayer(GetController()) : GetController());
+}
+
+void CBattleCard::OnSiegeDefeated()
+{
+	// (by default it's exiled; a set with Sieges overrides it)
+	Move(GetOwner()->GetZoneById(ZoneId::Exile), NULL, MoveType::Others);
+}
+
+CPlayer* CBattleCard::GetDefendingPlayer() const
+{
+	CPlayer* pProtector = GetProtector();
+	return pProtector ? pProtector : GetController();
+}
+
+void CBattleCard::AddAbility(CAbility* pAbility)
+{
+	// (no planeswalker trait: a battle has no loyalty abilities)
+	CInPlaySpellCard::AddAbility(pAbility);
+}
+
+void CBattleCard::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement, BOOL can_dredge)
+{
+	BOOL bWasInplay = IsInplay();
+
+	__super::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
+
+	// The protector is chosen as it enters the battlefield (rule 310.8a)
+	if (IsInplay() && !bWasInplay)
+	{
+		m_nProtector = -1;
+		CheckProtector();
+	}
 }
 
 //____________________________________________________________________________
@@ -2266,4 +2365,11 @@ bool CReconfigureSupport::SetMovedContext(CTriggeredAbility<>::TriggerContextTyp
 	if (!pAttached || pAttached == pCard)
 		BecomeCreature();	// (becoming a creature unattaches the equip ability)
 	return false;
+}
+
+//____________________________________________________________________________
+//
+bool ToxicComparer::operator()(const CCard* pCard) const
+{
+	return pCard->GetToxic() > 0;
 }

@@ -1009,6 +1009,15 @@ void CPlayer::ChangeLifeImpl2(Damage damage)
 	else
 	SetLife(m_nLife + damage.m_nLifeDelta);
 
+	// Toxic (Phyrexia: All Will Be One, rule 702.164c): combat damage dealt to a player by a creature with toxic also gives that
+	// player poison counters equal to the creature's total toxic value, whatever the amount of damage
+	if ((damage.m_DamageType & DamageType::CombatDamage).Any() && damage.m_nLifeDelta < Life(0) &&
+		damage.m_pSourceCard->GetCardType().IsCreature() && damage.m_pSourceCard->GetToxic() > 0)
+	{
+		CPoisonModifier pPoisonModifier = CPoisonModifier(GetGame(), damage.m_pSourceCard->GetToxic());
+		pPoisonModifier.ApplyTo(this);
+	}
+
 	if ((damage.m_DamageType & DamageType::CombatDamage).Any())
 		m_nTurnCombatDamageTaken -= damage.m_nLifeDelta;
 	if ((damage.m_DamageType & DamageType::NonCombatDamage).Any())
@@ -1219,6 +1228,10 @@ void CPlayer::SetPoisonCounters(int value,BOOL replace)
 
 	if (m_nPoisonCounters>9)  m_bLostByPoison = TRUE;
 	UpdateLost();
+
+	// Corrupted (Phyrexia: All Will Be One): the conditions on poison counters are evaluated again (the life change event, with the
+	// same life: CWhenPlayerLifeChanged ignores it)
+	m_cpChangeLifeEventSource->FireEvent(this, m_nLife, m_nLife);
 }
 
 void CPlayer::AddEnergyCounters(int nCount)

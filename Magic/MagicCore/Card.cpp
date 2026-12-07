@@ -166,6 +166,8 @@ CCard::CCard(CGame* pGame, LPCTSTR strCardName, CardType cardType, UINT uImageID
 	, m_nLastKnownFungusCounters(0)
 	, m_LastCastingCostConfigEntry()
 	, m_nTargetedNumber(0)
+	, m_nPrintedToxic(0)
+	, m_nToxicBonus(0)
 	, m_nDoubleCardName(FALSE)
 {
 	// Standard abilities
@@ -2748,4 +2750,19 @@ BOOL CCard::RemoveStunCounter()
 			MessageImportance::Normal);
 	}
 	return TRUE;
+}
+
+//____________________________________________________________________________
+//
+// Toxic (Phyrexia: All Will Be One): the total toxic value (rule 702.164b)
+int CCard::GetToxic() const
+{
+	int nToxic = m_nPrintedToxic + m_nToxicBonus;
+	return nToxic > 0 ? nToxic : 0;
+}
+
+void CCard::AddToxicBonus(int nDelta)
+{
+	int nBonus = m_nToxicBonus + nDelta;
+	m_nToxicBonus = nBonus > 0 ? nBonus : 0;	// (an effect that ends after the card changed zones doesn't leave a negative bonus)
 }

@@ -347,6 +347,42 @@ CActionContainer* CAttackAbility::GetAbilityActions(BOOL bIncludeTricks, BOOL bS
 					pActionContainer1->Add(pAction2);
 			}
 		}
+
+		// Battles (rule 310.8b): the battles the defending player protects (a Siege can be attacked by its own controller)
+		for (int ip = 0; ip < m_pGame->GetPlayerCount(); ++ip)
+		{
+			CZone* pZone = m_pGame->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield);
+			for (int j = 0; j < pZone->GetSize(); ++j)
+			{
+				CBattleCard* pBattle = dynamic_cast<CBattleCard*>(pZone->GetAt(j));
+				if (!pBattle || !pBattle->GetCardType().IsBattle() || pBattle->GetProtector() != pAttackPlayer)
+					continue;
+
+				counted_ptr<CAction> cpAction(pAction->Clone());
+				CAttackAction* pAction2 = (CAttackAction*)cpAction.GetPointer();
+
+				pAction2->SetAttacked(AttackSubject(pBattle));
+
+				if (bSetNames)
+				{
+					CString strActionName;
+					strActionName.Format(_T("%s %s with %s"),
+						GetAbilityText(),
+						pBattle->GetCardName(),
+						pCreatureCard->GetCreatureName(TRUE));
+
+					pAction2->SetActionName(strActionName);
+				}
+
+				if (m_pAmlify > 0)
+				{
+					if (!this->GetCost().GetOptionalValueSize(pAction3->GetCostConfigEntry()))
+					pActionContainer1->Add(pAction2);
+				}
+				else
+					pActionContainer1->Add(pAction2);
+			}
+		}
 	}
 
 	delete pActionContainer;

@@ -39,6 +39,7 @@ CEnchantment::CEnchantment(CCard* pCard, LPCTSTR strManaCost,
 	, m_ConditionCheckPlayer(ConditionCheckPlayerType::CheckControllerOnly)
 	, m_ConditionIsMaximum(FALSE)
 	, m_ConditionCheckLife(FALSE)
+	, m_ConditionCheckPoison(FALSE)
 	, m_ConditionCountCardTypes(FALSE)
 	, m_ActiveIn(ZoneId::Battlefield)
 	, m_ConditionActive(FALSE)
@@ -84,6 +85,7 @@ CEnchantment::CEnchantment(CCard* pCard, AbilityType abilityType,	// Enchantment
 	, m_ConditionCheckPlayer(ConditionCheckPlayerType::CheckControllerOnly)
 	, m_ConditionIsMaximum(FALSE)
 	, m_ConditionCheckLife(FALSE)
+	, m_ConditionCheckPoison(FALSE)
 	, m_ConditionCountCardTypes(FALSE)
 	, m_ActiveIn(ZoneId::Battlefield)
 	, m_ConditionActive(FALSE)
@@ -126,6 +128,7 @@ CEnchantment::CEnchantment(CCard* pCard,	// EnchantmentInternalType::SecondaryEn
 	, m_ConditionCheckPlayer(ConditionCheckPlayerType::CheckControllerOnly)
 	, m_ConditionIsMaximum(FALSE)
 	, m_ConditionCheckLife(FALSE)
+	, m_ConditionCheckPoison(FALSE)
 	, m_ConditionCountCardTypes(FALSE)
 	, m_ActiveIn(ZoneId::Battlefield)
 	, m_ConditionActive(FALSE)
@@ -307,7 +310,7 @@ void CEnchantment::StartEnchantment()
 
 	if (m_ConditionWork)
 	{
-		if (m_ConditionCheckLife)
+		if (m_ConditionCheckLife || m_ConditionCheckPoison)
 		{
 			for (int j = 0; j < m_pGame->GetPlayerCount(); ++j)
 			{
@@ -316,7 +319,8 @@ void CEnchantment::StartEnchantment()
 				pPlayer->GetChangeLifeEventSource()->AddListener(m_cpChangeLifeListener.GetPointer());
 			}
 		}
-		else
+		// (a condition on poison counters also listens to the cards, as a condition on the cards of a zone)
+		if (!m_ConditionCheckLife)
 		{
 			ListenToCardEventSources(m_pCard);
 			for (int j = 0; j < m_pGame->GetPlayerCount(); ++j)
@@ -866,11 +870,17 @@ BOOL CEnchantment::OnEnchantmentStarted(BOOL bNotify)
 	return TRUE;
 }
 
+// The value of a player for a condition on life or on poison counters (Corrupted)
+static int GetConditionPlayerValue(const CPlayer* pPlayer, BOOL bPoison)
+{
+	return bPoison ? pPlayer->GetPoisonCounters() : GET_INTEGER(pPlayer->GetLife());
+}
+
 bool CEnchantment::EvaluateCondition()
 {
 	int nCount = 0;
 
-	if (m_ConditionCheckLife)
+	if (m_ConditionCheckLife || m_ConditionCheckPoison)
 	{
 		for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
 		{
@@ -880,17 +890,17 @@ bool CEnchantment::EvaluateCondition()
 			{
 				if (m_ConditionIsMaximum)
 				{
-					if (GET_INTEGER(GetGame()->GetPlayer(ip)->GetLife()) <= m_ConditionValue)
+					if (GetConditionPlayerValue(GetGame()->GetPlayer(ip), m_ConditionCheckPoison) <= m_ConditionValue)
 					return true;
 				}
 				else
 				{
-					if (GET_INTEGER(GetGame()->GetPlayer(ip)->GetLife()) >= m_ConditionValue)
+					if (GetConditionPlayerValue(GetGame()->GetPlayer(ip), m_ConditionCheckPoison) >= m_ConditionValue)
 					return true;
 				}
 				continue;
 			}
-			nCount += GET_INTEGER(GetGame()->GetPlayer(ip)->GetLife());
+			nCount += GetConditionPlayerValue(GetGame()->GetPlayer(ip), m_ConditionCheckPoison);
 		}
 	}
 	else

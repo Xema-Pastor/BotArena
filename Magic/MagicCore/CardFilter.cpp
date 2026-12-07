@@ -1396,6 +1396,8 @@ void CCardFilter::AddPredefinedFilters()
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("an instant card"), _T("instant cards"), new CardTypeComparer(CardType::Instant, false))));
 		// Planeswalkers
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a planeswalker"), _T("planeswalkers"), new CardTypeComparer(CardType::Planeswalker, false))));
+		// battles (rule 310)
+		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a battle"), _T("battles"), new CardTypeComparer(CardType::Battle, false))));
 		// Tribals
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a tribal card"), _T("tribal cards"), new CardTypeComparer(CardType::Tribal, false))));
 

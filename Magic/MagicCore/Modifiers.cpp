@@ -778,31 +778,35 @@ void CLifeModifier::ApplyTo(CPlaneswalkerCard* pPlaneswalker) const
 		if (SpecialNumber::IsSpecialNumber(dLifeDelta))
 			return;
 		
-		int old = pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->GetCount();
-		pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->SetCount(dLifeDelta);
+		int old = pPlaneswalker->GetLoyaltyCounter()->GetCount();
+		pPlaneswalker->GetLoyaltyCounter()->SetCount(dLifeDelta);
 
-		const_cast<CCard*>((CCard*)pPlaneswalker)->CounterMoved(pPlaneswalker, LOYALTY_COUNTER, old, dLifeDelta);
+		const_cast<CCard*>((CCard*)pPlaneswalker)->CounterMoved(pPlaneswalker, pPlaneswalker->GetLoyaltyCounter()->GetName(), old, dLifeDelta);
 		return;
 	}
 
 
 	if (dLifeDelta == SpecialNumber::DivideBy2RoundUp)
-		dLifeDelta = pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->GetCount() / 2;
+		dLifeDelta = pPlaneswalker->GetLoyaltyCounter()->GetCount() / 2;
 	else if (dLifeDelta == SpecialNumber::DivideBy2RoundDown)
-		dLifeDelta = (pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->GetCount() + 1) / 2;
+		dLifeDelta = (pPlaneswalker->GetLoyaltyCounter()->GetCount() + 1) / 2;
 	else if (dLifeDelta == SpecialNumber::MultiplyBy2)
 	{
-		dLifeDelta = pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->GetCount();
+		dLifeDelta = pPlaneswalker->GetLoyaltyCounter()->GetCount();
 	}
 
 	if (dLifeDelta == 0)
 		return;
 
-	int old = pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->GetCount();
+	int old = pPlaneswalker->GetLoyaltyCounter()->GetCount();
 
-	pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->IncreaseCount(dLifeDelta);
+	pPlaneswalker->GetLoyaltyCounter()->IncreaseCount(dLifeDelta);
 
-	const_cast<CCard*>((CCard*)pPlaneswalker)->CounterMoved(pPlaneswalker, LOYALTY_COUNTER, old, old+dLifeDelta);
+	const_cast<CCard*>((CCard*)pPlaneswalker)->CounterMoved(pPlaneswalker, pPlaneswalker->GetLoyaltyCounter()->GetName(), old, old+dLifeDelta);
+
+	// (a planeswalker without loyalty or a battle without defense)
+	if (pPlaneswalker->GetLoyaltyCounter()->GetCount() <= 0)
+		pPlaneswalker->GetGame()->AddStatebasedHint(CGame::StatebasedHint::PlaneswalkerCards);
 }
 
 void CLifeModifier::RemoveFrom(CPlaneswalkerCard* pPlaneswalker) const
@@ -823,7 +827,7 @@ void CLifeModifier::RemoveFrom(CPlaneswalkerCard* pPlaneswalker) const
 	if (dLifeDelta == 0)
 		return;
 	
-	pPlaneswalker->GetCounterContainer()->GetCounter(LOYALTY_COUNTER)->DecreaseCount(dLifeDelta);
+	pPlaneswalker->GetLoyaltyCounter()->DecreaseCount(dLifeDelta);
 }
 
 //____________________________________________________________________________
@@ -3115,7 +3119,7 @@ void CCardCounterModifier::ApplyTo(CCard* pCard) const
 		}
 		
 	}
-	if (m_strCounter == LOYALTY_COUNTER && pCounter->GetCount() == 0) pCard->GetGame()->AddStatebasedHint(CGame::StatebasedHint::PlaneswalkerCards);
+	if ((m_strCounter == LOYALTY_COUNTER || m_strCounter == DEFENSE_COUNTER) && pCounter->GetCount() == 0) pCard->GetGame()->AddStatebasedHint(CGame::StatebasedHint::PlaneswalkerCards);
 	
 	// To support if IsAlso mechanic may be all modifiers should be doubled globally / may be not / may be all modifications shoud be handled by listeners
 	
@@ -3197,7 +3201,7 @@ void CCardCounterModifier::RemoveFrom(CCard* pCard) const
 			}
 		}
 	}
-	if (m_strCounter == LOYALTY_COUNTER && pCounter->GetCount() == 0) pCard->GetGame()->AddStatebasedHint(CGame::StatebasedHint::PlaneswalkerCards);
+	if ((m_strCounter == LOYALTY_COUNTER || m_strCounter == DEFENSE_COUNTER) && pCounter->GetCount() == 0) pCard->GetGame()->AddStatebasedHint(CGame::StatebasedHint::PlaneswalkerCards);
 
 	// To support if IsAlso mechanic may be all modifiers should be doubled globally / may be not / may be all modifications shoud be handled by listeners
 
@@ -3856,6 +3860,22 @@ void CCreatureCanBlockAdditionModifier::RemoveFrom(CCreatureCard* pCreature) con
 	pCreature->SetMaxBlockingCount(pCreature->GetMaxBlockingCount()-1);
 
 	__super::RemoveFrom(pCreature);	
+}
+
+//____________________________________________________________________________
+//
+void CToxicModifier::ApplyTo(CCard* pCard) const
+{
+	__super::ApplyTo(pCard);
+
+	pCard->AddToxicBonus(m_nToxic);
+}
+
+void CToxicModifier::RemoveFrom(CCard* pCard) const
+{
+	pCard->AddToxicBonus(-m_nToxic);
+
+	__super::RemoveFrom(pCard);
 }
 
 //____________________________________________________________________________

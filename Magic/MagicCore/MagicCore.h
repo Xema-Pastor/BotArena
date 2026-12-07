@@ -130,6 +130,7 @@
 #define LEVEL_COUNTER		 _T("level counter")
 #define LORE_COUNTER		 _T("lore counter")
 #define LOYALTY_COUNTER		 _T("loyalty counter")
+#define DEFENSE_COUNTER		 _T("defense counter")	// battles (rule 310.4)
 #define LUCK_COUNTER		 _T("luck counter")
 #define MAGNET_COUNTER		 _T("magnet counter")
 #define MANNEQUIN_COUNTER	 _T("mannequin counter")

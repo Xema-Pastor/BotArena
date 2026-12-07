@@ -1581,6 +1581,10 @@ void CWhenPlayerLifeChanged::OnLifeChanged(CPlayer* pPlayer, Life nFromLife, Lif
 	if (m_Callback.empty())
 		return;
 
+	// (the poison counters of a player fire the event with the same life: Corrupted)
+	if (GET_INTEGER(nFromLife) == GET_INTEGER(nToLife))
+		return;
+
 	if (m_bThisIsInplayOnly && m_pCard->GetZoneId() != ZoneId::Battlefield)
 		return;
 

@@ -73,6 +73,7 @@ public:
 	void SetConditionCheckPlayer(ConditionCheckPlayerType::Enum players);
 	void SetConditionIsMaximum() {m_ConditionIsMaximum=TRUE;}
 	void SetConditionCheckLife() {m_ConditionCheckLife=TRUE;}
+	void SetConditionCheckPoison() {m_ConditionCheckPoison=TRUE;}	// poison counters (Corrupted: CheckOpponentsOnly, 3)
 	void SetConditionCountCardTypes() {m_ConditionCountCardTypes=TRUE;}	// count card types instead of cards (Delirium)
 	bool EvaluateCondition();
 
@@ -186,6 +187,7 @@ protected:
 	ZoneId          m_ConditionCheckZone;
 	BOOL			m_ConditionIsMaximum;
 	BOOL			m_ConditionCheckLife;
+	BOOL			m_ConditionCheckPoison;
 	ZoneId          m_ActiveIn;
 	BOOL            m_ConditionActive;
 	ConditionCheckPlayerType m_ConditionCheckPlayer;

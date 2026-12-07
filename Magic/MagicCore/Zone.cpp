@@ -221,6 +221,11 @@ BOOL CZone::AddCard(CCard* pCard, const CPlayer* pByPlayer, MoveType moveType, C
 	else
 		CPrototypeSupport::OnZoneChanged(pCard, GetZoneId());
 
+	// Toxic (Phyrexia: All Will Be One): the toxic granted by effects ends when the card enters or leaves the battlefield (a change
+	// of control or phasing keeps it)
+	if (moveType != MoveType::Phasing && !(pFromZone && pFromZone->GetZoneId() == ZoneId::Battlefield && GetZoneId() == ZoneId::Battlefield))
+		pCard->ResetToxicBonus();
+
 	pOrientation->AddListener(m_cpOListener.GetPointer());
 
 	{ // Post-movement events

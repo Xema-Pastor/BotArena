@@ -276,6 +276,9 @@
 #define IDS_STRING55258                 55258
 #define IDS_STRING55259                 55259
 #define IDS_STRING55260                 55260
+#define IDS_STRING55261                 55261
+#define IDS_STRING55262                 55262
+#define IDS_STRING55263                 55263
 
 // Next default values for new objects
 // 

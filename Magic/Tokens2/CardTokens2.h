@@ -1930,3 +1930,24 @@ class CConstructHToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CRebelAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRebelAToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianMiteAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianMiteAToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianBeastAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianBeastAToken);
+};
+
+//____________________________________________________________________________
+//

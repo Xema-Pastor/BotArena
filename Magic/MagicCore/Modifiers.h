@@ -3022,6 +3022,42 @@ public:
 
 //____________________________________________________________________________
 //
+// Toxic (Phyrexia: All Will Be One): the card gains toxic N ("has toxic N" in a static ability, with RemoveFrom; "gains toxic N until
+// end of turn" with a CScheduledCardModifier that removes it in the cleanup step)
+class CORE_EXPORT CToxicModifier
+	: public CCardModifier
+{
+public:
+	CToxicModifier(int nToxic)
+		: m_nToxic(nToxic)
+	{}
+
+	virtual void ApplyTo(CCard* pCard) const;
+	virtual void RemoveFrom(CCard* pCard) const;
+
+	virtual CCardModifier* CloneCardModifier() const
+	{
+		CToxicModifier* pModifier = new CToxicModifier(m_nToxic);
+		*pModifier = *this;
+		return pModifier;
+	}
+
+	virtual bool Equals(const CCardModifier& modifier) const
+	{
+		const CToxicModifier* pThis = dynamic_cast<const CToxicModifier*>(&modifier);
+		if (!pThis)
+			return false;
+		if (pThis == this)
+			return true;
+		return __super::Equals(modifier) && m_nToxic == pThis->m_nToxic;
+	}
+
+protected:
+	int m_nToxic;
+};
+
+//____________________________________________________________________________
+//
 class CORE_EXPORT CCardTypeModifier
 	: public CCardModifier
 {

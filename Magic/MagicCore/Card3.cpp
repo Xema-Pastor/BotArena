@@ -325,7 +325,8 @@ void CProcessCost::OnCardsSelected(const std::vector<SelectionEntry>& selection,
 int CountCardTypes(const CZone* pZone)
 {
 	const CardType types[] = { CardType::Artifact, CardType::Creature, CardType::_Enchantment, CardType::Instant,
-							   CardType::_Land, CardType::Planeswalker, CardType::Sorcery, CardType::Tribal };
+							   CardType::_Land, CardType::Planeswalker, CardType::Sorcery, CardType::Tribal,
+							   CardType::Battle };
 	int nCount = 0;
 
 	for (int t = 0; t < _countof(types); ++t)

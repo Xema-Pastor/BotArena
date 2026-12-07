@@ -12,7 +12,8 @@ protected:
 					  LPCTSTR strCostText, 
 					  const PlaneswalkerType& subtype, int nLoyaltyCounter,
 					  CardType cardType = CardType::Planeswalker, 
-					  AbilityType abilityType = AbilityType::Creature);
+					  AbilityType abilityType = AbilityType::Creature,
+					  LPCTSTR strLoyaltyCounter = LOYALTY_COUNTER);	// (a battle: DEFENSE_COUNTER)
 	virtual ~CPlaneswalkerCard();
 
 public:
@@ -20,6 +21,8 @@ public:
 
 	Counter* GetLoyaltyCounter();
 	const Counter* GetLoyaltyCounter() const;
+	// The defending player when it is attacked (its controller; the protector of a battle, rule 310.8d)
+	virtual CPlayer* GetDefendingPlayer() const { return GetController(); }
 	BOOL GetTurnAbilityUsed() const {return m_bTurnAbilityUsed;}
 
 	OVERRIDE(void, AddAbility)(CAbility* pAbility);
@@ -41,6 +44,48 @@ protected:
 	Counter*				m_pLoyaltyCounter;
 	int						m_nLoyaltyCounter;
 	BOOL_					m_bTurnAbilityUsed;
+};
+
+//____________________________________________________________________________
+//
+// Battles (rule 310): Battle - Siege. A battle is a planeswalker for the engine (it's attacked and it's dealt damage as a planeswalker)
+// with defense counters instead of loyalty counters and no loyalty abilities. The card class derives from CBattleCard and calls its
+// constructor with the defense (and CardType::Null for a battle without battle type):
+//	: CBattleCard(pGame, _T("Invasion of X"), nID, _T("2") RED_MANA_TEXT, 4)
+// - The protector is chosen as it enters the battlefield and checked as a state-based action: an opponent of its controller for a
+//   Siege, its controller for a battle without battle type. GetProtector().
+// - It's attacked by the creatures of the players the protector defends against (a Siege, by its own controller).
+// - With defense 0 a battle goes to its owner's graveyard; a Siege calls OnSiegeDefeated() (by default, it's exiled: a set with Sieges
+//   overrides it to cast or put onto the battlefield their back face), without the stack.
+class CORE_EXPORT CBattleCard : public CPlaneswalkerCard
+{
+protected:
+	CBattleCard(CGame* pGame, LPCTSTR strCardName, UINT uID, LPCTSTR strCostText, int nDefense, CardType battleType = CardType::Siege);
+
+public:
+	int GetDefense() const;
+	BOOL IsSiege() const;
+
+	CPlayer* GetProtector() const;
+	void SetProtector(const CPlayer* pPlayer);
+	BOOL CanBeProtectedBy(const CPlayer* pPlayer) const;
+	void CheckProtector();		// rule 310.10 (a state-based action)
+
+	// Siege (rule 310.11b): "When the last defense counter is removed from this permanent, exile it, then you may cast it transformed
+	// without paying its mana cost."
+	virtual void OnSiegeDefeated();
+
+	OVERRIDE(CPlayer*, GetDefendingPlayer)() const;
+
+	OVERRIDE(void, AddAbility)(CAbility* pAbility);
+
+	OVERRIDE(void, Move)(CZone* pToZone,
+					     const CPlayer* pByPlayer,
+						 MoveType moveType,
+						 CardPlacement cardPlacement = CardPlacement::Top, BOOL can_dredge = TRUE);
+
+protected:
+	int_ m_nProtector;	// the index of the protector (-1: none)
 };
 
 //____________________________________________________________________________
@@ -963,3 +1008,16 @@ protected:
 
 //____________________________________________________________________________
 //
+
+//____________________________________________________________________________
+//
+// Toxic (Phyrexia: All Will Be One): a card with toxic ("a creature with toxic", with a creature comparer)
+struct CORE_EXPORT ToxicComparer : public CardComparer
+{
+	virtual bool operator()(const CCard* pCard) const;
+
+	virtual ToxicComparer* Clone() const
+	{
+		return new ToxicComparer();
+	}
+};

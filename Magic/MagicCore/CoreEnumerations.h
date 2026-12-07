@@ -1232,6 +1232,8 @@ struct CardType
 		Role                = 0x0100000000000000,	// ...and enchantment types
 		Shard               = 0x0200000000000000,
 		Lesson              = 0x0400000000000000,	// spell type (Strixhaven)
+		Battle              = 0x0800000000000000,	// card type (rule 310)
+		Siege               = 0x1000000000000000,	// battle type (rule 310.11)
 
 		_Land				= BasicLand | NonbasicLand | PseudoBasicLand,
 		_SnowLand			= Snow | _Land,
@@ -1254,8 +1256,8 @@ struct CardType
 		_LandTypeMask       = Desert | Forest | Gate | Island | Lair | Locus | Mine | Mountain | Plains | PowerPlant | Swamp | Tower | Urzas,
 		_LandTypeChangeMask = NonbasicLand | Desert | Forest | Gate | Island | Lair | Locus | Mine | Mountain | Plains | PowerPlant | Swamp | Tower | Urzas, // This is to improve land type changing abilities
 
-		_AllOfficial		= Artifact | Creature | _Enchantment | Instant | _Land | Planeswalker | Scheme | Sorcery | Tribal | Vanguard, // Rule 300.1
-		_Permanent          = Artifact | Creature | _Enchantment | _Land | Planeswalker,
+		_AllOfficial		= Artifact | Creature | _Enchantment | Instant | _Land | Planeswalker | Scheme | Sorcery | Tribal | Vanguard | Battle, // Rule 300.1
+		_Permanent          = Artifact | Creature | _Enchantment | _Land | Planeswalker | Battle,
 		_All				= 0xffffffffffffffff
 	};
 
@@ -1266,6 +1268,7 @@ public:
 	bool IsToken()		  const { return (m_Value & Token).Any();		 }
 	bool IsCopy()		  const { return (m_Value & Copy).Any();		 }
 	bool IsPlaneswalker() const { return (m_Value & Planeswalker).Any(); }
+	bool IsBattle()		  const { return (m_Value & Battle).Any();		 }
 	bool IsLand()		  const { return (m_Value & _Land).Any();		 }
 	bool IsEmblem()		  const { return (m_Value & Vanguard).Any();	 }
 	bool IsScheme()		  const { return (m_Value & Scheme).Any();		 }
@@ -1574,6 +1577,7 @@ struct CORE_EXPORT SingleCreatureType
 		Hamster,
 		Tiefling,
 		Raccoon,
+		Mite,
 
 		_SingleTypeCount,
 	};

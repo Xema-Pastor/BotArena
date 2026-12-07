@@ -869,7 +869,7 @@ BOOL CCombatNode::ResolveDamage(const CSubjectGroup& subjectGroup, DamageType da
 
 					Counter* pCounter = ((CPlaneswalkerCard*)pCard)->GetLoyaltyCounter();
 					pCounter->DecreaseCount(-GET_INTEGER(lifeModifier.GetLifeDelta()));
-					const_cast<CCard*>(pCard)->CounterMoved(pCard, LOYALTY_COUNTER, pCounter->GetCount() - GET_INTEGER(lifeModifier.GetLifeDelta()) , pCounter->GetCount());
+					const_cast<CCard*>(pCard)->CounterMoved(pCard, pCounter->GetName(), pCounter->GetCount() - GET_INTEGER(lifeModifier.GetLifeDelta()) , pCounter->GetCount());
 					//CCardCounterModifier pModifier = CCardCounterModifier(LOYALTY_COUNTER, -GET_INTEGER(lifeModifier.GetLifeDelta()));
 					//pModifier.ApplyTo(pCard);
 					m_pGame->AddStatebasedHint(CGame::StatebasedHint::PlaneswalkerCards);

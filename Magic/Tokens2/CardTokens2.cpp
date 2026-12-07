@@ -273,6 +273,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CForestDryadAToken);
 		DEFINE_TOKEN(CSoldierACToken);
 		DEFINE_TOKEN(CConstructHToken);
+		DEFINE_TOKEN(CRebelAToken);
+		DEFINE_TOKEN(CPhyrexianMiteAToken);
+		DEFINE_TOKEN(CPhyrexianBeastAToken);
 	} while (false);
 
 	return cpCard;
@@ -4366,6 +4369,49 @@ CConstructHToken::CConstructHToken(CGame* pGame, UINT nID)
 		Power(2), Life(2))
 {
 // The Brothers' War version: used by Kayla's Command and other cards.
+}
+
+//____________________________________________________________________________
+//
+CRebelAToken::CRebelAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rebel"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Rebel), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// Phyrexia: All Will Be One version: For Mirrodin!
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianMiteAToken::CPhyrexianMiteAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Mite"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Mite), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// This token can't block.
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+// Phyrexia: All Will Be One version: Basilica Shepherd, Charge of the Mites, Mirrex and other cards.
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianBeastAToken::CPhyrexianBeastAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Beast"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+
+	// Toxic 1
+	SetToxic(1);
+// Phyrexia: All Will Be One version: Goliath Hatchery, Viral Spawning.
 }
 
 //____________________________________________________________________________
