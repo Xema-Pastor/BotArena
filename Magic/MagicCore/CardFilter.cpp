@@ -1369,6 +1369,7 @@ void CCardFilter::AddPredefinedFilters()
 
 		// nonbasic land types
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Desert"), _T("Deserts"), new CardTypeComparer(CardType::Desert, false))));
+		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Sphere"), _T("Spheres"), new CardTypeComparer(CardType::Sphere, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Gate"), _T("Gates"), new CardTypeComparer(CardType::Gate, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Lair"), _T("Lairs"), new CardTypeComparer(CardType::Lair, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Locus"), _T("Loci"), new CardTypeComparer(CardType::Locus, false))));

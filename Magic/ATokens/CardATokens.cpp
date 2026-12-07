@@ -219,6 +219,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CGoldenArgosyVehicleToken);
 		DEFINE_TOKEN(CWeatherlightCompleatedVehicleToken);
 		DEFINE_TOKEN(CConstructAGToken);
+		DEFINE_TOKEN(CMeldwebStriderVehicleToken);
+		DEFINE_TOKEN(CRibskiffVehicleToken);
+		DEFINE_TOKEN(CPhyrexianEyeAToken);
 						
 	} while (false);
 
@@ -3486,6 +3489,44 @@ CConstructAGToken::CConstructAGToken(CGame* pGame, UINT nID)
 {
 	GetCreatureKeyword()->AddFlying(FALSE);
 // Used by BRO Levitating Statue (the creature it becomes until end of turn, as Mishra's Factory)
+}
+
+//____________________________________________________________________________
+//
+CMeldwebStriderVehicleToken::CMeldwebStriderVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Meldweb Strider (Vehicle)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T("4") BLUE_MANA_TEXT,
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Animation of ONE Meldweb Strider (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CRibskiffVehicleToken::CRibskiffVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ribskiff (Vehicle)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T("4"),
+		Power(4), Life(4))
+{
+	// Toxic 2 (the creature deals the combat damage)
+	SetToxic(2);
+// Animation of ONE Ribskiff (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianEyeAToken::CPhyrexianEyeAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Eye"), CardType::_ArtifactCreature,
+		CREATURE_TYPE2(Phyrexian, Eye), nID,
+		_T("2") BLUE_MANA_TEXT,
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Animation of ONE Eye of Malcator (until end of turn)
 }
 
 //____________________________________________________________________________

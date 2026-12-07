@@ -78,6 +78,7 @@ public:
 
 	void AddProliferateTrigger();
 	void Proliferate(CPlayer* pController);
+	void ProliferateOnce(CPlayer* pController);
 
 protected:
 	void OnPoisonSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
@@ -2065,24 +2066,2766 @@ protected:
 //____________________________________________________________________________
 //
 // Compleated (Phyrexia: All Will Be One, as Ajani, Sleeper Agent in Dominaria United): a planeswalker with a Phyrexian hybrid symbol
-// {C1/C2/P}. Member COneCompleatedSupport m_Compleated (m_Compleated(this)) and m_Compleated.AddCompleated(cost with C2, cost without
-// the symbol) in the constructor (the cost of the card is the cost with C1): one version of the spell for each way of paying; if life
-// was paid, the planeswalker enters with two fewer loyalty counters.
+// {C1/C2/P} or {C/P}. Member COneCompleatedSupport m_Compleated (m_Compleated(this)) and m_Compleated.AddCompleated(cost with C2 (NULL for
+// {C/P}), cost paying life for one symbol[, cost paying life for two symbols]) in the constructor (the cost of the card is the cost
+// paying every symbol with mana): one version of the spell for each way of paying; the planeswalker enters with two fewer loyalty
+// counters for each symbol paid with life.
 class COneCompleatedSupport
 {
 public:
 	COneCompleatedSupport(CCard* pCard);
 
-	void AddCompleated(LPCTSTR strSecondColorCost, LPCTSTR strLifeCost);
+	void AddCompleated(LPCTSTR strSecondColorCost, LPCTSTR strLifeCost, LPCTSTR strTwoLifeCost = NULL);
 
 protected:
+	void AddLifeVersion(LPCTSTR strCost, int nSymbols);
 	bool BeforeNormalCast(CAbilityAction* pAction);
 	bool BeforeLifeCast(CAbilityAction* pAction);
+	bool BeforeTwoLifeCast(CAbilityAction* pAction);
 	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
 		CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
 
 	CCard* m_pCard;
-	mutable BOOL m_bCompleated;
+	mutable int m_nLifeSymbols;
+};
+
+//____________________________________________________________________________
+//
+class CMirrexCard : public CNonbasicLandCard
+{
+	DECLARE_CARD_CSTOR(CMirrexCard);
+
+protected:
+	BOOL EnteredThisTurn(BOOL bIncludeTricks);
+};
+
+//____________________________________________________________________________
+//
+// The Spheres that enter tapped: "{T}: Add {C}. {1}{C}, {T}, Sacrifice this land: Draw a card."
+class COneSphereLandBase : public CNonbasicLandCard
+{
+protected:
+	COneSphereLandBase(CGame* pGame, LPCTSTR strCardName, UINT nID, LPCTSTR strMana);
+};
+
+//____________________________________________________________________________
+//
+class CTheAutonomousFurnaceCard : public COneSphereLandBase
+{
+	DECLARE_CARD_CSTOR(CTheAutonomousFurnaceCard);
+};
+
+//____________________________________________________________________________
+//
+class CTheDrossPitsCard : public COneSphereLandBase
+{
+	DECLARE_CARD_CSTOR(CTheDrossPitsCard);
+};
+
+//____________________________________________________________________________
+//
+class CTheFairBasilicaCard : public COneSphereLandBase
+{
+	DECLARE_CARD_CSTOR(CTheFairBasilicaCard);
+};
+
+//____________________________________________________________________________
+//
+class CTheHunterMazeCard : public COneSphereLandBase
+{
+	DECLARE_CARD_CSTOR(CTheHunterMazeCard);
+};
+
+//____________________________________________________________________________
+//
+class CTheSurgicalBayCard : public COneSphereLandBase
+{
+	DECLARE_CARD_CSTOR(CTheSurgicalBayCard);
+};
+
+//____________________________________________________________________________
+//
+class CTheMonumentalFacadeCard : public CNonbasicLandCard
+{
+	DECLARE_CARD_CSTOR(CTheMonumentalFacadeCard);
+};
+
+//____________________________________________________________________________
+//
+class CTheMycosynthGardensCard : public CNonbasicLandCard
+{
+	DECLARE_CARD_CSTOR(CTheMycosynthGardensCard);
+};
+
+//____________________________________________________________________________
+//
+class CTheSeedcoreCard : public CNonbasicLandCard
+{
+	DECLARE_CARD_CSTOR(CTheSeedcoreCard);
+
+protected:
+	BOOL IsCorrupted(BOOL bIncludeTricks);
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+// A card with mana value less than the loyalty of a planeswalker (Nahiri, the Unforgiving)
+struct OneLoyaltyManaValueComparer : public CardComparer
+{
+	OneLoyaltyManaValueComparer(const CPlaneswalkerCard* pPlaneswalker)
+		: m_pPlaneswalker(pPlaneswalker)
+	{}
+
+	virtual bool operator()(const CCard* value) const
+	{
+		return (int)value->GetConvertedManaCost() < m_pPlaneswalker->GetLoyaltyCounter()->GetCount();
+	}
+
+	virtual OneLoyaltyManaValueComparer* Clone() const
+	{
+		return new OneLoyaltyManaValueComparer(m_pPlaneswalker);
+	}
+
+	const CPlaneswalkerCard* m_pPlaneswalker;
+};
+
+//____________________________________________________________________________
+//
+class CJacethePerfectedMindCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CJacethePerfectedMindCard);
+
+protected:
+	bool BeforeShrink(CAbilityAction* pAction);
+	bool BeforeMill(CAbilityAction* pAction);
+	bool BeforeMillX(CAbilityAction* pAction);
+
+	COneCompleatedSupport m_Compleated;
+};
+
+//____________________________________________________________________________
+//
+class CKaitoDancingShadowCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CKaitoDancingShadowCard);
+
+protected:
+	bool SetDamageContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, CPlayer* pToPlayer, Damage damage) const;
+	bool BeforeReturn(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+	bool BeforeCantAttack(CAbilityAction* pAction);
+	bool BeforeDraw(CAbilityAction* pAction);
+	bool BeforeDrone(CAbilityAction* pAction);
+
+	mutable int m_nTurn;
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CKayaIntangibleSlayerCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CKayaIntangibleSlayerCard);
+
+protected:
+	bool BeforeDrain(CAbilityAction* pAction);
+	bool BeforeDraw(CAbilityAction* pAction);
+	bool BeforeExile(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CKothFireofResistanceCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CKothFireofResistanceCard);
+
+protected:
+	bool BeforeSearch(CAbilityAction* pAction);
+	bool BeforeDamage(CAbilityAction* pAction);
+
+	CCardFilter m_MountainFilter;
+};
+
+//____________________________________________________________________________
+//
+class CLukkaBoundtoRuinCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CLukkaBoundtoRuinCard);
+
+protected:
+	bool BeforeMana(CAbilityAction* pAction);
+	bool BeforeBeast(CAbilityAction* pAction);
+	bool BeforeDamage(CAbilityAction* pAction);
+
+	COneCompleatedSupport m_Compleated;
+};
+
+//____________________________________________________________________________
+//
+class CNahiritheUnforgivingCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CNahiritheUnforgivingCard);
+
+protected:
+	bool BeforeMustAttack(CAbilityAction* pAction);
+	bool BeforeRummage(CAbilityAction* pAction);
+	bool BeforeCopy(CAbilityAction* pAction);
+
+	COneCompleatedSupport m_Compleated;
+};
+
+//____________________________________________________________________________
+//
+class CNissaAscendedAnimistCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CNissaAscendedAnimistCard);
+
+protected:
+	bool BeforeHorror(CAbilityAction* pAction);
+	bool BeforeDestroy(CAbilityAction* pAction);
+	bool BeforePump(CAbilityAction* pAction);
+
+	COneCompleatedSupport m_Compleated;
+};
+
+//____________________________________________________________________________
+//
+class CTheEternalWandererCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CTheEternalWandererCard);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+	bool BeforeSamurai(CAbilityAction* pAction);
+	bool BeforeSacrifice(CAbilityAction* pAction);
+	void RequestPlayer(CPlayer* pController, int nPlayer);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CTyvarJubilantBrawlerCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CTyvarJubilantBrawlerCard);
+
+protected:
+	bool BeforeUntap(CAbilityAction* pAction);
+	bool BeforeMill(CAbilityAction* pAction);
+
+	CCardFilter m_ReturnFilter;
+};
+
+//____________________________________________________________________________
+//
+class CVraskaBetrayalsStingCard : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CVraskaBetrayalsStingCard);
+
+protected:
+	bool BeforeDraw(CAbilityAction* pAction);
+	bool BeforePoison(CAbilityAction* pAction);
+
+	COneCompleatedSupport m_Compleated;
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CAllWillBeOneCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CAllWillBeOneCard);
+
+protected:
+	bool SetCounterContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, LPCTSTR strName, int nOld, int nNew);
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGoliathHatcheryCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CGoliathHatcheryCard);
+
+protected:
+	bool BeforeBeasts(CAbilityAction* pAction);
+	bool SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMazesMantleCard : public CChgPwrTghAttrEnchantCard
+{
+	DECLARE_CARD_CSTOR(CMazesMantleCard);
+
+protected:
+	bool BeforeHexproof(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMesmerizingDoseCard : public CChgPwrTghAttrEnchantCard
+{
+	DECLARE_CARD_CSTOR(CMesmerizingDoseCard);
+
+protected:
+	bool BeforeTap(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CNecrogenCommunionCard : public CChgPwrTghAttrEnchantCard
+{
+	DECLARE_CARD_CSTOR(CNecrogenCommunionCard);
+
+protected:
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class COssificationCard : public CEnchantCard
+{
+	DECLARE_CARD_CSTOR(COssificationCard);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+	bool BeforeReturn(CAbilityAction* pAction);
+
+	CCountedCardContainer_ m_Exiled;
+};
+
+//____________________________________________________________________________
+//
+class CPlanarDisruptionCard : public CChgPwrTghAttrEnchantCard
+{
+	DECLARE_CARD_CSTOR(CPlanarDisruptionCard);
+
+protected:
+	CCardFilter m_CardFilter;
+};
+
+//____________________________________________________________________________
+//
+class CSkrelvsHiveCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CSkrelvsHiveCard);
+
+protected:
+	bool BeforeMite(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CZealotsConvictionCard : public CChgPwrTghAttrEnchantCard
+{
+	DECLARE_CARD_CSTOR(CZealotsConvictionCard);
+};
+
+//____________________________________________________________________________
+//
+// The source card has at least N counters of a kind (Mindsplice Apparatus: a cost reduction for each oil counter)
+struct OneSourceCounterAtLeastComparer : public CardComparer
+{
+	OneSourceCounterAtLeastComparer(const CCard* pSource, LPCTSTR strCounter, int nCount)
+		: m_pSource(pSource), m_strCounter(strCounter), m_nCount(nCount)
+	{}
+
+	virtual bool operator()(const CCard* value) const
+	{
+		const Counter* pCounter = m_pSource->GetCounterContainer()->GetCounter(m_strCounter);
+		return (pCounter ? pCounter->GetCount() : 0) >= m_nCount;
+	}
+
+	virtual OneSourceCounterAtLeastComparer* Clone() const
+	{
+		return new OneSourceCounterAtLeastComparer(m_pSource, m_strCounter, m_nCount);
+	}
+
+	const CCard* m_pSource;
+	CString m_strCounter;
+	int m_nCount;
+};
+
+//____________________________________________________________________________
+//
+class CBarbedBatterfistCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CBarbedBatterfistCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+// The Skullbombs: "{1}, Sacrifice this artifact: Draw a card." and a second ability (the card adds it; it draws a card)
+class COneSkullbombBase : public CInPlaySpellCard
+{
+protected:
+	COneSkullbombBase(CGame* pGame, LPCTSTR strCardName, UINT nID);
+
+	CActivatedAbility<CTargetSpell>* AddSecondAbility(LPCTSTR strCost, CardComparer* pComparer, Characteristic characteristic,
+		LPCTSTR strText);
+};
+
+//____________________________________________________________________________
+//
+class CBasilicaSkullbombCard : public COneSkullbombBase
+{
+	DECLARE_CARD_CSTOR(CBasilicaSkullbombCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBladeholdWarWhipCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CBladeholdWarWhipCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CBladeofSharedSoulsCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CBladeofSharedSoulsCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CChurningReservoirCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CChurningReservoirCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+	bool SetCounterContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, LPCTSTR strName, int nOld, int nNew);
+	BOOL OilRemovedThisTurn(BOOL bIncludeTricks);
+
+	int m_nOilTurn;
+};
+
+//____________________________________________________________________________
+//
+class CConduitofWorldsCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CConduitofWorldsCard);
+};
+
+//____________________________________________________________________________
+//
+class CDragonwingGliderCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CDragonwingGliderCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CDrossSkullbombCard : public COneSkullbombBase
+{
+	DECLARE_CARD_CSTOR(CDrossSkullbombCard);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CEncroachingMycosynthCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CEncroachingMycosynthCard);
+};
+
+//____________________________________________________________________________
+//
+class CEyeofMalcatorCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CEyeofMalcatorCard);
+
+protected:
+	bool BeforeScry(CAbilityAction* pAction);
+	bool SetArtifactContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeAnimate(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CFontofProgressCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CFontofProgressCard);
+
+protected:
+	bool BeforeMill(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CFurnaceSkullbombCard : public COneSkullbombBase
+{
+	DECLARE_CARD_CSTOR(CFurnaceSkullbombCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGoldwardensHelmCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CGoldwardensHelmCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CHexgoldHalberdCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CHexgoldHalberdCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+	CDuringYourTurnSupport m_DuringYourTurn;
+};
+
+//____________________________________________________________________________
+//
+class CHexgoldHoverwingsCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CHexgoldHoverwingsCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CIchormoonGauntletCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CIchormoonGauntletCard);
+
+protected:
+	bool BeforeCounter(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	std::vector<CString> m_Counters;
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CIncubationSacCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CIncubationSacCard);
+};
+
+//____________________________________________________________________________
+//
+class CInfestedFleshcutterCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CInfestedFleshcutterCard);
+
+protected:
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeMite(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMazeSkullbombCard : public COneSkullbombBase
+{
+	DECLARE_CARD_CSTOR(CMazeSkullbombCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMeldwebStriderCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CMeldwebStriderCard);
+
+protected:
+	bool BeforeAnimate(CAbilityAction* pAction);
+
+	CCrewSupport m_Crew;
+};
+
+//____________________________________________________________________________
+//
+class CMindspliceApparatusCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CMindspliceApparatusCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMirranBardicheCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CMirranBardicheCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CMonumenttoPerfectionCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CMonumenttoPerfectionCard);
+
+protected:
+	bool BeforeSearch(CAbilityAction* pAction);
+
+	CCardFilter m_LandFilter;
+};
+
+//____________________________________________________________________________
+//
+class CNornsWellspringCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CNornsWellspringCard);
+
+protected:
+	bool BeforeScry(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianAtlasCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CPhyrexianAtlasCard);
+
+protected:
+	bool SetTapContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforeLoseLife(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CProstheticInjectorCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CProstheticInjectorCard);
+};
+
+//____________________________________________________________________________
+//
+class CRibskiffCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CRibskiffCard);
+
+protected:
+	bool BeforeDraw(CAbilityAction* pAction);
+
+	CCrewSupport m_Crew;
+};
+
+//____________________________________________________________________________
+//
+class CStaffofCompleationCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CStaffofCompleationCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+	bool BeforeUntap(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CSurgicalSkullbombCard : public COneSkullbombBase
+{
+	DECLARE_CARD_CSTOR(CSurgicalSkullbombCard);
+
+protected:
+	bool BeforeBounce(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSwordofForgeandFrontierCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CSwordofForgeandFrontierCard);
+
+protected:
+	bool BeforeLand(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSylvokBattleChairCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CSylvokBattleChairCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CTabletofCompleationCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CTabletofCompleationCard);
+
+protected:
+	BOOL HasTwoOil(BOOL bIncludeTricks);
+	BOOL HasFiveOil(BOOL bIncludeTricks);
+};
+
+//____________________________________________________________________________
+//
+class CTamiyosImmobilizerCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CTamiyosImmobilizerCard);
+
+protected:
+	bool BeforeTap(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CTamiyosLogbookCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CTamiyosLogbookCard);
+
+protected:
+	int GetReduction() const;
+	BOOL Reduction0(BOOL bIncludeTricks);
+	BOOL Reduction1(BOOL bIncludeTricks);
+	BOOL Reduction2(BOOL bIncludeTricks);
+	BOOL Reduction3(BOOL bIncludeTricks);
+	BOOL Reduction4(BOOL bIncludeTricks);
+	BOOL Reduction5(BOOL bIncludeTricks);
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CTheFiligreeSylexCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CTheFiligreeSylexCard);
+
+protected:
+	bool BeforeDestroy(CAbilityAction* pAction);
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CUrabrasksForgeCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CUrabrasksForgeCard);
+
+protected:
+	bool SetCombatContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeHorror(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVatofRebirthCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CVatofRebirthCard);
+
+protected:
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVeilofAssimilationCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CVeilofAssimilationCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVulshokSplitterCard : public CInPlaySpellCard
+{
+	DECLARE_CARD_CSTOR(CVulshokSplitterCard);
+
+protected:
+	COneForMirrodinSupport m_ForMirrodin;
+};
+
+//____________________________________________________________________________
+//
+class CAgainstAllOddsCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CAgainstAllOddsCard);
+
+protected:
+	void Flicker(CCard* pCard, CPlayer* pController);
+	void Reanimate(CCard* pCard, CPlayer* pController);
+	bool BeforeFlicker(CAbilityAction* pAction);
+	bool BeforeReanimate(CAbilityAction* pAction);
+	bool BeforeBoth(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CAnnihilatingGlareCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CAnnihilatingGlareCard);
+
+protected:
+	CCardFilter m_SacrificeFilter;
+};
+
+//____________________________________________________________________________
+//
+class CAwakentheSleeperCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CAwakentheSleeperCard);
+};
+
+//____________________________________________________________________________
+//
+class CBlueSunsTwilightCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CBlueSunsTwilightCard);
+
+protected:
+	bool BeforeControl(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CCarnivorousCanopyCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CCarnivorousCanopyCard);
+
+protected:
+	bool BeforeDestroy(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CDistortedCuriosityCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CDistortedCuriosityCard);
+
+protected:
+	BOOL IsCorrupted(BOOL bIncludeTricks);
+	BOOL IsNotCorrupted(BOOL bIncludeTricks);
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CDrowninIchorCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CDrowninIchorCard);
+
+protected:
+	bool BeforeShrink(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CExpandtheSphereCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CExpandtheSphereCard);
+
+protected:
+	bool BeforeLook(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CFeedtheInfectionCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CFeedtheInfectionCard);
+
+protected:
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGleefulDemolitionCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CGleefulDemolitionCard);
+
+protected:
+	bool BeforeDestroy(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGreenSunsTwilightCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CGreenSunsTwilightCard);
+
+protected:
+	bool BeforeReveal(CAbilityAction* pAction);
+	void RequestCard(CPlayer* pController, int nStep);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	std::vector<CCard*> m_Revealed;
+	BOOL m_bBattlefield;
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CHazardousBlastCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CHazardousBlastCard);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CInfectiousInquiryCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CInfectiousInquiryCard);
+
+protected:
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMoltenRebukeCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CMoltenRebukeCard);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+	bool BeforeBoth(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CNahirisSacrificeCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CNahirisSacrificeCard);
+
+protected:
+	CCardFilter m_SacrificeFilters[8];
+};
+
+//____________________________________________________________________________
+//
+class CNoxiousAssaultCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CNoxiousAssaultCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+	bool SetBlockContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pBlocker) const;
+	bool BeforePoison(CAbilityAction* pAction);
+
+	int m_nTurn;
+};
+
+//____________________________________________________________________________
+//
+class CRedSunsTwilightCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CRedSunsTwilightCard);
+
+protected:
+	bool BeforeDestroy(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CRuthlessPredationCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CRuthlessPredationCard);
+
+protected:
+	bool BeforeFight(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CThirstingRootsCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CThirstingRootsCard);
+
+protected:
+	bool BeforeSearch(CAbilityAction* pAction);
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CUnnaturalRestorationCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CUnnaturalRestorationCard);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CVatEmergenceCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CVatEmergenceCard);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CViralSpawningCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CViralSpawningCard);
+
+protected:
+	BOOL IsCorrupted(BOOL bIncludeTricks);
+	bool BeforeBeast(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVivisurgeonsInsightCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CVivisurgeonsInsightCard);
+
+protected:
+	bool BeforeDraw(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CWhiteSunsTwilightCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CWhiteSunsTwilightCard);
+
+protected:
+	bool BeforeMites(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CAnointwithAfflictionCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CAnointwithAfflictionCard);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CAspirantsAscentCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CAspirantsAscentCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBlackSunsTwilightCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CBlackSunsTwilightCard);
+
+protected:
+	bool BeforeShrink(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBlazingCrescendoCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CBlazingCrescendoCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBringtheEndingCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CBringtheEndingCard);
+
+protected:
+	BOOL IsCorrupted(BOOL bIncludeTricks);
+	BOOL IsNotCorrupted(BOOL bIncludeTricks);
+};
+
+//____________________________________________________________________________
+//
+class CChargeoftheMitesCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CChargeoftheMitesCard);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+	bool BeforeMites(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CCompleatDevotionCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CCompleatDevotionCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CExperimentalAuguryCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CExperimentalAuguryCard);
+
+protected:
+	bool BeforeLook(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CFreefromFleshCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CFreefromFleshCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CHexgoldSlashCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CHexgoldSlashCard);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CInfectiousBiteCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CInfectiousBiteCard);
+
+protected:
+	bool BeforeBite(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMinorMisstepCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CMinorMisstepCard);
+};
+
+//____________________________________________________________________________
+//
+class COfferImmortalityCard : public CCard
+{
+	DECLARE_CARD_CSTOR(COfferImmortalityCard);
+
+protected:
+	bool BeforeKeywords(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CPlatedOnslaughtCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CPlatedOnslaughtCard);
+
+protected:
+	int CountArtifacts() const;
+	BOOL Reduction0(BOOL bIncludeTricks);
+	BOOL Reduction1(BOOL bIncludeTricks);
+	BOOL Reduction2(BOOL bIncludeTricks);
+	BOOL Reduction3(BOOL bIncludeTricks);
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CProloguetoPhyresisCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CProloguetoPhyresisCard);
+
+protected:
+	bool BeforePoison(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CRebelSalvoCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CRebelSalvoCard);
+
+protected:
+	int CountEquipment() const;
+	BOOL Reduction0(BOOL bIncludeTricks);
+	BOOL Reduction1(BOOL bIncludeTricks);
+	BOOL Reduction2(BOOL bIncludeTricks);
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CRejectImperfectionCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CRejectImperfectionCard);
+
+protected:
+	bool BeforeCounter(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CResistanceReunitedCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CResistanceReunitedCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSerumSnareCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CSerumSnareCard);
+
+protected:
+	bool BeforeBounce(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CSheoldredsEdictCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CSheoldredsEdictCard);
+
+protected:
+	void EachOpponentSacrifices(CPlayer* pController, const CCardFilter* pFilter);
+	bool BeforeNontoken(CAbilityAction* pAction);
+	bool BeforeToken(CAbilityAction* pAction);
+	bool BeforePlaneswalker(CAbilityAction* pAction);
+
+	CCardFilter m_NontokenFilter;
+	CCardFilter m_TokenFilter;
+};
+
+//____________________________________________________________________________
+//
+class CTyvarsStandCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CTyvarsStandCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVanishintoEternityCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CVanishintoEternityCard);
+};
+
+//____________________________________________________________________________
+//
+class CVraskasFallCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CVraskasFallCard);
+
+protected:
+	bool BeforeSacrifice(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CWhisperoftheDrossCard : public CCard
+{
+	DECLARE_CARD_CSTOR(CWhisperoftheDrossCard);
+
+protected:
+	bool BeforeShrink(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CAnnexSentryCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CAnnexSentryCard);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+	bool BeforeReturn(CAbilityAction* pAction);
+
+	CCountedCardContainer_ m_Exiled;
+};
+
+//____________________________________________________________________________
+//
+class CApostleofInvasionCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CApostleofInvasionCard);
+};
+
+//____________________________________________________________________________
+//
+class CBasilicaShepherdCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBasilicaShepherdCard);
+
+protected:
+	bool BeforeMites(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBladedAmbassadorCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBladedAmbassadorCard);
+
+protected:
+	bool BeforeIndestructible(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CCrawlingChorusCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCrawlingChorusCard);
+
+protected:
+	bool BeforeMite(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CDuelistofDeepFaithCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CDuelistofDeepFaithCard);
+
+protected:
+	CDuringYourTurnSupport m_DuringYourTurn;
+};
+
+//____________________________________________________________________________
+//
+class CFlensingRaptorCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CFlensingRaptorCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CIncisorGliderCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CIncisorGliderCard);
+
+protected:
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, AttackSubject attacked) const;
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CIndoctrinationAttendantCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CIndoctrinationAttendantCard);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+
+	CCardFilter m_OtherPermanentFilter;
+};
+
+//____________________________________________________________________________
+//
+class CJawboneDuelistCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CJawboneDuelistCard);
+};
+
+//____________________________________________________________________________
+//
+class CKembaKhaEnduringCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CKembaKhaEnduringCard);
+
+protected:
+	bool SetCatContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeAttach(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CLeoninLightbringerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CLeoninLightbringerCard);
+
+protected:
+	CWardSupport m_Ward;
+};
+
+//____________________________________________________________________________
+//
+class CMandibleJusticiarCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMandibleJusticiarCard);
+
+protected:
+	bool SetArtifactContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMiteOverseerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMiteOverseerCard);
+
+protected:
+	CDuringYourTurnSupport m_DuringYourTurn;
+};
+
+//____________________________________________________________________________
+//
+class CMondrakGloryDominusCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMondrakGloryDominusCard);
+
+protected:
+	bool BeforeCounter(CAbilityAction* pAction);
+
+	CCardFilter m_SacrificeFilter;
+};
+
+//____________________________________________________________________________
+//
+class COrthodoxyEnforcerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(COrthodoxyEnforcerCard);
+};
+
+//____________________________________________________________________________
+//
+class CPorcelainZealotCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CPorcelainZealotCard);
+
+protected:
+	bool SetCombatContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSinewDancerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSinewDancerCard);
+
+protected:
+	BOOL IsCorrupted(BOOL bIncludeTricks);
+	bool BeforeTap(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSkrelvDefectorMiteCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSkrelvDefectorMiteCard);
+
+protected:
+	bool BeforeChoose(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CCardFilter m_BlockerFilters[5];
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CSwoopingLookoutCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSwoopingLookoutCard);
+};
+
+//____________________________________________________________________________
+//
+class CAdaptiveSporesingerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CAdaptiveSporesingerCard);
+
+protected:
+	bool BeforeMode(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CArmoredScrapgorgerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CArmoredScrapgorgerCard);
+
+protected:
+	bool BeforeExile(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBloatedContaminatorCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBloatedContaminatorCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CBranchblightStalkerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBranchblightStalkerCard);
+};
+
+//____________________________________________________________________________
+//
+class CCankerbloomCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCankerbloomCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CContagiousVorracCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CContagiousVorracCard);
+
+protected:
+	bool BeforeLook(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CCopperLonglegsCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCopperLonglegsCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CEvolvedSpinodermCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CEvolvedSpinodermCard);
+
+protected:
+	bool BeforeRemove(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CEvolvingAdaptiveCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CEvolvingAdaptiveCard);
+
+protected:
+	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CIchorspitBasiliskCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CIchorspitBasiliskCard);
+};
+
+//____________________________________________________________________________
+//
+class CLatticeBladeMantisCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CLatticeBladeMantisCard);
+
+protected:
+	bool BeforeUntap(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class COilGorgerTrollCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(COilGorgerTrollCard);
+
+protected:
+	bool BeforeGain(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CPaladinofPredationCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CPaladinofPredationCard);
+
+protected:
+	CCardFilter m_BlockerFilter;
+};
+
+//____________________________________________________________________________
+//
+class CPlagueNurseCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CPlagueNurseCard);
+
+protected:
+	bool BeforeToxic(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CPredationStewardCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CPredationStewardCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CRustvineCultivatorCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CRustvineCultivatorCard);
+
+protected:
+	bool BeforeUntap(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSkyscytheEngulferCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSkyscytheEngulferCard);
+
+protected:
+	CCardFilter m_BlockerFilter;
+};
+
+//____________________________________________________________________________
+//
+class CThrunBreakerofSilenceCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CThrunBreakerofSilenceCard);
+
+protected:
+	CHexproofFromSupport m_HexproofFrom;
+	CDuringYourTurnSupport m_DuringYourTurn;
+};
+
+//____________________________________________________________________________
+//
+class CTyrranaxAtrocityCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CTyrranaxAtrocityCard);
+};
+
+//____________________________________________________________________________
+//
+class CTyrranaxRexCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CTyrranaxRexCard);
+
+protected:
+	CWardSupport m_Ward;
+};
+
+//____________________________________________________________________________
+//
+class CVeneratedRotpriestCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CVeneratedRotpriestCard);
+
+protected:
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSubjectTargeted,
+						   CWhenSubjectTargeted::CardEventCallback, &CWhenSubjectTargeted::SetCardEventCallback > CardTriggeredAbility;
+
+	bool SetTargetedContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard, CPlayer* pByPlayer) const;
+	bool BeforePoison(CAbilityAction* pAction);
+
+	mutable const void* m_pLastAction;
+};
+
+//____________________________________________________________________________
+//
+class CVenomousBrutalizerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CVenomousBrutalizerCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CZopandrelHungerDominusCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CZopandrelHungerDominusCard);
+
+protected:
+	bool BeforeDouble(CAbilityAction* pAction);
+	bool BeforeCounter(CAbilityAction* pAction);
+
+	CCardFilter m_SacrificeFilter;
+};
+
+//____________________________________________________________________________
+//
+class CAxiomEngraverCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CAxiomEngraverCard);
+};
+
+//____________________________________________________________________________
+//
+class CBladegraftAspirantCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBladegraftAspirantCard);
+};
+
+//____________________________________________________________________________
+//
+class CCacophonyScampCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCacophonyScampCard);
+
+protected:
+	bool BeforeSacrifice(CAbilityAction* pAction);
+	bool BeforeDamage(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CChimneyRabbleCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CChimneyRabbleCard);
+
+protected:
+	bool BeforeGoblin(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CExuberantFuselingCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CExuberantFuselingCard);
+
+protected:
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CForgehammerCenturionCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CForgehammerCenturionCard);
+
+protected:
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeCantBlock(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CFurnacePunisherCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CFurnacePunisherCard);
+
+protected:
+	bool SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CFurnaceStriderCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CFurnaceStriderCard);
+
+protected:
+	bool BeforeHaste(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CKuldothaCacklerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CKuldothaCacklerCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMagmaticSprinterCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMagmaticSprinterCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class COxiddaFinisherCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(COxiddaFinisherCard);
+
+protected:
+	int CountEquipment() const;
+	BOOL Reduction0(BOOL bIncludeTricks);
+	BOOL Reduction1(BOOL bIncludeTricks);
+	BOOL Reduction2(BOOL bIncludeTricks);
+	BOOL Reduction3(BOOL bIncludeTricks);
+	BOOL Reduction4(BOOL bIncludeTricks);
+	BOOL Reduction5(BOOL bIncludeTricks);
+};
+
+//____________________________________________________________________________
+//
+class CResistanceSkywardenCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CResistanceSkywardenCard);
+};
+
+//____________________________________________________________________________
+//
+class CRhukHexgoldNabberCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CRhukHexgoldNabberCard);
+
+protected:
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeAttach(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSawbladeScampCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSawbladeScampCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CShrapnelSlingerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CShrapnelSlingerCard);
+
+protected:
+	bool BeforeDestroy(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSlobadIronGoblinCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSlobadIronGoblinCard);
+
+protected:
+	bool BeforeMana(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CUrabrasksAnointerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CUrabrasksAnointerCard);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVindictiveFlamestokerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CVindictiveFlamestokerCard);
+
+protected:
+	int GetReduction() const;
+	BOOL Reduction0(BOOL bIncludeTricks);
+	BOOL Reduction1(BOOL bIncludeTricks);
+	BOOL Reduction2(BOOL bIncludeTricks);
+	BOOL Reduction3(BOOL bIncludeTricks);
+	BOOL Reduction4(BOOL bIncludeTricks);
+	BOOL Reduction5(BOOL bIncludeTricks);
+	BOOL Reduction6(BOOL bIncludeTricks);
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeWheel(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CAmbulatoryEdificeCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CAmbulatoryEdificeCard);
+
+protected:
+	bool BeforeShrink(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CArchfiendoftheDrossCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CArchfiendoftheDrossCard);
+
+protected:
+	bool BeforeRemove(CAbilityAction* pAction);
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeLoseLife(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CBiliousSkulldwellerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBiliousSkulldwellerCard);
+};
+
+//____________________________________________________________________________
+//
+class CBlightbellyRatCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBlightbellyRatCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CBonepickerSkirgeCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CBonepickerSkirgeCard);
+};
+
+//____________________________________________________________________________
+//
+class CChitteringSkitterlingCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CChitteringSkitterlingCard);
+
+protected:
+	BOOL IsCorrupted(BOOL bIncludeTricks);
+
+	CCardFilter m_SacrificeFilter;
+};
+
+//____________________________________________________________________________
+//
+class CCruelGrimnarchCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCruelGrimnarchCard);
+
+protected:
+	bool BeforeDiscard(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CCutthroatCenturionCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCutthroatCenturionCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+
+	CCardFilter m_SacrificeFilter;
+};
+
+//____________________________________________________________________________
+//
+class CFleshlessGladiatorCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CFleshlessGladiatorCard);
+
+protected:
+	BOOL IsCorrupted(BOOL bIncludeTricks);
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGethThaneofContractsCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CGethThaneofContractsCard);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGulpingScraptrapCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CGulpingScraptrapCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CKarumonixtheRatKingCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CKarumonixtheRatKingCard);
+
+protected:
+	bool BeforeLook(CAbilityAction* pAction);
+
+	CCardFilter m_RatFilter;
+};
+
+//____________________________________________________________________________
+//
+class CKinzuoftheBleakCovenCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CKinzuoftheBleakCovenCard);
+
+protected:
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeCopy(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CNecrosquitoCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CNecrosquitoCard);
+
+protected:
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CNimraiserPaladinCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CNimraiserPaladinCard);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CPestilentSyphonerCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CPestilentSyphonerCard);
+};
+
+//____________________________________________________________________________
+//
+class CRavenousNecrotitanCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CRavenousNecrotitanCard);
+
+protected:
+	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeSacrifice(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSchemingAspirantCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSchemingAspirantCard);
+
+protected:
+	bool BeforeDrain(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSheoldredsHeadcleaverCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSheoldredsHeadcleaverCard);
+};
+
+//____________________________________________________________________________
+//
+class CStingingHivemasterCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CStingingHivemasterCard);
+
+protected:
+	bool BeforeMite(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CTestamentBearerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CTestamentBearerCard);
+
+protected:
+	bool BeforeLook(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVraanExecutionerThaneCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CVraanExecutionerThaneCard);
+
+protected:
+	bool SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeDrain(CAbilityAction* pAction);
+
+	mutable int m_nTurn;
+};
+
+//____________________________________________________________________________
+//
+class CAtmosphereSurgeonCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CAtmosphereSurgeonCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeFlying(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CChromeProwlerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CChromeProwlerCard);
+
+protected:
+	bool BeforeTap(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CEscapedExperimentCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CEscapedExperimentCard);
+
+protected:
+	bool BeforeShrink(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGitaxianAnatomistCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CGitaxianAnatomistCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CGitaxianRaptorCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CGitaxianRaptorCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGlistenerSeerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CGlistenerSeerCard);
+
+protected:
+	bool BeforeScry(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CIchorSynthesizerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CIchorSynthesizerCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMalcatorsWatcherCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMalcatorsWatcherCard);
+
+protected:
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMeldwebCuratorCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMeldwebCuratorCard);
+
+protected:
+	bool BeforeTop(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMercurialSpelldancerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMercurialSpelldancerCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CQuicksilverFisherCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CQuicksilverFisherCard);
+
+protected:
+	bool BeforeLoot(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSerumSovereignCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSerumSovereignCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeDraw(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CTekuthalInquiryDominusCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CTekuthalInquiryDominusCard);
+};
+
+//____________________________________________________________________________
+//
+class CTransplantTheoristCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CTransplantTheoristCard);
+
+protected:
+	bool BeforeLoot(CAbilityAction* pAction);
+	bool BeforeBottom(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CTrawlerDrakeCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CTrawlerDrakeCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CUnctusGrandMetatectCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CUnctusGrandMetatectCard);
+
+protected:
+	counted_ptr<CAbility> CreateLootAbility(CCard* pCard);
+	bool BeforeLoot(CAbilityAction* pAction);
+	bool BeforeArtifact(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CUnctussRetrofitterCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CUnctussRetrofitterCard);
+
+protected:
+	bool BeforeAnimate(CAbilityAction* pAction);
+	bool BeforeRemove(CAbilityAction* pAction);
+
+	std::auto_ptr<CCardIsAlsoAModifier> m_apAnimate;	// the animation, while this creature remains on the battlefield
+	CCard* m_pAnimated;
+};
+
+//____________________________________________________________________________
+//
+class CWatchfulBlisterzoaCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CWatchfulBlisterzoaCard);
+
+protected:
+	bool SetCounterContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, LPCTSTR strName, int nOld, int nNew);
+	bool BeforeDraw(CAbilityAction* pAction);
+
+	int m_nOil;
+};
+
+//____________________________________________________________________________
+//
+class CArgentumMasticoreCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CArgentumMasticoreCard);
+
+protected:
+	bool BeforeUpkeep(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CCardFilter m_MulticolorFilter;
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CAtraxaGrandUnifierCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CAtraxaGrandUnifierCard);
+
+protected:
+	bool BeforeReveal(CAbilityAction* pAction);
+	void AskNextType(CPlayer* pPlayer, int nType, int nRemaining);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+	static CardType GetRevealType(int nType);
+	static LPCTSTR GetRevealTypeName(int nType);
+
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CAtraxasSkitterfangCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CAtraxasSkitterfangCard);
+
+protected:
+	bool HasOilContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeKeyword(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CCephalopodSentryCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCephalopodSentryCard);
+};
+
+//____________________________________________________________________________
+//
+class CCharforgerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCharforgerCard);
+
+protected:
+	bool BeforeGoblin(CAbilityAction* pAction);
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CCinderslashRavagerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CCinderslashRavagerCard);
+
+protected:
+	static int CountYourOilPermanents(CCard* pCard);
+	bool BeforeDamage(CAbilityAction* pAction);
+
+	std::list<CCountReduction> m_Reductions;
+};
+
+//____________________________________________________________________________
+//
+class CDuneMoverCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CDuneMoverCard);
+
+protected:
+	bool BeforeSearch(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CEzuriStalkerOfSpheresCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CEzuriStalkerOfSpheresCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+	bool BeforeDraw(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CGlissaSunslayerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CGlissaSunslayerCard);
+
+protected:
+	bool BeforeChoose(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CIchorplateGolemCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CIchorplateGolemCard);
+
+protected:
+	bool SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeOil(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CJorKadeenFirstGoldwardenCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CJorKadeenFirstGoldwardenCard);
+
+protected:
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CKethekCrucibleGoliathCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CKethekCrucibleGoliathCard);
+
+protected:
+	bool HasOtherCreature(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeSacrifice(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CMalcatorPurityOverseerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMalcatorPurityOverseerCard);
+
+protected:
+	bool SetArtifactContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool HasThreeArtifacts(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeGolem(CAbilityAction* pAction);
+
+	mutable int m_nTurn;
+	mutable int m_nArtifacts;
+};
+
+//____________________________________________________________________________
+//
+class CMiglozMazeCrusherCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMiglozMazeCrusherCard);
+
+protected:
+	bool BeforeEvasion(CAbilityAction* pAction);
+	bool BeforePump(CAbilityAction* pAction);
+	bool BeforeDestroy(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMyrConvertCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMyrConvertCard);
+};
+
+//____________________________________________________________________________
+//
+class CMyrCustodianCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMyrCustodianCard);
+
+protected:
+	bool BeforeScry(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CMyrKinsmithCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CMyrKinsmithCard);
+
+protected:
+	bool BeforeSearch(CAbilityAction* pAction);
+
+	CCardFilter m_MyrFilter;
+};
+
+//____________________________________________________________________________
+//
+class CNecrogenRotpriestCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CNecrogenRotpriestCard);
+
+protected:
+	bool SetDamageContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, CPlayer* pToPlayer,
+		Damage damage) const;
+	bool BeforePoison(CAbilityAction* pAction);
+	bool BeforeDeathtouch(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class COvikaEnigmaGoliathCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(COvikaEnigmaGoliathCard);
+
+protected:
+	bool SetSpellContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforeGoblins(CAbilityAction* pAction);
+
+	CWardSupport m_Ward;
+};
+
+//____________________________________________________________________________
+//
+class CRiaIvorBaneOfBladeholdCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CRiaIvorBaneOfBladeholdCard);
+};
+
+//____________________________________________________________________________
+//
+class CSerumCoreChimeraCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSerumCoreChimeraCard);
+
+protected:
+	bool BeforeOil(CAbilityAction* pAction);
+	bool BeforeDraw(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CSlaughterSingerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSlaughterSingerCard);
+
+protected:
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature,
+		AttackSubject attacked) const;
+	bool BeforePump(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CSoullessJailerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CSoullessJailerCard);
+
+protected:
+	CCardFilter m_SpellFilter;
+};
+
+//____________________________________________________________________________
+//
+class CTaintedObserverCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CTaintedObserverCard);
+
+protected:
+	bool BeforeProliferate(CAbilityAction* pAction);
+
+	CProliferateSupport m_Proliferate;
+};
+
+//____________________________________________________________________________
+//
+class CVenserCorpsePuppetCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CVenserCorpsePuppetCard);
+
+protected:
+	bool BeforeChoose(CAbilityAction* pAction);
+	void OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+		DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5);
+
+	CSelectionSupport m_Selection;
+};
+
+//____________________________________________________________________________
+//
+class CVivisectionEvangelistCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CVivisectionEvangelistCard);
+
+protected:
+	bool SetCorruptedContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeDestroy(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CVoidwingHybridCard : public CFlyingCreatureCard
+{
+	DECLARE_CARD_CSTOR(CVoidwingHybridCard);
+
+protected:
+	bool BeforeReturn(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CZenithChroniclerCard : public CCreatureCard
+{
+	DECLARE_CARD_CSTOR(CZenithChroniclerCard);
+
+protected:
+	bool SetSpellContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const;
+	bool BeforeDraw(CAbilityAction* pAction);
+
+	mutable int m_nTurn;
+	mutable std::vector<const CPlayer*> m_Casters;
 };
 
 //____________________________________________________________________________

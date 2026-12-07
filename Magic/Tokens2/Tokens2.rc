@@ -363,6 +363,13 @@ BEGIN
     IDS_STRING55261         "Rebel (A)\n{R}\nCreature - Rebel\nToken\n\n2/1"
     IDS_STRING55262         "Phyrexian Mite (A)\n\nArtifact Creature - Phyrexian Mite\nToken\nToxic 1\rThis token can't block.\n1/1"
     IDS_STRING55263         "Phyrexian Beast (A)\n{G}\nCreature - Phyrexian Beast\nToken\nToxic 1\n3/3"
+    IDS_STRING55264         "Drone (A)\n\nArtifact Creature - Drone\nToken\nDeathtouch\rWhen this token leaves the battlefield, each opponent loses 2 life and you gain 2 life.\n2/2"
+    IDS_STRING55265         "Phyrexian Horror (A)\n{G}\nCreature - Phyrexian Horror\nToken\n\n0/0"
+    IDS_STRING55266         "Samurai (B)\n{W}\nCreature - Samurai\nToken\nDouble strike\n2/2"
+    IDS_STRING55267         "Phyrexian Goblin (A)\n{R}\nCreature - Phyrexian Goblin\nToken\n\n1/1"
+    IDS_STRING55268         "Phyrexian Golem (A)\n\nArtifact Creature - Phyrexian Golem\nToken\n\n3/3"
+    IDS_STRING55269         "Phyrexian Horror (B)\n{R}\nCreature - Phyrexian Horror\nToken\nTrample, haste\n0/1"
+    IDS_STRING55270         "The Hollow Sentinel\n\nLegendary Artifact Creature - Phyrexian Golem\nToken\n\n3/3"
 END
 
 #endif    // English (United States) resources

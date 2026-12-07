@@ -1234,6 +1234,7 @@ struct CardType
 		Lesson              = 0x0400000000000000,	// spell type (Strixhaven)
 		Battle              = 0x0800000000000000,	// card type (rule 310)
 		Siege               = 0x1000000000000000,	// battle type (rule 310.11)
+		Sphere              = 0x2000000000000000,	// land type (Phyrexia: All Will Be One)
 
 		_Land				= BasicLand | NonbasicLand | PseudoBasicLand,
 		_SnowLand			= Snow | _Land,
@@ -1246,6 +1247,7 @@ struct CardType
 		_PowerPlantLand		= NonbasicLand | PowerPlant,
 		_TowerLand			= NonbasicLand | Tower,
 		_DesertLand         = NonbasicLand | Desert,
+		_SphereLand         = NonbasicLand | Sphere,
 
 		_UrzasMineLand		= NonbasicLand | Urzas | Mine,
 		_UrzasPowerPlantLand	= NonbasicLand | Urzas | PowerPlant,
@@ -1253,8 +1255,8 @@ struct CardType
 
 		_ColorMask			= White | Blue | Black | Red | Green,
 		_PredefinedTypeMask = Treasure | Food | Clue | Blood | Gold | Powerstone | Incubator | Junk | Lander | Map | Role | Shard, // artifact and enchantment types of the predefined tokens
-		_LandTypeMask       = Desert | Forest | Gate | Island | Lair | Locus | Mine | Mountain | Plains | PowerPlant | Swamp | Tower | Urzas,
-		_LandTypeChangeMask = NonbasicLand | Desert | Forest | Gate | Island | Lair | Locus | Mine | Mountain | Plains | PowerPlant | Swamp | Tower | Urzas, // This is to improve land type changing abilities
+		_LandTypeMask       = Desert | Sphere | Forest | Gate | Island | Lair | Locus | Mine | Mountain | Plains | PowerPlant | Swamp | Tower | Urzas,
+		_LandTypeChangeMask = NonbasicLand | Desert | Sphere | Forest | Gate | Island | Lair | Locus | Mine | Mountain | Plains | PowerPlant | Swamp | Tower | Urzas, // This is to improve land type changing abilities
 
 		_AllOfficial		= Artifact | Creature | _Enchantment | Instant | _Land | Planeswalker | Scheme | Sorcery | Tribal | Vanguard | Battle, // Rule 300.1
 		_Permanent          = Artifact | Creature | _Enchantment | _Land | Planeswalker | Battle,

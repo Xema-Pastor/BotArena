@@ -1951,3 +1951,55 @@ class CPhyrexianBeastAToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CDroneAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDroneAToken);
+
+protected:
+	bool BeforeDrain(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianHorrorAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianHorrorAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSamuraiBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSamuraiBToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianGoblinAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianGoblinAToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianGolemAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianGolemAToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianHorrorBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianHorrorBToken);
+};
+
+//____________________________________________________________________________
+//
+class CTheHollowSentinelToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTheHollowSentinelToken);
+};
+
+//____________________________________________________________________________
+//

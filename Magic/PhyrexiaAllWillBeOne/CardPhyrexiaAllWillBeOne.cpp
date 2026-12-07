@@ -5731,6 +5731,18 @@ void CProliferateSupport::AddProliferateTrigger()
 
 void CProliferateSupport::Proliferate(CPlayer* pController)
 {
+	// Tekuthal, Inquiry Dominus (Phyrexia: All Will Be One): "If you would proliferate, proliferate twice instead." (by name)
+	int nTimes = 1;
+	CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetCardName(FALSE) == _T("Tekuthal, Inquiry Dominus"))
+			nTimes *= 2;
+	for (int i = 0; i < nTimes; ++i)
+		ProliferateOnce(pController);
+}
+
+void CProliferateSupport::ProliferateOnce(CPlayer* pController)
+{
 	// The permanents (the special trigger)
 	CSpecialEffectModifier pModifier = CSpecialEffectModifier(m_pCard, PROLIFERATE_TRIGGER_INDEX);
 	pModifier.ApplyTo(m_pCard);
@@ -7062,6 +7074,250 @@ counted_ptr<CCard> CreateCard(CGame* pGame, LPCTSTR strCardName, StringArray& ca
 	counted_ptr<CCard> cpCard;
 	do
 	{
+		DEFINE_CARD(CMirrexCard);
+		DEFINE_CARD(CTheAutonomousFurnaceCard);
+		DEFINE_CARD(CTheDrossPitsCard);
+		DEFINE_CARD(CTheFairBasilicaCard);
+		DEFINE_CARD(CTheHunterMazeCard);
+		DEFINE_CARD(CTheSurgicalBayCard);
+		DEFINE_CARD(CTheMonumentalFacadeCard);
+		DEFINE_CARD(CTheMycosynthGardensCard);
+		DEFINE_CARD(CTheSeedcoreCard);
+		DEFINE_CARD(CJacethePerfectedMindCard);
+		DEFINE_CARD(CKaitoDancingShadowCard);
+		DEFINE_CARD(CKayaIntangibleSlayerCard);
+		DEFINE_CARD(CKothFireofResistanceCard);
+		DEFINE_CARD(CLukkaBoundtoRuinCard);
+		DEFINE_CARD(CNahiritheUnforgivingCard);
+		DEFINE_CARD(CNissaAscendedAnimistCard);
+		DEFINE_CARD(CTheEternalWandererCard);
+		DEFINE_CARD(CTyvarJubilantBrawlerCard);
+		DEFINE_CARD(CVraskaBetrayalsStingCard);
+		DEFINE_CARD(CAllWillBeOneCard);
+		DEFINE_CARD(CGoliathHatcheryCard);
+		DEFINE_CARD(CMazesMantleCard);
+		DEFINE_CARD(CMesmerizingDoseCard);
+		DEFINE_CARD(CNecrogenCommunionCard);
+		DEFINE_CARD(COssificationCard);
+		DEFINE_CARD(CPlanarDisruptionCard);
+		DEFINE_CARD(CSkrelvsHiveCard);
+		DEFINE_CARD(CZealotsConvictionCard);
+		DEFINE_CARD(CBarbedBatterfistCard);
+		DEFINE_CARD(CBasilicaSkullbombCard);
+		DEFINE_CARD(CBladeholdWarWhipCard);
+		DEFINE_CARD(CBladeofSharedSoulsCard);
+		DEFINE_CARD(CChurningReservoirCard);
+		DEFINE_CARD(CConduitofWorldsCard);
+		DEFINE_CARD(CDragonwingGliderCard);
+		DEFINE_CARD(CDrossSkullbombCard);
+		DEFINE_CARD(CEncroachingMycosynthCard);
+		DEFINE_CARD(CEyeofMalcatorCard);
+		DEFINE_CARD(CFontofProgressCard);
+		DEFINE_CARD(CFurnaceSkullbombCard);
+		DEFINE_CARD(CGoldwardensHelmCard);
+		DEFINE_CARD(CHexgoldHalberdCard);
+		DEFINE_CARD(CHexgoldHoverwingsCard);
+		DEFINE_CARD(CIchormoonGauntletCard);
+		DEFINE_CARD(CIncubationSacCard);
+		DEFINE_CARD(CInfestedFleshcutterCard);
+		DEFINE_CARD(CMazeSkullbombCard);
+		DEFINE_CARD(CMeldwebStriderCard);
+		DEFINE_CARD(CMindspliceApparatusCard);
+		DEFINE_CARD(CMirranBardicheCard);
+		DEFINE_CARD(CMonumenttoPerfectionCard);
+		DEFINE_CARD(CNornsWellspringCard);
+		DEFINE_CARD(CPhyrexianAtlasCard);
+		DEFINE_CARD(CProstheticInjectorCard);
+		DEFINE_CARD(CRibskiffCard);
+		DEFINE_CARD(CStaffofCompleationCard);
+		DEFINE_CARD(CSurgicalSkullbombCard);
+		DEFINE_CARD(CSwordofForgeandFrontierCard);
+		DEFINE_CARD(CSylvokBattleChairCard);
+		DEFINE_CARD(CTabletofCompleationCard);
+		DEFINE_CARD(CTamiyosImmobilizerCard);
+		DEFINE_CARD(CTamiyosLogbookCard);
+		DEFINE_CARD(CTheFiligreeSylexCard);
+		DEFINE_CARD(CUrabrasksForgeCard);
+		DEFINE_CARD(CVatofRebirthCard);
+		DEFINE_CARD(CVeilofAssimilationCard);
+		DEFINE_CARD(CVulshokSplitterCard);
+		DEFINE_CARD(CAgainstAllOddsCard);
+		DEFINE_CARD(CAnnihilatingGlareCard);
+		DEFINE_CARD(CAwakentheSleeperCard);
+		DEFINE_CARD(CBlueSunsTwilightCard);
+		DEFINE_CARD(CCarnivorousCanopyCard);
+		DEFINE_CARD(CDistortedCuriosityCard);
+		DEFINE_CARD(CDrowninIchorCard);
+		DEFINE_CARD(CExpandtheSphereCard);
+		DEFINE_CARD(CFeedtheInfectionCard);
+		DEFINE_CARD(CGleefulDemolitionCard);
+		DEFINE_CARD(CGreenSunsTwilightCard);
+		DEFINE_CARD(CHazardousBlastCard);
+		DEFINE_CARD(CInfectiousInquiryCard);
+		DEFINE_CARD(CMoltenRebukeCard);
+		DEFINE_CARD(CNahirisSacrificeCard);
+		DEFINE_CARD(CNoxiousAssaultCard);
+		DEFINE_CARD(CRedSunsTwilightCard);
+		DEFINE_CARD(CRuthlessPredationCard);
+		DEFINE_CARD(CThirstingRootsCard);
+		DEFINE_CARD(CUnnaturalRestorationCard);
+		DEFINE_CARD(CVatEmergenceCard);
+		DEFINE_CARD(CViralSpawningCard);
+		DEFINE_CARD(CVivisurgeonsInsightCard);
+		DEFINE_CARD(CWhiteSunsTwilightCard);
+		DEFINE_CARD(CAnointwithAfflictionCard);
+		DEFINE_CARD(CAspirantsAscentCard);
+		DEFINE_CARD(CBlackSunsTwilightCard);
+		DEFINE_CARD(CBlazingCrescendoCard);
+		DEFINE_CARD(CBringtheEndingCard);
+		DEFINE_CARD(CChargeoftheMitesCard);
+		DEFINE_CARD(CCompleatDevotionCard);
+		DEFINE_CARD(CExperimentalAuguryCard);
+		DEFINE_CARD(CFreefromFleshCard);
+		DEFINE_CARD(CHexgoldSlashCard);
+		DEFINE_CARD(CInfectiousBiteCard);
+		DEFINE_CARD(CMinorMisstepCard);
+		DEFINE_CARD(COfferImmortalityCard);
+		DEFINE_CARD(CPlatedOnslaughtCard);
+		DEFINE_CARD(CProloguetoPhyresisCard);
+		DEFINE_CARD(CRebelSalvoCard);
+		DEFINE_CARD(CRejectImperfectionCard);
+		DEFINE_CARD(CResistanceReunitedCard);
+		DEFINE_CARD(CSerumSnareCard);
+		DEFINE_CARD(CSheoldredsEdictCard);
+		DEFINE_CARD(CTyvarsStandCard);
+		DEFINE_CARD(CVanishintoEternityCard);
+		DEFINE_CARD(CVraskasFallCard);
+		DEFINE_CARD(CWhisperoftheDrossCard);
+		DEFINE_CARD(CAnnexSentryCard);
+		DEFINE_CARD(CApostleofInvasionCard);
+		DEFINE_CARD(CBasilicaShepherdCard);
+		DEFINE_CARD(CBladedAmbassadorCard);
+		DEFINE_CARD(CCrawlingChorusCard);
+		DEFINE_CARD(CDuelistofDeepFaithCard);
+		DEFINE_CARD(CFlensingRaptorCard);
+		DEFINE_CARD(CIncisorGliderCard);
+		DEFINE_CARD(CIndoctrinationAttendantCard);
+		DEFINE_CARD(CJawboneDuelistCard);
+		DEFINE_CARD(CKembaKhaEnduringCard);
+		DEFINE_CARD(CLeoninLightbringerCard);
+		DEFINE_CARD(CMandibleJusticiarCard);
+		DEFINE_CARD(CMiteOverseerCard);
+		DEFINE_CARD(CMondrakGloryDominusCard);
+		DEFINE_CARD(COrthodoxyEnforcerCard);
+		DEFINE_CARD(CPorcelainZealotCard);
+		DEFINE_CARD(CSinewDancerCard);
+		DEFINE_CARD(CSkrelvDefectorMiteCard);
+		DEFINE_CARD(CSwoopingLookoutCard);
+		DEFINE_CARD(CAdaptiveSporesingerCard);
+		DEFINE_CARD(CArmoredScrapgorgerCard);
+		DEFINE_CARD(CBloatedContaminatorCard);
+		DEFINE_CARD(CBranchblightStalkerCard);
+		DEFINE_CARD(CCankerbloomCard);
+		DEFINE_CARD(CContagiousVorracCard);
+		DEFINE_CARD(CCopperLonglegsCard);
+		DEFINE_CARD(CEvolvedSpinodermCard);
+		DEFINE_CARD(CEvolvingAdaptiveCard);
+		DEFINE_CARD(CIchorspitBasiliskCard);
+		DEFINE_CARD(CLatticeBladeMantisCard);
+		DEFINE_CARD(COilGorgerTrollCard);
+		DEFINE_CARD(CPaladinofPredationCard);
+		DEFINE_CARD(CPlagueNurseCard);
+		DEFINE_CARD(CPredationStewardCard);
+		DEFINE_CARD(CRustvineCultivatorCard);
+		DEFINE_CARD(CSkyscytheEngulferCard);
+		DEFINE_CARD(CThrunBreakerofSilenceCard);
+		DEFINE_CARD(CTyrranaxAtrocityCard);
+		DEFINE_CARD(CTyrranaxRexCard);
+		DEFINE_CARD(CVeneratedRotpriestCard);
+		DEFINE_CARD(CVenomousBrutalizerCard);
+		DEFINE_CARD(CZopandrelHungerDominusCard);
+		DEFINE_CARD(CAxiomEngraverCard);
+		DEFINE_CARD(CBladegraftAspirantCard);
+		DEFINE_CARD(CCacophonyScampCard);
+		DEFINE_CARD(CChimneyRabbleCard);
+		DEFINE_CARD(CExuberantFuselingCard);
+		DEFINE_CARD(CForgehammerCenturionCard);
+		DEFINE_CARD(CFurnacePunisherCard);
+		DEFINE_CARD(CFurnaceStriderCard);
+		DEFINE_CARD(CKuldothaCacklerCard);
+		DEFINE_CARD(CMagmaticSprinterCard);
+		DEFINE_CARD(COxiddaFinisherCard);
+		DEFINE_CARD(CResistanceSkywardenCard);
+		DEFINE_CARD(CRhukHexgoldNabberCard);
+		DEFINE_CARD(CSawbladeScampCard);
+		DEFINE_CARD(CShrapnelSlingerCard);
+		DEFINE_CARD(CSlobadIronGoblinCard);
+		DEFINE_CARD(CUrabrasksAnointerCard);
+		DEFINE_CARD(CVindictiveFlamestokerCard);
+		DEFINE_CARD(CAmbulatoryEdificeCard);
+		DEFINE_CARD(CArchfiendoftheDrossCard);
+		DEFINE_CARD(CBiliousSkulldwellerCard);
+		DEFINE_CARD(CBlightbellyRatCard);
+		DEFINE_CARD(CBonepickerSkirgeCard);
+		DEFINE_CARD(CChitteringSkitterlingCard);
+		DEFINE_CARD(CCruelGrimnarchCard);
+		DEFINE_CARD(CCutthroatCenturionCard);
+		DEFINE_CARD(CFleshlessGladiatorCard);
+		DEFINE_CARD(CGethThaneofContractsCard);
+		DEFINE_CARD(CGulpingScraptrapCard);
+		DEFINE_CARD(CKarumonixtheRatKingCard);
+		DEFINE_CARD(CKinzuoftheBleakCovenCard);
+		DEFINE_CARD(CNecrosquitoCard);
+		DEFINE_CARD(CNimraiserPaladinCard);
+		DEFINE_CARD(CPestilentSyphonerCard);
+		DEFINE_CARD(CRavenousNecrotitanCard);
+		DEFINE_CARD(CSchemingAspirantCard);
+		DEFINE_CARD(CSheoldredsHeadcleaverCard);
+		DEFINE_CARD(CStingingHivemasterCard);
+		DEFINE_CARD(CTestamentBearerCard);
+		DEFINE_CARD(CVraanExecutionerThaneCard);
+		DEFINE_CARD(CAtmosphereSurgeonCard);
+		DEFINE_CARD(CChromeProwlerCard);
+		DEFINE_CARD(CEscapedExperimentCard);
+		DEFINE_CARD(CGitaxianAnatomistCard);
+		DEFINE_CARD(CGitaxianRaptorCard);
+		DEFINE_CARD(CGlistenerSeerCard);
+		DEFINE_CARD(CIchorSynthesizerCard);
+		DEFINE_CARD(CMalcatorsWatcherCard);
+		DEFINE_CARD(CMeldwebCuratorCard);
+		DEFINE_CARD(CMercurialSpelldancerCard);
+		DEFINE_CARD(CQuicksilverFisherCard);
+		DEFINE_CARD(CSerumSovereignCard);
+		DEFINE_CARD(CTekuthalInquiryDominusCard);
+		DEFINE_CARD(CTransplantTheoristCard);
+		DEFINE_CARD(CTrawlerDrakeCard);
+		DEFINE_CARD(CUnctusGrandMetatectCard);
+		DEFINE_CARD(CUnctussRetrofitterCard);
+		DEFINE_CARD(CWatchfulBlisterzoaCard);
+		DEFINE_CARD(CArgentumMasticoreCard);
+		DEFINE_CARD(CAtraxaGrandUnifierCard);
+		DEFINE_CARD(CAtraxasSkitterfangCard);
+		DEFINE_CARD(CCephalopodSentryCard);
+		DEFINE_CARD(CCharforgerCard);
+		DEFINE_CARD(CCinderslashRavagerCard);
+		DEFINE_CARD(CDuneMoverCard);
+		DEFINE_CARD(CEzuriStalkerOfSpheresCard);
+		DEFINE_CARD(CGlissaSunslayerCard);
+		DEFINE_CARD(CIchorplateGolemCard);
+		DEFINE_CARD(CJorKadeenFirstGoldwardenCard);
+		DEFINE_CARD(CKethekCrucibleGoliathCard);
+		DEFINE_CARD(CMalcatorPurityOverseerCard);
+		DEFINE_CARD(CMiglozMazeCrusherCard);
+		DEFINE_CARD(CMyrConvertCard);
+		DEFINE_CARD(CMyrCustodianCard);
+		DEFINE_CARD(CMyrKinsmithCard);
+		DEFINE_CARD(CNecrogenRotpriestCard);
+		DEFINE_CARD(COvikaEnigmaGoliathCard);
+		DEFINE_CARD(CRiaIvorBaneOfBladeholdCard);
+		DEFINE_CARD(CSerumCoreChimeraCard);
+		DEFINE_CARD(CSlaughterSingerCard);
+		DEFINE_CARD(CSoullessJailerCard);
+		DEFINE_CARD(CTaintedObserverCard);
+		DEFINE_CARD(CVenserCorpsePuppetCard);
+		DEFINE_CARD(CVivisectionEvangelistCard);
+		DEFINE_CARD(CVoidwingHybridCard);
+		DEFINE_CARD(CZenithChroniclerCard);
 	} while (false);
 
 	return cpCard;
@@ -7164,14 +7420,15 @@ bool COneForMirrodinSupport::BeforeRebel(CAbilityAction* pAction)
 //
 COneCompleatedSupport::COneCompleatedSupport(CCard* pCard)
 	: m_pCard(pCard)
-	, m_bCompleated(FALSE)
+	, m_nLifeSymbols(0)
 {
 }
 
-void COneCompleatedSupport::AddCompleated(LPCTSTR strSecondColorCost, LPCTSTR strLifeCost)
+void COneCompleatedSupport::AddCompleated(LPCTSTR strSecondColorCost, LPCTSTR strLifeCost, LPCTSTR strTwoLifeCost)
 {
 	m_pCard->GetSpells().GetAt(0)->SetResolutionStartedCallback(
 		CAbility::ResolutionStartedCallback(this, &COneCompleatedSupport::BeforeNormalCast));
+	if (strSecondColorCost)
 	{
 		counted_ptr<CSpell> cpSpell(::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(),
 			strSecondColorCost, TRUE));
@@ -7179,15 +7436,9 @@ void COneCompleatedSupport::AddCompleated(LPCTSTR strSecondColorCost, LPCTSTR st
 		cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &COneCompleatedSupport::BeforeNormalCast));
 		m_pCard->AddSpell(cpSpell.GetPointer());
 	}
-	{
-		counted_ptr<CSpell> cpSpell(::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(),
-			strLifeCost, TRUE));
-		cpSpell->AddPayLifeDeltaCost(Life(-2));
-		cpSpell->SetMainSpell(FALSE);
-		cpSpell->SetAbilityText(_T("Casts paying 2 life for the Phyrexian mana (two fewer loyalty counters)"));
-		cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &COneCompleatedSupport::BeforeLifeCast));
-		m_pCard->AddSpell(cpSpell.GetPointer());
-	}
+	AddLifeVersion(strLifeCost, 1);
+	if (strTwoLifeCost)
+		AddLifeVersion(strTwoLifeCost, 2);
 	{
 		// (the loyalty counters are removed when it enters, without the stack)
 		typedef
@@ -7202,25 +7453,8137 @@ void COneCompleatedSupport::AddCompleated(LPCTSTR strSecondColorCost, LPCTSTR st
 	}
 }
 
+void COneCompleatedSupport::AddLifeVersion(LPCTSTR strCost, int nSymbols)
+{
+	counted_ptr<CSpell> cpSpell(::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(), strCost, TRUE));
+	cpSpell->AddPayLifeDeltaCost(Life(-2 * nSymbols));
+	cpSpell->SetMainSpell(FALSE);
+	if (nSymbols == 1)
+	{
+		cpSpell->SetAbilityText(_T("Casts paying 2 life for the Phyrexian mana (two fewer loyalty counters)"));
+		cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &COneCompleatedSupport::BeforeLifeCast));
+	}
+	else
+	{
+		cpSpell->SetAbilityText(_T("Casts paying 4 life for the Phyrexian mana (four fewer loyalty counters)"));
+		cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &COneCompleatedSupport::BeforeTwoLifeCast));
+	}
+	m_pCard->AddSpell(cpSpell.GetPointer());
+}
+
 bool COneCompleatedSupport::BeforeNormalCast(CAbilityAction* pAction)
 {
-	m_bCompleated = FALSE;
+	m_nLifeSymbols = 0;
 	return true;
 }
 
 bool COneCompleatedSupport::BeforeLifeCast(CAbilityAction* pAction)
 {
-	m_bCompleated = TRUE;
+	m_nLifeSymbols = 1;
+	return true;
+}
+
+bool COneCompleatedSupport::BeforeTwoLifeCast(CAbilityAction* pAction)
+{
+	m_nLifeSymbols = 2;
 	return true;
 }
 
 bool COneCompleatedSupport::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
 	CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
 {
-	if (moveType == MoveType::Cast && m_bCompleated)
-		CCardCounterModifier(LOYALTY_COUNTER, -2).ApplyTo(m_pCard);
-	m_bCompleated = FALSE;
+	if (moveType == MoveType::Cast && m_nLifeSymbols > 0)
+		CCardCounterModifier(LOYALTY_COUNTER, -2 * m_nLifeSymbols).ApplyTo(m_pCard);
+	m_nLifeSymbols = 0;
 	return false;
+}
+
+//____________________________________________________________________________
+//
+CMirrexCard::CMirrexCard(CGame* pGame, UINT nID)
+	: CNonbasicLandCard(pGame, _T("Mirrex"), nID, CardType::_SphereLand)
+{
+	// {T}: Add {C}.
+	AddColorlessManaAbility(this);
+
+	// {T}: Add one mana of any color. Activate only if this land entered this turn.
+	LPCTSTR colors[] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, colors[i]));
+		cpAbility->AddTapCost();
+		AddPlayableIf(this, cpAbility.GetPointer(), &CMirrexCard::EnteredThisTurn);
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {3}, {T}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+	counted_ptr<CActivatedAbility<CTokenProductionSpell>> cpToken(
+		::CreateObject<CActivatedAbility<CTokenProductionSpell>>(this, _T("3"),
+			PHYREXIAN_MITE_A_TOKEN_NAME_ONE, PHYREXIAN_MITE_A_TOKEN_ID_ONE, 1));
+	cpToken->AddTapCost();
+	AddAbility(cpToken.GetPointer());
+}
+
+BOOL CMirrexCard::EnteredThisTurn(BOOL bIncludeTricks)
+{
+	return GetInplayGameTurnNumber() == GetGame()->GetGameTurnNumber();
+}
+
+//____________________________________________________________________________
+//
+COneSphereLandBase::COneSphereLandBase(CGame* pGame, LPCTSTR strCardName, UINT nID, LPCTSTR strMana)
+	: CNonbasicLandCard(pGame, strCardName, nID, CardType::_SphereLand)
+{
+	// This land enters tapped.
+	SetIntoPlayTapped();
+
+	// {T}: Add {C}.
+	AddTapManaAbility(this, strMana);
+
+	// {1}{C}, {T}, Sacrifice this land: Draw a card.
+	CString strCost;
+	strCost.Format(_T("1%s"), strMana);
+	counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, (LPCTSTR)strCost, 1));
+	cpAbility->AddTapCost();
+	cpAbility->AddSacrificeCost();
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CTheAutonomousFurnaceCard::CTheAutonomousFurnaceCard(CGame* pGame, UINT nID)
+	: COneSphereLandBase(pGame, _T("The Autonomous Furnace"), nID, RED_MANA_TEXT)
+{
+}
+
+//____________________________________________________________________________
+//
+CTheDrossPitsCard::CTheDrossPitsCard(CGame* pGame, UINT nID)
+	: COneSphereLandBase(pGame, _T("The Dross Pits"), nID, BLACK_MANA_TEXT)
+{
+}
+
+//____________________________________________________________________________
+//
+CTheFairBasilicaCard::CTheFairBasilicaCard(CGame* pGame, UINT nID)
+	: COneSphereLandBase(pGame, _T("The Fair Basilica"), nID, WHITE_MANA_TEXT)
+{
+}
+
+//____________________________________________________________________________
+//
+CTheHunterMazeCard::CTheHunterMazeCard(CGame* pGame, UINT nID)
+	: COneSphereLandBase(pGame, _T("The Hunter Maze"), nID, GREEN_MANA_TEXT)
+{
+}
+
+//____________________________________________________________________________
+//
+CTheSurgicalBayCard::CTheSurgicalBayCard(CGame* pGame, UINT nID)
+	: COneSphereLandBase(pGame, _T("The Surgical Bay"), nID, BLUE_MANA_TEXT)
+{
+}
+
+//____________________________________________________________________________
+//
+CTheMonumentalFacadeCard::CTheMonumentalFacadeCard(CGame* pGame, UINT nID)
+	: CNonbasicLandCard(pGame, _T("The Monumental Facade"), nID, CardType::_SphereLand)
+{
+	// This land enters with two oil counters on it.
+	GetCounterContainer()->ScheduleCounter(OIL_COUNTER, 2, true, ZoneId::_AllZones, ZoneId::Battlefield, true);
+
+	// {T}: Add {C}.
+	AddColorlessManaAbility(this);
+
+	// {T}, Remove an oil counter from this land: Put an oil counter on target artifact or creature you control. Activate only as a
+	// sorcery.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""), NewArtifactOrCreatureComparer(), FALSE));
+	cpAbility->AddTapCost();
+	cpAbility->GetCost().AddCounterCost(GetCounterContainer()->GetCounter(OIL_COUNTER), -1);
+	cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->GetTargetModifier().CCardModifiers::push_back(new CCardCounterModifier(OIL_COUNTER, +1));
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CTheMycosynthGardensCard::CTheMycosynthGardensCard(CGame* pGame, UINT nID)
+	: CNonbasicLandCard(pGame, _T("The Mycosynth Gardens"), nID, CardType::_SphereLand)
+{
+	// {T}: Add {C}.
+	AddColorlessManaAbility(this);
+
+	// {1}, {T}: Add one mana of any color.
+	LPCTSTR colors[] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T("1"), AbilityType::Activated, colors[i]));
+		cpAbility->AddTapCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {X}, {T}: This land becomes a copy of target nontoken artifact you control with mana value X.
+	// Not implemented: a land can't become a copy of an artifact.
+}
+
+//____________________________________________________________________________
+//
+CTheSeedcoreCard::CTheSeedcoreCard(CGame* pGame, UINT nID)
+	: CNonbasicLandCard(pGame, _T("The Seedcore"), nID, CardType::_SphereLand)
+{
+	// {T}: Add {C}.
+	AddColorlessManaAbility(this);
+
+	// {T}: Add one mana of any color. Spend this mana only to cast Phyrexian creature spells.
+	// Partial: the mana has no restriction (as the Powerstones of The Brothers' War).
+	AddAnyColorManaAbility(this);
+
+	// Corrupted - {T}: Target 1/1 creature gets +2/+1 until end of turn. Activate only if an opponent has three or more poison counters.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""),
+			new AndCardComparer(new CreaturePowerComparer<std::equal_to<int>>(1), new CreatureToughnessComparer<std::equal_to<int>>(1)),
+			FALSE));
+	cpAbility->AddTapCost();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTheSeedcoreCard::BeforePump));
+	AddPlayableIf(this, cpAbility.GetPointer(), &CTheSeedcoreCard::IsCorrupted);
+	AddAbility(cpAbility.GetPointer());
+}
+
+BOOL CTheSeedcoreCard::IsCorrupted(BOOL bIncludeTricks)
+{
+	return HasCorrupted(GetController());
+}
+
+bool CTheSeedcoreCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 2, 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+#define DRONE_A_TOKEN_NAME_ONE				_T("Drone (A)")
+#define DRONE_A_TOKEN_ID_ONE				55264
+#define PHYREXIAN_HORROR_A_TOKEN_NAME_ONE	_T("Phyrexian Horror (A)")
+#define PHYREXIAN_HORROR_A_TOKEN_ID_ONE		55265
+#define SAMURAI_B_TOKEN_NAME_ONE			_T("Samurai (B)")
+#define SAMURAI_B_TOKEN_ID_ONE				55266
+#define KOTH_FIRE_OF_RESISTANCE_EMBLEM_NAME	_T("Koth, Fire of Resistance Emblem")
+#define KOTH_FIRE_OF_RESISTANCE_EMBLEM_ID	61192
+
+//____________________________________________________________________________
+//
+CJacethePerfectedMindCard::CJacethePerfectedMindCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Jace, the Perfected Mind"), nID,
+		_T("2") BLUE_MANA_TEXT BLUE_MANA_TEXT, PlaneswalkerType::Jace, 5)
+	, m_Compleated(this)
+{
+	// {2}{U}{U/P}. Compleated
+	m_Compleated.AddCompleated(NULL, _T("2") BLUE_MANA_TEXT);
+
+	// +1: Until your next turn, up to one target creature gets -3/-0.
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, +1, new AnyCreatureComparer, FALSE, Characteristic::Negative,
+		&CJacethePerfectedMindCard::BeforeShrink);
+	pAbility->GetTargeting()->SetSubjectCount(0, 1);
+	pAbility->SetAbilityText(_T("+1: Until your next turn, up to one target creature gets -3/-0."));
+
+	// -2: Target player mills three cards. Then if a graveyard has twenty or more cards in it, you draw three cards. Otherwise, you draw a
+	// card.
+	AddPlayerLoyaltyAbility(this, -2, &CJacethePerfectedMindCard::BeforeMill);
+
+	// -X: Target player mills three times X cards.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""), FALSE_CARD_COMPARER, TRUE));
+	cpAbility->GetCost().AddCounterCost(GetLoyaltyCounter(), SpecialNumber::AnyNegative);
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetAbilityText(_T("-X: Target player mills three times X cards."));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CJacethePerfectedMindCard::BeforeMillX));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CJacethePerfectedMindCard::BeforeShrink(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		ApplyCreatureUntilYourNextTurn(pTarget, new CPowerModifier(Power(-3), FALSE), pAction->GetController());
+	return false;
+}
+
+bool CJacethePerfectedMindCard::BeforeMill(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	if (pPlayer)
+		Mill(pPlayer, 3);
+	BOOL bTwenty = FALSE;
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip)->GetZoneById(ZoneId::Graveyard)->GetSize() >= 20)
+			bTwenty = TRUE;
+	DrawCards(GetGame(), pAction->GetController(), bTwenty ? 3 : 1);
+	return false;
+}
+
+bool CJacethePerfectedMindCard::BeforeMillX(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	int nX = GetX(pAction);
+	if (pPlayer && nX > 0)
+		Mill(pPlayer, 3 * nX);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CKaitoDancingShadowCard::CKaitoDancingShadowCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Kaito, Dancing Shadow"), nID,
+		_T("2") BLUE_MANA_TEXT BLACK_MANA_TEXT, PlaneswalkerType::Kaito, 3)
+	, m_nTurn(-1)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CKaitoDancingShadowCard::OnSelected))
+{
+	// Whenever one or more creatures you control deal combat damage to a player, you may return one of them to its owner's hand. If you
+	// do, you may activate loyalty abilities of Kaito twice this turn rather than only once.
+	// Partial: returning a creature allows one more loyalty ability this turn (if one was already activated).
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenDamageDealt,
+							   CWhenDamageDealt::PlayerEventCallback, &CWhenDamageDealt::SetPlayerEventCallback > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->GetTrigger().SetToOpponentsOnly(TRUE);
+		cpAbility->GetTrigger().SetCombatDamageOnly(TRUE);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CKaitoDancingShadowCard::SetDamageContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKaitoDancingShadowCard::BeforeReturn));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// +1: Up to one target creature can't attack or block until your next turn.
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, +1, new AnyCreatureComparer, FALSE, Characteristic::Negative,
+		&CKaitoDancingShadowCard::BeforeCantAttack);
+	pAbility->GetTargeting()->SetSubjectCount(0, 1);
+	pAbility->SetAbilityText(_T("+1: Up to one target creature can't attack or block until your next turn."));
+
+	// 0: Draw a card.
+	AddLoyaltyAbility(this, 0, _T("0: Draw a card."), &CKaitoDancingShadowCard::BeforeDraw);
+
+	// -2: Create a 2/2 colorless Drone artifact creature token with deathtouch and "When this token leaves the battlefield, each opponent
+	// loses 2 life and you gain 2 life."
+	AddLoyaltyAbility(this, -2, _T("-2: Create a 2/2 colorless Drone artifact creature token with deathtouch."), &CKaitoDancingShadowCard::BeforeDrone);
+}
+
+bool CKaitoDancingShadowCard::SetDamageContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard,
+	CPlayer* pToPlayer, Damage damage) const
+{
+	// (one or more creatures: once each turn)
+	if (!pFromCard || !pFromCard->GetCardType().IsCreature() || m_nTurn == GetGame()->GetGameTurnNumber())
+		return false;
+	m_nTurn = GetGame()->GetGameTurnNumber();
+	return true;
+}
+
+bool CKaitoDancingShadowCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	std::vector<SelectionEntry> entries;
+	CCountedCardContainer creatures;
+	GetCreatures(GetGame(), pController, TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+	{
+		CCard* pCard = creatures.GetAt(i);
+		if (!pCard->GetCardFlag()->HasDealtCombatDamage())
+			continue;
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)pCard;
+		entry.cpAssociatedCard = pCard;
+		entry.strText.Format(_T("Return %s to its owner's hand"), pCard->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	if (!entries.empty())
+		m_Selection.AddSelectionRequest(entries, 0, 1, this, pController);
+	return true;
+}
+
+void CKaitoDancingShadowCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+		CCard* pCard = (CCard*)it->dwContext;
+		if (pCard->GetZoneId() != ZoneId::Battlefield)
+			continue;
+		CMoveCardModifier(ZoneId::Battlefield, ZoneId::Hand, TRUE, MoveType::Others, pSelectionPlayer).ApplyTo(pCard);
+		m_bTurnAbilityUsed = FALSE;	// (another loyalty ability this turn)
+	}
+}
+
+bool CKaitoDancingShadowCard::BeforeCantAttack(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		CreatureKeywordUntilYourNextTurn(pTarget, CreatureKeyword::CantAttack | CreatureKeyword::CantBlock, pAction->GetController());
+	return false;
+}
+
+bool CKaitoDancingShadowCard::BeforeDraw(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+bool CKaitoDancingShadowCard::BeforeDrone(CAbilityAction* pAction)
+{
+	CreateTokens(GetGame(), pAction->GetController(), DRONE_A_TOKEN_NAME_ONE, DRONE_A_TOKEN_ID_ONE, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CKayaIntangibleSlayerCard::CKayaIntangibleSlayerCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Kaya, Intangible Slayer"), nID,
+		_T("3") WHITE_MANA_TEXT WHITE_MANA_TEXT BLACK_MANA_TEXT BLACK_MANA_TEXT, PlaneswalkerType::Kaya, 6)
+{
+	// Hexproof
+	GetCardKeyword()->AddHexproof(FALSE);
+
+	// +2: Each opponent loses 3 life and you gain 3 life.
+	AddLoyaltyAbility(this, +2, _T("+2: Each opponent loses 3 life and you gain 3 life."), &CKayaIntangibleSlayerCard::BeforeDrain);
+
+	// 0: You draw two cards. Then each opponent may scry 1.
+	AddLoyaltyAbility(this, 0, _T("0: You draw two cards. Then each opponent may scry 1."), &CKayaIntangibleSlayerCard::BeforeDraw);
+
+	// -3: Exile target creature or enchantment. If it wasn't an Aura, create a token that's a copy of it, except it's a 1/1 white Spirit
+	// creature with flying in addition to its other types.
+	// Partial: the copy of a noncreature enchantment isn't created (a noncreature card can't become a creature).
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, -3,
+		new CardTypeComparer(CardType::Creature | CardType::_Enchantment, false), FALSE, Characteristic::Negative,
+		&CKayaIntangibleSlayerCard::BeforeExile);
+	pAbility->SetAbilityText(_T("-3: Exile target creature or enchantment. If it wasn't an Aura, create a 1/1 white Spirit copy of it with flying."));
+}
+
+bool CKayaIntangibleSlayerCard::BeforeDrain(CAbilityAction* pAction)
+{
+	DrainOpponents(this, pAction->GetController(), 3, TRUE);
+	return true;
+}
+
+bool CKayaIntangibleSlayerCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	DrawCards(GetGame(), pController, 2);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pController)
+			CScryModifier(GetGame(), 1).ApplyTo(GetGame()->GetPlayer(ip));
+	return true;
+}
+
+bool CKayaIntangibleSlayerCard::BeforeExile(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	BOOL bAura = (pTarget->GetCardType() & CardType::_Aura).Any() ? TRUE : FALSE;
+	BOOL bCreature = pTarget->GetCardType().IsCreature() ? TRUE : FALSE;
+	CMoveCardModifier(ZoneId::Battlefield, ZoneId::Exile, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pTarget);
+	if (bAura || !bCreature || pTarget->GetZoneId() != ZoneId::Exile || pTarget->GetCardType().IsToken())
+		return false;
+
+	CCountedCardContainer tokens;
+	CCardCopyModifier(GetGame(), this, NULL, NULL, &tokens).ApplyTo(pTarget);
+	for (int i = 0; i < tokens.GetSize(); ++i)
+	{
+		CCreatureCard* pToken = dynamic_cast<CCreatureCard*>(tokens.GetAt(i));
+		if (!pToken)
+			continue;
+		SetBasePowerToughness(pToken, 1, 1, FALSE);
+		CCardColorModifier(CardType::White).ApplyTo(pToken);
+		CCreatureTypeModifier(SingleCreatureType::Spirit, TRUE).ApplyTo(pToken);
+		pToken->GetCreatureKeyword()->AddFlying(FALSE);
+	}
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CKothFireofResistanceCard::CKothFireofResistanceCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Koth, Fire of Resistance"), nID,
+		_T("2") RED_MANA_TEXT RED_MANA_TEXT, PlaneswalkerType::Koth, 4)
+	, m_MountainFilter(_T("a basic Mountain card"), _T("basic Mountain cards"),
+		new AndCardComparer(new CardTypeComparer(CardType::BasicLand, false), new CardTypeComparer(CardType::Mountain, false)))
+{
+	// +2: Search your library for a basic Mountain card, reveal it, put it into your hand, then shuffle.
+	AddLoyaltyAbility(this, +2, _T("+2: Search your library for a basic Mountain card, reveal it, put it into your hand, then shuffle."),
+		&CKothFireofResistanceCard::BeforeSearch);
+
+	// -3: Koth deals damage to target creature equal to the number of Mountains you control.
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, -3, new AnyCreatureComparer, FALSE, Characteristic::Negative,
+		&CKothFireofResistanceCard::BeforeDamage);
+	pAbility->SetAbilityText(_T("-3: Koth deals damage to target creature equal to the number of Mountains you control."));
+
+	// -7: You get an emblem with "Whenever a Mountain you control enters, this emblem deals 4 damage to any target."
+	AddEmblemLoyaltyAbility(this, -7, KOTH_FIRE_OF_RESISTANCE_EMBLEM_NAME, KOTH_FIRE_OF_RESISTANCE_EMBLEM_ID,
+		_T("-7: You get an emblem with \"Whenever a Mountain you control enters, this emblem deals 4 damage to any target.\" Activates"));
+}
+
+bool CKothFireofResistanceCard::BeforeSearch(CAbilityAction* pAction)
+{
+	SearchToHand(GetGame(), pAction->GetController(), 1, &m_MountainFilter);
+	return true;
+}
+
+bool CKothFireofResistanceCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	int nMountains = CCardFilter::GetFilter(_T("Mountains"))->CountIncluded(
+		pAction->GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+	if (pTarget)
+		DealDamageToCreature(this, pTarget, nMountains);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CLukkaBoundtoRuinCard::CLukkaBoundtoRuinCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Lukka, Bound to Ruin"), nID,
+		_T("2") RED_MANA_TEXT RED_MANA_TEXT GREEN_MANA_TEXT, PlaneswalkerType::Lukka, 5)
+	, m_Compleated(this)
+{
+	// {2}{R}{R/G/P}{G}. Compleated
+	m_Compleated.AddCompleated(_T("2") RED_MANA_TEXT GREEN_MANA_TEXT GREEN_MANA_TEXT, _T("2") RED_MANA_TEXT GREEN_MANA_TEXT);
+
+	// +1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.
+	// Partial: the mana has no restriction.
+	AddLoyaltyAbility(this, +1, _T("+1: Add {R}{G}."), &CLukkaBoundtoRuinCard::BeforeMana);
+
+	// -1: Create a 3/3 green Phyrexian Beast creature token with toxic 1.
+	AddLoyaltyAbility(this, -1, _T("-1: Create a 3/3 green Phyrexian Beast creature token with toxic 1."), &CLukkaBoundtoRuinCard::BeforeBeast);
+
+	// -4: Lukka deals X damage divided as you choose among any number of target creatures and/or planeswalkers, where X is the greatest
+	// power among creatures you control as you activate this ability.
+	// Partial: X damage to one target creature or planeswalker (X as the ability resolves).
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, -4, NewCreatureOrPlaneswalkerComparer(), FALSE,
+		Characteristic::Negative, &CLukkaBoundtoRuinCard::BeforeDamage);
+	pAbility->SetAbilityText(_T("-4: Lukka deals X damage to target creature or planeswalker, where X is the greatest power among creatures you control."));
+}
+
+bool CLukkaBoundtoRuinCard::BeforeMana(CAbilityAction* pAction)
+{
+	CManaPoolModifier(CManaPoolModifier::Operation::Add, CManaPool::CManaPool(RED_MANA_TEXT GREEN_MANA_TEXT)).ApplyTo(pAction->GetController());
+	return true;
+}
+
+bool CLukkaBoundtoRuinCard::BeforeBeast(CAbilityAction* pAction)
+{
+	CreateTokens(GetGame(), pAction->GetController(), PHYREXIAN_BEAST_A_TOKEN_NAME_ONE, PHYREXIAN_BEAST_A_TOKEN_ID_ONE, 1);
+	return true;
+}
+
+bool CLukkaBoundtoRuinCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	int nX = 0;
+	CCountedCardContainer creatures;
+	GetCreatures(GetGame(), pAction->GetController(), TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+	{
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(creatures.GetAt(i));
+		if (pCreature && GET_INTEGER(pCreature->GetPower()) > nX)
+			nX = GET_INTEGER(pCreature->GetPower());
+	}
+	if (pTarget)
+		DealDamageToCreatureOrPlaneswalker(this, pTarget, nX);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CNahiritheUnforgivingCard::CNahiritheUnforgivingCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Nahiri, the Unforgiving"), nID,
+		_T("1") RED_MANA_TEXT RED_MANA_TEXT WHITE_MANA_TEXT, PlaneswalkerType::Nahiri, 5)
+	, m_Compleated(this)
+{
+	// {1}{R}{R/W/P}{W}. Compleated
+	m_Compleated.AddCompleated(_T("1") RED_MANA_TEXT WHITE_MANA_TEXT WHITE_MANA_TEXT, _T("1") RED_MANA_TEXT WHITE_MANA_TEXT);
+
+	// +1: Until your next turn, up to one target creature attacks a player each combat if able.
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, +1, new AnyCreatureComparer, FALSE, Characteristic::Negative,
+		&CNahiritheUnforgivingCard::BeforeMustAttack);
+	pAbility->GetTargeting()->SetSubjectCount(0, 1);
+	pAbility->SetAbilityText(_T("+1: Until your next turn, up to one target creature attacks a player each combat if able."));
+
+	// +1: Discard a card, then draw a card.
+	AddLoyaltyAbility(this, +1, _T("+1: Discard a card, then draw a card."), &CNahiritheUnforgivingCard::BeforeRummage);
+
+	// 0: Exile target creature or Equipment card with mana value less than Nahiri's loyalty from your graveyard. Create a token that's a
+	// copy of it. That token gains haste. Exile it at the beginning of the next end step.
+	CActivatedAbility<CTargetSpell>* pCopy = AddTargetLoyaltyAbility(this, 0,
+		new CardTypeComparer(CardType::Creature | CardType::Equipment, false), FALSE, Characteristic::Positive,
+		&CNahiritheUnforgivingCard::BeforeCopy);
+	pCopy->GetTargeting()->GetSubjectCardFilter().AddComparer(new OneLoyaltyManaValueComparer(this));
+	pCopy->GetTargeting()->SetSubjectZoneId(ZoneId::Graveyard);
+	pCopy->GetTargeting()->SetIncludeControllerCardsOnly();
+	pCopy->SetAbilityText(_T("0: Exile target creature or Equipment card with mana value less than Nahiri's loyalty from your graveyard. Create a token copy of it with haste."));
+}
+
+bool CNahiritheUnforgivingCard::BeforeMustAttack(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		CreatureKeywordUntilYourNextTurn(pTarget, CreatureKeyword::MustAttackEachCombat, pAction->GetController());
+	return false;
+}
+
+bool CNahiritheUnforgivingCard::BeforeRummage(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	DiscardCards(GetGame(), pController, 1);
+	DrawCards(GetGame(), pController, 1);
+	return true;
+}
+
+bool CNahiritheUnforgivingCard::BeforeCopy(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (!pCard || pCard->GetZoneId() != ZoneId::Graveyard)
+		return false;
+	CPlayer* pController = pAction->GetController();
+	CMoveCardModifier(ZoneId::Graveyard, ZoneId::Exile, TRUE, MoveType::Others, pController).ApplyTo(pCard);
+
+	// (the token gains haste and is exiled at the next end step, as Kiki-Jiki)
+	CCountedCardContainer tokens;
+	CCardCopyModifier(GetGame(), this, NULL, NULL, &tokens).ApplyTo(pCard);
+	for (int i = 0; i < tokens.GetSize(); ++i)
+	{
+		CCreatureCard* pToken = dynamic_cast<CCreatureCard*>(tokens.GetAt(i));
+		if (pToken)
+			pToken->GetCreatureKeyword()->AddHaste(FALSE);
+	}
+	if (tokens.GetSize() > 0)
+		CContainerEffectModifier(GetGame(), _T("End Step Exile Effect"), 61061, &tokens).ApplyTo(pController);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CNissaAscendedAnimistCard::CNissaAscendedAnimistCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Nissa, Ascended Animist"), nID,
+		_T("3") GREEN_MANA_TEXT GREEN_MANA_TEXT GREEN_MANA_TEXT GREEN_MANA_TEXT, PlaneswalkerType::Nissa, 7)
+	, m_Compleated(this)
+{
+	// {3}{G}{G}{G/P}{G/P}. Compleated (two fewer loyalty counters for each symbol paid with life)
+	m_Compleated.AddCompleated(NULL, _T("3") GREEN_MANA_TEXT GREEN_MANA_TEXT GREEN_MANA_TEXT, _T("3") GREEN_MANA_TEXT GREEN_MANA_TEXT);
+
+	// +1: Create an X/X green Phyrexian Horror creature token, where X is Nissa's loyalty.
+	AddLoyaltyAbility(this, +1, _T("+1: Create an X/X green Phyrexian Horror creature token, where X is Nissa's loyalty."),
+		&CNissaAscendedAnimistCard::BeforeHorror);
+
+	// -1: Destroy target artifact or enchantment.
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, -1,
+		new CardTypeComparer(CardType::Artifact | CardType::_Enchantment, false), FALSE, Characteristic::Negative,
+		&CNissaAscendedAnimistCard::BeforeDestroy);
+	pAbility->SetAbilityText(_T("-1: Destroy target artifact or enchantment."));
+
+	// -7: Until end of turn, creatures you control get +1/+1 for each Forest you control and gain trample.
+	AddLoyaltyAbility(this, -7, _T("-7: Until end of turn, creatures you control get +1/+1 for each Forest you control and gain trample."),
+		&CNissaAscendedAnimistCard::BeforePump);
+}
+
+bool CNissaAscendedAnimistCard::BeforeHorror(CAbilityAction* pAction)
+{
+	int nX = GetZoneId() == ZoneId::Battlefield ? GetLoyaltyCounter()->GetCount() : 0;
+	CCountedCardContainer tokens;
+	CTokenCreationModifier(GetGame(), PHYREXIAN_HORROR_A_TOKEN_NAME_ONE, PHYREXIAN_HORROR_A_TOKEN_ID_ONE, 1, FALSE, ZoneId::Battlefield,
+		&tokens).ApplyTo(pAction->GetController());
+	for (int i = 0; i < tokens.GetSize(); ++i)
+		SetBasePowerToughness(tokens.GetAt(i), nX, nX, FALSE);
+	return true;
+}
+
+bool CNissaAscendedAnimistCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	DestroyPermanent(GetFirstCardTarget(pAction), pAction->GetController());
+	return false;
+}
+
+bool CNissaAscendedAnimistCard::BeforePump(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	int nForests = CCardFilter::GetFilter(_T("Forests"))->CountIncluded(pController->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+	PumpCreatures(GetGame(), pController, nForests, nForests, CreatureKeyword::Trample);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CTheEternalWandererCard::CTheEternalWandererCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("The Eternal Wanderer"), nID,
+		_T("4") WHITE_MANA_TEXT WHITE_MANA_TEXT, PlaneswalkerType::Null, 5)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CTheEternalWandererCard::OnSelected))
+{
+	// No more than one creature can attack The Eternal Wanderer each combat.
+	// Not implemented: the engine can't limit the attackers of a planeswalker.
+
+	// +1: Exile up to one target artifact or creature. Return that card to the battlefield under its owner's control at the beginning
+	// of that player's next end step.
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, +1, NewArtifactOrCreatureComparer(), FALSE,
+		Characteristic::Negative, &CTheEternalWandererCard::BeforeExile);
+	pAbility->GetTargeting()->SetSubjectCount(0, 1);
+	pAbility->SetAbilityText(_T("+1: Exile up to one target artifact or creature. Return it at the beginning of its owner's next end step."));
+
+	// 0: Create a 2/2 white Samurai creature token with double strike.
+	AddLoyaltyAbility(this, 0, _T("0: Create a 2/2 white Samurai creature token with double strike."), &CTheEternalWandererCard::BeforeSamurai);
+
+	// -4: For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way.
+	AddLoyaltyAbility(this, -4, _T("-4: For each player, choose a creature that player controls. Each player sacrifices all creatures they control not chosen this way."),
+		&CTheEternalWandererCard::BeforeSacrifice);
+}
+
+bool CTheEternalWandererCard::BeforeExile(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	CPlayer* pOwner = pTarget->GetOwner();
+	CMoveCardModifier(ZoneId::Battlefield, ZoneId::Exile, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pTarget);
+	if (pTarget->GetZoneId() != ZoneId::Exile || pTarget->GetCardType().IsToken())
+		return false;
+
+	// (as Nezahal, at the next end step of the owner)
+	CScheduledCardModifier pModifier = CScheduledCardModifier(GetGame(),
+		new CMoveCardModifier(ZoneId::Exile, ZoneId::Battlefield, TRUE, MoveType::Others, pOwner),
+		TurnNumberDelta(-1), NodeId::EndStep, false, CScheduledCardModifier::Operation::ApplyToLater,
+		CScheduledCardModifier::DeltaOption::CustomPlayerTurn, pOwner);
+	pModifier.ApplyTo(pTarget);
+	return false;
+}
+
+bool CTheEternalWandererCard::BeforeSamurai(CAbilityAction* pAction)
+{
+	CreateTokens(GetGame(), pAction->GetController(), SAMURAI_B_TOKEN_NAME_ONE, SAMURAI_B_TOKEN_ID_ONE, 1);
+	return true;
+}
+
+bool CTheEternalWandererCard::BeforeSacrifice(CAbilityAction* pAction)
+{
+	RequestPlayer(pAction->GetController(), 0);
+	return true;
+}
+
+// You choose a creature of each player in turn; the player sacrifices the other creatures they control
+void CTheEternalWandererCard::RequestPlayer(CPlayer* pController, int nPlayer)
+{
+	for (; nPlayer < GetGame()->GetPlayerCount(); ++nPlayer)
+	{
+		CCountedCardContainer creatures;
+		GetCreatures(GetGame(), GetGame()->GetPlayer(nPlayer), TRUE, creatures);
+		if (creatures.GetSize() == 0)
+			continue;
+		std::vector<SelectionEntry> entries;
+		for (int i = 0; i < creatures.GetSize(); ++i)
+		{
+			SelectionEntry entry;
+			entry.dwContext = (DWORD)creatures.GetAt(i);
+			entry.cpAssociatedCard = creatures.GetAt(i);
+			entry.strText.Format(_T("Keep %s"), creatures.GetAt(i)->GetCardName(TRUE));
+			entries.push_back(entry);
+		}
+		m_Selection.AddSelectionRequest(entries, 1, 1, this, pController, (DWORD)nPlayer);
+		return;
+	}
+}
+
+void CTheEternalWandererCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	CCard* pKept = NULL;
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+		if (it->bSelected)
+			pKept = (CCard*)it->dwContext;
+
+	CPlayer* pPlayer = GetGame()->GetPlayer((int)dwContext1);
+	CCountedCardContainer creatures;
+	GetCreatures(GetGame(), pPlayer, TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+		if (creatures.GetAt(i) != pKept && creatures.GetAt(i)->GetZoneId() == ZoneId::Battlefield)
+			CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, pPlayer).ApplyTo(creatures.GetAt(i));
+
+	RequestPlayer(pSelectionPlayer, (int)dwContext1 + 1);
+}
+
+//____________________________________________________________________________
+//
+CTyvarJubilantBrawlerCard::CTyvarJubilantBrawlerCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Tyvar, Jubilant Brawler"), nID,
+		_T("1") BLACK_MANA_TEXT GREEN_MANA_TEXT, PlaneswalkerType::Tyvar, 3)
+	, m_ReturnFilter(_T("a creature card with mana value 2 or less"), _T("creature cards with mana value 2 or less"),
+		new AndCardComparer(new CardTypeComparer(CardType::Creature, false), new ConvertedManaCostComparer<std::less_equal<int>>(2)))
+{
+	// You may activate abilities of creatures you control as though those creatures had haste.
+	// Not implemented: the summoning sickness can't be ignored for the abilities only.
+
+	// +1: Untap up to one target creature.
+	CActivatedAbility<CTargetSpell>* pAbility = AddTargetLoyaltyAbility(this, +1, new AnyCreatureComparer, FALSE, Characteristic::Positive,
+		&CTyvarJubilantBrawlerCard::BeforeUntap);
+	pAbility->GetTargeting()->SetSubjectCount(0, 1);
+	pAbility->SetAbilityText(_T("+1: Untap up to one target creature."));
+
+	// -2: Mill three cards, then you may return a creature card with mana value 2 or less from your graveyard to the battlefield.
+	AddLoyaltyAbility(this, -2, _T("-2: Mill three cards, then you may return a creature card with mana value 2 or less from your graveyard to the battlefield."),
+		&CTyvarJubilantBrawlerCard::BeforeMill);
+}
+
+bool CTyvarJubilantBrawlerCard::BeforeUntap(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget && pTarget->GetOrientation()->IsTapped())
+		CCardOrientationModifier(FALSE).ApplyTo(pTarget);
+	return false;
+}
+
+bool CTyvarJubilantBrawlerCard::BeforeMill(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	Mill(pController, 3);
+	ChooseAndMove(GetGame(), pController, ZoneId::Graveyard, 0, 1, &m_ReturnFilter, ZoneId::Battlefield, MoveType::Others);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CVraskaBetrayalsStingCard::CVraskaBetrayalsStingCard(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Vraska, Betrayal's Sting"), nID,
+		_T("4") BLACK_MANA_TEXT BLACK_MANA_TEXT, PlaneswalkerType::Vraska, 6)
+	, m_Compleated(this)
+	, m_Proliferate(this)
+{
+	// {4}{B}{B/P}. Compleated
+	m_Compleated.AddCompleated(NULL, _T("4") BLACK_MANA_TEXT);
+	m_Proliferate.AddProliferateTrigger();
+
+	// 0: You draw a card and lose 1 life. Proliferate.
+	AddLoyaltyAbility(this, 0, _T("0: You draw a card and lose 1 life. Proliferate."), &CVraskaBetrayalsStingCard::BeforeDraw);
+
+	// -2: Target creature becomes a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color" and loses all other
+	// card types and abilities.
+	// Not implemented: a creature can't become a noncreature artifact or lose all its abilities.
+
+	// -9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference.
+	AddPlayerLoyaltyAbility(this, -9, &CVraskaBetrayalsStingCard::BeforePoison);
+}
+
+bool CVraskaBetrayalsStingCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	DrawCards(GetGame(), pController, 1);
+	LoseLife(this, pController, 1);
+	m_Proliferate.Proliferate(pController);
+	return true;
+}
+
+bool CVraskaBetrayalsStingCard::BeforePoison(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	if (pPlayer && pPlayer->GetPoisonCounters() < 9)
+		CPoisonModifier(GetGame(), 9 - pPlayer->GetPoisonCounters()).ApplyTo(pPlayer);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CAllWillBeOneCard::CAllWillBeOneCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("All Will Be One"), CardType::GlobalEnchantment, nID,
+		_T("3") RED_MANA_TEXT RED_MANA_TEXT, AbilityType::Enchantment)
+{
+	// Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to target opponent,
+	// creature an opponent controls, or planeswalker an opponent controls.
+	// Partial: the counters put on permanents you control (the engine doesn't know who puts a counter, nor the poison counters).
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenCounterMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+	cpAbility->GetTrigger().SetOnIncreaseOnly(TRUE);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	cpAbility->GetTargeting().SetIncludeNonControllerCardsOnly();
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetIncludeOpponentPlayersOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CAllWillBeOneCard::SetCounterContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CAllWillBeOneCard::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CAllWillBeOneCard::SetCounterContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, LPCTSTR strName,
+	int nOld, int nNew)
+{
+	if (nNew <= nOld)
+		return false;
+	triggerContext.nValue1 = (DWORD)(nNew - nOld);
+	return true;
+}
+
+bool CAllWillBeOneCard::BeforeDamage(CAbilityAction* pAction)
+{
+	DealDamageToAnyTarget(this, pAction, GetTriggerValue1(pAction));
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CGoliathHatcheryCard::CGoliathHatcheryCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Goliath Hatchery"), CardType::GlobalEnchantment, nID,
+		_T("4") GREEN_MANA_TEXT GREEN_MANA_TEXT, AbilityType::Enchantment)
+{
+	// When this enchantment enters, create two 3/3 green Phyrexian Beast creature tokens with toxic 1.
+	AddEnterTrigger(this, &CGoliathHatcheryCard::BeforeBeasts);
+
+	// Corrupted - At the beginning of your upkeep, if an opponent has three or more poison counters, choose a creature you control, then
+	// draw cards equal to its total toxic value. (the creature with the greatest toxic value is chosen)
+	AddStepTrigger(this, NodeId::UpkeepStep, false, &CGoliathHatcheryCard::SetUpkeepContext, &CGoliathHatcheryCard::BeforeDraw);
+}
+
+bool CGoliathHatcheryCard::BeforeBeasts(CAbilityAction* pAction)
+{
+	CreateTokens(GetGame(), pAction->GetController(), PHYREXIAN_BEAST_A_TOKEN_NAME_ONE, PHYREXIAN_BEAST_A_TOKEN_ID_ONE, 2);
+	return true;
+}
+
+bool CGoliathHatcheryCard::SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return HasCorrupted(GetController()) ? true : false;
+}
+
+bool CGoliathHatcheryCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	if (!HasCorrupted(pController))
+		return true;
+	int nToxic = 0;
+	CCountedCardContainer creatures;
+	GetCreatures(GetGame(), pController, TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+		if (creatures.GetAt(i)->GetToxic() > nToxic)
+			nToxic = creatures.GetAt(i)->GetToxic();
+	if (nToxic > 0)
+		DrawCards(GetGame(), pController, nToxic);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMazesMantleCard::CMazesMantleCard(CGame* pGame, UINT nID)
+	: CChgPwrTghAttrEnchantCard(pGame, _T("Maze's Mantle"), nID,
+		_T("2") GREEN_MANA_TEXT, Power(+2), Life(+2))
+{
+	// Flash. Enchant creature. Enchanted creature gets +2/+2.
+	GetCardKeyword()->AddFlash(FALSE);
+
+	// When this Aura enters, if enchanted creature has toxic, that creature gains hexproof until end of turn.
+	AddEnterTrigger(this, &CMazesMantleCard::BeforeHexproof);
+}
+
+bool CMazesMantleCard::BeforeHexproof(CAbilityAction* pAction)
+{
+	CCard* pCreature = GetEnchantedOn();
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield && pCreature->GetToxic() > 0)
+		GainCardKeyword(pCreature, CardKeyword::Hexproof);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMesmerizingDoseCard::CMesmerizingDoseCard(CGame* pGame, UINT nID)
+	: CChgPwrTghAttrEnchantCard(pGame, _T("Mesmerizing Dose"), nID,
+		_T("1") BLUE_MANA_TEXT BLUE_MANA_TEXT, Power(+0), Life(+0))
+	, m_Proliferate(this)
+{
+	// Enchant creature. Enchanted creature doesn't untap during its controller's untap step. (as Claustrophobia)
+	m_pChgPwrTghAttrEnchant->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	m_pChgPwrTghAttrEnchant->GetCardKeywordMod().GetModifier().SetToAdd(CardKeyword::NoUntapInUntapPhase);
+	m_pChgPwrTghAttrEnchant->GetCardKeywordMod().GetModifier().SetOneTurnOnly(FALSE);
+
+	// When this Aura enters, tap enchanted creature, then proliferate.
+	m_Proliferate.AddProliferateTrigger();
+	AddEnterTrigger(this, &CMesmerizingDoseCard::BeforeTap);
+}
+
+bool CMesmerizingDoseCard::BeforeTap(CAbilityAction* pAction)
+{
+	CCard* pCreature = GetEnchantedOn();
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield && !pCreature->GetOrientation()->IsTapped())
+		CCardOrientationModifier(TRUE).ApplyTo(pCreature);
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CNecrogenCommunionCard::CNecrogenCommunionCard(CGame* pGame, UINT nID)
+	: CChgPwrTghAttrEnchantCard(pGame, _T("Necrogen Communion"), nID,
+		_T("1") BLACK_MANA_TEXT, Power(+0), Life(+0))
+{
+	// Enchant creature you control. Enchanted creature has toxic 2. (as Arrest, a card modifier linked to the Aura)
+	m_pChgPwrTghAttrEnchant->GetTargeting()->SetIncludeControllerCardsOnly();
+	m_pChgPwrTghAttrEnchant->GetCreatureKeywordMod().LinkCardModifier(new CToxicModifier(2));
+
+	// When enchanted creature dies, return that card to the battlefield under your control. (as Infernal Scarring)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CNecrogenCommunionCard::SetDiesContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNecrogenCommunionCard::BeforeReturn));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CNecrogenCommunionCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (pCard != GetEnchantedOn() || !pCard->GetCardType().IsCreature() || pCard->GetCardType().IsToken())
+		return false;
+	triggerContext.nValue1 = (DWORD)pCard;
+	return true;
+}
+
+bool CNecrogenCommunionCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CCard* pCard = (CCard*)GetTriggerValue1(pAction);
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+	{
+		CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, FALSE, MoveType::Others, pAction->GetController());
+		pModifier.SetToPlayer(pAction->GetController());
+		pModifier.ApplyTo(pCard);
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+COssificationCard::COssificationCard(CGame* pGame, UINT nID)
+	: CEnchantCard(pGame, _T("Ossification"), CardType::EnchantLand, nID, _T("1") WHITE_MANA_TEXT,
+		new CardTypeComparer(CardType::BasicLand, false))
+{
+	// Enchant basic land you control
+	m_pEnchantSpell->GetTargeting()->SetIncludeControllerCardsOnly();
+	m_pEnchantSpell->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+
+	// When this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &COssificationCard::BeforeExile, false, Characteristic::Negative);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	pTargeting->SetIncludeNonControllerCardsOnly();
+	AddLeaveTrigger(this, &COssificationCard::BeforeReturn);
+}
+
+bool COssificationCard::BeforeExile(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		ExileUntilLeaves(m_Exiled, pAction->GetAssociatedCard(), pAction->GetController());
+	return false;
+}
+
+bool COssificationCard::BeforeReturn(CAbilityAction* pAction)
+{
+	ReturnExiled(m_Exiled, pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CPlanarDisruptionCard::CPlanarDisruptionCard(CGame* pGame, UINT nID)
+	: CChgPwrTghAttrEnchantCard(pGame, _T("Planar Disruption"), nID,
+		_T("1") WHITE_MANA_TEXT,
+		Power(+0), Life(+0),
+		CreatureKeyword::CantAttack | CreatureKeyword::CantBlock)
+	, m_CardFilter(_T("enchanted by this"), _T("enchanted by this"), new EnchantedByComparer(this))
+{
+	// Enchant artifact, creature, or planeswalker. Enchanted permanent can't attack or block, and its activated abilities can't be
+	// activated. (as Arrest)
+	// Partial: it can only enchant a creature.
+	m_pChgPwrTghAttrEnchant->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	CCantActivateAbilitiesModifier* pModifier = new CCantActivateAbilitiesModifier(GetGame(), &m_CardFilter);
+	m_pChgPwrTghAttrEnchant->GetCreatureKeywordMod().LinkCardModifier(pModifier);
+}
+
+//____________________________________________________________________________
+//
+CSkrelvsHiveCard::CSkrelvsHiveCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Skrelv's Hive"), CardType::GlobalEnchantment, nID,
+		_T("1") WHITE_MANA_TEXT, AbilityType::Enchantment)
+{
+	// At the beginning of your upkeep, you lose 1 life and create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1
+	// and "This token can't block."
+	AddStepTrigger<CSkrelvsHiveCard>(this, NodeId::UpkeepStep, false, NULL, &CSkrelvsHiveCard::BeforeMite);
+
+	// Corrupted - As long as an opponent has three or more poison counters, creatures you control with toxic have lifelink.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new AndCardComparer(new AnyCreatureComparer, new ToxicComparer),
+			Power(+0), Life(+0)));
+	cpAbility->GetCardKeywordMod().GetModifier().SetToAdd(CardKeyword::Lifelink);
+	cpAbility->GetCardKeywordMod().GetModifier().SetOneTurnOnly(FALSE);
+	cpAbility->SetAffectControllerCardsOnly();
+	SetCorrupted(cpAbility.GetPointer());
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSkrelvsHiveCard::BeforeMite(CAbilityAction* pAction)
+{
+	LoseLife(this, pAction->GetController(), 1);
+	CreateMites(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CZealotsConvictionCard::CZealotsConvictionCard(CGame* pGame, UINT nID)
+	: CChgPwrTghAttrEnchantCard(pGame, _T("Zealot's Conviction"), nID,
+		WHITE_MANA_TEXT, Power(+1), Life(+1))
+{
+	// Flash. Enchant creature. Enchanted creature gets +1/+1.
+	GetCardKeyword()->AddFlash(FALSE);
+
+	// Corrupted - As long as an opponent has three or more poison counters, enchanted creature gets an additional +1/+0 and has first
+	// strike.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new EnchantedByComparer(this),
+			Power(+1), Life(+0), CreatureKeyword::FirstStrike));
+	SetCorrupted(cpAbility.GetPointer());
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+#define PHYREXIAN_GOBLIN_A_TOKEN_NAME_ONE	_T("Phyrexian Goblin (A)")
+#define PHYREXIAN_GOBLIN_A_TOKEN_ID_ONE		55267
+#define PHYREXIAN_GOLEM_A_TOKEN_NAME_ONE	_T("Phyrexian Golem (A)")
+#define PHYREXIAN_GOLEM_A_TOKEN_ID_ONE		55268
+#define PHYREXIAN_HORROR_B_TOKEN_NAME_ONE	_T("Phyrexian Horror (B)")
+#define PHYREXIAN_HORROR_B_TOKEN_ID_ONE		55269
+#define MELDWEB_STRIDER_VEHICLE_NAME		_T("Meldweb Strider (Vehicle)")
+#define MELDWEB_STRIDER_VEHICLE_ID			64206
+#define RIBSKIFF_VEHICLE_NAME				_T("Ribskiff (Vehicle)")
+#define RIBSKIFF_VEHICLE_ID					64207
+#define PHYREXIAN_EYE_A_TOKEN_NAME_ONE		_T("Phyrexian Eye (A)")
+#define PHYREXIAN_EYE_A_TOKEN_ID_ONE		64208
+
+// "This artifact enters with N oil counters on it."
+static void EntersWithOil(CCard* pCard, int nCount)
+{
+	pCard->GetCounterContainer()->ScheduleCounter(OIL_COUNTER, nCount, true, ZoneId::_AllZones, ZoneId::Battlefield, true);
+}
+
+// "Remove N oil counters from this artifact" as a cost
+static void AddRemoveOilCost(CAbility* pAbility, CCard* pCard, int nCount)
+{
+	pAbility->GetCost().AddCounterCost(pCard->GetCounterContainer()->GetCounter(OIL_COUNTER), -nCount);
+}
+
+// An Equipment with For Mirrodin!: the equip ability with its bonus, then For Mirrodin!
+static CEquipAbility* AddForMirrodinEquip(CCard* pEquipment, COneForMirrodinSupport& forMirrodin, LPCTSTR strCost, int nPower,
+	int nToughness, CreatureKeyword keywords)
+{
+	CEquipAbility* pEquip = AddSimpleEquip(pEquipment, strCost, nPower, nToughness, keywords);
+	forMirrodin.AddForMirrodin();
+	return pEquip;
+}
+
+//____________________________________________________________________________
+//
+CBarbedBatterfistCard::CBarbedBatterfistCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Barbed Batterfist"), CardType::Artifact | CardType::Equipment, nID,
+		_T("1") RED_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature gets +1/-1. Equip {1}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("1"), 1, -1, CreatureKeyword::Null);
+}
+
+//____________________________________________________________________________
+//
+COneSkullbombBase::COneSkullbombBase(CGame* pGame, LPCTSTR strCardName, UINT nID)
+	: CInPlaySpellCard(pGame, strCardName, CardType::Artifact, nID, _T("1"), AbilityType::Artifact)
+{
+	// {1}, Sacrifice this artifact: Draw a card.
+	counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T("1"), 1));
+	cpAbility->AddSacrificeCost();
+	AddAbility(cpAbility.GetPointer());
+}
+
+// "<cost>, Sacrifice this artifact: <effect on target>. Draw a card. Activate only as a sorcery." (the callback does the effect, draws
+// and returns false)
+CActivatedAbility<CTargetSpell>* COneSkullbombBase::AddSecondAbility(LPCTSTR strCost, CardComparer* pComparer, Characteristic characteristic,
+	LPCTSTR strText)
+{
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, strCost, pComparer, FALSE));
+	cpAbility->AddSacrificeCost();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(characteristic);
+	cpAbility->SetAbilityText(strText);
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	AddAbility(cpAbility.GetPointer());
+	return cpAbility.GetPointer();
+}
+
+//____________________________________________________________________________
+//
+CBasilicaSkullbombCard::CBasilicaSkullbombCard(CGame* pGame, UINT nID)
+	: COneSkullbombBase(pGame, _T("Basilica Skullbomb"), nID)
+{
+	// {2}{W}, Sacrifice this artifact: Target creature you control gets +2/+2 and gains flying until end of turn. Draw a card. Activate
+	// only as a sorcery.
+	CActivatedAbility<CTargetSpell>* pAbility = AddSecondAbility(_T("2") WHITE_MANA_TEXT, new AnyCreatureComparer, Characteristic::Positive,
+		_T("Target creature you control gets +2/+2 and gains flying until end of turn. Draw a card. Activates"));
+	pAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	pAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CBasilicaSkullbombCard::BeforePump));
+}
+
+bool CBasilicaSkullbombCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 2, 2, CreatureKeyword::Flying);
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CBladeholdWarWhipCard::CBladeholdWarWhipCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Bladehold War-Whip"), CardType::Artifact | CardType::Equipment, nID,
+		_T("1") RED_MANA_TEXT WHITE_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature has double strike. Equip {3}{R}{W}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("3") RED_MANA_TEXT WHITE_MANA_TEXT, 0, 0, CreatureKeyword::DoubleStrike);
+
+	// Equip abilities you activate of other Equipment cost {1} less to activate.
+	// Not implemented: the cost of the abilities of other cards can't be changed.
+}
+
+//____________________________________________________________________________
+//
+CBladeofSharedSoulsCard::CBladeofSharedSoulsCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Blade of Shared Souls"), CardType::Artifact | CardType::Equipment, nID,
+		_T("2") BLUE_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equip {2}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("2"), 0, 0, CreatureKeyword::Null);
+
+	// Whenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, you may have that
+	// creature become a copy of another target creature you control.
+	// Not implemented: a permanent can't become a copy of another one.
+}
+
+//____________________________________________________________________________
+//
+CChurningReservoirCard::CChurningReservoirCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Churning Reservoir"), CardType::Artifact, nID,
+		RED_MANA_TEXT, AbilityType::Artifact)
+	, m_nOilTurn(-1)
+{
+	// At the beginning of your upkeep, put an oil counter on another target nontoken artifact or creature you control.
+	CTargeting* pTargeting = AddStepTargetTrigger<CChurningReservoirCard>(this, NodeId::UpkeepStep, NULL, &CChurningReservoirCard::BeforeOil,
+		Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(NewArtifactOrCreatureComparer());
+	pTargeting->GetSubjectCardFilter().AddComparer(new NegateCardComparer(new CardTypeComparer(CardType::Token, false)));
+	pTargeting->GetSubjectCardFilter().AddComparer(new NegateCardComparer(new SpecificCardComparer(this)));
+	pTargeting->SetIncludeControllerCardsOnly();
+
+	// (remembers the turn an oil counter was removed from a permanent you controlled, without triggering; partial: a permanent with an
+	// oil counter put into a graveyard counts only if its counters are removed with an event)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCounterMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CChurningReservoirCard::SetCounterContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {2}, {T}: Create a 1/1 red Phyrexian Goblin creature token. Activate only if an oil counter was removed from a permanent you
+	// controlled this turn or a permanent with an oil counter on it was put into a graveyard this turn.
+	counted_ptr<CActivatedAbility<CTokenProductionSpell>> cpToken(
+		::CreateObject<CActivatedAbility<CTokenProductionSpell>>(this, _T("2"),
+			PHYREXIAN_GOBLIN_A_TOKEN_NAME_ONE, PHYREXIAN_GOBLIN_A_TOKEN_ID_ONE, 1));
+	cpToken->AddTapCost();
+	AddPlayableIf(this, cpToken.GetPointer(), &CChurningReservoirCard::OilRemovedThisTurn);
+	AddAbility(cpToken.GetPointer());
+}
+
+bool CChurningReservoirCard::BeforeOil(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(pTarget);
+	return false;
+}
+
+bool CChurningReservoirCard::SetCounterContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, LPCTSTR strName,
+	int nOld, int nNew)
+{
+	if (nNew < nOld && CString(strName) == OIL_COUNTER)
+		m_nOilTurn = GetGame()->GetGameTurnNumber();
+	return false;
+}
+
+BOOL CChurningReservoirCard::OilRemovedThisTurn(BOOL bIncludeTricks)
+{
+	return m_nOilTurn == GetGame()->GetGameTurnNumber();
+}
+
+//____________________________________________________________________________
+//
+CConduitofWorldsCard::CConduitofWorldsCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Conduit of Worlds"), CardType::Artifact, nID,
+		_T("2") GREEN_MANA_TEXT GREEN_MANA_TEXT, AbilityType::Artifact)
+{
+	// You may play lands from your graveyard. (as Ramunap Excavator)
+	counted_ptr<CPlayerEffectEnchantment> cpAbility(
+		::CreateObject<CPlayerEffectEnchantment>(this,
+			PlayerEffectType::PlayCardsFromGraveyard,
+			(int)CCardFilter::GetFilter(_T("lands"))));
+	cpAbility->SetAffectControllerOnly();
+	AddAbility(cpAbility.GetPointer());
+
+	// {T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you
+	// do, you can't cast additional spells this turn. Activate only as a sorcery.
+	// Not implemented: a card can't be cast from the graveyard during a resolution.
+}
+
+//____________________________________________________________________________
+//
+CDragonwingGliderCard::CDragonwingGliderCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Dragonwing Glider"), CardType::Artifact | CardType::Equipment, nID,
+		_T("3") RED_MANA_TEXT RED_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature gets +2/+2 and has flying and haste. Equip {3}{R}{R}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("3") RED_MANA_TEXT RED_MANA_TEXT, 2, 2, CreatureKeyword::Flying | CreatureKeyword::Haste);
+}
+
+//____________________________________________________________________________
+//
+CDrossSkullbombCard::CDrossSkullbombCard(CGame* pGame, UINT nID)
+	: COneSkullbombBase(pGame, _T("Dross Skullbomb"), nID)
+{
+	// {2}{B}, Sacrifice this artifact: Return target creature card from your graveyard to your hand. Draw a card. Activate only as a
+	// sorcery.
+	CActivatedAbility<CTargetSpell>* pAbility = AddSecondAbility(_T("2") BLACK_MANA_TEXT, new CardTypeComparer(CardType::Creature, false),
+		Characteristic::Positive, _T("Return target creature card from your graveyard to your hand. Draw a card. Activates"));
+	pAbility->GetTargeting()->SetSubjectZoneId(ZoneId::Graveyard);
+	pAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	pAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CDrossSkullbombCard::BeforeReturn));
+}
+
+bool CDrossSkullbombCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CEncroachingMycosynthCard::CEncroachingMycosynthCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Encroaching Mycosynth"), CardType::Artifact, nID,
+		_T("3") BLUE_MANA_TEXT, AbilityType::Artifact)
+{
+	// Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control
+	// and nonland permanent cards you own that aren't on the battlefield. (as Prismatic Omen)
+	// Partial: only the permanents on the battlefield.
+	counted_ptr<CCardTypeEnchantment> cpAbility(
+		::CreateObject<CCardTypeEnchantment>(this,
+			new AndCardComparer(new CardTypeComparer(CardType::_Permanent, false),
+				new NegateCardComparer(new CardTypeComparer(CardType::_Land, false))),
+			CardType::Artifact, CardType::Null));
+	cpAbility->SetAffectControllerCardsOnly();
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CEyeofMalcatorCard::CEyeofMalcatorCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Eye of Malcator"), CardType::Artifact, nID,
+		_T("2") BLUE_MANA_TEXT, AbilityType::Artifact)
+{
+	// When this artifact enters, scry 2.
+	AddEnterTrigger(this, &CEyeofMalcatorCard::BeforeScry);
+
+	// Whenever another artifact you control enters, this artifact becomes a 4/4 Phyrexian Eye artifact creature until end of turn.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CEyeofMalcatorCard::SetArtifactContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CEyeofMalcatorCard::BeforeAnimate));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CEyeofMalcatorCard::BeforeScry(CAbilityAction* pAction)
+{
+	CScryModifier(GetGame(), 2, this).ApplyTo(pAction->GetController());
+	return true;
+}
+
+bool CEyeofMalcatorCard::SetArtifactContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return pCard != this;
+}
+
+bool CEyeofMalcatorCard::BeforeAnimate(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield || GetIsAlsoA())
+		return true;
+
+	// (an IsAlsoA until end of turn, as Levitating Statue)
+	CCardIsAlsoAModifier* pAnimate = new CCardIsAlsoAModifier(PHYREXIAN_EYE_A_TOKEN_NAME_ONE, PHYREXIAN_EYE_A_TOKEN_ID_ONE, pAction->GetController());
+	CScheduledCardModifier pRemove = CScheduledCardModifier(GetGame(), pAnimate,
+		TurnNumberDelta(-1), NodeId::CleanupStep2, true, CScheduledCardModifier::Operation::RemoveFromLater);
+	pAnimate->ApplyTo(this);
+	pRemove.ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CFontofProgressCard::CFontofProgressCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Font of Progress"), CardType::Artifact, nID,
+		BLUE_MANA_TEXT, AbilityType::Artifact)
+{
+	// This artifact enters with two oil counters on it.
+	EntersWithOil(this, 2);
+
+	// {3}, {T}: Target player mills X cards, where X is the number of oil counters on this artifact.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T("3"), FALSE_CARD_COMPARER, TRUE));
+	cpAbility->AddTapCost();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetAbilityText(_T("Target player mills X cards, where X is the number of oil counters on this artifact. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CFontofProgressCard::BeforeMill));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CFontofProgressCard::BeforeMill(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	int nX = CountCounters(this, OIL_COUNTER);
+	if (pPlayer && nX > 0)
+		Mill(pPlayer, nX);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CFurnaceSkullbombCard::CFurnaceSkullbombCard(CGame* pGame, UINT nID)
+	: COneSkullbombBase(pGame, _T("Furnace Skullbomb"), nID)
+{
+	// {1}{R}, Sacrifice this artifact: Put two oil counters on target artifact or creature you control. Draw a card. Activate only as a
+	// sorcery.
+	CActivatedAbility<CTargetSpell>* pAbility = AddSecondAbility(_T("1") RED_MANA_TEXT, NewArtifactOrCreatureComparer(), Characteristic::Positive,
+		_T("Put two oil counters on target artifact or creature you control. Draw a card. Activates"));
+	pAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	pAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CFurnaceSkullbombCard::BeforeOil));
+}
+
+bool CFurnaceSkullbombCard::BeforeOil(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		CCardCounterModifier(OIL_COUNTER, +2).ApplyTo(pTarget);
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CGoldwardensHelmCard::CGoldwardensHelmCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Goldwarden's Helm"), CardType::Artifact | CardType::Equipment, nID,
+		_T("2") WHITE_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature gets +0/+1. Equip {1}{W}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("1") WHITE_MANA_TEXT, 0, 1, CreatureKeyword::Null);
+}
+
+//____________________________________________________________________________
+//
+CHexgoldHalberdCard::CHexgoldHalberdCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Hexgold Halberd"), CardType::Artifact | CardType::Equipment, nID,
+		_T("1") RED_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+	, m_DuringYourTurn(this)
+{
+	// For Mirrodin! Equip {2}{R}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("2") RED_MANA_TEXT, 0, 0, CreatureKeyword::Null);
+
+	// During your turn, equipped creature has first strike and trample.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new EquippedByComparer(this),
+			Power(+0), Life(+0), CreatureKeyword::FirstStrike | CreatureKeyword::Trample));
+	AddAbility(cpAbility.GetPointer());
+	m_DuringYourTurn.Add(cpAbility.GetPointer());
+	m_DuringYourTurn.AddTurnTriggers();
+}
+
+//____________________________________________________________________________
+//
+CHexgoldHoverwingsCard::CHexgoldHoverwingsCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Hexgold Hoverwings"), CardType::Artifact | CardType::Equipment, nID,
+		_T("3") WHITE_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature has flying. Equip {2}{W}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("2") WHITE_MANA_TEXT, 0, 0, CreatureKeyword::Flying);
+
+	// Creatures you control that are equipped get +1/+0.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new EquippedCreatureComparer, Power(+1), Life(+0)));
+	cpAbility->SetAffectControllerCardsOnly();
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CIchormoonGauntletCard::CIchormoonGauntletCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Ichormoon Gauntlet"), CardType::Artifact, nID,
+		_T("2") BLUE_MANA_TEXT, AbilityType::Artifact)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CIchormoonGauntletCard::OnSelected))
+{
+	// Planeswalkers you control have "[0]: Proliferate" and "[-12]: Take an extra turn after this one."
+	// Not implemented: loyalty abilities can't be granted to other planeswalkers.
+
+	// Whenever you cast a noncreature spell, choose a counter on target permanent. Put an additional counter of that kind on that
+	// permanent.
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(
+		new NegateCardComparer(new CardTypeComparer(CardType::Creature, false)));
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardAnyCountersComparer);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CIchormoonGauntletCard::BeforeCounter));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CIchormoonGauntletCard::BeforeCounter(CAbilityAction* pAction)
+{
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (!pTarget || pTarget->GetZoneId() != ZoneId::Battlefield)
+		return false;
+
+	m_Counters.clear();
+	std::vector<CString>& counters = m_Counters;
+	pTarget->GetCounterContainer()->ForEachCounter([&](Counter* pCounter)
+	{
+		if (pCounter && pCounter->GetCount() > 0)
+			counters.push_back(pCounter->GetName());
+	});
+	if (m_Counters.empty())
+		return false;
+	if (m_Counters.size() == 1)
+	{
+		CCardCounterModifier((LPCTSTR)m_Counters[0], +1).ApplyTo(pTarget);
+		return false;
+	}
+
+	std::vector<SelectionEntry> entries;
+	for (size_t i = 0; i < m_Counters.size(); ++i)
+	{
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)i;
+		entry.strText.Format(_T("Put a %s on %s"), (LPCTSTR)m_Counters[i], pTarget->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, this, pAction->GetController(), (DWORD)pTarget);
+	return false;
+}
+
+void CIchormoonGauntletCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	CCard* pTarget = (CCard*)dwContext1;
+	if (!pTarget || pTarget->GetZoneId() != ZoneId::Battlefield)
+		return;
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+		if (it->bSelected && it->dwContext < m_Counters.size())
+			CCardCounterModifier((LPCTSTR)m_Counters[it->dwContext], +1).ApplyTo(pTarget);
+}
+
+//____________________________________________________________________________
+//
+CIncubationSacCard::CIncubationSacCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Incubation Sac"), CardType::Artifact, nID,
+		GREEN_MANA_TEXT, AbilityType::Artifact)
+{
+	// This artifact enters with three oil counters on it.
+	EntersWithOil(this, 3);
+
+	// {4}, {T}, Remove an oil counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only
+	// as a sorcery.
+	counted_ptr<CActivatedAbility<CTokenProductionSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTokenProductionSpell>>(this, _T("4"),
+			PHYREXIAN_GOLEM_A_TOKEN_NAME_ONE, PHYREXIAN_GOLEM_A_TOKEN_ID_ONE, 1));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CInfestedFleshcutterCard::CInfestedFleshcutterCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Infested Fleshcutter"), CardType::Artifact | CardType::Equipment, nID,
+		_T("1") WHITE_MANA_TEXT, AbilityType::Artifact)
+{
+	// Equipped creature gets +2/+0. Equip {2}{W}
+	AddSimpleEquip(this, _T("2") WHITE_MANA_TEXT, 2, 0, CreatureKeyword::Null);
+
+	// Whenever equipped creature attacks, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token
+	// can't block." (as Heart-Piercer Bow)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlocked,
+						   CWhenAttackedBlocked::PlayerEventCallback, &CWhenAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CInfestedFleshcutterCard::SetAttackContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CInfestedFleshcutterCard::BeforeMite));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CInfestedFleshcutterCard::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature,
+	AttackSubject attacked) const
+{
+	return EquippedByComparer(const_cast<CInfestedFleshcutterCard*>(this))(pCreature);
+}
+
+bool CInfestedFleshcutterCard::BeforeMite(CAbilityAction* pAction)
+{
+	CreateMites(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMazeSkullbombCard::CMazeSkullbombCard(CGame* pGame, UINT nID)
+	: COneSkullbombBase(pGame, _T("Maze Skullbomb"), nID)
+{
+	// {2}{G}, Sacrifice this artifact: Target creature you control gets +3/+3 and gains trample until end of turn. Draw a card. Activate
+	// only as a sorcery.
+	CActivatedAbility<CTargetSpell>* pAbility = AddSecondAbility(_T("2") GREEN_MANA_TEXT, new AnyCreatureComparer, Characteristic::Positive,
+		_T("Target creature you control gets +3/+3 and gains trample until end of turn. Draw a card. Activates"));
+	pAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	pAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMazeSkullbombCard::BeforePump));
+}
+
+bool CMazeSkullbombCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 3, 3, CreatureKeyword::Trample);
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CMeldwebStriderCard::CMeldwebStriderCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Meldweb Strider"), CardType::Artifact, nID,
+		_T("4") BLUE_MANA_TEXT, AbilityType::Artifact)
+	, m_Crew(this)
+{
+	// Vigilance (the creature it becomes). Crew 3
+	m_Crew.AddCrewAbility(3, MELDWEB_STRIDER_VEHICLE_NAME, MELDWEB_STRIDER_VEHICLE_ID);
+
+	// This Vehicle enters with an oil counter on it.
+	EntersWithOil(this, 1);
+
+	// Remove an oil counter from this Vehicle: It becomes an artifact creature until end of turn.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->SetAbilityText(_T("This Vehicle becomes an artifact creature until end of turn. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMeldwebStriderCard::BeforeAnimate));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CMeldwebStriderCard::BeforeAnimate(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		m_Crew.Animate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMindspliceApparatusCard::CMindspliceApparatusCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Mindsplice Apparatus"), CardType::Artifact, nID,
+		_T("3") BLUE_MANA_TEXT, AbilityType::Artifact)
+{
+	// Flash
+	GetCardKeyword()->AddFlash(FALSE);
+
+	// At the beginning of your upkeep, put an oil counter on this artifact.
+	AddStepTrigger<CMindspliceApparatusCard>(this, NodeId::UpkeepStep, false, NULL, &CMindspliceApparatusCard::BeforeOil);
+
+	// Instant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact. (one reduction of {1} for each
+	// number of oil counters, up to ten)
+	for (int i = 1; i <= 10; ++i)
+	{
+		counted_ptr<CConsLessManaEnchantment> cpAbility(
+			::CreateObject<CConsLessManaEnchantment>(this,
+				new AndCardComparer(new CardTypeComparer(CardType::Instant | CardType::Sorcery, false),
+					new OneSourceCounterAtLeastComparer(this, OIL_COUNTER, i)), _T("1")));
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CMindspliceApparatusCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMirranBardicheCard::CMirranBardicheCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Mirran Bardiche"), CardType::Artifact | CardType::Equipment, nID,
+		_T("4") WHITE_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature gets +2/+1 and has vigilance. Equip {3}{W}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("3") WHITE_MANA_TEXT, 2, 1, CreatureKeyword::Vigilance);
+}
+
+//____________________________________________________________________________
+//
+CMonumenttoPerfectionCard::CMonumenttoPerfectionCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Monument to Perfection"), CardType::Artifact, nID,
+		_T("2"), AbilityType::Artifact)
+	, m_LandFilter(_T("a basic, Sphere, or Locus land card"), _T("basic, Sphere, or Locus land cards"),
+		new CardTypeComparer(CardType::BasicLand | CardType::Sphere | CardType::Locus, false))
+{
+	// {3}, {T}: Search your library for a basic, Sphere, or Locus land card, reveal it, put it into your hand, then shuffle.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("3")));
+	cpAbility->AddTapCost();
+	cpAbility->SetAbilityText(_T("Search your library for a basic, Sphere, or Locus land card and put it into your hand. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMonumenttoPerfectionCard::BeforeSearch));
+	AddAbility(cpAbility.GetPointer());
+
+	// {3}: This artifact becomes a 9/9 Phyrexian Construct artifact creature, loses all abilities, and gains indestructible and toxic 9.
+	// Activate only if there are nine or more lands with different names among the basic, Sphere, and Locus lands you control.
+	// Not implemented: a permanent can't lose all its abilities.
+}
+
+bool CMonumenttoPerfectionCard::BeforeSearch(CAbilityAction* pAction)
+{
+	SearchToHand(GetGame(), pAction->GetController(), 1, &m_LandFilter);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CNornsWellspringCard::CNornsWellspringCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Norn's Wellspring"), CardType::Artifact, nID,
+		_T("1") WHITE_MANA_TEXT, AbilityType::Artifact)
+{
+	// Whenever a creature you control dies, scry 1 and put an oil counter on this artifact.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new AnyCreatureComparer);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNornsWellspringCard::BeforeScry));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {1}, {T}, Remove two oil counters from this artifact: Draw a card.
+	counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T("1"), 1));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 2);
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CNornsWellspringCard::BeforeScry(CAbilityAction* pAction)
+{
+	CScryModifier(GetGame(), 1, this).ApplyTo(pAction->GetController());
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianAtlasCard::CPhyrexianAtlasCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Phyrexian Atlas"), CardType::Artifact, nID,
+		_T("3"), AbilityType::Artifact)
+{
+	// {T}: Add one mana of any color.
+	AddAnyColorManaAbility(this);
+
+	// Corrupted - Whenever this artifact becomes tapped, each opponent who has three or more poison counters loses 1 life.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfOrientationChanged,
+						   CWhenSelfOrientationChanged::EventCallback, &CWhenSelfOrientationChanged::SetTapEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CPhyrexianAtlasCard::SetTapContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPhyrexianAtlasCard::BeforeLoseLife));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CPhyrexianAtlasCard::SetTapContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	return HasCorrupted(GetController()) ? true : false;
+}
+
+bool CPhyrexianAtlasCard::BeforeLoseLife(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer != pController && pPlayer->GetPoisonCounters() >= 3)
+			LoseLife(this, pPlayer, 1);
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CProstheticInjectorCard::CProstheticInjectorCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Prosthetic Injector"), CardType::Artifact | CardType::Equipment, nID,
+		_T("1"), AbilityType::Artifact)
+{
+	// Equipped creature gets +0/+2 and has toxic 1. Equip {1}
+	CEquipAbility* pEquip = AddSimpleEquip(this, _T("1"), 0, 2, CreatureKeyword::Null);
+	pEquip->AddCardModifier(new CToxicModifier(1));
+}
+
+//____________________________________________________________________________
+//
+CRibskiffCard::CRibskiffCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Ribskiff"), CardType::Artifact, nID,
+		_T("4"), AbilityType::Artifact)
+	, m_Crew(this)
+{
+	// Toxic 2 (the creature it becomes). Crew 3
+	m_Crew.AddCrewAbility(3, RIBSKIFF_VEHICLE_NAME, RIBSKIFF_VEHICLE_ID);
+
+	// When this Vehicle enters, draw a card.
+	AddEnterTrigger(this, &CRibskiffCard::BeforeDraw);
+}
+
+bool CRibskiffCard::BeforeDraw(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CStaffofCompleationCard::CStaffofCompleationCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Staff of Compleation"), CardType::Artifact, nID,
+		_T("3"), AbilityType::Artifact)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// {T}, Pay 1 life: Destroy target permanent you own. (the permanents you control)
+	{
+		counted_ptr<CActivatedAbility<CTargetMoveCardSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetMoveCardSpell>>(this, _T(""),
+				new CardTypeComparer(CardType::_Permanent, false),
+				ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Destroy));
+		cpAbility->AddTapCost();
+		cpAbility->AddPayLifeDeltaCost(Life(-1));
+		cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}, Pay 2 life: Add one mana of any color.
+	LPCTSTR colors[] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, colors[i]));
+		cpAbility->AddTapCost();
+		cpAbility->AddPayLifeDeltaCost(Life(-2));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}, Pay 3 life: Proliferate.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+		cpAbility->AddTapCost();
+		cpAbility->AddPayLifeDeltaCost(Life(-3));
+		cpAbility->SetAbilityText(_T("Proliferate. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CStaffofCompleationCard::BeforeProliferate));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}, Pay 4 life: Draw a card.
+	{
+		counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T(""), 1));
+		cpAbility->AddTapCost();
+		cpAbility->AddPayLifeDeltaCost(Life(-4));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {5}: Untap this artifact.
+	AddSelfAbility(this, _T("5"), _T("Untap this artifact. Activates"), &CStaffofCompleationCard::BeforeUntap);
+}
+
+bool CStaffofCompleationCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+bool CStaffofCompleationCard::BeforeUntap(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield && GetOrientation()->IsTapped())
+		CCardOrientationModifier(FALSE).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSurgicalSkullbombCard::CSurgicalSkullbombCard(CGame* pGame, UINT nID)
+	: COneSkullbombBase(pGame, _T("Surgical Skullbomb"), nID)
+{
+	// {2}{U}, Sacrifice this artifact: Return target creature to its owner's hand. Draw a card. Activate only as a sorcery.
+	CActivatedAbility<CTargetSpell>* pAbility = AddSecondAbility(_T("2") BLUE_MANA_TEXT, new AnyCreatureComparer, Characteristic::Negative,
+		_T("Return target creature to its owner's hand. Draw a card. Activates"));
+	pAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSurgicalSkullbombCard::BeforeBounce));
+}
+
+bool CSurgicalSkullbombCard::BeforeBounce(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		CMoveCardModifier(ZoneId::Battlefield, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pTarget);
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CSwordofForgeandFrontierCard::CSwordofForgeandFrontierCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Sword of Forge and Frontier"), CardType::Artifact | CardType::Equipment, nID,
+		_T("3"), AbilityType::Artifact)
+{
+	// Equipped creature gets +2/+2 and has protection from red and from green. Equip {2}
+	CEquipAbility* pEquip = AddSimpleEquip(this, _T("2"), 2, 2, CreatureKeyword::Null);
+	AddEquipCardKeyword(pEquip, CardKeyword::ProtectionFromRed | CardKeyword::ProtectionFromGreen);
+
+	// Whenever equipped creature deals combat damage to a player, exile the top two cards of your library. You may play those cards this
+	// turn. You may play an additional land this turn.
+	// Partial: only the additional land (the exiled cards can't be played).
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenDamageDealt,
+						   CWhenDamageDealt::PlayerEventCallback, &CWhenDamageDealt::SetPlayerEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetCombatDamageOnly(TRUE);
+	cpAbility->GetTrigger().GetFromCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetFromCardFilterHelper().GetCustomFilter().AddComparer(new EquippedByComparer(this));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSwordofForgeandFrontierCard::BeforeLand));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSwordofForgeandFrontierCard::BeforeLand(CAbilityAction* pAction)
+{
+	PlayExtraLandsThisTurn(pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSylvokBattleChairCard::CSylvokBattleChairCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Sylvok Battle-Chair"), CardType::Artifact | CardType::Equipment, nID,
+		_T("4") GREEN_MANA_TEXT GREEN_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature gets +4/+4 and has trample. Equip {5}{G}{G}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("5") GREEN_MANA_TEXT GREEN_MANA_TEXT, 4, 4, CreatureKeyword::Trample);
+}
+
+//____________________________________________________________________________
+//
+CTabletofCompleationCard::CTabletofCompleationCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Tablet of Compleation"), CardType::Artifact, nID,
+		_T("2"), AbilityType::Artifact)
+{
+	// {T}: Put an oil counter on this artifact.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+		cpAbility->AddTapCost();
+		cpAbility->SetAbilityText(_T("Put an oil counter on this artifact. Activates"));
+		cpAbility->GetResolutionModifier().CCardModifiers::push_back(new CCardCounterModifier(OIL_COUNTER, +1));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}: Add {C}. Activate only if this artifact has two or more oil counters on it.
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, _T("1")));
+		cpAbility->AddTapCost();
+		AddPlayableIf(this, cpAbility.GetPointer(), &CTabletofCompleationCard::HasTwoOil);
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {1}, {T}: Draw a card. Activate only if this artifact has five or more oil counters on it.
+	{
+		counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T("1"), 1));
+		cpAbility->AddTapCost();
+		AddPlayableIf(this, cpAbility.GetPointer(), &CTabletofCompleationCard::HasFiveOil);
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+BOOL CTabletofCompleationCard::HasTwoOil(BOOL bIncludeTricks)
+{
+	return CountCounters(this, OIL_COUNTER) >= 2;
+}
+
+BOOL CTabletofCompleationCard::HasFiveOil(BOOL bIncludeTricks)
+{
+	return CountCounters(this, OIL_COUNTER) >= 5;
+}
+
+//____________________________________________________________________________
+//
+CTamiyosImmobilizerCard::CTamiyosImmobilizerCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Tamiyo's Immobilizer"), CardType::Artifact, nID,
+		_T("3") BLUE_MANA_TEXT, AbilityType::Artifact)
+{
+	// This artifact enters with four oil counters on it.
+	EntersWithOil(this, 4);
+
+	// {T}, Remove an oil counter from this artifact: Tap target artifact or creature.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""), NewArtifactOrCreatureComparer(), FALSE));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetAbilityText(_T("Tap target artifact or creature. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTamiyosImmobilizerCard::BeforeTap));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CTamiyosImmobilizerCard::BeforeTap(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget && !pTarget->GetOrientation()->IsTapped())
+		CCardOrientationModifier(TRUE).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CTamiyosLogbookCard::CTamiyosLogbookCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Tamiyo's Logbook"), CardType::Artifact, nID,
+		_T("2") BLUE_MANA_TEXT, AbilityType::Artifact)
+{
+	// {5}{U}, {T}: Draw a card. This ability costs {1} less to activate for each other artifact you control. (one version of the ability
+	// for each reduction, as the cost reductions of Ghalta)
+	LPCTSTR costs[] = { _T("5") BLUE_MANA_TEXT, _T("4") BLUE_MANA_TEXT, _T("3") BLUE_MANA_TEXT, _T("2") BLUE_MANA_TEXT,
+		_T("1") BLUE_MANA_TEXT, BLUE_MANA_TEXT };
+	typedef BOOL (CTamiyosLogbookCard::*Condition)(BOOL);
+	Condition conditions[] = { &CTamiyosLogbookCard::Reduction0, &CTamiyosLogbookCard::Reduction1, &CTamiyosLogbookCard::Reduction2,
+		&CTamiyosLogbookCard::Reduction3, &CTamiyosLogbookCard::Reduction4, &CTamiyosLogbookCard::Reduction5 };
+	for (int i = 0; i < 6; ++i)
+	{
+		counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, costs[i], 1));
+		cpAbility->AddTapCost();
+		AddPlayableIf(this, cpAbility.GetPointer(), conditions[i]);
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+int CTamiyosLogbookCard::GetReduction() const
+{
+	int nCount = CCardFilter::GetFilter(_T("artifacts"))->CountIncluded(GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+	if (GetZoneId() == ZoneId::Battlefield)
+		--nCount;
+	return nCount > 5 ? 5 : (nCount < 0 ? 0 : nCount);
+}
+
+BOOL CTamiyosLogbookCard::Reduction0(BOOL bIncludeTricks) { return GetReduction() == 0; }
+BOOL CTamiyosLogbookCard::Reduction1(BOOL bIncludeTricks) { return GetReduction() == 1; }
+BOOL CTamiyosLogbookCard::Reduction2(BOOL bIncludeTricks) { return GetReduction() == 2; }
+BOOL CTamiyosLogbookCard::Reduction3(BOOL bIncludeTricks) { return GetReduction() == 3; }
+BOOL CTamiyosLogbookCard::Reduction4(BOOL bIncludeTricks) { return GetReduction() == 4; }
+BOOL CTamiyosLogbookCard::Reduction5(BOOL bIncludeTricks) { return GetReduction() == 5; }
+
+//____________________________________________________________________________
+//
+CTheFiligreeSylexCard::CTheFiligreeSylexCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("The Filigree Sylex"), CardType::_LegendaryArtifact, nID,
+		_T("2"), AbilityType::Artifact)
+{
+	// {T}: Put an oil counter on The Filigree Sylex.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+		cpAbility->AddTapCost();
+		cpAbility->SetAbilityText(_T("Put an oil counter on The Filigree Sylex. Activates"));
+		cpAbility->GetResolutionModifier().CCardModifiers::push_back(new CCardCounterModifier(OIL_COUNTER, +1));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}, Sacrifice The Filigree Sylex: Destroy each nonland permanent with mana value equal to the number of oil counters on The
+	// Filigree Sylex.
+	// Partial: The Filigree Sylex is sacrificed as the ability resolves (so that its oil counters are known).
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+		cpAbility->AddTapCost();
+		cpAbility->SetAbilityText(_T("Sacrifice The Filigree Sylex: Destroy each nonland permanent with mana value equal to its oil counters. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTheFiligreeSylexCard::BeforeDestroy));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}, Remove ten oil counters from among permanents you control and sacrifice The Filigree Sylex: It deals 10 damage to any target.
+	// Partial: the ten oil counters are removed from The Filigree Sylex.
+	{
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""), NewAnyTargetComparer(), TRUE));
+		cpAbility->AddTapCost();
+		AddRemoveOilCost(cpAbility.GetPointer(), this, 10);
+		cpAbility->AddSacrificeCost();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+		cpAbility->SetAbilityText(_T("It deals 10 damage to any target. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTheFiligreeSylexCard::BeforeDamage));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CTheFiligreeSylexCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+	int nValue = CountCounters(this, OIL_COUNTER);
+	CPlayer* pController = pAction->GetController();
+	CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, pController).ApplyTo(this);
+
+	CCountedCardContainer cards;
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CZone* pBattlefield = GetGame()->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield);
+		for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		{
+			CCard* pCard = pBattlefield->GetAt(i);
+			if (!pCard->GetCardType().IsLand() && (int)pCard->GetConvertedManaCost() == nValue)
+				cards.AddCard(pCard, CardPlacement::Top);
+		}
+	}
+	for (int i = 0; i < cards.GetSize(); ++i)
+		DestroyPermanent(cards.GetAt(i), pController);
+	return true;
+}
+
+bool CTheFiligreeSylexCard::BeforeDamage(CAbilityAction* pAction)
+{
+	DealDamageToAnyTarget(this, pAction, 10);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CUrabrasksForgeCard::CUrabrasksForgeCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Urabrask's Forge"), CardType::Artifact, nID,
+		_T("2") RED_MANA_TEXT, AbilityType::Artifact)
+{
+	// At the beginning of combat on your turn, put an oil counter on this artifact, then create an X/1 red Phyrexian Horror creature token
+	// with trample and haste, where X is the number of oil counters on this artifact. Sacrifice that token at the beginning of the next
+	// end step.
+	AddStepTrigger(this, NodeId::BeginningOfCombatStep, false, &CUrabrasksForgeCard::SetCombatContext, &CUrabrasksForgeCard::BeforeHorror);
+}
+
+bool CUrabrasksForgeCard::SetCombatContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetGame()->GetActivePlayer() == GetController();
+}
+
+bool CUrabrasksForgeCard::BeforeHorror(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	int nX = CountCounters(this, OIL_COUNTER);
+
+	// (the token is sacrificed at the next end step, as the Elementals of M20)
+	CCountedCardContainer tokens;
+	CTokenCreationModifier(GetGame(), PHYREXIAN_HORROR_B_TOKEN_NAME_ONE, PHYREXIAN_HORROR_B_TOKEN_ID_ONE, 1, FALSE, ZoneId::Battlefield,
+		&tokens).ApplyTo(pController);
+	for (int i = 0; i < tokens.GetSize(); ++i)
+		SetBasePowerToughness(tokens.GetAt(i), nX, 1, FALSE);
+	if (tokens.GetSize() > 0)
+		CContainerEffectModifier(GetGame(), _T("End Step Sacrifice Effect"), 61058, &tokens).ApplyTo(pController);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CVatofRebirthCard::CVatofRebirthCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Vat of Rebirth"), CardType::Artifact, nID,
+		BLACK_MANA_TEXT, AbilityType::Artifact)
+{
+	// Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this
+	// artifact.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(NewArtifactOrCreatureComparer());
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CVatofRebirthCard::SetDiesContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVatofRebirthCard::BeforeOil));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {2}{B}, {T}, Remove four oil counters from this artifact: Return target creature card from your graveyard to the battlefield.
+	// Activate only as a sorcery.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T("2") BLACK_MANA_TEXT, new CardTypeComparer(CardType::Creature, false), FALSE));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 4);
+	cpAbility->GetTargeting()->SetSubjectZoneId(ZoneId::Graveyard);
+	cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityText(_T("Return target creature card from your graveyard to the battlefield. Activates"));
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVatofRebirthCard::BeforeReturn));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CVatofRebirthCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return pCard != this;
+}
+
+bool CVatofRebirthCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+bool CVatofRebirthCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CVeilofAssimilationCard::CVeilofAssimilationCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Veil of Assimilation"), CardType::Artifact, nID,
+		_T("1") WHITE_MANA_TEXT, AbilityType::Artifact)
+{
+	// Whenever this artifact or another artifact you control enters, target creature you control gets +1/+1 and gains vigilance until
+	// end of turn.
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+	cpAbility->GetTrigger().SetReportSelfMoves(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVeilofAssimilationCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CVeilofAssimilationCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(pAction->GetAssociatedCard(), 1, 1, CreatureKeyword::Vigilance);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CVulshokSplitterCard::CVulshokSplitterCard(CGame* pGame, UINT nID)
+	: CInPlaySpellCard(pGame, _T("Vulshok Splitter"), CardType::Artifact | CardType::Equipment, nID,
+		_T("3") RED_MANA_TEXT, AbilityType::Artifact)
+	, m_ForMirrodin(this)
+{
+	// For Mirrodin! Equipped creature gets +2/+0. Equip {2}{R}
+	AddForMirrodinEquip(this, m_ForMirrodin, _T("2") RED_MANA_TEXT, 2, 0, CreatureKeyword::Null);
+}
+
+//____________________________________________________________________________
+//
+// A spell on a target card (the callback does the effect and returns false)
+template <class T>
+static CTargetSpell* AddOneTargetSpell(T* pCard, AbilityType abilityType, LPCTSTR strCost, CardComparer* pComparer, BOOL bPlayers,
+	Characteristic characteristic, bool (T::*callback)(CAbilityAction*))
+{
+	counted_ptr<CTargetSpell> cpSpell(::CreateObject<CTargetSpell>(pCard, abilityType, strCost, pComparer, bPlayers));
+	cpSpell->GetTargeting()->SetDefaultCharacteristic(characteristic);
+	cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(pCard, callback));
+	pCard->AddSpell(cpSpell.GetPointer());
+	return cpSpell.GetPointer();
+}
+
+// A spell with two different targets (the callback does the effect and returns false)
+template <class T>
+static CDoubleTargetSpell* AddTwoTargetsSpell(T* pCard, AbilityType abilityType, LPCTSTR strCost, CardComparer* pComparer1,
+	CardComparer* pComparer2, LPCTSTR strText, bool (T::*callback)(CAbilityAction*))
+{
+	counted_ptr<CDoubleTargetSpell> cpSpell(::CreateObject<CDoubleTargetSpell>(pCard, abilityType, strCost,
+		pComparer1, FALSE, pComparer2, FALSE, strText));
+	cpSpell->SetAbilityText(strText);
+	cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(pCard, callback));
+	pCard->AddSpell(cpSpell.GetPointer());
+	return cpSpell.GetPointer();
+}
+
+// The second target of a CDoubleTargetSpell in any zone
+static CCard* GetSecondTarget(CAbilityAction* pAction)
+{
+	CDoubleTargetSpellAction* pDoubleAction = dynamic_cast<CDoubleTargetSpellAction*>(pAction);
+	if (!pDoubleAction)
+		return NULL;
+	CCountedCardContainer cards;
+	pDoubleAction->GetTargetGroup2().GetCardSubjects(cards);
+	return cards.GetSize() > 0 ? cards.GetAt(0) : NULL;
+}
+
+//____________________________________________________________________________
+//
+CAgainstAllOddsCard::CAgainstAllOddsCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Against All Odds"), CardType::Sorcery, nID)
+{
+	// Choose one or both - (a spell for each mode and another for both)
+	// * Exile target artifact or creature you control, then return it to the battlefield under its owner's control.
+	CTargetSpell* pFlicker = AddOneTargetSpell(this, AbilityType::Sorcery, _T("3") WHITE_MANA_TEXT, NewArtifactOrCreatureComparer(), FALSE,
+		Characteristic::Positive, &CAgainstAllOddsCard::BeforeFlicker);
+	pFlicker->GetTargeting()->SetIncludeControllerCardsOnly();
+	pFlicker->SetAbilityText(_T("Exile target artifact or creature you control, then return it. Casts"));
+
+	// * Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield.
+	CTargetSpell* pReanimate = AddGraveyardSorcery(this, _T("3") WHITE_MANA_TEXT,
+		new AndCardComparer(NewArtifactOrCreatureComparer(), new ConvertedManaCostComparer<std::less_equal<int>>(3)),
+		&CAgainstAllOddsCard::BeforeReanimate);
+	pReanimate->SetMainSpell(FALSE);
+	pReanimate->SetAbilityText(_T("Return target artifact or creature card with mana value 3 or less from your graveyard to the battlefield. Casts"));
+
+	CDoubleTargetSpell* pBoth = AddTwoTargetsSpell(this, AbilityType::Sorcery, _T("3") WHITE_MANA_TEXT, NewArtifactOrCreatureComparer(),
+		new AndCardComparer(NewArtifactOrCreatureComparer(), new ConvertedManaCostComparer<std::less_equal<int>>(3)),
+		_T("Both modes. Casts"), &CAgainstAllOddsCard::BeforeBoth);
+	pBoth->GetTargeting1()->SetIncludeControllerCardsOnly();
+	pBoth->GetTargeting2()->SetSubjectZoneId(ZoneId::Graveyard);
+	pBoth->GetTargeting2()->SetIncludeControllerCardsOnly();
+	pBoth->SetMainSpell(FALSE);
+}
+
+void CAgainstAllOddsCard::Flicker(CCard* pCard, CPlayer* pController)
+{
+	if (!pCard || pCard->GetZoneId() != ZoneId::Battlefield)
+		return;
+	CMoveCardModifier(ZoneId::Battlefield, ZoneId::Exile, TRUE, MoveType::Others, pController).ApplyTo(pCard);
+	if (pCard->GetZoneId() == ZoneId::Exile && !pCard->GetCardType().IsToken())
+		CMoveCardModifier(ZoneId::Exile, ZoneId::Battlefield, TRUE, MoveType::Others, pCard->GetOwner()).ApplyTo(pCard);
+}
+
+void CAgainstAllOddsCard::Reanimate(CCard* pCard, CPlayer* pController)
+{
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, TRUE, MoveType::Others, pController).ApplyTo(pCard);
+}
+
+bool CAgainstAllOddsCard::BeforeFlicker(CAbilityAction* pAction)
+{
+	Flicker(GetFirstCardTarget(pAction), pAction->GetController());
+	return false;
+}
+
+bool CAgainstAllOddsCard::BeforeReanimate(CAbilityAction* pAction)
+{
+	CCountedCardContainer cards;
+	GetCardTargets(pAction, cards);
+	if (cards.GetSize() > 0)
+		Reanimate(cards.GetAt(0), pAction->GetController());
+	return false;
+}
+
+bool CAgainstAllOddsCard::BeforeBoth(CAbilityAction* pAction)
+{
+	CCard* pCard1 = NULL;
+	CCard* pCard2 = NULL;
+	GetDoubleTargets(pAction, pCard1, pCard2);
+	Flicker(pCard1, pAction->GetController());
+	Reanimate(GetSecondTarget(pAction), pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CAnnihilatingGlareCard::CAnnihilatingGlareCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Annihilating Glare"), CardType::Sorcery, nID)
+	, m_SacrificeFilter(_T("an artifact or creature"), _T("artifacts or creatures"), NewArtifactOrCreatureComparer())
+{
+	// As an additional cost to cast this spell, pay {4} or sacrifice an artifact or creature. Destroy target creature or planeswalker.
+	// (a spell for each additional cost)
+	AddMoveSorcery(this, _T("4") BLACK_MANA_TEXT, NewCreatureOrPlaneswalkerComparer(), ZoneId::Graveyard, MoveType::Destroy);
+	CTargetMoveCardSpell* pSacrifice = AddMoveSorcery(this, BLACK_MANA_TEXT, NewCreatureOrPlaneswalkerComparer(), ZoneId::Graveyard,
+		MoveType::Destroy);
+	pSacrifice->GetCost().AddSacrificeCardCost(1, &m_SacrificeFilter);
+	pSacrifice->SetMainSpell(FALSE);
+	pSacrifice->SetAbilityText(_T("Casts sacrificing an artifact or creature"));
+}
+
+//____________________________________________________________________________
+//
+CAwakentheSleeperCard::CAwakentheSleeperCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Awaken the Sleeper"), CardType::Sorcery, nID)
+{
+	// Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (as Threaten)
+	counted_ptr<CTargetMoveCardSpell> cpSpell(
+		::CreateObject<CTargetMoveCardSpell>(this, AbilityType::Sorcery,
+			_T("3") RED_MANA_TEXT,
+			new AnyCreatureComparer,
+			ZoneId::Battlefield, ZoneId::Battlefield, FALSE, MoveType::Others));
+	cpSpell->GetTargetModifier().CCardModifiers::push_back(new CCardOrientationModifier(FALSE));
+	CCreatureKeywordModifier* pModifier = new CCreatureKeywordModifier;
+	pModifier->GetModifier().SetToAdd(CreatureKeyword::Haste);
+	pModifier->GetModifier().SetOneTurnOnly(TRUE);
+	cpSpell->GetTargetModifier().CCreatureModifiers::push_back(pModifier);
+	cpSpell->SetReturnToPreviousControllerAtNext(NodeId::CleanupStep1);
+	AddSpell(cpSpell.GetPointer());
+
+	// If it's equipped, you may destroy all Equipment attached to that creature.
+	// Not implemented.
+}
+
+//____________________________________________________________________________
+//
+CBlueSunsTwilightCard::CBlueSunsTwilightCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Blue Sun's Twilight"), CardType::Sorcery, nID)
+{
+	// Gain control of target creature with mana value X or less. If X is 5 or more, create a token that's a copy of that creature.
+	// Partial: any creature is a legal target; nothing happens as it resolves if its mana value is greater than X.
+	CTargetSpell* pSpell = AddCreatureSorcery(this, BLUE_MANA_TEXT BLUE_MANA_TEXT, Characteristic::Negative,
+		&CBlueSunsTwilightCard::BeforeControl);
+	pSpell->GetCost().SetExtraManaCost(SpecialNumber::Any, TRUE, CManaCost::AllCostColors, FALSE);
+}
+
+bool CBlueSunsTwilightCard::BeforeControl(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	int nX = GetX(pAction);
+	if (!pTarget || (int)pTarget->GetConvertedManaCost() > nX)
+		return false;
+	CGainControlModifier(GetGame(), this).ApplyTo(pTarget);
+	if (nX >= 5 && pTarget->GetZoneId() == ZoneId::Battlefield)
+		CCardCopyModifier(GetGame(), this).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CCarnivorousCanopyCard::CCarnivorousCanopyCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Carnivorous Canopy"), CardType::Sorcery, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Destroy target artifact, enchantment, or creature with flying. If that permanent's mana value was 3 or less, proliferate.
+	AddOneTargetSpell(this, AbilityType::Sorcery, _T("2") GREEN_MANA_TEXT,
+		new OrCardComparer(new CardTypeComparer(CardType::Artifact | CardType::_Enchantment, false),
+			new AndCardComparer(new AnyCreatureComparer, new CreatureKeywordComparer(CreatureKeyword::Flying, false))),
+		FALSE, Characteristic::Negative, &CCarnivorousCanopyCard::BeforeDestroy);
+}
+
+bool CCarnivorousCanopyCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	int nValue = (int)pTarget->GetConvertedManaCost();
+	DestroyPermanent(pTarget, pAction->GetController());
+	if (nValue <= 3)
+		m_Proliferate.Proliferate(pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CDistortedCuriosityCard::CDistortedCuriosityCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Distorted Curiosity"), CardType::Sorcery, nID)
+{
+	// Corrupted - This spell costs {2} less to cast if an opponent has three or more poison counters. Draw two cards. (a cheaper version
+	// with the condition)
+	CGenericSpell* pSpell = AddSorcery(this, _T("2") BLUE_MANA_TEXT, &CDistortedCuriosityCard::BeforeDraw);
+	AddPlayableIf(this, pSpell, &CDistortedCuriosityCard::IsNotCorrupted);
+	CGenericSpell* pCheaper = AddSorcery(this, BLUE_MANA_TEXT, &CDistortedCuriosityCard::BeforeDraw);
+	pCheaper->SetMainSpell(FALSE);
+	AddPlayableIf(this, pCheaper, &CDistortedCuriosityCard::IsCorrupted);
+}
+
+BOOL CDistortedCuriosityCard::IsCorrupted(BOOL bIncludeTricks)
+{
+	return HasCorrupted(GetController());
+}
+
+BOOL CDistortedCuriosityCard::IsNotCorrupted(BOOL bIncludeTricks)
+{
+	return !HasCorrupted(GetController());
+}
+
+bool CDistortedCuriosityCard::BeforeDraw(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 2);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CDrowninIchorCard::CDrowninIchorCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Drown in Ichor"), CardType::Sorcery, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Target creature gets -4/-4 until end of turn. Proliferate.
+	AddCreatureSorcery(this, _T("1") BLACK_MANA_TEXT, Characteristic::Negative, &CDrowninIchorCard::BeforeShrink);
+}
+
+bool CDrowninIchorCard::BeforeShrink(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), -4, -4);
+	m_Proliferate.Proliferate(pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CExpandtheSphereCard::CExpandtheSphereCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Expand the Sphere"), CardType::Sorcery, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Look at the top six cards of your library. Put up to two land cards from among them onto the battlefield tapped and the rest on
+	// the bottom of your library in a random order. If you put fewer than two lands onto the battlefield this way, proliferate a number
+	// of times equal to the difference. (partial: the rest aren't in a random order)
+	AddSorcery(this, _T("3") GREEN_MANA_TEXT, &CExpandtheSphereCard::BeforeLook);
+}
+
+bool CExpandtheSphereCard::BeforeLook(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CCountedCardContainer lands;
+	CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Library, 6, CZoneModifier::RoleType::PrimaryPlayer,
+		CardPlacement::Top, CZoneModifier::RoleType::PrimaryPlayer, &lands);
+	pModifier.AddSelection(MinimumValue(0), MaximumValue(2),
+		CZoneModifier::RoleType::PrimaryPlayer, CZoneModifier::RoleType::PrimaryPlayer, CCardFilter::GetFilter(_T("lands")),
+		ZoneId::Battlefield, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, MoveType::Others,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.SetReorderInformation(true, ZoneId::Library, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Bottom);
+	pModifier.ApplyTo(pController);
+
+	int nLands = 0;
+	for (int i = 0; i < lands.GetSize(); ++i)
+		if (lands.GetAt(i)->GetZoneId() == ZoneId::Battlefield)
+		{
+			++nLands;
+			if (!lands.GetAt(i)->GetOrientation()->IsTapped())
+				CCardOrientationModifier(TRUE).ApplyTo(lands.GetAt(i));
+		}
+	for (int i = nLands; i < 2; ++i)
+		m_Proliferate.Proliferate(pController);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CFeedtheInfectionCard::CFeedtheInfectionCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Feed the Infection"), CardType::Sorcery, nID)
+{
+	// You draw three cards and you lose 3 life. Corrupted - Each opponent who has three or more poison counters loses 3 life.
+	AddSorcery(this, _T("3") BLACK_MANA_TEXT, &CFeedtheInfectionCard::BeforeDraw);
+}
+
+bool CFeedtheInfectionCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	DrawCards(GetGame(), pController, 3);
+	LoseLife(this, pController, 3);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer != pController && pPlayer->GetPoisonCounters() >= 3)
+			LoseLife(this, pPlayer, 3);
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CGleefulDemolitionCard::CGleefulDemolitionCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Gleeful Demolition"), CardType::Sorcery, nID)
+{
+	// Destroy target artifact. If you controlled that artifact, create three 1/1 red Phyrexian Goblin creature tokens.
+	AddOneTargetSpell(this, AbilityType::Sorcery, RED_MANA_TEXT, new CardTypeComparer(CardType::Artifact, false), FALSE,
+		Characteristic::Negative, &CGleefulDemolitionCard::BeforeDestroy);
+}
+
+bool CGleefulDemolitionCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	BOOL bYours = pTarget->GetController() == pAction->GetController();
+	DestroyPermanent(pTarget, pAction->GetController());
+	if (bYours)
+		CreateTokens(GetGame(), pAction->GetController(), PHYREXIAN_GOBLIN_A_TOKEN_NAME_ONE, PHYREXIAN_GOBLIN_A_TOKEN_ID_ONE, 3);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CGreenSunsTwilightCard::CGreenSunsTwilightCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Green Sun's Twilight"), CardType::Sorcery, nID)
+	, m_bBattlefield(FALSE)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CGreenSunsTwilightCard::OnSelected))
+{
+	// Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into
+	// your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the
+	// battlefield or into your hand and the rest on the bottom of your library in a random order.
+	// Partial: with X 5 or more the chosen cards are put onto the battlefield; the rest aren't in a random order.
+	CGenericSpell* pSpell = AddSorcery(this, GREEN_MANA_TEXT, &CGreenSunsTwilightCard::BeforeReveal);
+	pSpell->GetCost().SetExtraManaCost(SpecialNumber::Any, TRUE, CManaCost::AllCostColors, FALSE);
+}
+
+bool CGreenSunsTwilightCard::BeforeReveal(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	int nX = GetX(pAction);
+	CZone* pLibrary = pController->GetZoneById(ZoneId::Library);
+	m_Revealed.clear();
+	for (int i = 0; i <= nX && i < pLibrary->GetSize(); ++i)
+		m_Revealed.push_back(pLibrary->GetAt(pLibrary->GetSize() - 1 - i));
+	m_bBattlefield = nX >= 5;
+	RequestCard(pController, 1);
+	return true;
+}
+
+// Step 1: a creature card; step 2: a land card; then the rest go to the bottom of the library
+void CGreenSunsTwilightCard::RequestCard(CPlayer* pController, int nStep)
+{
+	for (; nStep <= 2; ++nStep)
+	{
+		std::vector<SelectionEntry> entries;
+		for (size_t i = 0; i < m_Revealed.size(); ++i)
+		{
+			CCard* pCard = m_Revealed[i];
+			if (pCard->GetZoneId() != ZoneId::Library)
+				continue;
+			if (nStep == 1 ? !pCard->GetCardType().IsCreature() : !pCard->GetCardType().IsLand())
+				continue;
+			SelectionEntry entry;
+			entry.dwContext = (DWORD)pCard;
+			entry.cpAssociatedCard = pCard;
+			entry.strText.Format(m_bBattlefield ? _T("Put %s onto the battlefield") : _T("Put %s into your hand"), pCard->GetCardName(TRUE));
+			entries.push_back(entry);
+		}
+		if (!entries.empty())
+		{
+			m_Selection.AddSelectionRequest(entries, 0, 1, this, pController, (DWORD)nStep);
+			return;
+		}
+	}
+
+	CCountedCardContainer rest;
+	for (size_t i = 0; i < m_Revealed.size(); ++i)
+		if (m_Revealed[i]->GetZoneId() == ZoneId::Library)
+			rest.AddCard(m_Revealed[i], CardPlacement::Top);
+	if (rest.GetSize() > 0)
+		pController->GetZoneById(ZoneId::Library)->ReorderCards(rest, CardPlacement::Bottom);
+	m_Revealed.clear();
+}
+
+void CGreenSunsTwilightCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+		CCard* pCard = (CCard*)it->dwContext;
+		if (pCard->GetZoneId() != ZoneId::Library)
+			continue;
+		CMoveCardModifier(ZoneId::Library, m_bBattlefield ? ZoneId::Battlefield : ZoneId::Hand, TRUE, MoveType::Others, pSelectionPlayer).ApplyTo(pCard);
+	}
+	RequestCard(pSelectionPlayer, (int)dwContext1 + 1);
+}
+
+//____________________________________________________________________________
+//
+CHazardousBlastCard::CHazardousBlastCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Hazardous Blast"), CardType::Sorcery, nID)
+{
+	// Hazardous Blast deals 1 damage to each creature your opponents control. Creatures your opponents control can't block this turn.
+	AddSorcery(this, _T("3") RED_MANA_TEXT, &CHazardousBlastCard::BeforeDamage);
+}
+
+bool CHazardousBlastCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer == pController)
+			continue;
+		CCountedCardContainer creatures;
+		GetCreatures(GetGame(), pPlayer, TRUE, creatures);
+		for (int i = 0; i < creatures.GetSize(); ++i)
+		{
+			DealDamageToCreature(this, creatures.GetAt(i), 1);
+			CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(creatures.GetAt(i));
+			if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield)
+				pCreature->GetCreatureKeyword()->AddCantBlock(TRUE);
+		}
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CInfectiousInquiryCard::CInfectiousInquiryCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Infectious Inquiry"), CardType::Sorcery, nID)
+{
+	// You draw two cards and you lose 2 life. Each opponent gets a poison counter.
+	AddSorcery(this, _T("2") BLACK_MANA_TEXT, &CInfectiousInquiryCard::BeforeDraw);
+}
+
+bool CInfectiousInquiryCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	DrawCards(GetGame(), pController, 2);
+	LoseLife(this, pController, 2);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pController)
+			CPoisonModifier(GetGame(), 1).ApplyTo(GetGame()->GetPlayer(ip));
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMoltenRebukeCard::CMoltenRebukeCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Molten Rebuke"), CardType::Sorcery, nID)
+{
+	// Choose one or both - (a spell for each mode and another for both)
+	// * Molten Rebuke deals 5 damage to target creature or planeswalker.
+	CTargetSpell* pDamage = AddOneTargetSpell(this, AbilityType::Sorcery, _T("4") RED_MANA_TEXT, NewCreatureOrPlaneswalkerComparer(), FALSE,
+		Characteristic::Negative, &CMoltenRebukeCard::BeforeDamage);
+	pDamage->SetAbilityText(_T("Molten Rebuke deals 5 damage to target creature or planeswalker. Casts"));
+
+	// * Destroy target Equipment.
+	CTargetMoveCardSpell* pDestroy = AddMoveSorcery(this, _T("4") RED_MANA_TEXT, new CardTypeComparer(CardType::Equipment, false),
+		ZoneId::Graveyard, MoveType::Destroy);
+	pDestroy->SetMainSpell(FALSE);
+	pDestroy->SetAbilityText(_T("Destroy target Equipment. Casts"));
+
+	CDoubleTargetSpell* pBoth = AddTwoTargetsSpell(this, AbilityType::Sorcery, _T("4") RED_MANA_TEXT, NewCreatureOrPlaneswalkerComparer(),
+		new CardTypeComparer(CardType::Equipment, false), _T("Both modes. Casts"), &CMoltenRebukeCard::BeforeBoth);
+	pBoth->SetMainSpell(FALSE);
+}
+
+bool CMoltenRebukeCard::BeforeDamage(CAbilityAction* pAction)
+{
+	DealDamageToCreatureOrPlaneswalker(this, GetFirstCardTarget(pAction), 5);
+	return false;
+}
+
+bool CMoltenRebukeCard::BeforeBoth(CAbilityAction* pAction)
+{
+	CCard* pCard1 = NULL;
+	CCard* pCard2 = NULL;
+	GetDoubleTargets(pAction, pCard1, pCard2);
+	DealDamageToCreatureOrPlaneswalker(this, pCard1, 5);
+	DestroyPermanent(pCard2, pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CNahirisSacrificeCard::CNahirisSacrificeCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Nahiri's Sacrifice"), CardType::Sorcery, nID)
+{
+	// As an additional cost to cast this spell, sacrifice an artifact or creature with mana value X. Nahiri's Sacrifice deals X damage
+	// divided as you choose among any number of target creatures. (a spell for each X from 1 to 8, as Forked Bolt)
+	for (int nX = 1; nX <= 8; ++nX)
+	{
+		CCardFilter& filter = m_SacrificeFilters[nX - 1];
+		filter.AddComparer(NewArtifactOrCreatureComparer());
+		filter.AddComparer(new ConvertedManaCostComparer<std::equal_to<int>>(nX));
+
+		counted_ptr<CTargetChgLifeSpell> cpSpell(
+			::CreateObject<CTargetChgLifeSpell>(this, AbilityType::Sorcery,
+				_T("1") RED_MANA_TEXT,
+				new AnyCreatureComparer, FALSE,
+				Life(-nX), PreventableType::Preventable));
+		cpSpell->SetDamageType(DamageType::SpellDamage | DamageType::NonCombatDamage);
+		cpSpell->GetTargeting()->SetSubjectCount(1, nX);
+		cpSpell->GetTargeting()->SetDistributeValues();
+		cpSpell->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+		cpSpell->GetCost().AddSacrificeCardCost(1, &filter);
+		if (nX > 1)
+			cpSpell->SetMainSpell(FALSE);
+		CString strText;
+		strText.Format(_T("Casts sacrificing an artifact or creature with mana value %d"), nX);
+		cpSpell->SetAbilityText(strText);
+		AddSpell(cpSpell.GetPointer());
+	}
+}
+
+//____________________________________________________________________________
+//
+CNoxiousAssaultCard::CNoxiousAssaultCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Noxious Assault"), CardType::Sorcery, nID)
+	, m_nTurn(-1)
+{
+	// Creatures you control get +2/+2 until end of turn.
+	AddSorcery(this, _T("3") GREEN_MANA_TEXT GREEN_MANA_TEXT, &CNoxiousAssaultCard::BeforePump);
+
+	// Whenever a creature blocks this turn, its controller gets a poison counter. (a trigger of the card in the graveyard the turn it
+	// resolved, as Harald Unites the Elves)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlockedAny,
+						   CWhenAttackedBlockedAny::EventCallback, &CWhenAttackedBlockedAny::SetBlockingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetPlayableFrom(ZoneId::Graveyard);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CNoxiousAssaultCard::SetBlockContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNoxiousAssaultCard::BeforePoison));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CNoxiousAssaultCard::BeforePump(CAbilityAction* pAction)
+{
+	m_nTurn = GetGame()->GetGameTurnNumber();
+	PumpCreatures(GetGame(), pAction->GetController(), 2, 2);
+	return true;
+}
+
+bool CNoxiousAssaultCard::SetBlockContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pBlocker) const
+{
+	if (GetZoneId() != ZoneId::Graveyard || m_nTurn != GetGame()->GetGameTurnNumber() || !pBlocker)
+		return false;
+	triggerContext.nValue1 = (DWORD)pBlocker->GetController();
+	return true;
+}
+
+bool CNoxiousAssaultCard::BeforePoison(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = (CPlayer*)GetTriggerValue1(pAction);
+	if (pPlayer)
+		CPoisonModifier(GetGame(), 1).ApplyTo(pPlayer);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CRedSunsTwilightCard::CRedSunsTwilightCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Red Sun's Twilight"), CardType::Sorcery, nID)
+{
+	// Destroy up to X target artifacts. If X is 5 or more, for each artifact destroyed this way, create a token that's a copy of it.
+	// Those tokens gain haste. Exile them at the beginning of the next end step.
+	// Partial: up to ten target artifacts, and only the first X are destroyed.
+	CTargetSpell* pSpell = AddOneTargetSpell(this, AbilityType::Sorcery, RED_MANA_TEXT RED_MANA_TEXT,
+		new CardTypeComparer(CardType::Artifact, false), FALSE, Characteristic::Negative, &CRedSunsTwilightCard::BeforeDestroy);
+	pSpell->GetCost().SetExtraManaCost(SpecialNumber::Any, TRUE, CManaCost::AllCostColors, FALSE);
+	pSpell->GetTargeting()->SetSubjectCount(0, 10);
+}
+
+bool CRedSunsTwilightCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	int nX = GetX(pAction);
+	CCountedCardContainer targets;
+	GetCardTargets(pAction, targets);
+	CCountedCardContainer destroyed;
+	for (int i = 0; i < targets.GetSize() && i < nX; ++i)
+	{
+		CCard* pCard = targets.GetAt(i);
+		if (pCard->GetZoneId() != ZoneId::Battlefield)
+			continue;
+		DestroyPermanent(pCard, pController);
+		if (pCard->GetZoneId() != ZoneId::Battlefield)
+			destroyed.AddCard(pCard, CardPlacement::Top);
+	}
+	if (nX < 5)
+		return false;
+
+	CCountedCardContainer tokens;
+	for (int i = 0; i < destroyed.GetSize(); ++i)
+		CCardCopyModifier(GetGame(), this, NULL, NULL, &tokens).ApplyTo(destroyed.GetAt(i));
+	for (int i = 0; i < tokens.GetSize(); ++i)
+	{
+		CCreatureCard* pToken = dynamic_cast<CCreatureCard*>(tokens.GetAt(i));
+		if (pToken)
+			pToken->GetCreatureKeyword()->AddHaste(FALSE);
+	}
+	if (tokens.GetSize() > 0)
+		CContainerEffectModifier(GetGame(), _T("End Step Exile Effect"), 61061, &tokens).ApplyTo(pController);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CRuthlessPredationCard::CRuthlessPredationCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Ruthless Predation"), CardType::Sorcery, nID)
+{
+	// Target creature you control gets +1/+2 until end of turn. It fights target creature you don't control.
+	CDoubleTargetSpell* pSpell = AddTwoTargetsSpell(this, AbilityType::Sorcery, _T("1") GREEN_MANA_TEXT, new AnyCreatureComparer,
+		new AnyCreatureComparer, _T(""), &CRuthlessPredationCard::BeforeFight);
+	pSpell->GetTargeting1()->SetIncludeControllerCardsOnly();
+	pSpell->GetTargeting2()->SetIncludeNonControllerCardsOnly();
+}
+
+bool CRuthlessPredationCard::BeforeFight(CAbilityAction* pAction)
+{
+	CCard* pCard1 = NULL;
+	CCard* pCard2 = NULL;
+	GetDoubleTargets(pAction, pCard1, pCard2);
+	if (!pCard1)
+		return false;
+	PumpCreature(pCard1, 1, 2);
+	if (pCard2)
+		Fight(pCard1, pCard2);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CThirstingRootsCard::CThirstingRootsCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Thirsting Roots"), CardType::Sorcery, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Choose one -
+	// * Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+	CGenericSpell* pSearch = AddSorcery(this, GREEN_MANA_TEXT, &CThirstingRootsCard::BeforeSearch);
+	pSearch->SetAbilityText(_T("Search your library for a basic land card and put it into your hand. Casts"));
+
+	// * Proliferate.
+	CGenericSpell* pProliferate = AddSorcery(this, GREEN_MANA_TEXT, &CThirstingRootsCard::BeforeProliferate);
+	pProliferate->SetMainSpell(FALSE);
+	pProliferate->SetAbilityText(_T("Proliferate. Casts"));
+}
+
+bool CThirstingRootsCard::BeforeSearch(CAbilityAction* pAction)
+{
+	SearchToHand(GetGame(), pAction->GetController(), 1, CCardFilter::GetFilter(_T("basic lands")));
+	return true;
+}
+
+bool CThirstingRootsCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CUnnaturalRestorationCard::CUnnaturalRestorationCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Unnatural Restoration"), CardType::Sorcery, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Return target permanent card from your graveyard to your hand. Proliferate.
+	AddGraveyardSorcery(this, _T("1") GREEN_MANA_TEXT, new CardTypeComparer(CardType::_Permanent, false),
+		&CUnnaturalRestorationCard::BeforeReturn);
+}
+
+bool CUnnaturalRestorationCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CCountedCardContainer cards;
+	GetCardTargets(pAction, cards);
+	if (cards.GetSize() > 0 && cards.GetAt(0)->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(cards.GetAt(0));
+	m_Proliferate.Proliferate(pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CVatEmergenceCard::CVatEmergenceCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Vat Emergence"), CardType::Sorcery, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Put target creature card from a graveyard onto the battlefield under your control. Proliferate.
+	CTargetSpell* pSpell = AddOneTargetSpell(this, AbilityType::Sorcery, _T("4") BLACK_MANA_TEXT,
+		new CardTypeComparer(CardType::Creature, false), FALSE, Characteristic::Positive, &CVatEmergenceCard::BeforeReturn);
+	pSpell->GetTargeting()->SetSubjectZoneId(ZoneId::Graveyard);
+}
+
+bool CVatEmergenceCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CCountedCardContainer cards;
+	GetCardTargets(pAction, cards);
+	if (cards.GetSize() > 0 && cards.GetAt(0)->GetZoneId() == ZoneId::Graveyard)
+	{
+		CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, FALSE, MoveType::Others, pAction->GetController());
+		pModifier.SetToPlayer(pAction->GetController());
+		pModifier.ApplyTo(cards.GetAt(0));
+	}
+	m_Proliferate.Proliferate(pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CViralSpawningCard::CViralSpawningCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Viral Spawning"), CardType::Sorcery, nID)
+{
+	// Create a 3/3 green Phyrexian Beast creature token with toxic 1.
+	AddSorcery(this, _T("2") GREEN_MANA_TEXT, &CViralSpawningCard::BeforeBeast);
+
+	// Corrupted - As long as an opponent has three or more poison counters and this card is in your graveyard, it has flashback {2}{G}.
+	CGenericSpell* pFlashback = AddSorcery(this, _T("2") GREEN_MANA_TEXT, &CViralSpawningCard::BeforeBeast);
+	SetFlashback(pFlashback);
+	AddPlayableIf(this, pFlashback, &CViralSpawningCard::IsCorrupted);
+}
+
+BOOL CViralSpawningCard::IsCorrupted(BOOL bIncludeTricks)
+{
+	return HasCorrupted(GetController());
+}
+
+bool CViralSpawningCard::BeforeBeast(CAbilityAction* pAction)
+{
+	CreateTokens(GetGame(), pAction->GetController(), PHYREXIAN_BEAST_A_TOKEN_NAME_ONE, PHYREXIAN_BEAST_A_TOKEN_ID_ONE, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CVivisurgeonsInsightCard::CVivisurgeonsInsightCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Vivisurgeon's Insight"), CardType::Sorcery, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Draw three cards. Proliferate.
+	AddSorcery(this, _T("3") BLUE_MANA_TEXT BLUE_MANA_TEXT, &CVivisurgeonsInsightCard::BeforeDraw);
+}
+
+bool CVivisurgeonsInsightCard::BeforeDraw(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 3);
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CWhiteSunsTwilightCard::CWhiteSunsTwilightCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("White Sun's Twilight"), CardType::Sorcery, nID)
+{
+	// You gain X life. Create X 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and "This token can't block." If X is
+	// 5 or more, destroy all other creatures.
+	CGenericSpell* pSpell = AddSorcery(this, WHITE_MANA_TEXT WHITE_MANA_TEXT, &CWhiteSunsTwilightCard::BeforeMites);
+	pSpell->GetCost().SetExtraManaCost(SpecialNumber::Any, TRUE, CManaCost::AllCostColors, FALSE);
+}
+
+bool CWhiteSunsTwilightCard::BeforeMites(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	int nX = GetX(pAction);
+	if (nX > 0)
+		GainLife(this, pController, nX);
+	CCountedCardContainer mites;
+	if (nX > 0)
+		CTokenCreationModifier(GetGame(), PHYREXIAN_MITE_A_TOKEN_NAME_ONE, PHYREXIAN_MITE_A_TOKEN_ID_ONE, nX, FALSE, ZoneId::Battlefield,
+			&mites).ApplyTo(pController);
+	if (nX < 5)
+		return true;
+
+	CCountedCardContainer creatures;
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		GetCreatures(GetGame(), GetGame()->GetPlayer(ip), TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+		if (!mites.HasCard(creatures.GetAt(i)))
+			DestroyPermanent(creatures.GetAt(i), pController);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+// A counterspell (the callback, if any, runs as it resolves; returning true counters the spell)
+static CCounterSpell* AddCounterInstant(CCard* pCard, LPCTSTR strCost)
+{
+	counted_ptr<CCounterSpell> cpSpell(::CreateObject<CCounterSpell>(pCard, AbilityType::Instant, strCost, new TrueCardComparer));
+	pCard->AddSpell(cpSpell.GetPointer());
+	return cpSpell.GetPointer();
+}
+
+//____________________________________________________________________________
+//
+CAnointwithAfflictionCard::CAnointwithAfflictionCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Anoint with Affliction"), CardType::Instant, nID)
+{
+	// Exile target creature if it has mana value 3 or less. Corrupted - Exile that creature instead if its controller has three or more
+	// poison counters.
+	AddCreatureInstant(this, _T("1") BLACK_MANA_TEXT, Characteristic::Negative, &CAnointwithAfflictionCard::BeforeExile);
+}
+
+bool CAnointwithAfflictionCard::BeforeExile(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	if ((int)pTarget->GetConvertedManaCost() <= 3 || pTarget->GetController()->GetPoisonCounters() >= 3)
+		CMoveCardModifier(ZoneId::Battlefield, ZoneId::Exile, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CAspirantsAscentCard::CAspirantsAscentCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Aspirant's Ascent"), CardType::Instant, nID)
+{
+	// Until end of turn, target creature gets +1/+3 and gains flying and toxic 1.
+	AddCreatureInstant(this, BLUE_MANA_TEXT, Characteristic::Positive, &CAspirantsAscentCard::BeforePump);
+}
+
+bool CAspirantsAscentCard::BeforePump(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	PumpCreature(pTarget, 1, 3, CreatureKeyword::Flying);
+	GainToxicUntilEndOfTurn(pTarget, 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CBlackSunsTwilightCard::CBlackSunsTwilightCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Black Sun's Twilight"), CardType::Instant, nID)
+{
+	// Up to one target creature gets -X/-X until end of turn. If X is 5 or more, return a creature card with mana value X or less from
+	// your graveyard to the battlefield tapped.
+	CTargetSpell* pSpell = AddCreatureInstant(this, BLACK_MANA_TEXT, Characteristic::Negative, &CBlackSunsTwilightCard::BeforeShrink);
+	pSpell->GetCost().SetExtraManaCost(SpecialNumber::Any, TRUE, CManaCost::AllCostColors, FALSE);
+	pSpell->GetTargeting()->SetSubjectCount(0, 1);
+}
+
+bool CBlackSunsTwilightCard::BeforeShrink(CAbilityAction* pAction)
+{
+	int nX = GetX(pAction);
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget && nX > 0)
+		PumpCreature(pTarget, -nX, -nX);
+	if (nX < 5)
+		return false;
+
+	CPlayer* pController = pAction->GetController();
+	CCardFilter filter(_T("a creature card with mana value X or less"), _T("creature cards with mana value X or less"),
+		new AndCardComparer(new CardTypeComparer(CardType::Creature, false), new ConvertedManaCostComparer<std::less_equal<int>>(nX)));
+	CZone* pGraveyard = pController->GetZoneById(ZoneId::Graveyard);
+	CCountedCardContainer candidates;
+	for (int i = 0; i < pGraveyard->GetSize(); ++i)
+		if (filter.IsCardIncluded(pGraveyard->GetAt(i)))
+			candidates.AddCard(pGraveyard->GetAt(i), CardPlacement::Top);
+	ChooseAndMove(GetGame(), pController, ZoneId::Graveyard, 1, 1, &filter, ZoneId::Battlefield, MoveType::Others);
+	for (int i = 0; i < candidates.GetSize(); ++i)
+		if (candidates.GetAt(i)->GetZoneId() == ZoneId::Battlefield && !candidates.GetAt(i)->GetOrientation()->IsTapped())
+			CCardOrientationModifier(TRUE).ApplyTo(candidates.GetAt(i));
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CBlazingCrescendoCard::CBlazingCrescendoCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Blazing Crescendo"), CardType::Instant, nID)
+{
+	// Target creature gets +3/+1 until end of turn.
+	AddCreatureInstant(this, _T("1") RED_MANA_TEXT, Characteristic::Positive, &CBlazingCrescendoCard::BeforePump);
+
+	// Exile the top card of your library. Until the end of your next turn, you may play that card.
+	// Not implemented: cards can't be played from exile.
+}
+
+bool CBlazingCrescendoCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 3, 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CBringtheEndingCard::CBringtheEndingCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Bring the Ending"), CardType::Instant, nID)
+{
+	// Counter target spell unless its controller pays {2}. (as Mana Leak)
+	CCounterSpell* pSpell = AddCounterInstant(this, _T("1") BLUE_MANA_TEXT);
+	pSpell->SetCanBeDenied();
+	pSpell->GetDenialCost().SetManaCost(_T("2"));
+	AddPlayableIf(this, pSpell, &CBringtheEndingCard::IsNotCorrupted);
+
+	// Corrupted - Counter that spell instead if its controller has three or more poison counters.
+	// Partial: a second version without the payment while an opponent has three or more poison counters.
+	CCounterSpell* pCorrupted = AddCounterInstant(this, _T("1") BLUE_MANA_TEXT);
+	pCorrupted->SetMainSpell(FALSE);
+	pCorrupted->SetAbilityText(_T("Corrupted. Casts"));
+	AddPlayableIf(this, pCorrupted, &CBringtheEndingCard::IsCorrupted);
+}
+
+BOOL CBringtheEndingCard::IsCorrupted(BOOL bIncludeTricks)
+{
+	return HasCorrupted(GetController());
+}
+
+BOOL CBringtheEndingCard::IsNotCorrupted(BOOL bIncludeTricks)
+{
+	return !HasCorrupted(GetController());
+}
+
+//____________________________________________________________________________
+//
+CChargeoftheMitesCard::CChargeoftheMitesCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Charge of the Mites"), CardType::Instant, nID)
+{
+	// Choose one -
+	// * Charge of the Mites deals damage equal to the number of creatures you control to target creature or planeswalker.
+	CTargetSpell* pDamage = AddCreatureOrPlaneswalkerInstant(this, _T("2") WHITE_MANA_TEXT, &CChargeoftheMitesCard::BeforeDamage);
+	pDamage->SetAbilityText(_T("Deals damage equal to the number of creatures you control to target creature or planeswalker. Casts"));
+
+	// * Create two 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and "This token can't block."
+	counted_ptr<CGenericSpell> cpMites(::CreateObject<CGenericSpell>(this, AbilityType::Instant, _T("2") WHITE_MANA_TEXT));
+	cpMites->SetMainSpell(FALSE);
+	cpMites->SetAbilityText(_T("Create two 1/1 Phyrexian Mite artifact creature tokens with toxic 1. Casts"));
+	cpMites->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CChargeoftheMitesCard::BeforeMites));
+	AddSpell(cpMites.GetPointer());
+}
+
+bool CChargeoftheMitesCard::BeforeDamage(CAbilityAction* pAction)
+{
+	DealDamageToCreatureOrPlaneswalker(this, GetFirstCardTarget(pAction), CountCreatures(GetGame(), pAction->GetController()));
+	return false;
+}
+
+bool CChargeoftheMitesCard::BeforeMites(CAbilityAction* pAction)
+{
+	CreateMites(GetGame(), pAction->GetController(), 2);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CCompleatDevotionCard::CCompleatDevotionCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Compleat Devotion"), CardType::Instant, nID)
+{
+	// Target creature you control gets +2/+2 until end of turn. If that creature has toxic, draw a card.
+	CTargetSpell* pSpell = AddCreatureInstant(this, _T("1") WHITE_MANA_TEXT, Characteristic::Positive, &CCompleatDevotionCard::BeforePump);
+	pSpell->GetTargeting()->SetIncludeControllerCardsOnly();
+}
+
+bool CCompleatDevotionCard::BeforePump(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	PumpCreature(pTarget, 2, 2);
+	if (pTarget->GetToxic() > 0)
+		DrawCards(GetGame(), pAction->GetController(), 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CExperimentalAuguryCard::CExperimentalAuguryCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Experimental Augury"), CardType::Instant, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any
+	// order. Proliferate.
+	counted_ptr<CGenericSpell> cpSpell(::CreateObject<CGenericSpell>(this, AbilityType::Instant, _T("1") BLUE_MANA_TEXT));
+	cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CExperimentalAuguryCard::BeforeLook));
+	AddSpell(cpSpell.GetPointer());
+}
+
+bool CExperimentalAuguryCard::BeforeLook(CAbilityAction* pAction)
+{
+	LookTopToHand(GetGame(), pAction->GetController(), 3, CCardFilter::GetFilter(_T("cards")));
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CFreefromFleshCard::CFreefromFleshCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Free from Flesh"), CardType::Instant, nID)
+{
+	// Target creature gets +2/+2 until end of turn. Put two oil counters on it.
+	AddCreatureInstant(this, RED_MANA_TEXT, Characteristic::Positive, &CFreefromFleshCard::BeforePump);
+}
+
+bool CFreefromFleshCard::BeforePump(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	PumpCreature(pTarget, 2, 2);
+	CCardCounterModifier(OIL_COUNTER, +2).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CHexgoldSlashCard::CHexgoldSlashCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Hexgold Slash"), CardType::Instant, nID)
+{
+	// Hexgold Slash deals 2 damage to target creature. If that creature has toxic, Hexgold Slash deals 4 damage to that creature instead.
+	AddCreatureInstant(this, RED_MANA_TEXT, Characteristic::Negative, &CHexgoldSlashCard::BeforeDamage);
+}
+
+bool CHexgoldSlashCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		DealDamageToCreature(this, pTarget, pTarget->GetToxic() > 0 ? 4 : 2);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CInfectiousBiteCard::CInfectiousBiteCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Infectious Bite"), CardType::Instant, nID)
+{
+	// Target creature you control deals damage equal to its power to target creature you don't control. Each opponent gets a poison
+	// counter.
+	CDoubleTargetSpell* pSpell = AddTwoTargetsSpell(this, AbilityType::Instant, _T("1") GREEN_MANA_TEXT, new AnyCreatureComparer,
+		new AnyCreatureComparer, _T(""), &CInfectiousBiteCard::BeforeBite);
+	pSpell->GetTargeting1()->SetIncludeControllerCardsOnly();
+	pSpell->GetTargeting2()->SetIncludeNonControllerCardsOnly();
+}
+
+bool CInfectiousBiteCard::BeforeBite(CAbilityAction* pAction)
+{
+	CCard* pCard1 = NULL;
+	CCard* pCard2 = NULL;
+	GetDoubleTargets(pAction, pCard1, pCard2);
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard1);
+	if (pCreature && pCard2)
+		DealDamageToCreature(pCreature, pCard2, GET_INTEGER(pCreature->GetPower()));
+
+	CPlayer* pController = pAction->GetController();
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pController)
+			CPoisonModifier(GetGame(), 1).ApplyTo(GetGame()->GetPlayer(ip));
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CMinorMisstepCard::CMinorMisstepCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Minor Misstep"), CardType::Instant, nID)
+{
+	// Counter target spell with mana value 1 or less.
+	CCounterSpell* pSpell = AddCounterInstant(this, BLUE_MANA_TEXT);
+	pSpell->GetCounterspellCardFilter().AddComparer(new ConvertedManaCostComparer<std::less_equal<int>>(1));
+}
+
+//____________________________________________________________________________
+//
+COfferImmortalityCard::COfferImmortalityCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Offer Immortality"), CardType::Instant, nID)
+{
+	// Target creature gains deathtouch and indestructible until end of turn.
+	AddCreatureInstant(this, _T("1") BLACK_MANA_TEXT, Characteristic::Positive, &COfferImmortalityCard::BeforeKeywords);
+}
+
+bool COfferImmortalityCard::BeforeKeywords(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	GainCardKeyword(pTarget, CardKeyword::Deathtouch);
+	GainCardKeyword(pTarget, CardKeyword::Indestructible);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CPlatedOnslaughtCard::CPlatedOnslaughtCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Plated Onslaught"), CardType::Instant, nID)
+{
+	// Affinity for artifacts. Creatures you control get +2/+1 until end of turn. (a version for each reduction, as Ghalta)
+	LPCTSTR costs[] = { _T("3") WHITE_MANA_TEXT WHITE_MANA_TEXT, _T("2") WHITE_MANA_TEXT WHITE_MANA_TEXT,
+		_T("1") WHITE_MANA_TEXT WHITE_MANA_TEXT, WHITE_MANA_TEXT WHITE_MANA_TEXT };
+	typedef BOOL (CPlatedOnslaughtCard::*Condition)(BOOL);
+	Condition conditions[] = { &CPlatedOnslaughtCard::Reduction0, &CPlatedOnslaughtCard::Reduction1, &CPlatedOnslaughtCard::Reduction2,
+		&CPlatedOnslaughtCard::Reduction3 };
+	for (int i = 0; i < 4; ++i)
+	{
+		counted_ptr<CGenericSpell> cpSpell(::CreateObject<CGenericSpell>(this, AbilityType::Instant, costs[i]));
+		if (i > 0)
+			cpSpell->SetMainSpell(FALSE);
+		cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPlatedOnslaughtCard::BeforePump));
+		AddPlayableIf(this, cpSpell.GetPointer(), conditions[i]);
+		AddSpell(cpSpell.GetPointer());
+	}
+}
+
+int CPlatedOnslaughtCard::CountArtifacts() const
+{
+	int nCount = CCardFilter::GetFilter(_T("artifacts"))->CountIncluded(GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+	return nCount > 3 ? 3 : nCount;
+}
+
+BOOL CPlatedOnslaughtCard::Reduction0(BOOL bIncludeTricks) { return CountArtifacts() == 0; }
+BOOL CPlatedOnslaughtCard::Reduction1(BOOL bIncludeTricks) { return CountArtifacts() == 1; }
+BOOL CPlatedOnslaughtCard::Reduction2(BOOL bIncludeTricks) { return CountArtifacts() == 2; }
+BOOL CPlatedOnslaughtCard::Reduction3(BOOL bIncludeTricks) { return CountArtifacts() == 3; }
+
+bool CPlatedOnslaughtCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreatures(GetGame(), pAction->GetController(), 2, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CProloguetoPhyresisCard::CProloguetoPhyresisCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Prologue to Phyresis"), CardType::Instant, nID)
+{
+	// Each opponent gets a poison counter. Draw a card.
+	counted_ptr<CGenericSpell> cpSpell(::CreateObject<CGenericSpell>(this, AbilityType::Instant, _T("1") BLUE_MANA_TEXT));
+	cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CProloguetoPhyresisCard::BeforePoison));
+	AddSpell(cpSpell.GetPointer());
+}
+
+bool CProloguetoPhyresisCard::BeforePoison(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pController)
+			CPoisonModifier(GetGame(), 1).ApplyTo(GetGame()->GetPlayer(ip));
+	DrawCards(GetGame(), pController, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CRebelSalvoCard::CRebelSalvoCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Rebel Salvo"), CardType::Instant, nID)
+{
+	// Affinity for Equipment. Rebel Salvo deals 5 damage to target creature or planeswalker. That permanent loses indestructible until
+	// end of turn. (a version for each reduction, as Ghalta)
+	LPCTSTR costs[] = { _T("2") RED_MANA_TEXT, _T("1") RED_MANA_TEXT, RED_MANA_TEXT };
+	typedef BOOL (CRebelSalvoCard::*Condition)(BOOL);
+	Condition conditions[] = { &CRebelSalvoCard::Reduction0, &CRebelSalvoCard::Reduction1, &CRebelSalvoCard::Reduction2 };
+	for (int i = 0; i < 3; ++i)
+	{
+		CTargetSpell* pSpell = AddCreatureOrPlaneswalkerInstant(this, costs[i], &CRebelSalvoCard::BeforeDamage);
+		if (i > 0)
+			pSpell->SetMainSpell(FALSE);
+		AddPlayableIf(this, pSpell, conditions[i]);
+	}
+}
+
+int CRebelSalvoCard::CountEquipment() const
+{
+	CCardFilter equipment(_T("an Equipment"), _T("Equipment"), new CardTypeComparer(CardType::Equipment, false));
+	int nCount = equipment.CountIncluded(GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+	return nCount > 2 ? 2 : nCount;
+}
+
+BOOL CRebelSalvoCard::Reduction0(BOOL bIncludeTricks) { return CountEquipment() == 0; }
+BOOL CRebelSalvoCard::Reduction1(BOOL bIncludeTricks) { return CountEquipment() == 1; }
+BOOL CRebelSalvoCard::Reduction2(BOOL bIncludeTricks) { return CountEquipment() == 2; }
+
+bool CRebelSalvoCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	CCardKeywordModifier pModifier;
+	pModifier.GetModifier().SetToRemove(CardKeyword::Indestructible);
+	pModifier.GetModifier().SetOneTurnOnly(TRUE);
+	pModifier.ApplyTo(pTarget);
+	DealDamageToCreatureOrPlaneswalker(this, pTarget, 5);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CRejectImperfectionCard::CRejectImperfectionCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Reject Imperfection"), CardType::Instant, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Counter target spell. If that spell's mana value was 3 or less, proliferate. (as Ionize)
+	CCounterSpell* pSpell = AddCounterInstant(this, _T("1") BLUE_MANA_TEXT BLUE_MANA_TEXT);
+	pSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CRejectImperfectionCard::BeforeCounter));
+}
+
+bool CRejectImperfectionCard::BeforeCounter(CAbilityAction* pAction)
+{
+	CCard* pSpell = pAction->GetAssociatedCard();
+	if (pSpell && (int)pSpell->GetConvertedManaCost() <= 3)
+		m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CResistanceReunitedCard::CResistanceReunitedCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Resistance Reunited"), CardType::Instant, nID)
+{
+	// Target creature gets +2/+2 until end of turn. Equipped creatures you control gain indestructible until end of turn.
+	AddCreatureInstant(this, _T("1") WHITE_MANA_TEXT, Characteristic::Positive, &CResistanceReunitedCard::BeforePump);
+}
+
+bool CResistanceReunitedCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 2, 2);
+	EquippedCreatureComparer equipped;
+	CCountedCardContainer creatures;
+	GetCreatures(GetGame(), pAction->GetController(), TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+		if (equipped(creatures.GetAt(i)))
+			GainCardKeyword(creatures.GetAt(i), CardKeyword::Indestructible);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CSerumSnareCard::CSerumSnareCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Serum Snare"), CardType::Instant, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Return target nonland permanent to its owner's hand. If that permanent had mana value 3 or less, proliferate.
+	AddOneTargetSpell(this, AbilityType::Instant, _T("1") BLUE_MANA_TEXT,
+		new NegateCardComparer(new CardTypeComparer(CardType::_Land, false)), FALSE, Characteristic::Negative,
+		&CSerumSnareCard::BeforeBounce);
+}
+
+bool CSerumSnareCard::BeforeBounce(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	int nValue = (int)pTarget->GetConvertedManaCost();
+	CMoveCardModifier(ZoneId::Battlefield, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pTarget);
+	if (nValue <= 3)
+		m_Proliferate.Proliferate(pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CSheoldredsEdictCard::CSheoldredsEdictCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Sheoldred's Edict"), CardType::Instant, nID)
+	, m_NontokenFilter(_T("a nontoken creature"), _T("nontoken creatures"),
+		new AndCardComparer(new AnyCreatureComparer, new NegateCardComparer(new CardTypeComparer(CardType::Token, false))))
+	, m_TokenFilter(_T("a creature token"), _T("creature tokens"),
+		new AndCardComparer(new AnyCreatureComparer, new CardTypeComparer(CardType::Token, false)))
+{
+	// Choose one -
+	// * Each opponent sacrifices a nontoken creature of their choice.
+	counted_ptr<CGenericSpell> cpSpell1(::CreateObject<CGenericSpell>(this, AbilityType::Instant, _T("1") BLACK_MANA_TEXT));
+	cpSpell1->SetAbilityText(_T("Each opponent sacrifices a nontoken creature. Casts"));
+	cpSpell1->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSheoldredsEdictCard::BeforeNontoken));
+	AddSpell(cpSpell1.GetPointer());
+
+	// * Each opponent sacrifices a creature token of their choice.
+	counted_ptr<CGenericSpell> cpSpell2(::CreateObject<CGenericSpell>(this, AbilityType::Instant, _T("1") BLACK_MANA_TEXT));
+	cpSpell2->SetMainSpell(FALSE);
+	cpSpell2->SetAbilityText(_T("Each opponent sacrifices a creature token. Casts"));
+	cpSpell2->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSheoldredsEdictCard::BeforeToken));
+	AddSpell(cpSpell2.GetPointer());
+
+	// * Each opponent sacrifices a planeswalker of their choice.
+	counted_ptr<CGenericSpell> cpSpell3(::CreateObject<CGenericSpell>(this, AbilityType::Instant, _T("1") BLACK_MANA_TEXT));
+	cpSpell3->SetMainSpell(FALSE);
+	cpSpell3->SetAbilityText(_T("Each opponent sacrifices a planeswalker. Casts"));
+	cpSpell3->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSheoldredsEdictCard::BeforePlaneswalker));
+	AddSpell(cpSpell3.GetPointer());
+}
+
+void CSheoldredsEdictCard::EachOpponentSacrifices(CPlayer* pController, const CCardFilter* pFilter)
+{
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer != pController)
+			ChooseAndMove(GetGame(), pPlayer, ZoneId::Battlefield, 1, 1, pFilter, ZoneId::Graveyard, MoveType::Sacrifice);
+	}
+}
+
+bool CSheoldredsEdictCard::BeforeNontoken(CAbilityAction* pAction)
+{
+	EachOpponentSacrifices(pAction->GetController(), &m_NontokenFilter);
+	return true;
+}
+
+bool CSheoldredsEdictCard::BeforeToken(CAbilityAction* pAction)
+{
+	EachOpponentSacrifices(pAction->GetController(), &m_TokenFilter);
+	return true;
+}
+
+bool CSheoldredsEdictCard::BeforePlaneswalker(CAbilityAction* pAction)
+{
+	EachOpponentSacrifices(pAction->GetController(), CCardFilter::GetFilter(_T("planeswalkers")));
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CTyvarsStandCard::CTyvarsStandCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Tyvar's Stand"), CardType::Instant, nID)
+{
+	// Target creature you control gets +X/+X and gains hexproof and indestructible until end of turn.
+	CTargetSpell* pSpell = AddCreatureInstant(this, GREEN_MANA_TEXT, Characteristic::Positive, &CTyvarsStandCard::BeforePump);
+	pSpell->GetCost().SetExtraManaCost(SpecialNumber::Any, TRUE, CManaCost::AllCostColors, FALSE);
+	pSpell->GetTargeting()->SetIncludeControllerCardsOnly();
+}
+
+bool CTyvarsStandCard::BeforePump(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	int nX = GetX(pAction);
+	PumpCreature(pTarget, nX, nX);
+	GainCardKeyword(pTarget, CardKeyword::Hexproof);
+	GainCardKeyword(pTarget, CardKeyword::Indestructible);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CVanishintoEternityCard::CVanishintoEternityCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Vanish into Eternity"), CardType::Instant, nID)
+{
+	// This spell costs {3} more to cast if it targets a creature. Exile target nonland permanent. (a version for noncreature permanents
+	// and another one {3} more expensive for creatures)
+	counted_ptr<CTargetMoveCardSpell> cpSpell(
+		::CreateObject<CTargetMoveCardSpell>(this, AbilityType::Instant, _T("2") WHITE_MANA_TEXT,
+			new NegateCardComparer(new CardTypeComparer(CardType::_Land | CardType::Creature, false)),
+			ZoneId::Battlefield, ZoneId::Exile, TRUE, MoveType::Others));
+	cpSpell->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	AddSpell(cpSpell.GetPointer());
+
+	counted_ptr<CTargetMoveCardSpell> cpCreature(
+		::CreateObject<CTargetMoveCardSpell>(this, AbilityType::Instant, _T("5") WHITE_MANA_TEXT,
+			new AnyCreatureComparer,
+			ZoneId::Battlefield, ZoneId::Exile, TRUE, MoveType::Others));
+	cpCreature->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+	cpCreature->SetMainSpell(FALSE);
+	cpCreature->SetAbilityText(_T("Casts targeting a creature ({3} more)"));
+	AddSpell(cpCreature.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CVraskasFallCard::CVraskasFallCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Vraska's Fall"), CardType::Instant, nID)
+{
+	// Each opponent sacrifices a creature or planeswalker of their choice and gets a poison counter.
+	counted_ptr<CGenericSpell> cpSpell(::CreateObject<CGenericSpell>(this, AbilityType::Instant, _T("2") BLACK_MANA_TEXT));
+	cpSpell->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVraskasFallCard::BeforeSacrifice));
+	AddSpell(cpSpell.GetPointer());
+}
+
+bool CVraskasFallCard::BeforeSacrifice(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer == pController)
+			continue;
+		ChooseAndMove(GetGame(), pPlayer, ZoneId::Battlefield, 1, 1, CCardFilter::GetFilter(_T("creatures or planeswalkers")),
+			ZoneId::Graveyard, MoveType::Sacrifice);
+		CPoisonModifier(GetGame(), 1).ApplyTo(pPlayer);
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CWhisperoftheDrossCard::CWhisperoftheDrossCard(CGame* pGame, UINT nID)
+	: CCard(pGame, _T("Whisper of the Dross"), CardType::Instant, nID)
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Target creature gets -1/-1 until end of turn. Proliferate.
+	AddCreatureInstant(this, BLACK_MANA_TEXT, Characteristic::Negative, &CWhisperoftheDrossCard::BeforeShrink);
+}
+
+bool CWhisperoftheDrossCard::BeforeShrink(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), -1, -1);
+	m_Proliferate.Proliferate(pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+#define CAT_F_TOKEN_NAME_ONE		_T("Cat (F)")
+#define CAT_F_TOKEN_ID_ONE			55025
+
+//____________________________________________________________________________
+//
+CAnnexSentryCard::CAnnexSentryCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Annex Sentry"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		_T("2") WHITE_MANA_TEXT, Power(1), Life(4))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When this creature enters, exile target artifact or creature an opponent controls with mana value 3 or less until this creature
+	// leaves the battlefield.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CAnnexSentryCard::BeforeExile, false, Characteristic::Negative);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(NewArtifactOrCreatureComparer());
+	pTargeting->GetSubjectCardFilter().AddComparer(new ConvertedManaCostComparer<std::less_equal<int>>(3));
+	pTargeting->SetIncludeNonControllerCardsOnly();
+	AddLeaveTrigger(this, &CAnnexSentryCard::BeforeReturn);
+}
+
+bool CAnnexSentryCard::BeforeExile(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		ExileUntilLeaves(m_Exiled, pAction->GetAssociatedCard(), pAction->GetController());
+	return false;
+}
+
+bool CAnnexSentryCard::BeforeReturn(CAbilityAction* pAction)
+{
+	ReturnExiled(m_Exiled, pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CApostleofInvasionCard::CApostleofInvasionCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Apostle of Invasion"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Angel), nID,
+		_T("4") WHITE_MANA_TEXT WHITE_MANA_TEXT, Power(4), Life(4))
+{
+	// Corrupted - As long as an opponent has three or more poison counters, this creature has double strike.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new SpecificCardComparer(this), Power(+0), Life(+0), CreatureKeyword::DoubleStrike));
+	SetCorrupted(cpAbility.GetPointer());
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CBasilicaShepherdCard::CBasilicaShepherdCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Basilica Shepherd"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Angel), nID,
+		_T("3") WHITE_MANA_TEXT WHITE_MANA_TEXT, Power(3), Life(3))
+{
+	// When this creature enters, create two 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and "This token can't
+	// block."
+	AddEnterTrigger(this, &CBasilicaShepherdCard::BeforeMites);
+}
+
+bool CBasilicaShepherdCard::BeforeMites(CAbilityAction* pAction)
+{
+	CreateMites(GetGame(), pAction->GetController(), 2);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CBladedAmbassadorCard::CBladedAmbassadorCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Bladed Ambassador"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Soldier), nID,
+		_T("1") WHITE_MANA_TEXT, Power(3), Life(1))
+{
+	// This creature enters with an oil counter on it.
+	EntersWithOil(this, 1);
+
+	// {1}, Remove an oil counter from this creature: This creature gains indestructible until end of turn.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("1")));
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->SetAbilityText(_T("This creature gains indestructible until end of turn. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CBladedAmbassadorCard::BeforeIndestructible));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CBladedAmbassadorCard::BeforeIndestructible(CAbilityAction* pAction)
+{
+	GainCardKeyword(this, CardKeyword::Indestructible);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CCrawlingChorusCard::CCrawlingChorusCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Crawling Chorus"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Horror), nID,
+		WHITE_MANA_TEXT, Power(1), Life(1))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+	AddDiesTrigger(this, &CCrawlingChorusCard::BeforeMite);
+}
+
+bool CCrawlingChorusCard::BeforeMite(CAbilityAction* pAction)
+{
+	CreateMites(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CDuelistofDeepFaithCard::CDuelistofDeepFaithCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Duelist of Deep Faith"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Soldier), nID,
+		_T("1") WHITE_MANA_TEXT, Power(2), Life(2))
+	, m_DuringYourTurn(this)
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// During your turn, this creature has first strike.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new SpecificCardComparer(this), Power(+0), Life(+0), CreatureKeyword::FirstStrike));
+	AddAbility(cpAbility.GetPointer());
+	m_DuringYourTurn.Add(cpAbility.GetPointer());
+	m_DuringYourTurn.AddTurnTriggers();
+}
+
+//____________________________________________________________________________
+//
+CFlensingRaptorCard::CFlensingRaptorCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Flensing Raptor"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Bird), nID,
+		_T("2") WHITE_MANA_TEXT, Power(2), Life(2))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When this creature enters, another target creature you control with toxic gets +1/+1 and gains flying until end of turn.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CFlensingRaptorCard::BeforePump, false, Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().AddComparer(new ToxicComparer);
+	pTargeting->GetSubjectCardFilter().AddComparer(new NegateCardComparer(new SpecificCardComparer(this)));
+	pTargeting->SetIncludeControllerCardsOnly();
+}
+
+bool CFlensingRaptorCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(pAction->GetAssociatedCard(), 1, 1, CreatureKeyword::Flying);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CIncisorGliderCard::CIncisorGliderCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Incisor Glider"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Construct), nID,
+		_T("1") WHITE_MANA_TEXT, Power(1), Life(3))
+{
+	// Corrupted - Whenever this creature attacks, if an opponent has three or more poison counters, creatures you control get +1/+1 until
+	// end of turn.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback, &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CIncisorGliderCard::SetAttackContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CIncisorGliderCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CIncisorGliderCard::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, AttackSubject attacked) const
+{
+	return HasCorrupted(GetController()) ? true : false;
+}
+
+bool CIncisorGliderCard::BeforePump(CAbilityAction* pAction)
+{
+	if (HasCorrupted(pAction->GetController()))
+		PumpCreatures(GetGame(), pAction->GetController(), 1, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CIndoctrinationAttendantCard::CIndoctrinationAttendantCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Indoctrination Attendant"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		_T("3") WHITE_MANA_TEXT, Power(3), Life(4))
+	, m_OtherPermanentFilter(_T("another permanent"), _T("other permanents"),
+		new AndCardComparer(new CardTypeComparer(CardType::_Permanent, false), new NegateCardComparer(new SpecificCardComparer(this))))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When this creature enters, you may return another permanent you control to its owner's hand. If you do, create a 1/1 colorless
+	// Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+	AddEnterTrigger(this, &CIndoctrinationAttendantCard::BeforeReturn);
+}
+
+bool CIndoctrinationAttendantCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	const CCountedCardContainer& battlefield = pController->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+	int nBefore = m_OtherPermanentFilter.CountIncluded(battlefield);
+	ChooseAndMove(GetGame(), pController, ZoneId::Battlefield, 0, 1, &m_OtherPermanentFilter, ZoneId::Hand, MoveType::Others);
+	if (m_OtherPermanentFilter.CountIncluded(battlefield) < nBefore)
+		CreateMites(GetGame(), pController, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CJawboneDuelistCard::CJawboneDuelistCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Jawbone Duelist"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Soldier), nID,
+		_T("1") WHITE_MANA_TEXT, Power(1), Life(1))
+{
+	// Double strike. Toxic 1
+	GetCreatureKeyword()->AddDoubleStrike(FALSE);
+	SetToxic(1);
+}
+
+//____________________________________________________________________________
+//
+CKembaKhaEnduringCard::CKembaKhaEnduringCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Kemba, Kha Enduring"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Cat, Cleric), nID,
+		_T("1") WHITE_MANA_TEXT, Power(2), Life(2))
+{
+	// Whenever Kemba or another Cat you control enters, attach up to one target Equipment you control to that creature. (the creature in
+	// nValue1)
+	{
+		typedef
+			TTriggeredTargetAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+		cpAbility->GetTrigger().SetReportSelfMoves(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CreatureTypeComparer(CREATURE_TYPE(Cat), false));
+		cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Equipment, false));
+		cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting().SetSubjectCount(0, 1);
+		cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CKembaKhaEnduringCard::SetCatContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKembaKhaEnduringCard::BeforeAttach));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Equipped creatures you control get +1/+1.
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this, new EquippedCreatureComparer, Power(+1), Life(+1)));
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {3}{W}{W}: Create a 2/2 white Cat creature token.
+	counted_ptr<CActivatedAbility<CTokenProductionSpell>> cpToken(
+		::CreateObject<CActivatedAbility<CTokenProductionSpell>>(this, _T("3") WHITE_MANA_TEXT WHITE_MANA_TEXT,
+			CAT_F_TOKEN_NAME_ONE, CAT_F_TOKEN_ID_ONE, 1));
+	AddAbility(cpToken.GetPointer());
+}
+
+bool CKembaKhaEnduringCard::SetCatContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (!pCard->GetCardType().IsCreature())
+		return false;
+	triggerContext.nValue1 = (DWORD)pCard;
+	return true;
+}
+
+bool CKembaKhaEnduringCard::BeforeAttach(CAbilityAction* pAction)
+{
+	AttachEquipment(pAction->GetAssociatedCard(), (CCard*)GetTriggerValue1(pAction));
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CLeoninLightbringerCard::CLeoninLightbringerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Leonin Lightbringer"), CardType::Creature, CREATURE_TYPE2(Cat, Rebel), nID,
+		_T("2") WHITE_MANA_TEXT, Power(3), Life(2))
+	, m_Ward(this)
+{
+	// Ward {2}
+	m_Ward.SetManaCost(_T("2"));
+
+	// As long as this creature is equipped, it gets +1/+1.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new AndCardComparer(new SpecificCardComparer(this), new EquippedCreatureComparer), Power(+1), Life(+1)));
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CMandibleJusticiarCard::CMandibleJusticiarCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Mandible Justiciar"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		_T("1") WHITE_MANA_TEXT, Power(2), Life(1))
+{
+	// Lifelink
+	GetCardKeyword()->AddLifelink(FALSE);
+
+	// Whenever another artifact you control enters, this creature gets +1/+1 until end of turn.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CMandibleJusticiarCard::SetArtifactContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMandibleJusticiarCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CMandibleJusticiarCard::SetArtifactContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return pCard != this;
+}
+
+bool CMandibleJusticiarCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(this, 1, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMiteOverseerCard::CMiteOverseerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Mite Overseer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Soldier), nID,
+		_T("3") WHITE_MANA_TEXT, Power(4), Life(2))
+	, m_DuringYourTurn(this)
+{
+	// First strike
+	GetCreatureKeyword()->AddFirstStrike(FALSE);
+
+	// During your turn, creature tokens you control get +1/+0 and have first strike.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new AndCardComparer(new AnyCreatureComparer, new CardTypeComparer(CardType::Token, false)),
+			Power(+1), Life(+0), CreatureKeyword::FirstStrike));
+	cpAbility->SetAffectControllerCardsOnly();
+	AddAbility(cpAbility.GetPointer());
+	m_DuringYourTurn.Add(cpAbility.GetPointer());
+	m_DuringYourTurn.AddTurnTriggers();
+
+	// {3}{W/P}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block." (a version
+	// paying 2 life for {W/P})
+	LPCTSTR costs[] = { _T("3") WHITE_MANA_TEXT, _T("3") };
+	for (int i = 0; i < 2; ++i)
+	{
+		counted_ptr<CActivatedAbility<CTokenProductionSpell>> cpToken(
+			::CreateObject<CActivatedAbility<CTokenProductionSpell>>(this, costs[i],
+				PHYREXIAN_MITE_A_TOKEN_NAME_ONE, PHYREXIAN_MITE_A_TOKEN_ID_ONE, 1));
+		if (i == 1)
+			cpToken->AddPayLifeDeltaCost(Life(-2));
+		AddAbility(cpToken.GetPointer());
+	}
+}
+
+//____________________________________________________________________________
+//
+CMondrakGloryDominusCard::CMondrakGloryDominusCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Mondrak, Glory Dominus"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Horror), nID,
+		_T("2") WHITE_MANA_TEXT WHITE_MANA_TEXT, Power(4), Life(4))
+	, m_SacrificeFilter(_T("another artifact or creature"), _T("other artifacts or creatures"),
+		new AndCardComparer(NewArtifactOrCreatureComparer(), new NegateCardComparer(new SpecificCardComparer(this))))
+{
+	// If one or more tokens would be created under your control, twice that many of those tokens are created instead. (as Primal Vigor)
+	{
+		counted_ptr<CPlayerEffectEnchantment> cpAbility(
+			::CreateObject<CPlayerEffectEnchantment>(this, PlayerEffectType::DoubleTokensAlways, 1));
+		cpAbility->SetAffectControllerOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on Mondrak. (a version for each
+	// number of {W/P} paid with life)
+	LPCTSTR costs[] = { _T("1") WHITE_MANA_TEXT WHITE_MANA_TEXT, _T("1") WHITE_MANA_TEXT, _T("1") };
+	for (int i = 0; i < 3; ++i)
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, costs[i]));
+		cpAbility->GetCost().AddSacrificeCardCost(2, &m_SacrificeFilter);
+		if (i > 0)
+			cpAbility->AddPayLifeDeltaCost(Life(-2 * i));
+		cpAbility->SetAbilityText(_T("Put an indestructible counter on Mondrak. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMondrakGloryDominusCard::BeforeCounter));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CMondrakGloryDominusCard::BeforeCounter(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(INDESTRUCTIBLE_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+COrthodoxyEnforcerCard::COrthodoxyEnforcerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Orthodoxy Enforcer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		_T("3") WHITE_MANA_TEXT, Power(2), Life(4))
+{
+	// Vigilance
+	GetCreatureKeyword()->AddVigilance(FALSE);
+
+	// This creature gets +2/+0 as long as you control two or more artifacts.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new SpecificCardComparer(this), Power(+2), Life(+0)));
+	cpAbility->SetConditionWork();
+	cpAbility->GetConditionFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+	cpAbility->SetConditionCheckPlayer(CEnchantment::ConditionCheckPlayerType::CheckControllerOnly);
+	cpAbility->SetConditionValue(2);
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CPorcelainZealotCard::CPorcelainZealotCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Porcelain Zealot"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Soldier), nID,
+		_T("3") WHITE_MANA_TEXT, Power(2), Life(3))
+{
+	// At the beginning of combat on your turn, target creature you control gets +1/+1 until end of turn. If that creature has toxic,
+	// instead it gets +2/+2 until end of turn.
+	CTargeting* pTargeting = AddStepTargetTrigger(this, NodeId::BeginningOfCombatStep, &CPorcelainZealotCard::SetCombatContext,
+		&CPorcelainZealotCard::BeforePump, Characteristic::Positive);
+	pTargeting->SetIncludeControllerCardsOnly();
+}
+
+bool CPorcelainZealotCard::SetCombatContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetGame()->GetActivePlayer() == GetController();
+}
+
+bool CPorcelainZealotCard::BeforePump(CAbilityAction* pAction)
+{
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (pTarget)
+		PumpCreature(pTarget, pTarget->GetToxic() > 0 ? 2 : 1, pTarget->GetToxic() > 0 ? 2 : 1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CSinewDancerCard::CSinewDancerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Sinew Dancer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Soldier), nID,
+		WHITE_MANA_TEXT, Power(1), Life(1))
+{
+	// {3}{W}, {T}: Tap target creature.
+	// Corrupted - {W}, {T}: Tap target creature. Activate only if an opponent has three or more poison counters.
+	LPCTSTR costs[] = { _T("3") WHITE_MANA_TEXT, WHITE_MANA_TEXT };
+	for (int i = 0; i < 2; ++i)
+	{
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this, costs[i], new AnyCreatureComparer, FALSE));
+		cpAbility->AddTapCost();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+		cpAbility->SetAbilityText(_T("Tap target creature. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSinewDancerCard::BeforeTap));
+		if (i == 1)
+			AddPlayableIf(this, cpAbility.GetPointer(), &CSinewDancerCard::IsCorrupted);
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+BOOL CSinewDancerCard::IsCorrupted(BOOL bIncludeTricks)
+{
+	return HasCorrupted(GetController());
+}
+
+bool CSinewDancerCard::BeforeTap(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget && !pTarget->GetOrientation()->IsTapped())
+		CCardOrientationModifier(TRUE).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CSkrelvDefectorMiteCard::CSkrelvDefectorMiteCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Skrelv, Defector Mite"), CardType::_ArtifactCreature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Mite), nID,
+		WHITE_MANA_TEXT, Power(1), Life(1))
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CSkrelvDefectorMiteCard::OnSelected))
+{
+	// Toxic 1. Skrelv can't block.
+	SetToxic(1);
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+
+	// (the creatures that can block a creature that can't be blocked by creatures of a color: the creatures that aren't of that color)
+	CardType colors[] = { CardType::White, CardType::Blue, CardType::Black, CardType::Red, CardType::Green };
+	for (int i = 0; i < 5; ++i)
+		m_BlockerFilters[i].AddComparer(new NegateCardComparer(new CardTypeComparer(colors[i], false)));
+
+	// {W/P}, {T}: Choose a color. Another target creature you control gains toxic 1 and hexproof from that color until end of turn. It
+	// can't be blocked by creatures of that color this turn. (a version paying 2 life for {W/P})
+	// Partial: without the hexproof from that color.
+	LPCTSTR costs[] = { WHITE_MANA_TEXT, _T("") };
+	for (int i = 0; i < 2; ++i)
+	{
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this, costs[i], new AnyCreatureComparer, FALSE));
+		cpAbility->AddTapCost();
+		if (i == 1)
+			cpAbility->AddPayLifeDeltaCost(Life(-2));
+		cpAbility->GetTargeting()->GetSubjectCardFilter().AddComparer(new NegateCardComparer(new SpecificCardComparer(this)));
+		cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetAbilityText(_T("Another target creature you control gains toxic 1 and can't be blocked by creatures of a color. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSkrelvDefectorMiteCard::BeforeChoose));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CSkrelvDefectorMiteCard::BeforeChoose(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (!pTarget)
+		return false;
+	GainToxicUntilEndOfTurn(pTarget, 1);
+
+	LPCTSTR colors[] = { _T("white"), _T("blue"), _T("black"), _T("red"), _T("green") };
+	std::vector<SelectionEntry> entries;
+	for (int i = 0; i < 5; ++i)
+	{
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)i;
+		entry.strText.Format(_T("%s can't be blocked by %s creatures"), pTarget->GetCardName(TRUE), colors[i]);
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, this, pAction->GetController(), (DWORD)pTarget);
+	return false;
+}
+
+void CSkrelvDefectorMiteCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>((CCard*)dwContext1);
+	if (!pCreature || pCreature->GetZoneId() != ZoneId::Battlefield)
+		return;
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+		if (it->bSelected && it->dwContext < 5)
+			pCreature->GetCreatureKeyword()->AddUnblockable(TRUE, &m_BlockerFilters[it->dwContext]);
+}
+
+//____________________________________________________________________________
+//
+CSwoopingLookoutCard::CSwoopingLookoutCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Swooping Lookout"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Construct), nID,
+		WHITE_MANA_TEXT, Power(1), Life(2))
+{
+	// Flying, vigilance
+	GetCreatureKeyword()->AddVigilance(FALSE);
+}
+
+//____________________________________________________________________________
+//
+CAdaptiveSporesingerCard::CAdaptiveSporesingerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Adaptive Sporesinger"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Druid), nID,
+		_T("2") GREEN_MANA_TEXT, Power(2), Life(2))
+	, m_Proliferate(this)
+{
+	// Vigilance
+	GetCreatureKeyword()->AddVigilance(FALSE);
+	m_Proliferate.AddProliferateTrigger();
+
+	// When this creature enters, choose one - * Target creature gets +2/+2 and gains vigilance until end of turn. * Proliferate.
+	// Partial: with a target, the first mode; without a target (up to one), the second.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CAdaptiveSporesingerCard::BeforeMode, false, Characteristic::Positive);
+	pTargeting->SetSubjectCount(0, 1);
+}
+
+bool CAdaptiveSporesingerCard::BeforeMode(CAbilityAction* pAction)
+{
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (pTarget)
+		PumpCreature(pTarget, 2, 2, CreatureKeyword::Vigilance);
+	else
+		m_Proliferate.Proliferate(pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CArmoredScrapgorgerCard::CArmoredScrapgorgerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Armored Scrapgorger"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("1") GREEN_MANA_TEXT, Power(0), Life(3))
+{
+	// This creature gets +3/+0 as long as it has three or more oil counters on it.
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 3)),
+				Power(+3), Life(+0)));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}: Add one mana of any color.
+	AddAnyColorManaAbility(this);
+
+	// Whenever this creature becomes tapped, exile target card from a graveyard and put an oil counter on this creature.
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSelfOrientationChanged,
+								 CWhenSelfOrientationChanged::EventCallback, &CWhenSelfOrientationChanged::SetTapEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new TrueCardComparer);
+	cpAbility->GetTargeting().SetSubjectZoneId(ZoneId::Graveyard);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CArmoredScrapgorgerCard::BeforeExile));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CArmoredScrapgorgerCard::BeforeExile(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Exile, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CBloatedContaminatorCard::CBloatedContaminatorCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Bloated Contaminator"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("2") GREEN_MANA_TEXT, Power(4), Life(4))
+	, m_Proliferate(this)
+{
+	// Trample. Toxic 1
+	GetCreatureKeyword()->AddTrample(FALSE);
+	SetToxic(1);
+	m_Proliferate.AddProliferateTrigger();
+
+	// Whenever this creature deals combat damage to a player, proliferate.
+	AddCombatDamagePlayerTrigger(this, &CBloatedContaminatorCard::BeforeProliferate);
+}
+
+bool CBloatedContaminatorCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CBranchblightStalkerCard::CBranchblightStalkerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Branchblight Stalker"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Elf, Scout), nID,
+		_T("1") GREEN_MANA_TEXT, Power(3), Life(1))
+{
+	// Toxic 2
+	SetToxic(2);
+}
+
+//____________________________________________________________________________
+//
+CCankerbloomCard::CCankerbloomCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Cankerbloom"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Fungus), nID,
+		_T("1") GREEN_MANA_TEXT, Power(3), Life(2))
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// {1}, Sacrifice this creature: Choose one - * Destroy target artifact. * Destroy target enchantment. * Proliferate. (an ability for
+	// each mode)
+	CardType types[] = { CardType::Artifact, CardType::_Enchantment };
+	for (int i = 0; i < 2; ++i)
+	{
+		counted_ptr<CActivatedAbility<CTargetMoveCardSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetMoveCardSpell>>(this, _T("1"), new CardTypeComparer(types[i], false),
+				ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Destroy));
+		cpAbility->AddSacrificeCost();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+		AddAbility(cpAbility.GetPointer());
+	}
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpProliferate(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("1")));
+	cpProliferate->AddSacrificeCost();
+	cpProliferate->SetAbilityText(_T("Proliferate. Activates"));
+	cpProliferate->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CCankerbloomCard::BeforeProliferate));
+	AddAbility(cpProliferate.GetPointer());
+}
+
+bool CCankerbloomCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CContagiousVorracCard::CContagiousVorracCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Contagious Vorrac"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Boar, Beast), nID,
+		_T("2") GREEN_MANA_TEXT, Power(3), Life(3))
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// When this creature enters, look at the top four cards of your library. You may reveal a land card from among them and put it into
+	// your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way,
+	// proliferate. (partial: not in a random order)
+	AddEnterTrigger(this, &CContagiousVorracCard::BeforeLook);
+}
+
+bool CContagiousVorracCard::BeforeLook(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CZone* pHand = pController->GetZoneById(ZoneId::Hand);
+	int nBefore = pHand->GetSize();
+	LookTopToHand(GetGame(), pController, 4, CCardFilter::GetFilter(_T("lands")));
+	if (pHand->GetSize() <= nBefore)
+		m_Proliferate.Proliferate(pController);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CCopperLonglegsCard::CCopperLonglegsCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Copper Longlegs"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Spider), nID,
+		_T("1") GREEN_MANA_TEXT, Power(1), Life(3))
+	, m_Proliferate(this)
+{
+	// Reach
+	GetCreatureKeyword()->AddReach(FALSE);
+	m_Proliferate.AddProliferateTrigger();
+
+	// {1}{G}, Sacrifice this creature: Proliferate.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("1") GREEN_MANA_TEXT));
+	cpAbility->AddSacrificeCost();
+	cpAbility->SetAbilityText(_T("Proliferate. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CCopperLonglegsCard::BeforeProliferate));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CCopperLonglegsCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CEvolvedSpinodermCard::CEvolvedSpinodermCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Evolved Spinoderm"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("2") GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(5), Life(5))
+{
+	// This creature enters with four oil counters on it.
+	EntersWithOil(this, 4);
+
+	// This creature has trample as long as it has two or fewer oil counters on it. Otherwise, it has hexproof.
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::less_equal<int>>(OIL_COUNTER, 2)),
+				Power(+0), Life(+0), CreatureKeyword::Trample));
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 3)),
+				Power(+0), Life(+0)));
+		cpAbility->GetCardKeywordMod().GetModifier().SetToAdd(CardKeyword::Hexproof);
+		cpAbility->GetCardKeywordMod().GetModifier().SetOneTurnOnly(FALSE);
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// At the beginning of your upkeep, remove an oil counter from this creature. Then if it has no oil counters on it, sacrifice it.
+	AddStepTrigger<CEvolvedSpinodermCard>(this, NodeId::UpkeepStep, false, NULL, &CEvolvedSpinodermCard::BeforeRemove);
+}
+
+bool CEvolvedSpinodermCard::BeforeRemove(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+	if (CountCounters(this, OIL_COUNTER) > 0)
+		CCardCounterModifier(OIL_COUNTER, -1).ApplyTo(this);
+	if (CountCounters(this, OIL_COUNTER) == 0)
+		CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, pAction->GetController()).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CEvolvingAdaptiveCard::CEvolvingAdaptiveCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Evolving Adaptive"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		GREEN_MANA_TEXT, Power(0), Life(0))
+{
+	// This creature enters with an oil counter on it.
+	EntersWithOil(this, 1);
+
+	// This creature gets +1/+1 for each oil counter on it. (+1/+1 for each number of oil counters, up to twenty, as Toxrill)
+	for (int i = 1; i <= 20; ++i)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, i)),
+				Power(+1), Life(+1)));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Whenever another creature you control enters, if that creature has greater power or toughness than this creature, put an oil
+	// counter on this creature.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CEvolvingAdaptiveCard::SetEnterContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CEvolvingAdaptiveCard::BeforeOil));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CEvolvingAdaptiveCard::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	const CCreatureCard* pCreature = dynamic_cast<const CCreatureCard*>(pCard);
+	if (!pCreature || pCard == this)
+		return false;
+	return GET_INTEGER(pCreature->GetPower()) > GET_INTEGER(GetPower()) || GET_INTEGER(pCreature->GetToughness()) > GET_INTEGER(GetToughness());
+}
+
+bool CEvolvingAdaptiveCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CIchorspitBasiliskCard::CIchorspitBasiliskCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Ichorspit Basilisk"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Basilisk), nID,
+		_T("2") GREEN_MANA_TEXT, Power(1), Life(3))
+{
+	// Deathtouch. Toxic 1
+	GetCardKeyword()->AddDeathtouch(FALSE);
+	SetToxic(1);
+}
+
+//____________________________________________________________________________
+//
+CLatticeBladeMantisCard::CLatticeBladeMantisCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Lattice-Blade Mantis"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Insect), nID,
+		_T("3") GREEN_MANA_TEXT, Power(4), Life(3))
+{
+	// This creature enters with two oil counters on it.
+	EntersWithOil(this, 2);
+
+	// Whenever this creature attacks, you may remove an oil counter from it. If you do, untap it and it gets +1/+1 until end of turn.
+	AddSelfAttackTrigger(this, &CLatticeBladeMantisCard::BeforeUntap, true);
+}
+
+bool CLatticeBladeMantisCard::BeforeUntap(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield || CountCounters(this, OIL_COUNTER) <= 0)
+		return true;
+	CCardCounterModifier(OIL_COUNTER, -1).ApplyTo(this);
+	if (GetOrientation()->IsTapped())
+		CCardOrientationModifier(FALSE).ApplyTo(this);
+	PumpCreature(this, 1, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+COilGorgerTrollCard::COilGorgerTrollCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Oil-Gorger Troll"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Troll, Warrior), nID,
+		_T("3") GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(3), Life(4))
+{
+	// When this creature enters, you gain 3 life. Then if you control a permanent with an oil counter on it, draw a card.
+	AddEnterTrigger(this, &COilGorgerTrollCard::BeforeGain);
+}
+
+bool COilGorgerTrollCard::BeforeGain(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	GainLife(this, pController, 3);
+	CCardFilter oil(_T("a permanent with an oil counter"), _T("permanents with an oil counter"),
+		new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 1));
+	if (oil.CountIncluded(pController->GetZoneById(ZoneId::Battlefield)->GetCardContainer()) > 0)
+		DrawCards(GetGame(), pController, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CPaladinofPredationCard::CPaladinofPredationCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Paladin of Predation"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Knight), nID,
+		_T("5") GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(6), Life(7))
+	, m_BlockerFilter(_T("a creature with power 3 or greater"), _T("creatures with power 3 or greater"),
+		new CreaturePowerComparer<std::greater_equal<int>>(3))
+{
+	// Toxic 6
+	SetToxic(6);
+
+	// This creature can't be blocked by creatures with power 2 or less. (the filter of the creatures that can block it)
+	GetCreatureKeyword()->AddUnblockable(FALSE, &m_BlockerFilter);
+}
+
+//____________________________________________________________________________
+//
+CPlagueNurseCard::CPlagueNurseCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Plague Nurse"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		_T("3") GREEN_MANA_TEXT, Power(3), Life(4))
+{
+	// Toxic 2
+	SetToxic(2);
+
+	// {2}{G}: Each other creature you control with toxic gains toxic 1 until end of turn. Activate only once each turn.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("2") GREEN_MANA_TEXT));
+	cpAbility->SetMaxTurnUsageCount(1);
+	cpAbility->SetAbilityText(_T("Each other creature you control with toxic gains toxic 1 until end of turn. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPlagueNurseCard::BeforeToxic));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CPlagueNurseCard::BeforeToxic(CAbilityAction* pAction)
+{
+	CCountedCardContainer creatures;
+	GetCreatures(GetGame(), pAction->GetController(), TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+		if (creatures.GetAt(i) != this && creatures.GetAt(i)->GetToxic() > 0)
+			GainToxicUntilEndOfTurn(creatures.GetAt(i), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CPredationStewardCard::CPredationStewardCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Predation Steward"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Elf, Warrior), nID,
+		_T("1") GREEN_MANA_TEXT, Power(2), Life(2))
+{
+	// This creature enters with two oil counters on it.
+	EntersWithOil(this, 2);
+
+	// {2}{G}, {T}, Remove an oil counter from this creature: Target creature gets +2/+2 until end of turn. Activate only as a sorcery.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T("2") GREEN_MANA_TEXT, new AnyCreatureComparer, FALSE));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityText(_T("Target creature gets +2/+2 until end of turn. Activates"));
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPredationStewardCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CPredationStewardCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 2, 2);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CRustvineCultivatorCard::CRustvineCultivatorCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Rustvine Cultivator"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Elf, Druid), nID,
+		GREEN_MANA_TEXT, Power(1), Life(2))
+{
+	// {T}: Put an oil counter on this creature.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+		cpAbility->AddTapCost();
+		cpAbility->SetAbilityText(_T("Put an oil counter on this creature. Activates"));
+		cpAbility->GetResolutionModifier().CCardModifiers::push_back(new CCardCounterModifier(OIL_COUNTER, +1));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {T}, Remove an oil counter from this creature: Untap target land.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""), new CardTypeComparer(CardType::_Land, false), FALSE));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityText(_T("Untap target land. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CRustvineCultivatorCard::BeforeUntap));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CRustvineCultivatorCard::BeforeUntap(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget && pTarget->GetOrientation()->IsTapped())
+		CCardOrientationModifier(FALSE).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CSkyscytheEngulferCard::CSkyscytheEngulferCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Skyscythe Engulfer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("5") GREEN_MANA_TEXT, Power(6), Life(5))
+	, m_BlockerFilter(_T("a creature without flying"), _T("creatures without flying"),
+		new NegateCardComparer(new CreatureKeywordComparer(CreatureKeyword::Flying, false)))
+{
+	// Reach, trample
+	GetCreatureKeyword()->AddReach(FALSE);
+	GetCreatureKeyword()->AddTrample(FALSE);
+
+	// This creature can't be blocked by creatures with flying. (the filter of the creatures that can block it)
+	GetCreatureKeyword()->AddUnblockable(FALSE, &m_BlockerFilter);
+}
+
+//____________________________________________________________________________
+//
+CThrunBreakerofSilenceCard::CThrunBreakerofSilenceCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Thrun, Breaker of Silence"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Troll, Shaman), nID,
+		_T("3") GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(5), Life(5))
+	, m_HexproofFrom(this, new NegateCardComparer(new CardTypeComparer(CardType::Green, false)))
+	, m_DuringYourTurn(this)
+{
+	// This spell can't be countered. Trample
+	GetCardKeyword()->AddCantBeCountered(FALSE);
+	GetCreatureKeyword()->AddTrample(FALSE);
+
+	// Thrun can't be the target of nongreen spells your opponents control or abilities from nongreen sources your opponents control. (as
+	// hexproof from nongreen)
+
+	// During your turn, Thrun has indestructible.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new SpecificCardComparer(this), Power(+0), Life(+0)));
+	cpAbility->GetCardKeywordMod().GetModifier().SetToAdd(CardKeyword::Indestructible);
+	cpAbility->GetCardKeywordMod().GetModifier().SetOneTurnOnly(FALSE);
+	AddAbility(cpAbility.GetPointer());
+	m_DuringYourTurn.Add(cpAbility.GetPointer());
+	m_DuringYourTurn.AddTurnTriggers();
+}
+
+//____________________________________________________________________________
+//
+CTyrranaxAtrocityCard::CTyrranaxAtrocityCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Tyrranax Atrocity"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Dinosaur), nID,
+		_T("3") GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(4), Life(4))
+{
+	// Haste. Toxic 3
+	GetCreatureKeyword()->AddHaste(FALSE);
+	SetToxic(3);
+}
+
+//____________________________________________________________________________
+//
+CTyrranaxRexCard::CTyrranaxRexCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Tyrranax Rex"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Dinosaur), nID,
+		_T("4") GREEN_MANA_TEXT GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(8), Life(8))
+	, m_Ward(this)
+{
+	// This spell can't be countered. Trample, ward {4}, haste. Toxic 4
+	GetCardKeyword()->AddCantBeCountered(FALSE);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+	m_Ward.SetManaCost(_T("4"));
+	SetToxic(4);
+}
+
+//____________________________________________________________________________
+//
+CVeneratedRotpriestCard::CVeneratedRotpriestCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Venerated Rotpriest"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Druid), nID,
+		GREEN_MANA_TEXT, Power(1), Life(2))
+	, m_pLastAction(NULL)
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// Whenever a creature you control becomes the target of a spell, target opponent gets a poison counter. (as Leyline of Combustion;
+	// the opponent of a two-player game)
+	counted_ptr<CardTriggeredAbility> cpAbility(::CreateObject<CardTriggeredAbility>(this, TRUE, FALSE));
+	cpAbility->SetOptionalType(CardTriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->SetContextFunction(CardTriggeredAbility::ContextFunction(this, &CVeneratedRotpriestCard::SetTargetedContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVeneratedRotpriestCard::BeforePoison));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CVeneratedRotpriestCard::SetTargetedContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard,
+	CPlayer* pByPlayer) const
+{
+	if (!pCard || pCard->GetZoneId() != ZoneId::Battlefield || pCard->GetController() != GetController())
+		return false;
+
+	// (a spell: the top of the stack; once for each spell, as Leyline of Combustion)
+	const CStackAbilityAction* pTop = GetGame()->GetStack().GetTopAction();
+	if (!pTop || !pTop->IsSpell() || pTop == m_pLastAction)
+		return false;
+	m_pLastAction = pTop;
+	return true;
+}
+
+bool CVeneratedRotpriestCard::BeforePoison(CAbilityAction* pAction)
+{
+	CPlayer* pOpponent = GetFirstOpponent(GetGame(), pAction->GetController());
+	if (pOpponent)
+		CPoisonModifier(GetGame(), 1).ApplyTo(pOpponent);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CVenomousBrutalizerCard::CVenomousBrutalizerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Venomous Brutalizer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Knight), nID,
+		_T("2") GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(4), Life(4))
+	, m_Proliferate(this)
+{
+	// Toxic 3
+	SetToxic(3);
+	m_Proliferate.AddProliferateTrigger();
+
+	// When this creature enters, you may pay {1}{G}. If you do, proliferate.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfInplay,
+						   CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetEnterEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+	cpAbility->SetResolutionCost(_T("1") GREEN_MANA_TEXT);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVenomousBrutalizerCard::BeforeProliferate));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CVenomousBrutalizerCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CZopandrelHungerDominusCard::CZopandrelHungerDominusCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Zopandrel, Hunger Dominus"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Horror), nID,
+		_T("5") GREEN_MANA_TEXT GREEN_MANA_TEXT, Power(4), Life(6))
+	, m_SacrificeFilter(_T("another creature"), _T("other creatures"),
+		new AndCardComparer(new AnyCreatureComparer, new NegateCardComparer(new SpecificCardComparer(this))))
+{
+	// Reach
+	GetCreatureKeyword()->AddReach(FALSE);
+
+	// At the beginning of each combat, double the power and toughness of each creature you control until end of turn.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::BeginningOfCombatStep));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CZopandrelHungerDominusCard::BeforeDouble));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on Zopandrel. (a version for each number of {G/P} paid
+	// with life)
+	LPCTSTR costs[] = { GREEN_MANA_TEXT GREEN_MANA_TEXT, GREEN_MANA_TEXT, _T("") };
+	for (int i = 0; i < 3; ++i)
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, costs[i]));
+		cpAbility->GetCost().AddSacrificeCardCost(2, &m_SacrificeFilter);
+		if (i > 0)
+			cpAbility->AddPayLifeDeltaCost(Life(-2 * i));
+		cpAbility->SetAbilityText(_T("Put an indestructible counter on Zopandrel. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CZopandrelHungerDominusCard::BeforeCounter));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CZopandrelHungerDominusCard::BeforeDouble(CAbilityAction* pAction)
+{
+	CCountedCardContainer creatures;
+	GetCreatures(GetGame(), pAction->GetController(), TRUE, creatures);
+	for (int i = 0; i < creatures.GetSize(); ++i)
+	{
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(creatures.GetAt(i));
+		if (pCreature)
+			DoublePowerToughness(pCreature);
+	}
+	return true;
+}
+
+bool CZopandrelHungerDominusCard::BeforeCounter(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(INDESTRUCTIBLE_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+// The number of permanents pPlayer controls with oil counters on them
+static int CountOilPermanents(CPlayer* pPlayer)
+{
+	CCardFilter oil(_T("a permanent with an oil counter"), _T("permanents with an oil counter"),
+		new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 1));
+	return oil.CountIncluded(pPlayer->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+}
+
+// "Whenever another creature or artifact you control is put into a graveyard from the battlefield" (the context excludes the card)
+template <class T>
+static void AddArtifactOrCreatureDiesTrigger(T* pCard,
+	bool (T::*context)(CTriggeredAbility<>::TriggerContextType&, CCard*, CZone*, CZone*, CPlayer*, MoveType) const,
+	bool (T::*callback)(CAbilityAction*))
+{
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(pCard, ZoneId::Battlefield, ZoneId::Graveyard));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(NewArtifactOrCreatureComparer());
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(pCard, context));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(pCard, callback));
+	pCard->AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CAxiomEngraverCard::CAxiomEngraverCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Axiom Engraver"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Wizard), nID,
+		_T("1") RED_MANA_TEXT, Power(1), Life(3))
+{
+	// This creature enters with two oil counters on it.
+	EntersWithOil(this, 2);
+
+	// {T}, Remove an oil counter from this creature, Discard a card: Draw a card.
+	counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T(""), 1));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->GetCost().AddDiscardCardCost(1, CCardFilter::GetFilter(_T("cards")));
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CBladegraftAspirantCard::CBladegraftAspirantCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Bladegraft Aspirant"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("2") RED_MANA_TEXT, Power(2), Life(3))
+{
+	// Menace
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+
+	// Equipment spells you cast cost {1} less to cast.
+	counted_ptr<CConsLessManaEnchantment> cpAbility(
+		::CreateObject<CConsLessManaEnchantment>(this, new CardTypeComparer(CardType::Equipment, false), _T("1")));
+	cpAbility->SetAffectControllerCardsOnly();
+	AddAbility(cpAbility.GetPointer());
+
+	// Activated abilities of Equipment you control that target this creature cost {1} less to activate.
+	// Not implemented: the cost of the abilities of other cards can't be changed.
+}
+
+//____________________________________________________________________________
+//
+CCacophonyScampCard::CCacophonyScampCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Cacophony Scamp"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Goblin, Warrior), nID,
+		RED_MANA_TEXT, Power(1), Life(1))
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, proliferate.
+	{
+		counted_ptr<AfrCombatDamageAbility> cpAbility(::CreateObject<AfrCombatDamageAbility>(this));
+		cpAbility->SetOptionalType(AfrCombatDamageAbility::OptionalType::Optional);
+		cpAbility->GetTrigger().SetCombatDamageOnly();
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CCacophonyScampCard::BeforeSacrifice));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// When this creature dies, it deals damage equal to its power to any target.
+	CTargeting* pTargeting = AddDiesTargetTrigger(this, &CCacophonyScampCard::BeforeDamage, Characteristic::Negative);
+	SetAnyTarget(pTargeting);
+}
+
+bool CCacophonyScampCard::BeforeSacrifice(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+	CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, pAction->GetController()).ApplyTo(this);
+	if (GetZoneId() != ZoneId::Battlefield)
+		m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+bool CCacophonyScampCard::BeforeDamage(CAbilityAction* pAction)
+{
+	DealDamageToAnyTarget(this, pAction, GET_INTEGER(GetLastKnownPower()));
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CChimneyRabbleCard::CChimneyRabbleCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Chimney Rabble"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Goblin, Warrior), nID,
+		_T("3") RED_MANA_TEXT, Power(3), Life(3))
+{
+	// Haste
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+	// When this creature enters, create a 1/1 red Phyrexian Goblin creature token.
+	AddEnterTrigger(this, &CChimneyRabbleCard::BeforeGoblin);
+}
+
+bool CChimneyRabbleCard::BeforeGoblin(CAbilityAction* pAction)
+{
+	CreateTokens(GetGame(), pAction->GetController(), PHYREXIAN_GOBLIN_A_TOKEN_NAME_ONE, PHYREXIAN_GOBLIN_A_TOKEN_ID_ONE, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CExuberantFuselingCard::CExuberantFuselingCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Exuberant Fuseling"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Goblin, Warrior), nID,
+		RED_MANA_TEXT, Power(0), Life(1))
+{
+	// Trample
+	GetCreatureKeyword()->AddTrample(FALSE);
+
+	// This creature gets +1/+0 for each oil counter on it. (+1/+0 for each number of oil counters, up to twenty)
+	for (int i = 1; i <= 20; ++i)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, i)),
+				Power(+1), Life(+0)));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// When this creature enters and whenever another creature or artifact you control is put into a graveyard from the battlefield, put
+	// an oil counter on this creature.
+	AddEnterTrigger(this, &CExuberantFuselingCard::BeforeOil);
+	AddArtifactOrCreatureDiesTrigger(this, &CExuberantFuselingCard::SetDiesContext, &CExuberantFuselingCard::BeforeOil);
+}
+
+bool CExuberantFuselingCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return pCard != this;
+}
+
+bool CExuberantFuselingCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CForgehammerCenturionCard::CForgehammerCenturionCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Forgehammer Centurion"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("2") RED_MANA_TEXT, Power(3), Life(2))
+{
+	// Whenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this
+	// creature.
+	AddArtifactOrCreatureDiesTrigger(this, &CForgehammerCenturionCard::SetDiesContext, &CForgehammerCenturionCard::BeforeOil);
+
+	// Whenever this creature attacks, you may remove two oil counters from it. When you do, target creature can't block this turn.
+	// Partial: the target is chosen when the ability triggers.
+	CTargeting* pTargeting = AddSelfAttackTargetTrigger(this, &CForgehammerCenturionCard::BeforeCantBlock, Characteristic::Negative);
+	pTargeting->SetSubjectCount(0, 1);
+}
+
+bool CForgehammerCenturionCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return pCard != this;
+}
+
+bool CForgehammerCenturionCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+bool CForgehammerCenturionCard::BeforeCantBlock(CAbilityAction* pAction)
+{
+	CCreatureCard* pTarget = dynamic_cast<CCreatureCard*>(pAction->GetAssociatedCard());
+	if (!pTarget || pTarget->GetZoneId() != ZoneId::Battlefield || CountCounters(this, OIL_COUNTER) < 2)
+		return false;
+	CCardCounterModifier(OIL_COUNTER, -2).ApplyTo(this);
+	pTarget->GetCreatureKeyword()->AddCantBlock(TRUE);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CFurnacePunisherCard::CFurnacePunisherCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Furnace Punisher"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("2") RED_MANA_TEXT, Power(3), Life(3))
+{
+	// Menace
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+
+	// At the beginning of each player's upkeep, this creature deals 2 damage to that player unless they control two or more basic lands.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::UpkeepStep));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CFurnacePunisherCard::SetUpkeepContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CFurnacePunisherCard::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CFurnacePunisherCard::SetUpkeepContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	CPlayer* pPlayer = GetGame()->GetActivePlayer();
+	triggerContext.nValue1 = (DWORD)pPlayer;
+	return CCardFilter::GetFilter(_T("basic lands"))->CountIncluded(pPlayer->GetZoneById(ZoneId::Battlefield)->GetCardContainer()) < 2;
+}
+
+bool CFurnacePunisherCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = (CPlayer*)GetTriggerValue1(pAction);
+	if (pPlayer && CCardFilter::GetFilter(_T("basic lands"))->CountIncluded(pPlayer->GetZoneById(ZoneId::Battlefield)->GetCardContainer()) < 2)
+		DealDamageToPlayer(this, pPlayer, 2);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CFurnaceStriderCard::CFurnaceStriderCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Furnace Strider"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("4") RED_MANA_TEXT, Power(4), Life(5))
+{
+	// This creature enters with two oil counters on it.
+	EntersWithOil(this, 2);
+
+	// Remove an oil counter from this creature: Target creature you control gains haste until end of turn.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""), new AnyCreatureComparer, FALSE));
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityText(_T("Target creature you control gains haste until end of turn. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CFurnaceStriderCard::BeforeHaste));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CFurnaceStriderCard::BeforeHaste(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 0, 0, CreatureKeyword::Haste);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CKuldothaCacklerCard::CKuldothaCacklerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Kuldotha Cackler"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Hyena), nID,
+		_T("2") RED_MANA_TEXT, Power(2), Life(3))
+{
+	// Trample
+	GetCreatureKeyword()->AddTrample(FALSE);
+
+	// Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of permanents you control with oil counters
+	// on them.
+	AddSelfAttackTrigger(this, &CKuldothaCacklerCard::BeforePump);
+}
+
+bool CKuldothaCacklerCard::BeforePump(CAbilityAction* pAction)
+{
+	int nX = CountOilPermanents(pAction->GetController());
+	if (nX > 0)
+		PumpCreature(this, nX, 0);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMagmaticSprinterCard::CMagmaticSprinterCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Magmatic Sprinter"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("2") RED_MANA_TEXT, Power(3), Life(2))
+{
+	// Haste
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+	// When this creature enters, put two oil counters on target artifact or creature you control.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CMagmaticSprinterCard::BeforeOil, false, Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(NewArtifactOrCreatureComparer());
+	pTargeting->SetIncludeControllerCardsOnly();
+
+	// At the beginning of your end step, return this creature to its owner's hand unless you remove two oil counters from it.
+	// Partial: the counters are removed if it has two or more.
+	AddStepTrigger<CMagmaticSprinterCard>(this, NodeId::EndStep, false, NULL, &CMagmaticSprinterCard::BeforeReturn);
+}
+
+bool CMagmaticSprinterCard::BeforeOil(CAbilityAction* pAction)
+{
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (pTarget && pTarget->GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +2).ApplyTo(pTarget);
+	return false;
+}
+
+bool CMagmaticSprinterCard::BeforeReturn(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+	if (CountCounters(this, OIL_COUNTER) >= 2)
+		CCardCounterModifier(OIL_COUNTER, -2).ApplyTo(this);
+	else
+		CMoveCardModifier(ZoneId::Battlefield, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+COxiddaFinisherCard::COxiddaFinisherCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Oxidda Finisher"), CardType::Creature, CREATURE_TYPE2(Ogre, Rebel), nID,
+		_T("5") RED_MANA_TEXT RED_MANA_TEXT, Power(7), Life(5))
+{
+	// Affinity for Equipment (a version of the spell for each reduction, as Ghalta)
+	LPCTSTR costs[] = { _T("4") RED_MANA_TEXT RED_MANA_TEXT, _T("3") RED_MANA_TEXT RED_MANA_TEXT, _T("2") RED_MANA_TEXT RED_MANA_TEXT,
+		_T("1") RED_MANA_TEXT RED_MANA_TEXT, RED_MANA_TEXT RED_MANA_TEXT };
+	typedef BOOL (COxiddaFinisherCard::*Condition)(BOOL);
+	Condition conditions[] = { &COxiddaFinisherCard::Reduction1, &COxiddaFinisherCard::Reduction2, &COxiddaFinisherCard::Reduction3,
+		&COxiddaFinisherCard::Reduction4, &COxiddaFinisherCard::Reduction5 };
+	AddPlayableIf(this, GetSpells().GetAt(0), &COxiddaFinisherCard::Reduction0);
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CSpell> cpSpell(::CreateObject<CSpell>(this, GetSpells().GetAt(0)->GetAbilityType(), costs[i], TRUE));
+		cpSpell->SetMainSpell(FALSE);
+		AddPlayableIf(this, cpSpell.GetPointer(), conditions[i]);
+		AddSpell(cpSpell.GetPointer());
+	}
+
+	// Trample
+	GetCreatureKeyword()->AddTrample(FALSE);
+}
+
+int COxiddaFinisherCard::CountEquipment() const
+{
+	CCardFilter equipment(_T("an Equipment"), _T("Equipment"), new CardTypeComparer(CardType::Equipment, false));
+	int nCount = equipment.CountIncluded(GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+	return nCount > 5 ? 5 : nCount;
+}
+
+BOOL COxiddaFinisherCard::Reduction0(BOOL bIncludeTricks) { return CountEquipment() == 0; }
+BOOL COxiddaFinisherCard::Reduction1(BOOL bIncludeTricks) { return CountEquipment() == 1; }
+BOOL COxiddaFinisherCard::Reduction2(BOOL bIncludeTricks) { return CountEquipment() == 2; }
+BOOL COxiddaFinisherCard::Reduction3(BOOL bIncludeTricks) { return CountEquipment() == 3; }
+BOOL COxiddaFinisherCard::Reduction4(BOOL bIncludeTricks) { return CountEquipment() == 4; }
+BOOL COxiddaFinisherCard::Reduction5(BOOL bIncludeTricks) { return CountEquipment() == 5; }
+
+//____________________________________________________________________________
+//
+CResistanceSkywardenCard::CResistanceSkywardenCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Resistance Skywarden"), CardType::Creature, CREATURE_TYPE2(Ogre, Rebel), nID,
+		_T("3") RED_MANA_TEXT RED_MANA_TEXT, Power(5), Life(5))
+{
+	// Reach. Menace
+	GetCreatureKeyword()->AddReach(FALSE);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+}
+
+//____________________________________________________________________________
+//
+CRhukHexgoldNabberCard::CRhukHexgoldNabberCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Rhuk, Hexgold Nabber"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Goblin, Rebel), nID,
+		_T("2") RED_MANA_TEXT, Power(2), Life(2))
+{
+	// Trample, haste
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+	// Whenever an equipped creature you control other than Rhuk attacks or dies, you may attach all Equipment attached to that creature
+	// to Rhuk. (the creature in nValue1)
+	// Partial: only when it attacks.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlocked,
+						   CWhenAttackedBlocked::PlayerEventCallback, &CWhenAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CRhukHexgoldNabberCard::SetAttackContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CRhukHexgoldNabberCard::BeforeAttach));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CRhukHexgoldNabberCard::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature,
+	AttackSubject attacked) const
+{
+	if (!pCreature || (const CCard*)pCreature == (const CCard*)this || !EquippedCreatureComparer()(pCreature))
+		return false;
+	triggerContext.nValue1 = (DWORD)pCreature;
+	return true;
+}
+
+bool CRhukHexgoldNabberCard::BeforeAttach(CAbilityAction* pAction)
+{
+	CCard* pCreature = (CCard*)GetTriggerValue1(pAction);
+	if (!pCreature || GetZoneId() != ZoneId::Battlefield)
+		return true;
+	CCountedCardContainer equipment;
+	CZone* pBattlefield = pAction->GetController()->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetEquippedOn() == pCreature)
+			equipment.AddCard(pBattlefield->GetAt(i), CardPlacement::Top);
+	for (int i = 0; i < equipment.GetSize(); ++i)
+		AttachEquipment(equipment.GetAt(i), this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSawbladeScampCard::CSawbladeScampCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Sawblade Scamp"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		RED_MANA_TEXT, Power(1), Life(1))
+{
+	// Haste
+	GetCreatureKeyword()->AddHaste(FALSE);
+
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CSawbladeScampCard::BeforeOil);
+
+	// {T}, Remove an oil counter from this creature: It deals 1 damage to each opponent.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->SetAbilityText(_T("It deals 1 damage to each opponent. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSawbladeScampCard::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSawbladeScampCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+bool CSawbladeScampCard::BeforeDamage(CAbilityAction* pAction)
+{
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pAction->GetController())
+			DealDamageToPlayer(this, GetGame()->GetPlayer(ip), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CShrapnelSlingerCard::CShrapnelSlingerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Shrapnel Slinger"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("1") RED_MANA_TEXT, Power(2), Life(2))
+{
+	// When this creature enters, you may sacrifice a creature. When you do, destroy target artifact an opponent controls.
+	// Partial: the target is chosen when the ability triggers.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CShrapnelSlingerCard::BeforeDestroy, false, Characteristic::Negative);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+	pTargeting->SetIncludeNonControllerCardsOnly();
+}
+
+bool CShrapnelSlingerCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	const CCountedCardContainer& battlefield = pController->GetZoneById(ZoneId::Battlefield)->GetCardContainer();
+	const CCardFilter* pCreatures = CCardFilter::GetFilter(_T("creatures"));
+	int nBefore = pCreatures->CountIncluded(battlefield);
+	ChooseAndMove(GetGame(), pController, ZoneId::Battlefield, 0, 1, pCreatures, ZoneId::Graveyard, MoveType::Sacrifice);
+	if (pCreatures->CountIncluded(battlefield) < nBefore)
+		DestroyPermanent(pAction->GetAssociatedCard(), pController);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CSlobadIronGoblinCard::CSlobadIronGoblinCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Slobad, Iron Goblin"), CardType::Creature | CardType::Legendary, CREATURE_TYPE3(Phyrexian, Goblin, Artificer), nID,
+		_T("2") RED_MANA_TEXT, Power(3), Life(3))
+{
+	// {T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed artifact's mana value. Spend this mana only to cast artifact
+	// spells or activate abilities of artifacts. (the mana is added in its resolution, as Nyx Lotus; partial: the mana has no
+	// restriction)
+	counted_ptr<CManaProductionAbility> cpAbility(
+		::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, _T("")));
+	cpAbility->AddTapCost();
+	cpAbility->GetCost().AddSacrificeCardCost(1, CCardFilter::GetFilter(_T("artifacts")));
+	cpAbility->SetAbilityText(_T("Add {R} for each point of the mana value of the sacrificed artifact"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSlobadIronGoblinCard::BeforeMana));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSlobadIronGoblinCard::BeforeMana(CAbilityAction* pAction)
+{
+	const CCountedCardContainer* pSacrificed = pAction->GetCostConfigEntry().GetSacrificeCards();
+	int nValue = 0;
+	if (pSacrificed)
+		for (int i = 0; i < pSacrificed->GetSize(); ++i)
+			nValue += (int)pSacrificed->GetAt(i)->GetConvertedManaCost();
+	CManaPoolModifier pModifier = CManaPoolModifier(CManaPoolModifier::Operation::Add, CManaPool::CManaPool(RED_MANA_TEXT));
+	for (int i = 0; i < nValue; ++i)
+		pModifier.ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CUrabrasksAnointerCard::CUrabrasksAnointerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Urabrask's Anointer"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Wizard), nID,
+		_T("3") RED_MANA_TEXT, Power(4), Life(2))
+{
+	// When this creature enters, it deals X damage to any target, where X is the number of permanents you control with oil counters on
+	// them.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CUrabrasksAnointerCard::BeforeDamage, false, Characteristic::Negative);
+	SetAnyTarget(pTargeting);
+}
+
+bool CUrabrasksAnointerCard::BeforeDamage(CAbilityAction* pAction)
+{
+	DealDamageToAnyTarget(this, pAction, CountOilPermanents(pAction->GetController()));
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CVindictiveFlamestokerCard::CVindictiveFlamestokerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Vindictive Flamestoker"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Wizard), nID,
+		RED_MANA_TEXT, Power(1), Life(2))
+{
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CVindictiveFlamestokerCard::BeforeOil);
+
+	// {6}{R}, Sacrifice this creature: Discard your hand, then draw four cards. This ability costs {1} less to activate for each oil
+	// counter on this creature. (a version for each reduction, as Ghalta)
+	LPCTSTR costs[] = { _T("6") RED_MANA_TEXT, _T("5") RED_MANA_TEXT, _T("4") RED_MANA_TEXT, _T("3") RED_MANA_TEXT, _T("2") RED_MANA_TEXT,
+		_T("1") RED_MANA_TEXT, RED_MANA_TEXT };
+	typedef BOOL (CVindictiveFlamestokerCard::*Condition)(BOOL);
+	Condition conditions[] = { &CVindictiveFlamestokerCard::Reduction0, &CVindictiveFlamestokerCard::Reduction1,
+		&CVindictiveFlamestokerCard::Reduction2, &CVindictiveFlamestokerCard::Reduction3, &CVindictiveFlamestokerCard::Reduction4,
+		&CVindictiveFlamestokerCard::Reduction5, &CVindictiveFlamestokerCard::Reduction6 };
+	for (int i = 0; i < 7; ++i)
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, costs[i]));
+		cpAbility->AddSacrificeCost();
+		cpAbility->SetAbilityText(_T("Discard your hand, then draw four cards. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVindictiveFlamestokerCard::BeforeWheel));
+		AddPlayableIf(this, cpAbility.GetPointer(), conditions[i]);
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+int CVindictiveFlamestokerCard::GetReduction() const
+{
+	int nCount = CountCounters(this, OIL_COUNTER);
+	return nCount > 6 ? 6 : nCount;
+}
+
+BOOL CVindictiveFlamestokerCard::Reduction0(BOOL bIncludeTricks) { return GetReduction() == 0; }
+BOOL CVindictiveFlamestokerCard::Reduction1(BOOL bIncludeTricks) { return GetReduction() == 1; }
+BOOL CVindictiveFlamestokerCard::Reduction2(BOOL bIncludeTricks) { return GetReduction() == 2; }
+BOOL CVindictiveFlamestokerCard::Reduction3(BOOL bIncludeTricks) { return GetReduction() == 3; }
+BOOL CVindictiveFlamestokerCard::Reduction4(BOOL bIncludeTricks) { return GetReduction() == 4; }
+BOOL CVindictiveFlamestokerCard::Reduction5(BOOL bIncludeTricks) { return GetReduction() == 5; }
+BOOL CVindictiveFlamestokerCard::Reduction6(BOOL bIncludeTricks) { return GetReduction() == 6; }
+
+bool CVindictiveFlamestokerCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+bool CVindictiveFlamestokerCard::BeforeWheel(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CZone* pHand = pController->GetZoneById(ZoneId::Hand);
+	CCountedCardContainer cards;
+	for (int i = 0; i < pHand->GetSize(); ++i)
+		cards.AddCard(pHand->GetAt(i), CardPlacement::Top);
+	for (int i = 0; i < cards.GetSize(); ++i)
+		CMoveCardModifier(ZoneId::Hand, ZoneId::Graveyard, TRUE, MoveType::Discard, pController).ApplyTo(cards.GetAt(i));
+	DrawCards(GetGame(), pController, 4);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CAmbulatoryEdificeCard::CAmbulatoryEdificeCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Ambulatory Edifice"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Construct), nID,
+		_T("2") BLACK_MANA_TEXT, Power(3), Life(2))
+{
+	// When this creature enters, you may pay 2 life. When you do, target creature gets -1/-1 until end of turn.
+	// Partial: the target is chosen when the ability triggers and the life is paid as it resolves.
+	AddEnterTargetTrigger(this, &CAmbulatoryEdificeCard::BeforeShrink, true, Characteristic::Negative);
+}
+
+bool CAmbulatoryEdificeCard::BeforeShrink(CAbilityAction* pAction)
+{
+	LoseLife(this, pAction->GetController(), 2);
+	PumpCreature(pAction->GetAssociatedCard(), -1, -1);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CArchfiendoftheDrossCard::CArchfiendoftheDrossCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Archfiend of the Dross"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Demon), nID,
+		_T("2") BLACK_MANA_TEXT BLACK_MANA_TEXT, Power(6), Life(6))
+{
+	// This creature enters with four oil counters on it.
+	EntersWithOil(this, 4);
+
+	// At the beginning of your upkeep, remove an oil counter from this creature. Then if it has no oil counters on it, you lose the game.
+	AddStepTrigger<CArchfiendoftheDrossCard>(this, NodeId::UpkeepStep, false, NULL, &CArchfiendoftheDrossCard::BeforeRemove);
+
+	// Whenever a creature an opponent controls dies, its controller loses 2 life. (the controller in nValue1)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetFromOpponentsOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CArchfiendoftheDrossCard::SetDiesContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CArchfiendoftheDrossCard::BeforeLoseLife));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CArchfiendoftheDrossCard::BeforeRemove(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+	if (CountCounters(this, OIL_COUNTER) > 0)
+		CCardCounterModifier(OIL_COUNTER, -1).ApplyTo(this);
+	if (CountCounters(this, OIL_COUNTER) == 0)
+		pAction->GetController()->SetLostByOtherReasons();
+	return true;
+}
+
+bool CArchfiendoftheDrossCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	triggerContext.nValue1 = (DWORD)(pFromZone ? pFromZone->GetPlayer() : pCard->GetController());
+	return true;
+}
+
+bool CArchfiendoftheDrossCard::BeforeLoseLife(CAbilityAction* pAction)
+{
+	LoseLife(this, (CPlayer*)GetTriggerValue1(pAction), 2);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CBiliousSkulldwellerCard::CBiliousSkulldwellerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Bilious Skulldweller"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Insect), nID,
+		BLACK_MANA_TEXT, Power(1), Life(1))
+{
+	// Deathtouch. Toxic 1
+	GetCardKeyword()->AddDeathtouch(FALSE);
+	SetToxic(1);
+}
+
+//____________________________________________________________________________
+//
+CBlightbellyRatCard::CBlightbellyRatCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Blightbelly Rat"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Rat), nID,
+		_T("1") BLACK_MANA_TEXT, Power(2), Life(2))
+	, m_Proliferate(this)
+{
+	// Toxic 1
+	SetToxic(1);
+	m_Proliferate.AddProliferateTrigger();
+
+	// When this creature dies, proliferate.
+	AddDiesTrigger(this, &CBlightbellyRatCard::BeforeProliferate);
+}
+
+bool CBlightbellyRatCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CBonepickerSkirgeCard::CBonepickerSkirgeCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Bonepicker Skirge"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Imp), nID,
+		_T("2") BLACK_MANA_TEXT, Power(2), Life(2))
+{
+	// Corrupted - As long as an opponent has three or more poison counters, this creature has deathtouch and lifelink.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new SpecificCardComparer(this), Power(+0), Life(+0)));
+	cpAbility->GetCardKeywordMod().GetModifier().SetToAdd(CardKeyword::Deathtouch | CardKeyword::Lifelink);
+	cpAbility->GetCardKeywordMod().GetModifier().SetOneTurnOnly(FALSE);
+	SetCorrupted(cpAbility.GetPointer());
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CChitteringSkitterlingCard::CChitteringSkitterlingCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Chittering Skitterling"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Rat), nID,
+		_T("2") BLACK_MANA_TEXT, Power(1), Life(4))
+	, m_SacrificeFilter(_T("an artifact or creature"), _T("artifacts or creatures"), NewArtifactOrCreatureComparer())
+{
+	// Corrupted - Sacrifice an artifact or creature: Draw a card. Activate only if an opponent has three or more poison counters and only
+	// once each turn.
+	counted_ptr<CActivatedAbility<CDrawCardSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CDrawCardSpell>>(this, _T(""), 1));
+	cpAbility->GetCost().AddSacrificeCardCost(1, &m_SacrificeFilter);
+	cpAbility->SetMaxTurnUsageCount(1);
+	AddPlayableIf(this, cpAbility.GetPointer(), &CChitteringSkitterlingCard::IsCorrupted);
+	AddAbility(cpAbility.GetPointer());
+}
+
+BOOL CChitteringSkitterlingCard::IsCorrupted(BOOL bIncludeTricks)
+{
+	return HasCorrupted(GetController());
+}
+
+//____________________________________________________________________________
+//
+CCruelGrimnarchCard::CCruelGrimnarchCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Cruel Grimnarch"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		_T("5") BLACK_MANA_TEXT, Power(5), Life(5))
+{
+	// Deathtouch
+	GetCardKeyword()->AddDeathtouch(FALSE);
+
+	// When this creature enters, each opponent discards a card. For each opponent who can't, you gain 4 life.
+	AddEnterTrigger(this, &CCruelGrimnarchCard::BeforeDiscard);
+}
+
+bool CCruelGrimnarchCard::BeforeDiscard(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer == pController)
+			continue;
+		if (pPlayer->GetZoneById(ZoneId::Hand)->GetSize() == 0)
+			GainLife(this, pController, 4);
+		else
+			DiscardCards(GetGame(), pPlayer, 1);
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CCutthroatCenturionCard::CCutthroatCenturionCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Cutthroat Centurion"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("2") BLACK_MANA_TEXT, Power(2), Life(2))
+	, m_SacrificeFilter(_T("another artifact or creature"), _T("other artifacts or creatures"),
+		new AndCardComparer(NewArtifactOrCreatureComparer(), new NegateCardComparer(new SpecificCardComparer(this))))
+{
+	// Sacrifice another artifact or creature: This creature gets +2/+2 until end of turn. Activate only once each turn.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	cpAbility->GetCost().AddSacrificeCardCost(1, &m_SacrificeFilter);
+	cpAbility->SetMaxTurnUsageCount(1);
+	cpAbility->SetAbilityText(_T("This creature gets +2/+2 until end of turn. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CCutthroatCenturionCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CCutthroatCenturionCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(this, 2, 2);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CFleshlessGladiatorCard::CFleshlessGladiatorCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Fleshless Gladiator"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Skeleton), nID,
+		_T("1") BLACK_MANA_TEXT, Power(2), Life(2))
+{
+	// Corrupted - {2}{B}: Return this card from your graveyard to the battlefield tapped. You lose 1 life. Activate only if an opponent
+	// has three or more poison counters.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("2") BLACK_MANA_TEXT));
+	cpAbility->SetGraveyardOnly();
+	cpAbility->SetAbilityText(_T("Return this card from your graveyard to the battlefield tapped. You lose 1 life. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CFleshlessGladiatorCard::BeforeReturn));
+	AddPlayableIf(this, cpAbility.GetPointer(), &CFleshlessGladiatorCard::IsCorrupted);
+	AddAbility(cpAbility.GetPointer());
+}
+
+BOOL CFleshlessGladiatorCard::IsCorrupted(BOOL bIncludeTricks)
+{
+	return HasCorrupted(GetController());
+}
+
+bool CFleshlessGladiatorCard::BeforeReturn(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Graveyard)
+	{
+		CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, TRUE, MoveType::Others, pAction->GetController());
+		pModifier.SetTapped(TRUE);
+		pModifier.ApplyTo(this);
+	}
+	LoseLife(this, pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CGethThaneofContractsCard::CGethThaneofContractsCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Geth, Thane of Contracts"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Zombie), nID,
+		_T("1") BLACK_MANA_TEXT BLACK_MANA_TEXT, Power(3), Life(4))
+{
+	// Other creatures you control get -1/-1.
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this, new AnyCreatureComparer, Power(-1), Life(-1)));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->GetEnchantmentCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {1}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains "If this creature would leave the
+	// battlefield, exile it instead of putting it anywhere else." Activate only as a sorcery.
+	// Partial: it's exiled instead of going to a graveyard.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T("1") BLACK_MANA_TEXT BLACK_MANA_TEXT,
+			new CardTypeComparer(CardType::Creature, false), FALSE));
+	cpAbility->AddTapCost();
+	cpAbility->GetTargeting()->SetSubjectZoneId(ZoneId::Graveyard);
+	cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityText(_T("Return target creature card from your graveyard to the battlefield. Activates"));
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGethThaneofContractsCard::BeforeReturn));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CGethThaneofContractsCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (!pCard || pCard->GetZoneId() != ZoneId::Graveyard)
+		return false;
+	CMoveCardModifier(ZoneId::Graveyard, ZoneId::Battlefield, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	if (pCard->GetZoneId() == ZoneId::Battlefield)
+	{
+		// (as Necrotic Wound)
+		CReplacementKeywordModifier pModifier;
+		pModifier.GetModifier().SetToAdd(ReplacementKeyword::GraveyardToExile);
+		pModifier.GetModifier().SetOneTurnOnly(FALSE);
+		pModifier.ApplyTo(pCard);
+	}
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CGulpingScraptrapCard::CGulpingScraptrapCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Gulping Scraptrap"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Horror), nID,
+		_T("4") BLACK_MANA_TEXT, Power(4), Life(4))
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// When this creature enters or dies, proliferate.
+	AddEnterTrigger(this, &CGulpingScraptrapCard::BeforeProliferate);
+	AddDiesTrigger(this, &CGulpingScraptrapCard::BeforeProliferate);
+}
+
+bool CGulpingScraptrapCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CKarumonixtheRatKingCard::CKarumonixtheRatKingCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Karumonix, the Rat King"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Rat), nID,
+		_T("1") BLACK_MANA_TEXT BLACK_MANA_TEXT, Power(3), Life(3))
+	, m_RatFilter(_T("a Rat card"), _T("Rat cards"), new CreatureTypeComparer(CREATURE_TYPE(Rat), false))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// Other Rats you control have toxic 1.
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this, new CreatureTypeComparer(CREATURE_TYPE(Rat), false), Power(+0), Life(+0)));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->GetEnchantmentCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		cpAbility->GetOtherCardModifiers().push_back(new CToxicModifier(1));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// When Karumonix enters, look at the top five cards of your library. You may reveal any number of Rat cards from among them and put
+	// the revealed cards into your hand. Put the rest on the bottom of your library in a random order. (partial: not in a random order)
+	AddEnterTrigger(this, &CKarumonixtheRatKingCard::BeforeLook);
+}
+
+bool CKarumonixtheRatKingCard::BeforeLook(CAbilityAction* pAction)
+{
+	CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Library, 5, CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.AddSelection(MinimumValue(0), MaximumValue(5),
+		CZoneModifier::RoleType::PrimaryPlayer, CZoneModifier::RoleType::AllPlayers, &m_RatFilter,
+		ZoneId::Hand, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, MoveType::Others,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.SetReorderInformation(true, ZoneId::Library, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Bottom);
+	pModifier.ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CKinzuoftheBleakCovenCard::CKinzuoftheBleakCovenCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Kinzu of the Bleak Coven"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Vampire), nID,
+		_T("4") BLACK_MANA_TEXT, Power(5), Life(4))
+{
+	// Whenever another nontoken creature you control dies, you may pay 2 life and exile it. If you do, create a token that's a copy of
+	// that creature, except it's 1/1 and has toxic 1. (the creature in nValue1)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+	cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(
+		new NegateCardComparer(new CardTypeComparer(CardType::Token, false)));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CKinzuoftheBleakCovenCard::SetDiesContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKinzuoftheBleakCovenCard::BeforeCopy));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CKinzuoftheBleakCovenCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (pCard == this)
+		return false;
+	triggerContext.nValue1 = (DWORD)pCard;
+	return true;
+}
+
+bool CKinzuoftheBleakCovenCard::BeforeCopy(CAbilityAction* pAction)
+{
+	CCard* pCard = (CCard*)GetTriggerValue1(pAction);
+	if (!pCard || pCard->GetZoneId() != ZoneId::Graveyard)
+		return true;
+	CPlayer* pController = pAction->GetController();
+	LoseLife(this, pController, 2);
+	CMoveCardModifier(ZoneId::Graveyard, ZoneId::Exile, TRUE, MoveType::Others, pController).ApplyTo(pCard);
+
+	CCountedCardContainer tokens;
+	CCardCopyModifier(GetGame(), this, NULL, NULL, &tokens).ApplyTo(pCard);
+	for (int i = 0; i < tokens.GetSize(); ++i)
+	{
+		SetBasePowerToughness(tokens.GetAt(i), 1, 1, FALSE);
+		CToxicModifier(1).ApplyTo(tokens.GetAt(i));
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CNecrosquitoCard::CNecrosquitoCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Necrosquito"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Insect), nID,
+		_T("3") BLACK_MANA_TEXT, Power(0), Life(0))
+{
+	// This creature enters with two oil counters on it.
+	EntersWithOil(this, 2);
+
+	// This creature gets +1/+1 for each oil counter on it. (+1/+1 for each number of oil counters, up to twenty)
+	for (int i = 1; i <= 20; ++i)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, i)),
+				Power(+1), Life(+1)));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Whenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this creature.
+	AddArtifactOrCreatureDiesTrigger(this, &CNecrosquitoCard::SetDiesContext, &CNecrosquitoCard::BeforeOil);
+}
+
+bool CNecrosquitoCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return pCard != this;
+}
+
+bool CNecrosquitoCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CNimraiserPaladinCard::CNimraiserPaladinCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Nimraiser Paladin"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Knight), nID,
+		_T("4") BLACK_MANA_TEXT, Power(4), Life(4))
+{
+	// Toxic 2
+	SetToxic(2);
+
+	// When this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CNimraiserPaladinCard::BeforeReturn, false, Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Creature, false));
+	pTargeting->GetSubjectCardFilter().AddComparer(new ConvertedManaCostComparer<std::less_equal<int>>(3));
+	pTargeting->SetSubjectZoneId(ZoneId::Graveyard);
+	pTargeting->SetIncludeControllerCardsOnly();
+}
+
+bool CNimraiserPaladinCard::BeforeReturn(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CPestilentSyphonerCard::CPestilentSyphonerCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Pestilent Syphoner"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Insect), nID,
+		_T("1") BLACK_MANA_TEXT, Power(1), Life(1))
+{
+	// Flying. Toxic 1
+	SetToxic(1);
+}
+
+//____________________________________________________________________________
+//
+CRavenousNecrotitanCard::CRavenousNecrotitanCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Ravenous Necrotitan"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Horror), nID,
+		_T("2") BLACK_MANA_TEXT BLACK_MANA_TEXT, Power(6), Life(6))
+{
+	// Corrupted - When this creature enters, sacrifice a creature unless an opponent has three or more poison counters.
+	AddEnterIfTrigger(this, &CRavenousNecrotitanCard::SetEnterContext, &CRavenousNecrotitanCard::BeforeSacrifice);
+}
+
+bool CRavenousNecrotitanCard::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return HasCorrupted(GetController()) ? false : true;
+}
+
+bool CRavenousNecrotitanCard::BeforeSacrifice(CAbilityAction* pAction)
+{
+	if (!HasCorrupted(pAction->GetController()))
+		ChooseAndMove(GetGame(), pAction->GetController(), ZoneId::Battlefield, 1, 1, CCardFilter::GetFilter(_T("creatures")),
+			ZoneId::Graveyard, MoveType::Sacrifice);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSchemingAspirantCard::CSchemingAspirantCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Scheming Aspirant"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Advisor), nID,
+		_T("1") BLACK_MANA_TEXT, Power(1), Life(3))
+{
+	// Whenever you proliferate, each opponent loses 2 life and you gain 2 life. (the special trigger of CProliferateSupport on a card you
+	// control, as "whenever you surveil"; partial: the proliferate of the cards of other sets doesn't trigger it)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CSpecialTrigger > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->GetTrigger().SetTriggerIndex(PROLIFERATE_TRIGGER_INDEX);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new TrueCardComparer());
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardControllerComparer(this));
+	cpAbility->GetTrigger().SetTriggerinZone(ZoneId::Battlefield);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSchemingAspirantCard::BeforeDrain));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSchemingAspirantCard::BeforeDrain(CAbilityAction* pAction)
+{
+	DrainOpponents(this, pAction->GetController(), 2, TRUE);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSheoldredsHeadcleaverCard::CSheoldredsHeadcleaverCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Sheoldred's Headcleaver"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("3") BLACK_MANA_TEXT, Power(2), Life(4))
+{
+	// Menace. Toxic 2
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+	SetToxic(2);
+}
+
+//____________________________________________________________________________
+//
+CStingingHivemasterCard::CStingingHivemasterCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Stinging Hivemaster"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warlock), nID,
+		_T("2") BLACK_MANA_TEXT, Power(3), Life(2))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+	AddDiesTrigger(this, &CStingingHivemasterCard::BeforeMite);
+}
+
+bool CStingingHivemasterCard::BeforeMite(CAbilityAction* pAction)
+{
+	CreateMites(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CTestamentBearerCard::CTestamentBearerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Testament Bearer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("3") BLACK_MANA_TEXT, Power(4), Life(1))
+{
+	// When this creature dies, look at the top three cards of your library. Put one of them into your hand and the rest into your
+	// graveyard. (as Ral, Izzet Viceroy)
+	AddDiesTrigger(this, &CTestamentBearerCard::BeforeLook);
+}
+
+bool CTestamentBearerCard::BeforeLook(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	int nCount = pController->GetZoneById(ZoneId::Library)->GetSize();
+	if (nCount <= 0)
+		return true;
+	CZoneModifier pModifier = CZoneModifier(GetGame(), ZoneId::Library, nCount < 3 ? nCount : 3, CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.AddSelection(MinimumValue(1), MaximumValue(1),
+		CZoneModifier::RoleType::PrimaryPlayer, CZoneModifier::RoleType::PrimaryPlayer, CCardFilter::GetFilter(_T("cards")),
+		ZoneId::Hand, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top, MoveType::Others,
+		CZoneModifier::RoleType::PrimaryPlayer);
+	pModifier.SetReorderInformation(true, ZoneId::Graveyard, CZoneModifier::RoleType::PrimaryPlayer, CardPlacement::Top);
+	pModifier.ApplyTo(pController);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CVraanExecutionerThaneCard::CVraanExecutionerThaneCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Vraan, Executioner Thane"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Vampire), nID,
+		_T("1") BLACK_MANA_TEXT, Power(2), Life(2))
+	, m_nTurn(-1)
+{
+	// Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only
+	// once each turn.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new AnyCreatureComparer);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CVraanExecutionerThaneCard::SetDiesContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVraanExecutionerThaneCard::BeforeDrain));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CVraanExecutionerThaneCard::SetDiesContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (pCard == this || m_nTurn == GetGame()->GetGameTurnNumber())
+		return false;
+	m_nTurn = GetGame()->GetGameTurnNumber();
+	return true;
+}
+
+bool CVraanExecutionerThaneCard::BeforeDrain(CAbilityAction* pAction)
+{
+	DrainOpponents(this, pAction->GetController(), 2, TRUE);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CAtmosphereSurgeonCard::CAtmosphereSurgeonCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Atmosphere Surgeon"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Wizard), nID,
+		_T("1") BLUE_MANA_TEXT, Power(2), Life(1))
+{
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CAtmosphereSurgeonCard::BeforeOil);
+
+	// Remove an oil counter from this creature: Target creature gains flying until end of turn. Activate only as a sorcery.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T(""), new AnyCreatureComparer, FALSE));
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityText(_T("Target creature gains flying until end of turn. Activates"));
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CAtmosphereSurgeonCard::BeforeFlying));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CAtmosphereSurgeonCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+bool CAtmosphereSurgeonCard::BeforeFlying(CAbilityAction* pAction)
+{
+	PumpCreature(GetFirstCardTarget(pAction), 0, 0, CreatureKeyword::Flying);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CChromeProwlerCard::CChromeProwlerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Chrome Prowler"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Cat), nID,
+		_T("2") BLUE_MANA_TEXT, Power(3), Life(2))
+{
+	// Flash
+	GetCardKeyword()->AddFlash(FALSE);
+
+	// When this creature enters, tap target creature an opponent controls.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CChromeProwlerCard::BeforeTap, false, Characteristic::Negative);
+	pTargeting->SetIncludeNonControllerCardsOnly();
+}
+
+bool CChromeProwlerCard::BeforeTap(CAbilityAction* pAction)
+{
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (pTarget && pTarget->GetZoneId() == ZoneId::Battlefield && !pTarget->GetOrientation()->IsTapped())
+		CCardOrientationModifier(TRUE).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CEscapedExperimentCard::CEscapedExperimentCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Escaped Experiment"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("1") BLUE_MANA_TEXT, Power(2), Life(1))
+{
+	// Whenever this creature attacks, target creature an opponent controls gets -X/-0 until end of turn, where X is the number of
+	// artifacts you control.
+	CTargeting* pTargeting = AddSelfAttackTargetTrigger(this, &CEscapedExperimentCard::BeforeShrink, Characteristic::Negative);
+	pTargeting->SetIncludeNonControllerCardsOnly();
+}
+
+bool CEscapedExperimentCard::BeforeShrink(CAbilityAction* pAction)
+{
+	int nX = CCardFilter::GetFilter(_T("artifacts"))->CountIncluded(
+		pAction->GetController()->GetZoneById(ZoneId::Battlefield)->GetCardContainer());
+	if (nX > 0)
+		PumpCreature(pAction->GetAssociatedCard(), -nX, 0);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CGitaxianAnatomistCard::CGitaxianAnatomistCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Gitaxian Anatomist"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Wizard), nID,
+		_T("3") BLUE_MANA_TEXT, Power(2), Life(5))
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// When this creature enters, you may tap it. If you do, proliferate.
+	AddEnterTrigger(this, &CGitaxianAnatomistCard::BeforeProliferate, true);
+}
+
+bool CGitaxianAnatomistCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield || GetOrientation()->IsTapped())
+		return true;
+	CCardOrientationModifier(TRUE).ApplyTo(this);
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CGitaxianRaptorCard::CGitaxianRaptorCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Gitaxian Raptor"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Bird), nID,
+		_T("2") BLUE_MANA_TEXT, Power(1), Life(4))
+{
+	// This creature enters with three oil counters on it.
+	EntersWithOil(this, 3);
+
+	// Remove an oil counter from this creature: This creature gets +1/-1 until end of turn.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->SetAbilityText(_T("This creature gets +1/-1 until end of turn. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGitaxianRaptorCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CGitaxianRaptorCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(this, 1, -1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CGlistenerSeerCard::CGlistenerSeerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Glistener Seer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Advisor), nID,
+		BLUE_MANA_TEXT, Power(0), Life(3))
+{
+	// This creature enters with three oil counters on it.
+	EntersWithOil(this, 3);
+
+	// {T}, Remove an oil counter from this creature: Scry 1.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	cpAbility->AddTapCost();
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->SetAbilityText(_T("Scry 1. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CGlistenerSeerCard::BeforeScry));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CGlistenerSeerCard::BeforeScry(CAbilityAction* pAction)
+{
+	CScryModifier(GetGame(), 1, this).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CIchorSynthesizerCard::CIchorSynthesizerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Ichor Synthesizer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Wizard), nID,
+		_T("1") BLUE_MANA_TEXT, Power(1), Life(3))
+{
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CIchorSynthesizerCard::BeforeOil);
+
+	// As long as this creature has four or more oil counters on it, it gets +2/+0 and can't be blocked.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 4)),
+			Power(+2), Life(+0), CreatureKeyword::Unblockable));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CIchorSynthesizerCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMalcatorsWatcherCard::CMalcatorsWatcherCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Malcator's Watcher"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Drone), nID,
+		_T("1") BLUE_MANA_TEXT, Power(1), Life(1))
+{
+	// Flying, vigilance
+	GetCreatureKeyword()->AddVigilance(FALSE);
+
+	// When this creature dies, draw a card.
+	AddDiesTrigger(this, &CMalcatorsWatcherCard::BeforeDraw);
+}
+
+bool CMalcatorsWatcherCard::BeforeDraw(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMeldwebCuratorCard::CMeldwebCuratorCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Meldweb Curator"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Wizard), nID,
+		_T("3") BLUE_MANA_TEXT, Power(3), Life(4))
+{
+	// When this creature enters, put up to one target instant or sorcery card from your graveyard on top of your library.
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CMeldwebCuratorCard::BeforeTop, false, Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Instant | CardType::Sorcery, false));
+	pTargeting->SetSubjectZoneId(ZoneId::Graveyard);
+	pTargeting->SetIncludeControllerCardsOnly();
+	pTargeting->SetSubjectCount(0, 1);
+}
+
+bool CMeldwebCuratorCard::BeforeTop(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Library, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(pCard);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CMercurialSpelldancerCard::CMercurialSpelldancerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Mercurial Spelldancer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Rogue), nID,
+		_T("1") BLUE_MANA_TEXT, Power(2), Life(1))
+{
+	// This creature can't be blocked.
+	GetCreatureKeyword()->AddUnblockable(FALSE);
+
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CMercurialSpelldancerCard::BeforeOil);
+
+	// Whenever this creature deals combat damage to a player, you may remove two oil counters from it. If you do, when you next cast an
+	// instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+	// Not implemented: a spell can't be copied later.
+}
+
+bool CMercurialSpelldancerCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CQuicksilverFisherCard::CQuicksilverFisherCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Quicksilver Fisher"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Drake), nID,
+		_T("3") BLUE_MANA_TEXT BLUE_MANA_TEXT, Power(4), Life(3))
+{
+	// When this creature enters, draw a card, then discard a card.
+	AddEnterTrigger(this, &CQuicksilverFisherCard::BeforeLoot);
+}
+
+bool CQuicksilverFisherCard::BeforeLoot(CAbilityAction* pAction)
+{
+	Loot(GetGame(), pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSerumSovereignCard::CSerumSovereignCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Serum Sovereign"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Sphinx), nID,
+		_T("4") BLUE_MANA_TEXT, Power(4), Life(4))
+{
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CSerumSovereignCard::BeforeOil);
+
+	// {U}, Remove an oil counter from this creature: Draw a card, then scry 2.
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, BLUE_MANA_TEXT));
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+	cpAbility->SetAbilityText(_T("Draw a card, then scry 2. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSerumSovereignCard::BeforeDraw));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSerumSovereignCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+bool CSerumSovereignCard::BeforeDraw(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	CScryModifier(GetGame(), 2, this).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CTekuthalInquiryDominusCard::CTekuthalInquiryDominusCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Tekuthal, Inquiry Dominus"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Horror), nID,
+		_T("2") BLUE_MANA_TEXT BLUE_MANA_TEXT, Power(3), Life(5))
+{
+	// If you would proliferate, proliferate twice instead. (CProliferateSupport::Proliferate, by name; partial: only the proliferate of
+	// the cards of this set)
+
+	// {1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible
+	// counter on Tekuthal.
+	// Not implemented: the counters can't be removed from among several permanents as a cost.
+}
+
+//____________________________________________________________________________
+//
+CTransplantTheoristCard::CTransplantTheoristCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Transplant Theorist"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Artificer), nID,
+		_T("3") BLUE_MANA_TEXT, Power(2), Life(4))
+{
+	// Whenever this creature or another artifact you control enters, you may draw a card. If you do, discard a card.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+		cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+		cpAbility->GetTrigger().SetReportSelfMoves(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTransplantTheoristCard::BeforeLoot));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {2}: Put target card from your graveyard on the bottom of your library.
+	counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T("2"), new TrueCardComparer, FALSE));
+	cpAbility->GetTargeting()->SetSubjectZoneId(ZoneId::Graveyard);
+	cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityText(_T("Put target card from your graveyard on the bottom of your library. Activates"));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTransplantTheoristCard::BeforeBottom));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CTransplantTheoristCard::BeforeLoot(CAbilityAction* pAction)
+{
+	Loot(GetGame(), pAction->GetController());
+	return true;
+}
+
+bool CTransplantTheoristCard::BeforeBottom(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pCard && pCard->GetZoneId() == ZoneId::Graveyard)
+	{
+		CMoveCardModifier pModifier = CMoveCardModifier(ZoneId::Graveyard, ZoneId::Library, TRUE, MoveType::Others, pAction->GetController());
+		pModifier.SetToTop(FALSE);
+		pModifier.ApplyTo(pCard);
+	}
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CTrawlerDrakeCard::CTrawlerDrakeCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Trawler Drake"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Drake), nID,
+		_T("2") BLUE_MANA_TEXT, Power(0), Life(0))
+{
+	// This creature enters with an oil counter on it.
+	EntersWithOil(this, 1);
+
+	// This creature gets +1/+1 for each oil counter on it. (+1/+1 for each number of oil counters, up to twenty)
+	for (int i = 1; i <= 20; ++i)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new SpecificCardComparer(this), new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, i)),
+				Power(+1), Life(+1)));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CTrawlerDrakeCard::BeforeOil);
+}
+
+bool CTrawlerDrakeCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CUnctusGrandMetatectCard::CUnctusGrandMetatectCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Unctus, Grand Metatect"), CardType::_ArtifactCreature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Vedalken), nID,
+		_T("1") BLUE_MANA_TEXT BLUE_MANA_TEXT, Power(2), Life(4))
+{
+	// Other blue creatures you control have "Whenever this creature becomes tapped, draw a card, then discard a card." (as Frondland
+	// Felidar)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new AnyCreatureComparer, new CardTypeComparer(CardType::Blue, false)),
+				Power(+0), Life(+0), CreatureKeyword::Null));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->GetEnchantmentCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		cpAbility->GetOtherCardModifiers().push_back(new CCardAbilityModifier(
+			CCardAbilityModifier::CreateAbilityCallback(this, &CUnctusGrandMetatectCard::CreateLootAbility)));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Other artifact creatures you control get +1/+1.
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this, new CardTypeComparer(CardType::_ArtifactCreature, true), Power(+1), Life(+1)));
+		cpAbility->SetAffectControllerCardsOnly();
+		cpAbility->GetEnchantmentCardFilter().AddNegateComparer(new SpecificCardComparer(this));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {U/P}: Until end of turn, target creature you control becomes a blue artifact in addition to its other colors and types. Activate
+	// only as a sorcery. (a version paying 2 life for {U/P})
+	LPCTSTR costs[] = { BLUE_MANA_TEXT, _T("") };
+	for (int i = 0; i < 2; ++i)
+	{
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this, costs[i], new AnyCreatureComparer, FALSE));
+		if (i == 1)
+			cpAbility->AddPayLifeDeltaCost(Life(-2));
+		cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetAbilityText(_T("Target creature you control becomes a blue artifact until end of turn. Activates"));
+		cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CUnctusGrandMetatectCard::BeforeArtifact));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+counted_ptr<CAbility> CUnctusGrandMetatectCard::CreateLootAbility(CCard* pCard)
+{
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfOrientationChanged,
+						   CWhenSelfOrientationChanged::EventCallback, &CWhenSelfOrientationChanged::SetTapEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(pCard));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CUnctusGrandMetatectCard::BeforeLoot));
+	return counted_ptr<CAbility>(cpAbility.GetPointer());
+}
+
+bool CUnctusGrandMetatectCard::BeforeLoot(CAbilityAction* pAction)
+{
+	Loot(GetGame(), pAction->GetController());
+	return true;
+}
+
+bool CUnctusGrandMetatectCard::BeforeArtifact(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget)
+		CCardTypeModifier(CardType::Artifact | CardType::Blue, TRUE).ApplyTo(pTarget);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CUnctussRetrofitterCard::CUnctussRetrofitterCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Unctus's Retrofitter"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Artificer), nID,
+		_T("2") BLUE_MANA_TEXT, Power(2), Life(3))
+	, m_pAnimated(NULL)
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When this creature enters, up to one target artifact you control becomes an artifact creature with base power and toughness 4/4
+	// for as long as this creature remains on the battlefield. (Animated Artifact B, as Skilled Animator; partial: an artifact that is
+	// already a creature doesn't change)
+	CTargeting* pTargeting = AddEnterTargetTrigger(this, &CUnctussRetrofitterCard::BeforeAnimate, false, Characteristic::Positive);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+	pTargeting->SetIncludeControllerCardsOnly();
+	pTargeting->SetSubjectCount(0, 1);
+
+	AddLeaveTrigger(this, &CUnctussRetrofitterCard::BeforeRemove);
+}
+
+bool CUnctussRetrofitterCard::BeforeAnimate(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (!pCard || pCard->GetZoneId() != ZoneId::Battlefield || GetZoneId() != ZoneId::Battlefield ||
+		pCard->GetCardType().IsCreature() || pCard->GetIsAlsoA() || m_apAnimate.get())
+		return false;
+
+	m_apAnimate.reset(new CCardIsAlsoAModifier(ANIMATED_ARTIFACT_B_TOKEN_NAME, ANIMATED_ARTIFACT_B_TOKEN_ID, pAction->GetController()));
+	m_apAnimate->ApplyTo(pCard);
+	m_pAnimated = pCard;
+	SetBasePowerToughness(pCard->GetIsAlsoA(), 4, 4, FALSE);
+	return false;
+}
+
+bool CUnctussRetrofitterCard::BeforeRemove(CAbilityAction* pAction)
+{
+	if (m_apAnimate.get() && m_pAnimated && m_pAnimated->GetZoneId() == ZoneId::Battlefield)
+		m_apAnimate->RemoveFrom(m_pAnimated);
+	m_apAnimate.reset();
+	m_pAnimated = NULL;
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CWatchfulBlisterzoaCard::CWatchfulBlisterzoaCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Watchful Blisterzoa"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Jellyfish), nID,
+		_T("4") BLUE_MANA_TEXT BLUE_MANA_TEXT, Power(4), Life(4))
+	, m_nOil(0)
+{
+	// This creature enters with an oil counter on it.
+	EntersWithOil(this, 1);
+
+	// (remembers its oil counters as they change, without triggering: the engine removes the counters before the move events, as The
+	// Ozolith)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCounterMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CWatchfulBlisterzoaCard::SetCounterContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// When this creature dies, draw cards equal to the number of oil counters on it.
+	AddDiesTrigger(this, &CWatchfulBlisterzoaCard::BeforeDraw);
+}
+
+bool CWatchfulBlisterzoaCard::SetCounterContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard, LPCTSTR strName,
+	int nOld, int nNew)
+{
+	if (pFromCard == this && CString(strName) == OIL_COUNTER && GetZoneId() == ZoneId::Battlefield)
+		m_nOil = nNew;
+	return false;
+}
+
+bool CWatchfulBlisterzoaCard::BeforeDraw(CAbilityAction* pAction)
+{
+	int nCount = m_nOil;
+	m_nOil = 0;
+	if (nCount > 0)
+		DrawCards(GetGame(), pAction->GetController(), nCount);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CArgentumMasticoreCard::CArgentumMasticoreCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Argentum Masticore"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Masticore), nID,
+		_T("5"), Power(5), Life(5))
+	, m_MulticolorFilter(_T("a multicolored card"), _T("multicolored cards"), new CardMulticoloredComparer)
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CArgentumMasticoreCard::OnSelected))
+{
+	// First strike, protection from multicolored
+	GetCreatureKeyword()->AddFirstStrike(FALSE);
+	GetCardKeyword()->AddSpecialProtection(FALSE, &m_MulticolorFilter);
+
+	// At the beginning of your upkeep, sacrifice this creature unless you discard a card. When you discard a card this way, destroy
+	// target nonland permanent an opponent controls with mana value less than or equal to the mana value of the discarded card.
+	// (the permanent is chosen when the reflexive trigger would resolve, not targeted)
+	AddStepTrigger<CArgentumMasticoreCard>(this, NodeId::UpkeepStep, false, NULL, &CArgentumMasticoreCard::BeforeUpkeep);
+}
+
+bool CArgentumMasticoreCard::BeforeUpkeep(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+
+	CPlayer* pController = pAction->GetController();
+	CZone* pHand = pController->GetZoneById(ZoneId::Hand);
+	std::vector<SelectionEntry> entries;
+	for (int i = 0; i < pHand->GetSize(); ++i)
+	{
+		CCard* pCard = pHand->GetAt(i);
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)pCard;
+		entry.cpAssociatedCard = pCard;
+		entry.strText.Format(_T("Discard %s"), pCard->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	{
+		SelectionEntry entry;
+		entry.dwContext = 0;
+		entry.strText.Format(_T("Sacrifice %s"), GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, this, pController, 1);
+	return true;
+}
+
+void CArgentumMasticoreCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+
+		CCard* pCard = (CCard*)it->dwContext;
+		if (dwContext1 == 2)
+		{
+			// Destroy the chosen permanent
+			if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+				DestroyPermanent(pCard, pSelectionPlayer);
+			return;
+		}
+
+		if (!pCard)
+		{
+			// Sacrifice this creature
+			if (GetZoneId() == ZoneId::Battlefield)
+				CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, pSelectionPlayer).ApplyTo(this);
+			return;
+		}
+
+		if (pCard->GetZoneId() != ZoneId::Hand)
+			return;
+		int nManaValue = pCard->GetConvertedManaCost();
+		CMoveCardModifier(ZoneId::Hand, ZoneId::Graveyard, TRUE, MoveType::Discard, pSelectionPlayer).ApplyTo(pCard);
+
+		// When you discard a card this way, destroy a nonland permanent an opponent controls with lesser or equal mana value
+		std::vector<SelectionEntry> entries;
+		for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		{
+			CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+			if (pPlayer == pSelectionPlayer)
+				continue;
+			CZone* pBattlefield = pPlayer->GetZoneById(ZoneId::Battlefield);
+			for (int i = 0; i < pBattlefield->GetSize(); ++i)
+			{
+				CCard* pPermanent = pBattlefield->GetAt(i);
+				if ((pPermanent->GetCardType() & CardType::_Land).Any() || pPermanent->GetConvertedManaCost() > nManaValue)
+					continue;
+				SelectionEntry entry;
+				entry.dwContext = (DWORD)pPermanent;
+				entry.cpAssociatedCard = pPermanent;
+				entry.strText.Format(_T("Destroy %s"), pPermanent->GetCardName(TRUE));
+				entries.push_back(entry);
+			}
+		}
+		if (!entries.empty())
+			m_Selection.AddSelectionRequest(entries, 1, 1, this, pSelectionPlayer, 2);
+		return;
+	}
+}
+
+//____________________________________________________________________________
+//
+CAtraxaGrandUnifierCard::CAtraxaGrandUnifierCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Atraxa, Grand Unifier"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Angel), nID,
+		_T("3") GREEN_MANA_TEXT WHITE_MANA_TEXT BLUE_MANA_TEXT BLACK_MANA_TEXT, Power(7), Life(7))
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CAtraxaGrandUnifierCard::OnSelected))
+{
+	// Flying, vigilance, deathtouch, lifelink
+	GetCreatureKeyword()->AddVigilance(FALSE);
+	GetCardKeyword()->AddDeathtouch(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+
+	// When Atraxa enters, reveal the top ten cards of your library. For each card type, you may put a card of that type from among the
+	// revealed cards into your hand. Put the rest on the bottom of your library in a random order. (one choice for each card type, in
+	// order; the revealed cards that remain are always the top cards of the library)
+	AddEnterTrigger(this, &CAtraxaGrandUnifierCard::BeforeReveal);
+}
+
+CardType CAtraxaGrandUnifierCard::GetRevealType(int nType)
+{
+	switch (nType)
+	{
+	case 0: return CardType::Artifact;
+	case 1: return CardType::Battle;
+	case 2: return CardType::Creature;
+	case 3: return CardType::_Enchantment;
+	case 4: return CardType::Instant;
+	case 5: return CardType::_Land;
+	case 6: return CardType::Planeswalker;
+	default: return CardType::Sorcery;
+	}
+}
+
+LPCTSTR CAtraxaGrandUnifierCard::GetRevealTypeName(int nType)
+{
+	switch (nType)
+	{
+	case 0: return _T("artifact");
+	case 1: return _T("battle");
+	case 2: return _T("creature");
+	case 3: return _T("enchantment");
+	case 4: return _T("instant");
+	case 5: return _T("land");
+	case 6: return _T("planeswalker");
+	default: return _T("sorcery");
+	}
+}
+
+bool CAtraxaGrandUnifierCard::BeforeReveal(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	int nRevealed = pController->GetZoneById(ZoneId::Library)->GetSize();
+	if (nRevealed > 10)
+		nRevealed = 10;
+	AskNextType(pController, 0, nRevealed);
+	return true;
+}
+
+void CAtraxaGrandUnifierCard::AskNextType(CPlayer* pPlayer, int nType, int nRemaining)
+{
+	CZone* pLibrary = pPlayer->GetZoneById(ZoneId::Library);
+	int nSize = pLibrary->GetSize();
+	if (nRemaining > nSize)
+		nRemaining = nSize;
+
+	for (; nType < 8 && nRemaining > 0; ++nType)
+	{
+		std::vector<SelectionEntry> entries;
+		for (int i = nSize - 1; i >= nSize - nRemaining; --i)
+		{
+			CCard* pCard = pLibrary->GetAt(i);
+			if (!(pCard->GetCardType() & GetRevealType(nType)).Any())
+				continue;
+			SelectionEntry entry;
+			entry.dwContext = (DWORD)pCard;
+			entry.cpAssociatedCard = pCard;
+			entry.strText.Format(_T("Put %s into your hand (%s)"), pCard->GetCardName(TRUE), GetRevealTypeName(nType));
+			entries.push_back(entry);
+		}
+		if (!entries.empty())
+		{
+			m_Selection.AddSelectionRequest(entries, 0, 1, this, pPlayer, (DWORD)nType, (DWORD)nRemaining);
+			return;
+		}
+	}
+
+	// Put the rest on the bottom of your library in a random order
+	CCountedCardContainer rest;
+	for (int i = nSize - 1; i >= nSize - nRemaining; --i)
+		rest.AddCard(pLibrary->GetAt(i), CardPlacement::Top);
+	PutOnBottomRandomly(pPlayer, rest);
+}
+
+void CAtraxaGrandUnifierCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	int nRemaining = (int)dwContext2;
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+		if (it->bSelected)
+		{
+			CCard* pCard = (CCard*)it->dwContext;
+			if (pCard && pCard->GetZoneId() == ZoneId::Library)
+			{
+				CMoveCardModifier(ZoneId::Library, ZoneId::Hand, TRUE, MoveType::Others, pSelectionPlayer).ApplyTo(pCard);
+				--nRemaining;
+			}
+		}
+	AskNextType(pSelectionPlayer, (int)dwContext1 + 1, nRemaining);
+}
+
+//____________________________________________________________________________
+//
+CAtraxasSkitterfangCard::CAtraxasSkitterfangCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Atraxa's Skitterfang"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Insect), nID,
+		_T("3"), Power(2), Life(2))
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CAtraxasSkitterfangCard::OnSelected))
+{
+	// This creature enters with three oil counters on it.
+	EntersWithOil(this, 3);
+
+	// At the beginning of combat on your turn, you may remove an oil counter from this creature. When you do, target creature you
+	// control gains your choice of flying, vigilance, deathtouch, or lifelink until end of turn. (the target is chosen when the ability
+	// triggers)
+	CTargeting* pTargeting = AddStepTargetTrigger(this, NodeId::BeginningOfCombatStep, &CAtraxasSkitterfangCard::HasOilContext,
+		&CAtraxasSkitterfangCard::BeforeKeyword, Characteristic::Positive);
+	pTargeting->SetIncludeControllerCardsOnly();
+}
+
+bool CAtraxasSkitterfangCard::HasOilContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 1)(this);
+}
+
+bool CAtraxasSkitterfangCard::BeforeKeyword(CAbilityAction* pAction)
+{
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (!pTarget || GetZoneId() != ZoneId::Battlefield)
+		return false;
+
+	LPCTSTR texts[] = { _T("Don't remove an oil counter"), _T("Remove an oil counter: flying"), _T("Remove an oil counter: vigilance"),
+		_T("Remove an oil counter: deathtouch"), _T("Remove an oil counter: lifelink") };
+	std::vector<SelectionEntry> entries;
+	for (int i = 0; i < 5; ++i)
+	{
+		SelectionEntry entry;
+		entry.dwContext = i;
+		entry.strText = texts[i];
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, this, pAction->GetController(), (DWORD)pTarget);
+	return false;
+}
+
+void CAtraxasSkitterfangCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	CCard* pTarget = (CCard*)dwContext1;
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected || it->dwContext == 0)
+			continue;
+		if (GetZoneId() != ZoneId::Battlefield || !CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 1)(this))
+			return;
+		CCardCounterModifier(OIL_COUNTER, -1).ApplyTo(this);
+		if (!pTarget || pTarget->GetZoneId() != ZoneId::Battlefield)
+			return;
+		switch (it->dwContext)
+		{
+		case 1: PumpCreature(pTarget, 0, 0, CreatureKeyword::Flying); break;
+		case 2: PumpCreature(pTarget, 0, 0, CreatureKeyword::Vigilance); break;
+		case 3: GainCardKeyword(pTarget, CardKeyword::Deathtouch); break;
+		default: GainCardKeyword(pTarget, CardKeyword::Lifelink); break;
+		}
+	}
+}
+
+//____________________________________________________________________________
+//
+CCephalopodSentryCard::CCephalopodSentryCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Cephalopod Sentry"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Squid), nID,
+		_T("2") WHITE_MANA_TEXT BLUE_MANA_TEXT, Power(0), Life(5))
+{
+	// Cephalopod Sentry's power is equal to the number of artifacts you control.
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this, ZoneId::Battlefield, new CardTypeComparer(CardType::Artifact, false)));
+	cpAbility->SetChangePowerOnly();
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CCharforgerCard::CCharforgerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Charforger"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("1") BLACK_MANA_TEXT RED_MANA_TEXT, Power(2), Life(3))
+{
+	// When this creature enters, create a 1/1 red Phyrexian Goblin creature token.
+	AddEnterTrigger(this, &CCharforgerCard::BeforeGoblin);
+
+	// Whenever another creature or artifact you control is put into a graveyard from the battlefield, put an oil counter on this
+	// creature.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::Battlefield, ZoneId::Graveyard));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetFromControllerOnly(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(
+			new CardTypeComparer(CardType::Creature | CardType::Artifact, false));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CCharforgerCard::BeforeOil));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Remove three oil counters from this creature: Exile the top card of your library. You may play that card this turn.
+	// Not implemented: cards can't be played from exile.
+}
+
+bool CCharforgerCard::BeforeGoblin(CAbilityAction* pAction)
+{
+	CTokenCreationModifier(GetGame(), PHYREXIAN_GOBLIN_A_TOKEN_NAME_ONE, PHYREXIAN_GOBLIN_A_TOKEN_ID_ONE, 1).ApplyTo(pAction->GetController());
+	return true;
+}
+
+bool CCharforgerCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CCinderslashRavagerCard::CCinderslashRavagerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Cinderslash Ravager"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Warrior), nID,
+		_T("4") RED_MANA_TEXT GREEN_MANA_TEXT, Power(5), Life(5))
+{
+	// This spell costs {1} less to cast for each permanent you control with oil counters on it.
+	AddCountReductionSpells(this, m_Reductions, 4, RED_MANA_TEXT GREEN_MANA_TEXT, 1, &CCinderslashRavagerCard::CountYourOilPermanents);
+
+	// Vigilance
+	GetCreatureKeyword()->AddVigilance(FALSE);
+
+	// When this creature enters, it deals 1 damage to each creature your opponents control.
+	AddEnterTrigger(this, &CCinderslashRavagerCard::BeforeDamage);
+}
+
+int CCinderslashRavagerCard::CountYourOilPermanents(CCard* pCard)
+{
+	return CountOilPermanents(pCard->GetController());
+}
+
+bool CCinderslashRavagerCard::BeforeDamage(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	std::vector<CCard*> creatures;
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer == pController)
+			continue;
+		CZone* pBattlefield = pPlayer->GetZoneById(ZoneId::Battlefield);
+		for (int i = 0; i < pBattlefield->GetSize(); ++i)
+			if (pBattlefield->GetAt(i)->GetCardType().IsCreature())
+				creatures.push_back(pBattlefield->GetAt(i));
+	}
+	for (size_t i = 0; i < creatures.size(); ++i)
+		if (creatures[i]->GetZoneId() == ZoneId::Battlefield)
+			DealDamageToCreatureOrPlaneswalker(this, creatures[i], 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CDuneMoverCard::CDuneMoverCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Dune Mover"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Golem), nID,
+		_T("2"), Power(2), Life(1))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+	AddEnterTrigger(this, &CDuneMoverCard::BeforeSearch, true);
+}
+
+bool CDuneMoverCard::BeforeSearch(CAbilityAction* pAction)
+{
+	SearchToTop(GetGame(), pAction->GetController(), CCardFilter::GetFilter(_T("basic lands")));
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CEzuriStalkerOfSpheresCard::CEzuriStalkerOfSpheresCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Ezuri, Stalker of Spheres"), CardType::Creature | CardType::Legendary, CREATURE_TYPE3(Phyrexian, Elf, Warrior), nID,
+		_T("2") GREEN_MANA_TEXT BLUE_MANA_TEXT, Power(3), Life(3))
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// When Ezuri enters, you may pay {3}. If you do, proliferate twice.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenSelfInplay,
+							   CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetEnterEventCallback > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+		cpAbility->SetResolutionCost(_T("3"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CEzuriStalkerOfSpheresCard::BeforeProliferate));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Whenever you proliferate, draw a card. (the special trigger of CProliferateSupport on a card you control, as Scheming Aspirant;
+	// partial: the proliferate of the cards of other sets doesn't trigger it)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CSpecialTrigger > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->GetTrigger().SetTriggerIndex(PROLIFERATE_TRIGGER_INDEX);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new TrueCardComparer());
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardControllerComparer(this));
+		cpAbility->GetTrigger().SetTriggerinZone(ZoneId::Battlefield);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CEzuriStalkerOfSpheresCard::BeforeDraw));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CEzuriStalkerOfSpheresCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+bool CEzuriStalkerOfSpheresCard::BeforeDraw(CAbilityAction* pAction)
+{
+	DrawCards(GetGame(), pAction->GetController(), 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CGlissaSunslayerCard::CGlissaSunslayerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Glissa Sunslayer"), CardType::Creature | CardType::Legendary, CREATURE_TYPE3(Phyrexian, Zombie, Elf), nID,
+		_T("1") BLACK_MANA_TEXT GREEN_MANA_TEXT, Power(3), Life(3))
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CGlissaSunslayerCard::OnSelected))
+{
+	// First strike, deathtouch
+	GetCreatureKeyword()->AddFirstStrike(FALSE);
+	GetCardKeyword()->AddDeathtouch(FALSE);
+
+	// Whenever Glissa Sunslayer deals combat damage to a player, choose one -
+	// - You draw a card and lose 1 life.
+	// - Destroy target enchantment.
+	// - Remove up to three counters from target permanent.
+	// (the mode and the permanent are chosen at resolution, not targeted; the counters removed are the first ones of the permanent)
+	AddCombatDamagePlayerTrigger(this, &CGlissaSunslayerCard::BeforeChoose);
+}
+
+bool CGlissaSunslayerCard::BeforeChoose(CAbilityAction* pAction)
+{
+	BOOL bEnchantment = FALSE, bCounters = FALSE;
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CZone* pBattlefield = GetGame()->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield);
+		for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		{
+			CCard* pCard = pBattlefield->GetAt(i);
+			if ((pCard->GetCardType() & CardType::_Enchantment).Any())
+				bEnchantment = TRUE;
+			if (CardAnyCountersComparer()(pCard))
+				bCounters = TRUE;
+		}
+	}
+
+	std::vector<SelectionEntry> entries;
+	{
+		SelectionEntry entry;
+		entry.dwContext = 1;
+		entry.strText = _T("You draw a card and lose 1 life");
+		entries.push_back(entry);
+	}
+	if (bEnchantment)
+	{
+		SelectionEntry entry;
+		entry.dwContext = 2;
+		entry.strText = _T("Destroy an enchantment");
+		entries.push_back(entry);
+	}
+	if (bCounters)
+	{
+		SelectionEntry entry;
+		entry.dwContext = 3;
+		entry.strText = _T("Remove up to three counters from a permanent");
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, this, pAction->GetController(), 0);
+	return true;
+}
+
+void CGlissaSunslayerCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+
+		if (dwContext1 == 1)
+		{
+			// Destroy the enchantment
+			CCard* pCard = (CCard*)it->dwContext;
+			if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+				DestroyPermanent(pCard, pSelectionPlayer);
+			return;
+		}
+		if (dwContext1 == 2)
+		{
+			// Remove up to three counters
+			CCard* pCard = (CCard*)it->dwContext;
+			if (!pCard || pCard->GetZoneId() != ZoneId::Battlefield)
+				return;
+			std::vector<std::pair<CString, int> > counters;
+			pCard->GetCounterContainer()->ForEachCounter([&counters](Counter* pCounter)
+			{
+				if (pCounter->GetCount() > 0)
+					counters.push_back(std::make_pair(pCounter->GetName(), pCounter->GetCount()));
+			});
+			int nLeft = 3;
+			for (size_t i = 0; i < counters.size() && nLeft > 0; ++i)
+			{
+				int nRemove = counters[i].second < nLeft ? counters[i].second : nLeft;
+				CCardCounterModifier(counters[i].first, -nRemove).ApplyTo(pCard);
+				nLeft -= nRemove;
+			}
+			return;
+		}
+
+		// The mode
+		int nMode = (int)it->dwContext;
+		if (nMode == 1)
+		{
+			DrawCards(GetGame(), pSelectionPlayer, 1);
+			LoseLife(this, pSelectionPlayer, 1);
+			return;
+		}
+
+		std::vector<SelectionEntry> entries;
+		for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		{
+			CZone* pBattlefield = GetGame()->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield);
+			for (int i = 0; i < pBattlefield->GetSize(); ++i)
+			{
+				CCard* pCard = pBattlefield->GetAt(i);
+				if (nMode == 2 ? !(pCard->GetCardType() & CardType::_Enchantment).Any() : !CardAnyCountersComparer()(pCard))
+					continue;
+				SelectionEntry entry;
+				entry.dwContext = (DWORD)pCard;
+				entry.cpAssociatedCard = pCard;
+				if (nMode == 2)
+					entry.strText.Format(_T("Destroy %s"), pCard->GetCardName(TRUE));
+				else
+					entry.strText.Format(_T("Remove up to three counters from %s"), pCard->GetCardName(TRUE));
+				entries.push_back(entry);
+			}
+		}
+		if (!entries.empty())
+			m_Selection.AddSelectionRequest(entries, 1, 1, this, pSelectionPlayer, nMode == 2 ? 1 : 2);
+		return;
+	}
+}
+
+//____________________________________________________________________________
+//
+CIchorplateGolemCard::CIchorplateGolemCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Ichorplate Golem"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Golem), nID,
+		_T("3"), Power(2), Life(3))
+{
+	// Whenever a creature you control enters, if it has one or more oil counters on it, put an oil counter on it.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("creatures")));
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CIchorplateGolemCard::SetEnterContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CIchorplateGolemCard::BeforeOil));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Creatures you control with oil counters on them get +1/+1.
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new AndCardComparer(new AnyCreatureComparer, new CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 1)),
+				Power(+1), Life(+1)));
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CIchorplateGolemCard::SetEnterContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	if (!CardCounterComparer<std::greater_equal<int>>(OIL_COUNTER, 1)(pCard))
+		return false;
+	triggerContext.nValue1 = (DWORD)pCard;
+	return true;
+}
+
+bool CIchorplateGolemCard::BeforeOil(CAbilityAction* pAction)
+{
+	CCard* pCard = (CCard*)GetTriggerValue1(pAction);
+	if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(pCard);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CJorKadeenFirstGoldwardenCard::CJorKadeenFirstGoldwardenCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Jor Kadeen, First Goldwarden"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Human, Rebel), nID,
+		RED_MANA_TEXT WHITE_MANA_TEXT, Power(2), Life(2))
+{
+	// Trample
+	GetCreatureKeyword()->AddTrample(FALSE);
+
+	// Whenever Jor Kadeen attacks, it gets +X/+X until end of turn, where X is the number of equipped creatures you control. Then if
+	// Jor Kadeen's power is 4 or greater, draw a card.
+	AddSelfAttackTrigger(this, &CJorKadeenFirstGoldwardenCard::BeforePump);
+}
+
+bool CJorKadeenFirstGoldwardenCard::BeforePump(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	std::vector<CCard*> equipped;
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CZone* pBattlefield = GetGame()->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield);
+		for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		{
+			CCard* pCreature = pBattlefield->GetAt(i)->GetEquippedOn();
+			if (pCreature && pCreature->GetController() == pController && pCreature->GetZoneId() == ZoneId::Battlefield &&
+				std::find(equipped.begin(), equipped.end(), pCreature) == equipped.end())
+				equipped.push_back(pCreature);
+		}
+	}
+
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+	int nX = (int)equipped.size();
+	if (nX > 0)
+		PumpCreature(this, nX, nX);
+	if (GetPower() >= 4)
+		DrawCards(GetGame(), pController, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CKethekCrucibleGoliathCard::CKethekCrucibleGoliathCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Kethek, Crucible Goliath"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("2") BLACK_MANA_TEXT RED_MANA_TEXT, Power(4), Life(4))
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CKethekCrucibleGoliathCard::OnSelected))
+{
+	// At the beginning of your end step, you may sacrifice another creature. If you do, reveal cards from the top of your library until
+	// you reveal a nonlegendary creature card with lesser mana value, put it onto the battlefield, then put the rest on the bottom of
+	// your library in a random order.
+	AddStepTrigger(this, NodeId::EndStep, true, &CKethekCrucibleGoliathCard::HasOtherCreature, &CKethekCrucibleGoliathCard::BeforeSacrifice);
+}
+
+bool CKethekCrucibleGoliathCard::HasOtherCreature(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	CZone* pBattlefield = GetController()->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if ((const CCard*)pBattlefield->GetAt(i) != (const CCard*)this && pBattlefield->GetAt(i)->GetCardType().IsCreature())
+			return true;
+	return false;
+}
+
+bool CKethekCrucibleGoliathCard::BeforeSacrifice(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
+	std::vector<SelectionEntry> entries;
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+	{
+		CCard* pCard = pBattlefield->GetAt(i);
+		if (pCard == (CCard*)this || !pCard->GetCardType().IsCreature())
+			continue;
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)pCard;
+		entry.cpAssociatedCard = pCard;
+		entry.strText.Format(_T("Sacrifice %s"), pCard->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	if (!entries.empty())
+		m_Selection.AddSelectionRequest(entries, 1, 1, this, pController);
+	return true;
+}
+
+void CKethekCrucibleGoliathCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+		CCard* pSacrificed = (CCard*)it->dwContext;
+		if (!pSacrificed || pSacrificed->GetZoneId() != ZoneId::Battlefield)
+			return;
+		int nManaValue = pSacrificed->GetConvertedManaCost();
+		CMoveCardModifier(ZoneId::Battlefield, ZoneId::Graveyard, TRUE, MoveType::Sacrifice, pSelectionPlayer).ApplyTo(pSacrificed);
+
+		// Reveal until a nonlegendary creature card with lesser mana value
+		CZone* pLibrary = pSelectionPlayer->GetZoneById(ZoneId::Library);
+		CCountedCardContainer revealed;
+		CCard* pFound = NULL;
+		for (int i = pLibrary->GetSize() - 1; i >= 0; --i)
+		{
+			CCard* pCard = pLibrary->GetAt(i);
+			if (pCard->GetCardType().IsCreature() && !(pCard->GetCardType() & CardType::Legendary).Any() &&
+				pCard->GetConvertedManaCost() < nManaValue)
+			{
+				pFound = pCard;
+				break;
+			}
+			revealed.AddCard(pCard, CardPlacement::Top);
+		}
+		if (pFound)
+			CMoveCardModifier(ZoneId::Library, ZoneId::Battlefield, TRUE, MoveType::Others, pSelectionPlayer).ApplyTo(pFound);
+		PutOnBottomRandomly(pSelectionPlayer, revealed);
+		return;
+	}
+}
+
+//____________________________________________________________________________
+//
+CMalcatorPurityOverseerCard::CMalcatorPurityOverseerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Malcator, Purity Overseer"), CardType::Creature | CardType::Legendary,
+		CREATURE_TYPE3(Phyrexian, Elephant, Wizard), nID,
+		_T("1") WHITE_MANA_TEXT BLUE_MANA_TEXT, Power(1), Life(1))
+	, m_nTurn(-1)
+	, m_nArtifacts(0)
+{
+	// When Malcator enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+	AddEnterTrigger(this, &CMalcatorPurityOverseerCard::BeforeGolem);
+
+	// (counts the artifacts that entered under your control this turn, in any zone, without triggering)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this,
+			ZoneId::_AllZones, ZoneId::Battlefield, FALSE, TRUE, FALSE));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+		cpAbility->GetTrigger().SetReportSelfMoves(TRUE);
+		cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CMalcatorPurityOverseerCard::SetArtifactContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// At the beginning of your end step, if three or more artifacts entered the battlefield under your control this turn, create a 3/3
+	// colorless Phyrexian Golem artifact creature token.
+	AddStepTrigger(this, NodeId::EndStep, false, &CMalcatorPurityOverseerCard::HasThreeArtifacts, &CMalcatorPurityOverseerCard::BeforeGolem);
+}
+
+bool CMalcatorPurityOverseerCard::SetArtifactContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	int nTurn = GetGame()->GetGameTurnNumber();
+	if (nTurn != m_nTurn)
+	{
+		m_nTurn = nTurn;
+		m_nArtifacts = 0;
+	}
+	++m_nArtifacts;
+	return false;
+}
+
+bool CMalcatorPurityOverseerCard::HasThreeArtifacts(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return m_nTurn == GetGame()->GetGameTurnNumber() && m_nArtifacts >= 3;
+}
+
+bool CMalcatorPurityOverseerCard::BeforeGolem(CAbilityAction* pAction)
+{
+	CTokenCreationModifier(GetGame(), PHYREXIAN_GOLEM_A_TOKEN_NAME_ONE, PHYREXIAN_GOLEM_A_TOKEN_ID_ONE, 1).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMiglozMazeCrusherCard::CMiglozMazeCrusherCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Migloz, Maze Crusher"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Beast), nID,
+		_T("1") RED_MANA_TEXT GREEN_MANA_TEXT, Power(4), Life(4))
+{
+	// Migloz enters with five oil counters on it.
+	EntersWithOil(this, 5);
+
+	// {1}, Remove an oil counter from Migloz: It gains vigilance and menace until end of turn.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("1")));
+		AddRemoveOilCost(cpAbility.GetPointer(), this, 1);
+		cpAbility->SetAbilityText(_T("Migloz gains vigilance and menace until end of turn. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMiglozMazeCrusherCard::BeforeEvasion));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {2}, Remove two oil counters from Migloz: It gets +2/+2 until end of turn.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("2")));
+		AddRemoveOilCost(cpAbility.GetPointer(), this, 2);
+		cpAbility->SetAbilityText(_T("Migloz gets +2/+2 until end of turn. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMiglozMazeCrusherCard::BeforePump));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {3}, Remove three oil counters from Migloz: Destroy target artifact or enchantment.
+	{
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T("3"),
+				new CardTypeComparer(CardType::Artifact | CardType::_Enchantment, false), FALSE));
+		AddRemoveOilCost(cpAbility.GetPointer(), this, 3);
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+		cpAbility->SetAbilityText(_T("Destroy target artifact or enchantment. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMiglozMazeCrusherCard::BeforeDestroy));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CMiglozMazeCrusherCard::BeforeEvasion(CAbilityAction* pAction)
+{
+	PumpCreature(this, 0, 0, CreatureKeyword::Vigilance | CreatureKeyword::CantBeBlockedBy1);
+	return true;
+}
+
+bool CMiglozMazeCrusherCard::BeforePump(CAbilityAction* pAction)
+{
+	PumpCreature(this, 2, 2);
+	return true;
+}
+
+bool CMiglozMazeCrusherCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	CCard* pTarget = GetFirstCardTarget(pAction);
+	if (pTarget && pTarget->GetZoneId() == ZoneId::Battlefield)
+		DestroyPermanent(pTarget, pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CMyrConvertCard::CMyrConvertCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Myr Convert"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Myr), nID,
+		_T("2"), Power(2), Life(1))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// {T}, Pay 2 life: Add one mana of any color. (one mana ability for each color, as Mana Confluence)
+	LPCTSTR colors[] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, colors[i]));
+		cpAbility->AddTapCost();
+		cpAbility->AddPayLifeDeltaCost(Life(-2));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+//____________________________________________________________________________
+//
+CMyrCustodianCard::CMyrCustodianCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Myr Custodian"), CardType::_ArtifactCreature, CREATURE_TYPE(Myr), nID,
+		_T("3"), Power(2), Life(3))
+{
+	// When this creature enters, scry 2. Then each opponent may scry 1.
+	AddEnterTrigger(this, &CMyrCustodianCard::BeforeScry);
+}
+
+bool CMyrCustodianCard::BeforeScry(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CScryModifier(GetGame(), 2, this).ApplyTo(pController);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer != pController)
+			CScryModifier(GetGame(), 1).ApplyTo(pPlayer);
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CMyrKinsmithCard::CMyrKinsmithCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Myr Kinsmith"), CardType::_ArtifactCreature, CREATURE_TYPE(Myr), nID,
+		_T("4"), Power(3), Life(1))
+	, m_MyrFilter(_T("a Myr card"), _T("Myr cards"), new CreatureTypeComparer(CREATURE_TYPE(Myr), false))
+{
+	// When this creature enters, you may search your library for a Myr card, reveal it, put it into your hand, then shuffle.
+	AddEnterTrigger(this, &CMyrKinsmithCard::BeforeSearch, true);
+}
+
+bool CMyrKinsmithCard::BeforeSearch(CAbilityAction* pAction)
+{
+	SearchToHand(GetGame(), pAction->GetController(), 1, &m_MyrFilter);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CNecrogenRotpriestCard::CNecrogenRotpriestCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Necrogen Rotpriest"), CardType::Creature, CREATURE_TYPE3(Phyrexian, Zombie, Cleric), nID,
+		_T("2") BLACK_MANA_TEXT GREEN_MANA_TEXT, Power(1), Life(5))
+{
+	// Toxic 2
+	SetToxic(2);
+
+	// Whenever a creature you control with toxic deals combat damage to a player, that player gets an additional poison counter.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenDamageDealt,
+							   CWhenDamageDealt::PlayerEventCallback, &CWhenDamageDealt::SetPlayerEventCallback > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->GetTrigger().SetCombatDamageOnly(TRUE);
+		cpAbility->GetTrigger().GetFromCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+		cpAbility->GetTrigger().GetFromCardFilterHelper().GetCustomFilter().AddComparer(new ToxicComparer);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CNecrogenRotpriestCard::SetDamageContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNecrogenRotpriestCard::BeforePoison));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// {1}{B}{G}: Target creature you control with toxic gains deathtouch until end of turn.
+	{
+		counted_ptr<CActivatedAbility<CTargetSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CTargetSpell>>(this, _T("1") BLACK_MANA_TEXT GREEN_MANA_TEXT,
+				new AndCardComparer(new AnyCreatureComparer, new ToxicComparer), FALSE));
+		cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+		cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+		cpAbility->SetAbilityText(_T("Target creature you control with toxic gains deathtouch until end of turn. Activates"));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNecrogenRotpriestCard::BeforeDeathtouch));
+		AddAbility(cpAbility.GetPointer());
+	}
+}
+
+bool CNecrogenRotpriestCard::SetDamageContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pFromCard,
+	CPlayer* pToPlayer, Damage damage) const
+{
+	triggerContext.nValue1 = (DWORD)pToPlayer;
+	return true;
+}
+
+bool CNecrogenRotpriestCard::BeforePoison(CAbilityAction* pAction)
+{
+	CPlayer* pPlayer = (CPlayer*)GetTriggerValue1(pAction);
+	if (pPlayer)
+		CPoisonModifier(GetGame(), 1).ApplyTo(pPlayer);
+	return true;
+}
+
+bool CNecrogenRotpriestCard::BeforeDeathtouch(CAbilityAction* pAction)
+{
+	GainCardKeyword(GetFirstCardTarget(pAction), CardKeyword::Deathtouch);
+	return false;
+}
+
+//____________________________________________________________________________
+//
+COvikaEnigmaGoliathCard::COvikaEnigmaGoliathCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Ovika, Enigma Goliath"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Nightmare), nID,
+		_T("5") BLUE_MANA_TEXT RED_MANA_TEXT, Power(6), Life(6))
+	, m_Ward(this)
+{
+	// Ward-{3}, Pay 3 life.
+	m_Ward.SetManaCost(_T("3"));
+	m_Ward.SetLifeCost(3);
+
+	// Whenever you cast a noncreature spell, create X 1/1 red Phyrexian Goblin creature tokens, where X is the mana value of that spell.
+	// They gain haste until end of turn.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("non-creatures")));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &COvikaEnigmaGoliathCard::SetSpellContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &COvikaEnigmaGoliathCard::BeforeGoblins));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool COvikaEnigmaGoliathCard::SetSpellContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	triggerContext.nValue1 = (DWORD)pCard->GetConvertedManaCost();
+	return true;
+}
+
+bool COvikaEnigmaGoliathCard::BeforeGoblins(CAbilityAction* pAction)
+{
+	int nX = GetTriggerValue1(pAction);
+	if (nX <= 0)
+		return true;
+	CCountedCardContainer tokens;
+	CTokenCreationModifier(GetGame(), PHYREXIAN_GOBLIN_A_TOKEN_NAME_ONE, PHYREXIAN_GOBLIN_A_TOKEN_ID_ONE, nX, FALSE, ZoneId::Battlefield,
+		&tokens).ApplyTo(pAction->GetController());
+	for (int i = 0; i < tokens.GetSize(); ++i)
+	{
+		CCreatureCard* pToken = dynamic_cast<CCreatureCard*>(tokens.GetAt(i));
+		if (pToken)
+			pToken->GetCreatureKeyword()->AddHaste(TRUE);
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CRiaIvorBaneOfBladeholdCard::CRiaIvorBaneOfBladeholdCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Ria Ivor, Bane of Bladehold"), CardType::Creature | CardType::Legendary, CREATURE_TYPE2(Phyrexian, Knight), nID,
+		_T("2") WHITE_MANA_TEXT BLACK_MANA_TEXT, Power(3), Life(4))
+{
+	// Battle cry (as Signal Pest)
+	typedef
+		TTriggeredAbility< CTriggeredModifyCreatureAbility, CWhenSelfAttackedBlocked,
+								CWhenSelfAttackedBlocked::AttackEventCallback,
+								&CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetModifyCreatureOption(TriggeredAbility::ModifyCreatureOption::ModifyTriggeredPlayersCreatures);
+	cpAbility->GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetCardFilterHelper().GetCustomFilter().AddComparer(new AttackingCreatureComparer);
+	cpAbility->GetCardFilterHelper().GetCustomFilter().AddNegateComparer(new SpecificCardComparer(this));
+	cpAbility->GetPowerModifier().SetPowerDelta(Power(+1));
+	cpAbility->SetAbilityName(_T("Battle Cry ability"));
+	cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+	AddAbility(cpAbility.GetPointer());
+
+	// At the beginning of combat on your turn, the next time target creature would deal combat damage to one or more players this
+	// combat, prevent that damage. If damage is prevented this way, create that many 1/1 colorless Phyrexian Mite artifact creature
+	// tokens with toxic 1 and "This token can't block."
+	// Not implemented: there are no replacement effects on damage.
+}
+
+//____________________________________________________________________________
+//
+CSerumCoreChimeraCard::CSerumCoreChimeraCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Serum-Core Chimera"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Chimera), nID,
+		_T("2") BLUE_MANA_TEXT RED_MANA_TEXT, Power(2), Life(4))
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CSerumCoreChimeraCard::OnSelected))
+{
+	// Whenever you cast a noncreature spell, put an oil counter on this creature.
+	AddNoncreatureCastTrigger(this, &CSerumCoreChimeraCard::BeforeOil);
+
+	// Remove three oil counters from this creature: Draw a card. Then you may discard a nonland card. When you discard a card this way,
+	// this creature deals 3 damage to target creature or planeswalker. Activate only as a sorcery. (the creature or planeswalker is
+	// chosen when the reflexive trigger would resolve, not targeted)
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	AddRemoveOilCost(cpAbility.GetPointer(), this, 3);
+	cpAbility->SetAbilityText(_T("Draw a card, then you may discard a nonland card. Activates"));
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSerumCoreChimeraCard::BeforeDraw));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSerumCoreChimeraCard::BeforeOil(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(OIL_COUNTER, +1).ApplyTo(this);
+	return true;
+}
+
+bool CSerumCoreChimeraCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	DrawCards(GetGame(), pController, 1);
+
+	CZone* pHand = pController->GetZoneById(ZoneId::Hand);
+	std::vector<SelectionEntry> entries;
+	for (int i = 0; i < pHand->GetSize(); ++i)
+	{
+		CCard* pCard = pHand->GetAt(i);
+		if ((pCard->GetCardType() & CardType::_Land).Any())
+			continue;
+		SelectionEntry entry;
+		entry.dwContext = (DWORD)pCard;
+		entry.cpAssociatedCard = pCard;
+		entry.strText.Format(_T("Discard %s"), pCard->GetCardName(TRUE));
+		entries.push_back(entry);
+	}
+	if (!entries.empty())
+		m_Selection.AddSelectionRequest(entries, 0, 1, this, pController, 1);
+	return true;
+}
+
+void CSerumCoreChimeraCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+		CCard* pCard = (CCard*)it->dwContext;
+		if (dwContext1 == 2)
+		{
+			if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+				DealDamageToCreatureOrPlaneswalker(this, pCard, 3);
+			return;
+		}
+
+		if (!pCard || pCard->GetZoneId() != ZoneId::Hand)
+			return;
+		CMoveCardModifier(ZoneId::Hand, ZoneId::Graveyard, TRUE, MoveType::Discard, pSelectionPlayer).ApplyTo(pCard);
+
+		// When you discard a card this way, this creature deals 3 damage to a creature or planeswalker
+		std::vector<SelectionEntry> entries;
+		for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		{
+			CZone* pBattlefield = GetGame()->GetPlayer(ip)->GetZoneById(ZoneId::Battlefield);
+			for (int i = 0; i < pBattlefield->GetSize(); ++i)
+			{
+				CCard* pPermanent = pBattlefield->GetAt(i);
+				if (!pPermanent->GetCardType().IsCreature() && !(pPermanent->GetCardType() & CardType::Planeswalker).Any())
+					continue;
+				SelectionEntry entry;
+				entry.dwContext = (DWORD)pPermanent;
+				entry.cpAssociatedCard = pPermanent;
+				entry.strText.Format(_T("Deal 3 damage to %s"), pPermanent->GetCardName(TRUE));
+				entries.push_back(entry);
+			}
+		}
+		if (!entries.empty())
+			m_Selection.AddSelectionRequest(entries, 1, 1, this, pSelectionPlayer, 2);
+		return;
+	}
+}
+
+//____________________________________________________________________________
+//
+CSlaughterSingerCard::CSlaughterSingerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Slaughter Singer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		GREEN_MANA_TEXT WHITE_MANA_TEXT, Power(2), Life(2))
+{
+	// Toxic 2
+	SetToxic(2);
+
+	// Whenever another creature you control with toxic attacks, it gets +1/+1 until end of turn.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlocked,
+						   CWhenAttackedBlocked::PlayerEventCallback, &CWhenAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CSlaughterSingerCard::SetAttackContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSlaughterSingerCard::BeforePump));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CSlaughterSingerCard::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature,
+	AttackSubject attacked) const
+{
+	if ((const CCard*)pCreature == (const CCard*)this || pCreature->GetController() != GetController() || pCreature->GetToxic() <= 0)
+		return false;
+	triggerContext.nValue1 = (DWORD)(CCard*)pCreature;
+	return true;
+}
+
+bool CSlaughterSingerCard::BeforePump(CAbilityAction* pAction)
+{
+	CCard* pCreature = (CCard*)GetTriggerValue1(pAction);
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield)
+		PumpCreature(pCreature, 1, 1);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CSoullessJailerCard::CSoullessJailerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Soulless Jailer"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Golem), nID,
+		_T("2"), Power(0), Life(4))
+	, m_SpellFilter(_T("a noncreature card not in a hand"), _T("noncreature cards not in a hand"),
+		new AndCardComparer(new NegateCardComparer(new CardTypeComparer(CardType::Creature, false)), new NotInHandComparer))
+{
+	// Permanent cards in graveyards can't enter the battlefield.
+	// Not implemented: there are no replacement effects on zone changes.
+
+	// Players can't cast noncreature spells from graveyards or exile. (as Kunoros; partial: also from the library)
+	counted_ptr<CPlayerEffectEnchantment> cpAbility(
+		::CreateObject<CPlayerEffectEnchantment>(this,
+			PlayerEffectType::CantPlaySpells,
+			reinterpret_cast<int>(&m_SpellFilter)));
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CTaintedObserverCard::CTaintedObserverCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Tainted Observer"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Bird), nID,
+		_T("1") GREEN_MANA_TEXT BLUE_MANA_TEXT, Power(2), Life(3))
+	, m_Proliferate(this)
+{
+	m_Proliferate.AddProliferateTrigger();
+
+	// Toxic 1
+	SetToxic(1);
+
+	// Whenever another creature you control enters, you may pay {2}. If you do, proliferate.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Battlefield));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Optional);
+	cpAbility->SetResolutionCost(_T("2"));
+	cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("creatures")));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTaintedObserverCard::BeforeProliferate));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CTaintedObserverCard::BeforeProliferate(CAbilityAction* pAction)
+{
+	m_Proliferate.Proliferate(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CVenserCorpsePuppetCard::CVenserCorpsePuppetCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Venser, Corpse Puppet"), CardType::Creature | CardType::Legendary, CREATURE_TYPE3(Phyrexian, Zombie, Wizard), nID,
+		BLUE_MANA_TEXT BLACK_MANA_TEXT, Power(1), Life(3))
+	, m_Selection(pGame, CSelectionSupport::SelectionCallback(this, &CVenserCorpsePuppetCard::OnSelected))
+{
+	// Lifelink, toxic 1
+	GetCardKeyword()->AddLifelink(FALSE);
+	SetToxic(1);
+
+	// Whenever you proliferate, choose one -
+	// - If you don't control a creature named The Hollow Sentinel, create The Hollow Sentinel, a legendary 3/3 colorless Phyrexian
+	//   Golem artifact creature token.
+	// - Target artifact creature you control gains flying and lifelink until end of turn.
+	// (the special trigger of CProliferateSupport, as Scheming Aspirant; the creature is chosen at resolution, not targeted)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CSpecialTrigger > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->GetTrigger().SetTriggerIndex(PROLIFERATE_TRIGGER_INDEX);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new TrueCardComparer());
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardControllerComparer(this));
+	cpAbility->GetTrigger().SetTriggerinZone(ZoneId::Battlefield);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVenserCorpsePuppetCard::BeforeChoose));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CVenserCorpsePuppetCard::BeforeChoose(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
+	BOOL bSentinel = FALSE, bArtifactCreature = FALSE;
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+	{
+		CCard* pCard = pBattlefield->GetAt(i);
+		if (!pCard->GetCardType().IsCreature())
+			continue;
+		if (pCard->GetCardName(FALSE) == _T("The Hollow Sentinel"))
+			bSentinel = TRUE;
+		if ((pCard->GetCardType() & CardType::Artifact).Any())
+			bArtifactCreature = TRUE;
+	}
+
+	std::vector<SelectionEntry> entries;
+	{
+		SelectionEntry entry;
+		entry.dwContext = 1;
+		entry.strText = bSentinel ? _T("Create The Hollow Sentinel (you already control it)") : _T("Create The Hollow Sentinel");
+		entries.push_back(entry);
+	}
+	if (bArtifactCreature)
+	{
+		SelectionEntry entry;
+		entry.dwContext = 2;
+		entry.strText = _T("An artifact creature you control gains flying and lifelink until end of turn");
+		entries.push_back(entry);
+	}
+	m_Selection.AddSelectionRequest(entries, 1, 1, this, pController, 0);
+	return true;
+}
+
+void CVenserCorpsePuppetCard::OnSelected(const std::vector<SelectionEntry>& selection, int nSelectedCount, CPlayer* pSelectionPlayer,
+	DWORD dwContext1, DWORD dwContext2, DWORD dwContext3, DWORD dwContext4, DWORD dwContext5)
+{
+	for (std::vector<SelectionEntry>::const_iterator it = selection.begin(); it != selection.end(); ++it)
+	{
+		if (!it->bSelected)
+			continue;
+
+		if (dwContext1 == 1)
+		{
+			// The artifact creature
+			CCard* pCard = (CCard*)it->dwContext;
+			if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+			{
+				PumpCreature(pCard, 0, 0, CreatureKeyword::Flying);
+				GainCardKeyword(pCard, CardKeyword::Lifelink);
+			}
+			return;
+		}
+
+		CZone* pBattlefield = pSelectionPlayer->GetZoneById(ZoneId::Battlefield);
+		if (it->dwContext == 1)
+		{
+			for (int i = 0; i < pBattlefield->GetSize(); ++i)
+				if (pBattlefield->GetAt(i)->GetCardType().IsCreature() && pBattlefield->GetAt(i)->GetCardName(FALSE) == _T("The Hollow Sentinel"))
+					return;
+			CTokenCreationModifier(GetGame(), _T("The Hollow Sentinel"), 55270, 1).ApplyTo(pSelectionPlayer);
+			return;
+		}
+
+		std::vector<SelectionEntry> entries;
+		for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		{
+			CCard* pCard = pBattlefield->GetAt(i);
+			if (!pCard->GetCardType().IsCreature() || !(pCard->GetCardType() & CardType::Artifact).Any())
+				continue;
+			SelectionEntry entry;
+			entry.dwContext = (DWORD)pCard;
+			entry.cpAssociatedCard = pCard;
+			entry.strText.Format(_T("%s gains flying and lifelink"), pCard->GetCardName(TRUE));
+			entries.push_back(entry);
+		}
+		if (!entries.empty())
+			m_Selection.AddSelectionRequest(entries, 1, 1, this, pSelectionPlayer, 1);
+		return;
+	}
+}
+
+//____________________________________________________________________________
+//
+CVivisectionEvangelistCard::CVivisectionEvangelistCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Vivisection Evangelist"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Cleric), nID,
+		_T("3") WHITE_MANA_TEXT BLACK_MANA_TEXT, Power(4), Life(4))
+{
+	// Vigilance
+	GetCreatureKeyword()->AddVigilance(FALSE);
+
+	// Corrupted - When this creature enters, if an opponent has three or more poison counters, destroy target creature or planeswalker
+	// an opponent controls.
+	CTargeting* pTargeting = AddEnterIfTargetTrigger(this, &CVivisectionEvangelistCard::SetCorruptedContext,
+		&CVivisectionEvangelistCard::BeforeDestroy, Characteristic::Negative);
+	pTargeting->GetSubjectCardFilter().RemoveAllComparers();
+	pTargeting->GetSubjectCardFilter().AddComparer(NewCreatureOrPlaneswalkerComparer());
+	pTargeting->SetIncludeNonControllerCardsOnly();
+}
+
+bool CVivisectionEvangelistCard::SetCorruptedContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return HasCorrupted(GetController()) == TRUE;
+}
+
+bool CVivisectionEvangelistCard::BeforeDestroy(CAbilityAction* pAction)
+{
+	CCard* pTarget = pAction->GetAssociatedCard();
+	if (pTarget && pTarget->GetZoneId() == ZoneId::Battlefield)
+		DestroyPermanent(pTarget, pAction->GetController());
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CVoidwingHybridCard::CVoidwingHybridCard(CGame* pGame, UINT nID)
+	: CFlyingCreatureCard(pGame, _T("Voidwing Hybrid"), CardType::Creature, CREATURE_TYPE2(Phyrexian, Bat), nID,
+		BLUE_MANA_TEXT BLACK_MANA_TEXT, Power(2), Life(1))
+{
+	// Toxic 1
+	SetToxic(1);
+
+	// When you proliferate, return this card from your graveyard to your hand. (the special trigger of CProliferateSupport, listening
+	// in the graveyard, as Blood Operative; partial: the proliferate of the cards of other sets doesn't trigger it)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CSpecialTrigger > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->GetTrigger().SetTriggerIndex(PROLIFERATE_TRIGGER_INDEX);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new TrueCardComparer());
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardControllerComparer(this));
+	cpAbility->GetTrigger().SetTriggerinZone(ZoneId::Graveyard);
+	cpAbility->SetPlayableFrom(ZoneId::Graveyard);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CVoidwingHybridCard::BeforeReturn));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CVoidwingHybridCard::BeforeReturn(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Graveyard)
+		CMoveCardModifier(ZoneId::Graveyard, ZoneId::Hand, TRUE, MoveType::Others, pAction->GetController()).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CZenithChroniclerCard::CZenithChroniclerCard(CGame* pGame, UINT nID)
+	: CCreatureCard(pGame, _T("Zenith Chronicler"), CardType::_ArtifactCreature, CREATURE_TYPE2(Phyrexian, Construct), nID,
+		_T("2"), Power(3), Life(1))
+	, m_nTurn(-1)
+{
+	// Whenever a player casts their first multicolored spell each turn, each other player draws a card.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardMulticoloredComparer);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CZenithChroniclerCard::SetSpellContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CZenithChroniclerCard::BeforeDraw));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CZenithChroniclerCard::SetSpellContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	int nTurn = GetGame()->GetGameTurnNumber();
+	if (nTurn != m_nTurn)
+	{
+		m_nTurn = nTurn;
+		m_Casters.clear();
+	}
+	const CPlayer* pCaster = pCard->GetController();
+	if (std::find(m_Casters.begin(), m_Casters.end(), pCaster) != m_Casters.end())
+		return false;
+	m_Casters.push_back(pCaster);
+	triggerContext.nValue1 = (DWORD)pCaster;
+	return true;
+}
+
+bool CZenithChroniclerCard::BeforeDraw(CAbilityAction* pAction)
+{
+	CPlayer* pCaster = (CPlayer*)GetTriggerValue1(pAction);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer != pCaster)
+			DrawCards(GetGame(), pPlayer, 1);
+	}
+	return true;
 }
 
 //____________________________________________________________________________

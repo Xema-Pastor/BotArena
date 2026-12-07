@@ -217,6 +217,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CJayaFieryNegotiatorEmblemToken);
 		DEFINE_TOKEN(CKarnLivingLegacyEmblemToken);
 		DEFINE_TOKEN(CSaheeliFiligreeMasterEmblemToken);
+		DEFINE_TOKEN(CKothFireofResistanceEmblemToken);
 
 		
 	} while (false);
@@ -13690,6 +13691,56 @@ CSaheeliFiligreeMasterEmblemToken::CSaheeliFiligreeMasterEmblemToken(CGame* pGam
 		cpAbility->SetAffectControllerCardsOnly();
 		AddAbility(cpAbility.GetPointer());
 	}
+}
+
+//____________________________________________________________________________
+//
+CKothFireofResistanceEmblemToken::CKothFireofResistanceEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Koth, Fire of Resistance Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever a Mountain you control enters, this emblem deals 4 damage to any target. (it listens in any zone, as Duskmantle Guildmage
+	// Effect)
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this,
+		ZoneId::_AllZones, ZoneId::Battlefield, FALSE, TRUE, FALSE));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new CardTypeComparer(CardType::Mountain, false));
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(
+		new CardTypeComparer(CardType::Creature | CardType::Planeswalker | CardType::Battle, false));
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CKothFireofResistanceEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CKothFireofResistanceEmblemToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+}
+
+bool CKothFireofResistanceEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	return GetZoneId() == ZoneId::_Effects;
+}
+
+bool CKothFireofResistanceEmblemToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CLifeModifier pModifier = CLifeModifier(Life(-4), this, PreventableType::Preventable, DamageType::AbilityDamage | DamageType::NonCombatDamage);
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pPlayer)
+		pModifier.ApplyTo(pPlayer);
+	else if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+	{
+		if (pCard->GetCardType().IsCreature() && dynamic_cast<CCreatureCard*>(pCard))
+			pModifier.ApplyTo((CCreatureCard*)pCard);
+		else if (dynamic_cast<CPlaneswalkerCard*>(pCard))
+			pModifier.ApplyTo((CPlaneswalkerCard*)pCard);	// (a planeswalker or a battle)
+	}
+	return false;
 }
 
 //____________________________________________________________________________

@@ -276,6 +276,13 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CRebelAToken);
 		DEFINE_TOKEN(CPhyrexianMiteAToken);
 		DEFINE_TOKEN(CPhyrexianBeastAToken);
+		DEFINE_TOKEN(CDroneAToken);
+		DEFINE_TOKEN(CPhyrexianHorrorAToken);
+		DEFINE_TOKEN(CSamuraiBToken);
+		DEFINE_TOKEN(CPhyrexianGoblinAToken);
+		DEFINE_TOKEN(CPhyrexianGolemAToken);
+		DEFINE_TOKEN(CPhyrexianHorrorBToken);
+		DEFINE_TOKEN(CTheHollowSentinelToken);
 	} while (false);
 
 	return cpCard;
@@ -4412,6 +4419,115 @@ CPhyrexianBeastAToken::CPhyrexianBeastAToken(CGame* pGame, UINT nID)
 	// Toxic 1
 	SetToxic(1);
 // Phyrexia: All Will Be One version: Goliath Hatchery, Viral Spawning.
+}
+
+//____________________________________________________________________________
+//
+CDroneAToken::CDroneAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Drone"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Drone), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	// Deathtouch
+	GetCardKeyword()->AddDeathtouch(FALSE);
+
+	// When this token leaves the battlefield, each opponent loses 2 life and you gain 2 life.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfInplay,
+						   CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetLeaveEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CDroneAToken::BeforeDrain));
+	AddAbility(cpAbility.GetPointer());
+// Phyrexia: All Will Be One version: Kaito, Dancing Shadow.
+}
+
+bool CDroneAToken::BeforeDrain(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+	{
+		CPlayer* pPlayer = GetGame()->GetPlayer(ip);
+		if (pPlayer != pController)
+			CLifeModifier(Life(-2), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pPlayer);
+	}
+	CLifeModifier(Life(+2), this, PreventableType::NotPreventable, DamageType::NotDealingDamage).ApplyTo(pController);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianHorrorAToken::CPhyrexianHorrorAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Horror"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Horror), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Phyrexia: All Will Be One version: Nissa, Ascended Animist (an X/X).
+}
+
+//____________________________________________________________________________
+//
+CSamuraiBToken::CSamuraiBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Samurai"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Samurai), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddDoubleStrike(FALSE);
+// Phyrexia: All Will Be One version: The Eternal Wanderer.
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianGoblinAToken::CPhyrexianGoblinAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Goblin"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Goblin), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// Phyrexia: All Will Be One version: Churning Reservoir.
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianGolemAToken::CPhyrexianGolemAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Golem"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Golem), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Phyrexia: All Will Be One version: Incubation Sac.
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianHorrorBToken::CPhyrexianHorrorBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Horror"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Horror), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Phyrexia: All Will Be One version: Urabrask's Forge (an X/1).
+}
+
+//____________________________________________________________________________
+//
+CTheHollowSentinelToken::CTheHollowSentinelToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("The Hollow Sentinel"), CardType::_ArtifactCreature | CardType::Legendary | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Golem), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Phyrexia: All Will Be One version: Venser, Corpse Puppet.
 }
 
 //____________________________________________________________________________

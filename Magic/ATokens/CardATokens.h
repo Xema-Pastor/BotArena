@@ -1516,3 +1516,24 @@ class CConstructAGToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CMeldwebStriderVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMeldwebStriderVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CRibskiffVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRibskiffVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianEyeAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianEyeAToken);
+};
+
+//____________________________________________________________________________
+//

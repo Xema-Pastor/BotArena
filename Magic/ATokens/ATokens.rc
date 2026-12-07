@@ -306,6 +306,9 @@ BEGIN
     IDS_STRING64203         "Golden Argosy (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\n\n3/6"
     IDS_STRING64204         "Weatherlight Compleated (Vehicle)\n\nLegendary Artifact Creature - Phyrexian Vehicle\nToken\nFlying\n5/5"
     IDS_STRING64205         "Construct (AG)\n\nArtifact Creature - Construct\nToken\nFlying\n1/1"
+    IDS_STRING64206         "Meldweb Strider (Vehicle)\n{4U}\nArtifact Creature - Vehicle\nToken\nVigilance\n5/5"
+    IDS_STRING64207         "Ribskiff (Vehicle)\n{4}\nArtifact Creature - Vehicle\nToken\nToxic 2\n4/4"
+    IDS_STRING64208         "Phyrexian Eye (A)\n{2U}\nArtifact Creature - Phyrexian Eye\nToken\n\n4/4"
 END
 
 
