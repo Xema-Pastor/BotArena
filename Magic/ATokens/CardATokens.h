@@ -1509,3 +1509,10 @@ class CWeatherlightCompleatedVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CConstructAGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CConstructAGToken);
+};
+
+//____________________________________________________________________________
+//

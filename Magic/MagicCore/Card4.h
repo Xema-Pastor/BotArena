@@ -869,6 +869,53 @@ protected:
 
 //____________________________________________________________________________
 //
+// Prototype (The Brothers' War, rules 702.160 and 718): "Prototype [cost] - [power]/[toughness]". The card (a CCreatureCard) has a
+// member CPrototypeSupport m_Prototype (m_Prototype(this)) and calls m_Prototype.AddPrototypeSpell(cost, Power(p), Life(t)): a
+// second creature spell named PROTOTYPE_ABILITY_NAME. It isn't an alternative cost (as the back face of a modal double-faced card):
+// the spell is cast "prototyped".
+// - Stack.cpp marks the card when it's cast prototyped: on the stack and on the battlefield it has the prototype's mana value
+//   (CCard::GetConvertedManaCost), the colors of the prototype cost and its base power and toughness (rule 718.3b). The
+//   characteristics are given again as the card enters the battlefield (the zone change resets them).
+// - In any other zone the mark is removed and the card has its normal characteristics again (rule 718.4).
+// - IsPrototyped(card): the spell or permanent was cast prototyped.
+// Limitation: a copy of a prototyped spell or permanent has the normal characteristics (rules 718.3c and 718.3d).
+#define PROTOTYPE_ABILITY_NAME	_T("Prototype")
+
+class CORE_EXPORT CPrototypeSupport
+{
+public:
+	CPrototypeSupport(CCreatureCard* pCard);
+	virtual ~CPrototypeSupport();
+
+	// The prototype support of a card (NULL if the card doesn't have prototype)
+	static CPrototypeSupport* Find(const CCard* pCard);
+
+	// Prototype [cost] - [power]/[toughness]
+	CSpell* AddPrototypeSpell(LPCTSTR strCost, Power nPower, Life nToughness);
+
+	// Was the card (on the stack or on the battlefield) cast prototyped?
+	static BOOL IsPrototyped(const CCard* pCard);
+
+	// The mana value of the prototype cost
+	DWORD GetPrototypeManaValue() const;
+
+	// Called by Stack.cpp as the card is cast prototyped, and by CZone::AddCard as it moves to another zone
+	static void OnCast(CCard* pCard);
+	static void OnZoneChanged(CCard* pCard, ZoneId toZone);
+	static void OnEnteringBattlefield(CCard* pCard);
+
+protected:
+	void ApplyCharacteristics() const;
+
+	CCreatureCard* m_pCard;
+	CSpell* m_pSpell;
+	int m_nPower;
+	int m_nToughness;
+	BOOL_ m_bPrototyped;
+};
+
+//____________________________________________________________________________
+//
 // Reconfigure (Kamigawa: Neon Dynasty, rule 702.151): "Reconfigure [cost]" means "[Cost]: Attach this permanent to another target
 // creature you control. Activate only as a sorcery" and "[Cost]: Unattach this permanent. Activate only if this permanent is
 // attached to a creature and only as a sorcery". While it's attached it isn't a creature (rule 702.151b): a temporary card type

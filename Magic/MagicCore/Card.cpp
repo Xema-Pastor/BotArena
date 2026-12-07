@@ -293,6 +293,10 @@ CString CCard::AppendToCardName(LPCTSTR strSuffix)
 
 DWORD CCard::GetConvertedManaCost() const
 {
+	// Prototype (The Brothers' War): a prototyped spell or permanent has the mana value of its prototype cost
+	if (CPrototypeSupport::IsPrototyped(this))
+		return CPrototypeSupport::Find(this)->GetPrototypeManaValue();
+
 	const CPtrContainer_<CSpell>& spells(GetSpells());
 	if (GetZoneId() == ZoneId::Stack)		// spell is on the stack, when calculating the converted mana cost of an object with an {X} 
 											// in its mana cost, X is treated as the number chosen for it while the object is on the stack.

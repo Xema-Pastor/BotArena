@@ -1999,6 +1999,134 @@ void CDisturbSupport::OnZoneChanged(CCard* pCard, ZoneId toZone)
 
 //____________________________________________________________________________
 //
+// Prototype (The Brothers' War)
+
+static std::map<const CCard*, CPrototypeSupport*>& GetPrototypeSupports()
+{
+	static std::map<const CCard*, CPrototypeSupport*> prototypeSupports;
+	return prototypeSupports;
+}
+
+CPrototypeSupport::CPrototypeSupport(CCreatureCard* pCard)
+	: m_pCard(pCard)
+	, m_pSpell(NULL)
+	, m_nPower(0)
+	, m_nToughness(0)
+	, m_bPrototyped(FALSE)
+{
+	GetPrototypeSupports()[pCard] = this;
+}
+
+CPrototypeSupport::~CPrototypeSupport()
+{
+	std::map<const CCard*, CPrototypeSupport*>::iterator it = GetPrototypeSupports().find(m_pCard);
+	if (it != GetPrototypeSupports().end() && it->second == this)
+		GetPrototypeSupports().erase(it);
+}
+
+CPrototypeSupport* CPrototypeSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CPrototypeSupport*>::const_iterator it = GetPrototypeSupports().find(pCard);
+	return it != GetPrototypeSupports().end() ? it->second : NULL;
+}
+
+CSpell* CPrototypeSupport::AddPrototypeSpell(LPCTSTR strCost, Power nPower, Life nToughness)
+{
+	m_nPower = GET_INTEGER(nPower);
+	m_nToughness = GET_INTEGER(nToughness);
+
+	// Cast from the same zones as the normal spell; it isn't the main spell (it isn't the card's mana cost outside the stack)
+	counted_ptr<CSpell> cpSpell(
+		::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(), strCost, TRUE));
+	cpSpell->SetMainSpell(FALSE);
+	cpSpell->SetAbilityName(PROTOTYPE_ABILITY_NAME);
+	CString strText;
+	strText.Format(_T("Prototype %d/%d. Casts"), m_nPower, m_nToughness);
+	cpSpell->SetAbilityText(strText);
+	m_pCard->AddSpell(cpSpell.GetPointer());
+	m_pSpell = cpSpell.GetPointer();
+	return m_pSpell;
+}
+
+BOOL CPrototypeSupport::IsPrototyped(const CCard* pCard)
+{
+	CPrototypeSupport* pSupport = Find(pCard);
+	return pSupport && pSupport->m_bPrototyped;
+}
+
+DWORD CPrototypeSupport::GetPrototypeManaValue() const
+{
+	return m_pSpell ? m_pSpell->GetCost().GetOriginalManaCost().GetTotal() : 0;
+}
+
+void CPrototypeSupport::ApplyCharacteristics() const
+{
+	if (!m_pSpell || (m_pCard->GetZoneId() != ZoneId::Stack && m_pCard->GetZoneId() != ZoneId::Battlefield))
+		return;
+
+	// Base power and toughness (rule 718.3b)
+	CPowerModifier powerModifier;
+	powerModifier.SetPowerDelta(Power(m_nPower));
+	powerModifier.SetToBase(TRUE);
+	powerModifier.SetReplacement(TRUE);
+	powerModifier.SetOneTurnOnly(FALSE);
+	powerModifier.ApplyTo(m_pCard);
+
+	CLifeModifier lifeModifier;
+	lifeModifier.SetLifeDelta(Life(m_nToughness));
+	lifeModifier.SetToBase(TRUE);
+	lifeModifier.SetReplacement(TRUE);
+	lifeModifier.SetOneTurnOnly(FALSE);
+	lifeModifier.ApplyTo(m_pCard);
+
+	// The colors of the prototype cost (a temporary card type, discarded as the card changes zones)
+	const CManaCost& cost = m_pSpell->GetCost().GetOriginalManaCost();
+	CardType colors = CardType::Null;
+	if (cost.GetCost(CManaCost::Color::White))
+		colors = colors | CardType::White;
+	if (cost.GetCost(CManaCost::Color::Blue))
+		colors = colors | CardType::Blue;
+	if (cost.GetCost(CManaCost::Color::Black))
+		colors = colors | CardType::Black;
+	if (cost.GetCost(CManaCost::Color::Red))
+		colors = colors | CardType::Red;
+	if (cost.GetCost(CManaCost::Color::Green))
+		colors = colors | CardType::Green;
+	if ((colors & CardType::_ColorMask).Any())
+		CCardTypeModifier(colors).ApplyTo(m_pCard);
+}
+
+void CPrototypeSupport::OnCast(CCard* pCard)
+{
+	CPrototypeSupport* pSupport = Find(pCard);
+	if (!pSupport)
+		return;
+	pSupport->m_bPrototyped = TRUE;
+	pSupport->ApplyCharacteristics();
+}
+
+void CPrototypeSupport::OnZoneChanged(CCard* pCard, ZoneId toZone)
+{
+	// The card is no longer the prototyped spell or permanent once it goes to another zone (the stack keeps it: Stack.cpp marks
+	// it after moving it there; a phased-out permanent keeps it)
+	if (toZone == ZoneId::Battlefield || toZone == ZoneId::Stack || toZone == ZoneId::_PhasedOut)
+		return;
+
+	CPrototypeSupport* pSupport = Find(pCard);
+	if (pSupport && pSupport->m_bPrototyped)
+		pSupport->m_bPrototyped = FALSE;
+}
+
+void CPrototypeSupport::OnEnteringBattlefield(CCard* pCard)
+{
+	// The prototyped spell becomes a prototyped permanent: the zone change reset its characteristics
+	CPrototypeSupport* pSupport = Find(pCard);
+	if (pSupport && pSupport->m_bPrototyped)
+		pSupport->ApplyCharacteristics();
+}
+
+//____________________________________________________________________________
+//
 
 //____________________________________________________________________________
 //

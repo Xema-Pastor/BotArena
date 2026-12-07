@@ -218,6 +218,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CMysteriousLimousineVehicleToken);
 		DEFINE_TOKEN(CGoldenArgosyVehicleToken);
 		DEFINE_TOKEN(CWeatherlightCompleatedVehicleToken);
+		DEFINE_TOKEN(CConstructAGToken);
 						
 	} while (false);
 
@@ -3473,6 +3474,18 @@ CWeatherlightCompleatedVehicleToken::CWeatherlightCompleatedVehicleToken(CGame* 
 {
 	GetCreatureKeyword()->AddFlying(FALSE);
 // Used by DMU Weatherlight Compleated (the creature it is with four or more phyresis counters)
+}
+
+//____________________________________________________________________________
+//
+CConstructAGToken::CConstructAGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Construct"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Construct), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by BRO Levitating Statue (the creature it becomes until end of turn, as Mishra's Factory)
 }
 
 //____________________________________________________________________________

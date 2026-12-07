@@ -214,6 +214,13 @@ BOOL CZone::AddCard(CCard* pCard, const CPlayer* pByPlayer, MoveType moveType, C
 	else if (GetZoneId() != ZoneId::Battlefield)
 		CDisturbSupport::OnZoneChanged(pCard, GetZoneId());
 
+	// Prototype (The Brothers' War): a prototyped spell becomes a prototyped permanent; in another zone the card has its normal
+	// characteristics again
+	if (GetZoneId() == ZoneId::Battlefield)
+		CPrototypeSupport::OnEnteringBattlefield(pCard);
+	else
+		CPrototypeSupport::OnZoneChanged(pCard, GetZoneId());
+
 	pOrientation->AddListener(m_cpOListener.GetPointer());
 
 	{ // Post-movement events

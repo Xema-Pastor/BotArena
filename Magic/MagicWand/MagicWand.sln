@@ -995,6 +995,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StreetsOfNewCapenna", "..\S
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DominariaUnited", "..\DominariaUnited\DominariaUnited.vcxproj", "{02413B15-5776-4186-8640-C2E38BE4EC92}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Brothers War", "Brothers War", "{4FD59680-E8E4-4442-8DA1-1A0F4CB2BF94}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BrothersWar", "..\BrothersWar\BrothersWar.vcxproj", "{C267AFE5-A43B-4870-85CA-D35652D812F7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1878,6 +1882,12 @@ Global
 		{02413B15-5776-4186-8640-C2E38BE4EC92}.Release|Win32.Build.0 = Release|Win32
 		{02413B15-5776-4186-8640-C2E38BE4EC92}.Template|Win32.ActiveCfg = Release|Win32
 		{02413B15-5776-4186-8640-C2E38BE4EC92}.Template|Win32.Build.0 = Release|Win32
+		{C267AFE5-A43B-4870-85CA-D35652D812F7}.Debug|Win32.ActiveCfg = Debug|Win32
+		{C267AFE5-A43B-4870-85CA-D35652D812F7}.Debug|Win32.Build.0 = Debug|Win32
+		{C267AFE5-A43B-4870-85CA-D35652D812F7}.Release|Win32.ActiveCfg = Release|Win32
+		{C267AFE5-A43B-4870-85CA-D35652D812F7}.Release|Win32.Build.0 = Release|Win32
+		{C267AFE5-A43B-4870-85CA-D35652D812F7}.Template|Win32.ActiveCfg = Release|Win32
+		{C267AFE5-A43B-4870-85CA-D35652D812F7}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2078,6 +2088,8 @@ Global
 		{DFAC5FAD-7CD2-40BB-9882-9572B695EF7E} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{E84C0780-FF1C-48B5-8354-BD192D199497} = {DFAC5FAD-7CD2-40BB-9882-9572B695EF7E}
 		{02413B15-5776-4186-8640-C2E38BE4EC92} = {1284E4D6-FB84-4F51-AF43-89BFB5CF2F39}
+		{4FD59680-E8E4-4442-8DA1-1A0F4CB2BF94} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{C267AFE5-A43B-4870-85CA-D35652D812F7} = {4FD59680-E8E4-4442-8DA1-1A0F4CB2BF94}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

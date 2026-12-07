@@ -267,6 +267,12 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(COrnithopterToken);
 		DEFINE_TOKEN(CBirdOToken);
 		DEFINE_TOKEN(CElementalZEToken);
+		DEFINE_TOKEN(CSpiritAMToken);
+		DEFINE_TOKEN(CGolemGToken);
+		DEFINE_TOKEN(CZombieZToken);
+		DEFINE_TOKEN(CForestDryadAToken);
+		DEFINE_TOKEN(CSoldierACToken);
+		DEFINE_TOKEN(CConstructHToken);
 	} while (false);
 
 	return cpCard;
@@ -4268,6 +4274,98 @@ CElementalZEToken::CElementalZEToken(CGame* pGame, UINT nID)
 	GetCreatureKeyword()->AddTrample(FALSE);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Dominaria United version: used by Lagomos, Hand of Hatred.
+}
+
+//____________________________________________________________________________
+//
+CSpiritAMToken::CSpiritAMToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+
+	// Whenever you draw a card, put a +1/+1 counter on this token.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenCardDrew > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSpiritAMToken::BeforeCounter));
+	AddAbility(cpAbility.GetPointer());
+// The Brothers' War version: used by Teferi, Temporal Pilgrim.
+}
+
+bool CSpiritAMToken::BeforeCounter(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CGolemGToken::CGolemGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Golem"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Golem), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+// The Brothers' War version: used by Mask of the Jadecrafter (an X/X Golem).
+}
+
+//____________________________________________________________________________
+//
+CZombieZToken::CZombieZToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Zombie"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Zombie), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// The Brothers' War version: used by Transmogrant Altar.
+}
+
+//____________________________________________________________________________
+//
+CForestDryadAToken::CForestDryadAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Forest Dryad"), CardType::Creature | CardType::_Land | CardType::Forest | CardType::Token,
+		CREATURE_TYPE(Dryad), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+
+	// ({T}: Add {G}.) The Forest's mana ability (it's affected by summoning sickness, as a creature)
+	counted_ptr<CManaProductionAbility> cpAbility(
+		::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, GREEN_MANA_TEXT));
+	cpAbility->AddTapCost();
+	AddAbility(cpAbility.GetPointer());
+// The Brothers' War version: used by Awaken the Woods.
+}
+
+//____________________________________________________________________________
+//
+CSoldierACToken::CSoldierACToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Soldier"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Soldier), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+// The Brothers' War version: used by Emergency Weld, Mass Production and other cards.
+}
+
+//____________________________________________________________________________
+//
+CConstructHToken::CConstructHToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Construct"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Construct), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+// The Brothers' War version: used by Kayla's Command and other cards.
 }
 
 //____________________________________________________________________________

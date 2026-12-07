@@ -354,6 +354,12 @@ BEGIN
     IDS_STRING55252         "Ornithopter\n\nArtifact Creature - Thopter\nToken\nFlying\n0/2"
     IDS_STRING55253         "Bird (O)\n{B}\nCreature - Bird\nToken\nFlying\rThis token can't block.\n1/1"
     IDS_STRING55254         "Elemental (ZE)\n{R}\nCreature - Elemental\nToken\nTrample, haste\n2/1"
+    IDS_STRING55255         "Spirit (AM)\n{U}\nCreature - Spirit\nToken\nVigilance\rWhenever you draw a card, put a +1/+1 counter on this token.\n2/2"
+    IDS_STRING55256         "Golem (G)\n\nArtifact Creature - Golem\nToken\n\n0/0"
+    IDS_STRING55257         "Zombie (Z)\n\nArtifact Creature - Zombie\nToken\n\n3/3"
+    IDS_STRING55258         "Forest Dryad (A)\n{G}\nLand Creature - Forest Dryad\nToken\n({T}: Add {G}.)\n1/1"
+    IDS_STRING55259         "Soldier (AC)\n\nArtifact Creature - Soldier\nToken\n\n1/1"
+    IDS_STRING55260         "Construct (H)\n\nArtifact Creature - Construct\nToken\n\n2/2"
 END
 
 #endif    // English (United States) resources

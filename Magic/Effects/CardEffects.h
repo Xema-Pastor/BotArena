@@ -2624,3 +2624,10 @@ protected:
 
 //____________________________________________________________________________
 //
+class CSaheeliFiligreeMasterEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CSaheeliFiligreeMasterEmblemToken);
+};
+
+//____________________________________________________________________________
+//

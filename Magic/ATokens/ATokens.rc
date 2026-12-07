@@ -305,6 +305,7 @@ BEGIN
     IDS_STRING64202         "Mysterious Limousine (Vehicle)\n\nArtifact Creature - Vehicle\nToken\n\n4/4"
     IDS_STRING64203         "Golden Argosy (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\n\n3/6"
     IDS_STRING64204         "Weatherlight Compleated (Vehicle)\n\nLegendary Artifact Creature - Phyrexian Vehicle\nToken\nFlying\n5/5"
+    IDS_STRING64205         "Construct (AG)\n\nArtifact Creature - Construct\nToken\nFlying\n1/1"
 END
 
 

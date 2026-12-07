@@ -216,6 +216,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CAjaniSleeperAgentEmblemToken);
 		DEFINE_TOKEN(CJayaFieryNegotiatorEmblemToken);
 		DEFINE_TOKEN(CKarnLivingLegacyEmblemToken);
+		DEFINE_TOKEN(CSaheeliFiligreeMasterEmblemToken);
 
 		
 	} while (false);
@@ -13661,6 +13662,34 @@ CKarnLivingLegacyEmblemToken::CKarnLivingLegacyEmblemToken(CGame* pGame, UINT nI
 	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
 	cpAbility->SetPlayableFrom(ZoneId::_Effects);
 	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CSaheeliFiligreeMasterEmblemToken::CSaheeliFiligreeMasterEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Saheeli, Filigree Master Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Artifact creatures you control get +1/+1. (as Vivien Reid Emblem)
+	{
+		counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+			::CreateObject<CPwrTghAttrEnchantment>(this,
+				new CardTypeComparer(CardType::_ArtifactCreature, true),
+				Power(+1), Life(+1)));
+		cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// Artifact spells you cast cost {1} less to cast. (as The Pieces Are Coming Together Effect)
+	{
+		counted_ptr<CConsLessManaEnchantment> cpAbility(
+			::CreateObject<CConsLessManaEnchantment>(this, new CardTypeComparer(CardType::Artifact, false), _T("1")));
+		cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+		cpAbility->SetAffectControllerCardsOnly();
+		AddAbility(cpAbility.GetPointer());
+	}
 }
 
 //____________________________________________________________________________

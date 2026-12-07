@@ -1885,3 +1885,48 @@ class CElementalZEToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CSpiritAMToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritAMToken);
+
+protected:
+	bool BeforeCounter(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGolemGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGolemGToken);
+};
+
+//____________________________________________________________________________
+//
+class CZombieZToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CZombieZToken);
+};
+
+//____________________________________________________________________________
+//
+class CForestDryadAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CForestDryadAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSoldierACToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSoldierACToken);
+};
+
+//____________________________________________________________________________
+//
+class CConstructHToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CConstructHToken);
+};
+
+//____________________________________________________________________________
+//
