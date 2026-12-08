@@ -679,6 +679,10 @@ public:
 	void SetSacrificeCost(int nCount, const CCardFilter* pFilter)	{ m_nSacrificeCount = nCount; m_pSacrificeFilter = pFilter; }
 	// Ward only while the permanent is a creature (a land animated by an IsAlsoA token: Hall of Storm Giants)
 	void SetCreatureOnly(BOOL bCreatureOnly)						{ m_bCreatureOnly = bCreatureOnly; }
+	// Ward for the creature this Aura enchants, not for the Aura itself (the Royal Role of Wilds of Eldraine)
+	void SetEnchantedCreature(BOOL bEnchantedCreature)			{ m_bEnchantedCreature = bEnchantedCreature; }
+	// The permanent the ward protects: the card, or the creature it enchants (NULL if it doesn't enchant any)
+	CCard* GetProtectedCard() const;
 	void SetCostCallback(CostCallback callback)					{ m_CostCallback = callback; }
 
 	// The stack action (spell or ability) with that action ID, or NULL if it isn't on the stack anymore
@@ -700,6 +704,7 @@ protected:
 	const CCardFilter* m_pSacrificeFilter;
 	CostCallback m_CostCallback;
 	BOOL m_bCreatureOnly;
+	BOOL m_bEnchantedCreature;
 };
 
 //____________________________________________________________________________

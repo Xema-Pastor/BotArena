@@ -1009,6 +1009,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MarchOfTheMachine", "..\Mar
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MarchOfTheMachineAftermath", "..\MarchOfTheMachineAftermath\MarchOfTheMachineAftermath.vcxproj", "{52C47D3B-71FA-4741-AD42-7727895EECCD}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Wilds of Eldraine", "Wilds of Eldraine", "{D98A5D3D-0764-4CCF-9126-458C143ABCCD}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WildsOfEldraine", "..\WildsOfEldraine\WildsOfEldraine.vcxproj", "{1992332F-6789-4481-8292-0A7F502F10EF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1916,6 +1920,12 @@ Global
 		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Release|Win32.Build.0 = Release|Win32
 		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Template|Win32.ActiveCfg = Release|Win32
 		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Template|Win32.Build.0 = Release|Win32
+		{1992332F-6789-4481-8292-0A7F502F10EF}.Debug|Win32.ActiveCfg = Debug|Win32
+		{1992332F-6789-4481-8292-0A7F502F10EF}.Debug|Win32.Build.0 = Debug|Win32
+		{1992332F-6789-4481-8292-0A7F502F10EF}.Release|Win32.ActiveCfg = Release|Win32
+		{1992332F-6789-4481-8292-0A7F502F10EF}.Release|Win32.Build.0 = Release|Win32
+		{1992332F-6789-4481-8292-0A7F502F10EF}.Template|Win32.ActiveCfg = Release|Win32
+		{1992332F-6789-4481-8292-0A7F502F10EF}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2123,6 +2133,8 @@ Global
 		{8829FC19-9782-407D-8DEA-8D40CC686E47} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{7844F05F-26C4-41F8-B435-C759DDAA2DAF} = {8829FC19-9782-407D-8DEA-8D40CC686E47}
 		{52C47D3B-71FA-4741-AD42-7727895EECCD} = {8829FC19-9782-407D-8DEA-8D40CC686E47}
+		{D98A5D3D-0764-4CCF-9126-458C143ABCCD} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{1992332F-6789-4481-8292-0A7F502F10EF} = {D98A5D3D-0764-4CCF-9126-458C143ABCCD}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

@@ -185,6 +185,12 @@ BOOL CZone::AddCard(CCard* pCard, const CPlayer* pByPlayer, MoveType moveType, C
 		if (pFromZone->GetZoneId() == ZoneId::Battlefield && GetZoneId() != ZoneId::Battlefield &&
 			moveType != MoveType::Phasing && moveType != MoveType::Morph && !pCard->GetIsAlsoOf() && pFromZone->GetPlayer())
 			pFromZone->GetPlayer()->IncreasePermanentsLeftBattlefieldThisTurn();
+		// Celebration: a nonland permanent entered the battlefield under its controller's control (the owner of this zone),
+		// tokens included. Phasing in, an animation token (IsAlsoA) and a change of control don't count.
+		if (GetZoneId() == ZoneId::Battlefield && pFromZone->GetZoneId() != ZoneId::Battlefield &&
+			moveType != MoveType::Phasing && moveType != MoveType::Morph && !pCard->GetIsAlsoOf() && GetPlayer() &&
+			!pCard->GetCardType().IsLand())
+			GetPlayer()->IncreaseNonlandPermanentsEnteredThisTurn();
 		if ((pFromZone->GetZoneId() != ZoneId::Stack) || (GetZoneId() != ZoneId::Battlefield))
 			for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
 				GetGame()->GetPlayer(ip)->RemoveFromDamageSourcesThisTurn(pCard);

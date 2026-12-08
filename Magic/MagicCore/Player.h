@@ -380,6 +380,11 @@ public:
 	int  GetPermanentsLeftBattlefieldThisTurn() const	{ return m_nPermanentsLeftBattlefieldThisTurn; }
 	BOOL HasRevolt() const								{ return m_nPermanentsLeftBattlefieldThisTurn > 0; }
 
+	// Celebration (Wilds of Eldraine): the nonland permanents that entered the battlefield under this player's control this turn
+	void IncreaseNonlandPermanentsEnteredThisTurn()		{ m_nNonlandPermanentsEnteredThisTurn += 1;	 }
+	int  GetNonlandPermanentsEnteredThisTurn() const	{ return m_nNonlandPermanentsEnteredThisTurn; }
+	BOOL HasCelebration() const							{ return m_nNonlandPermanentsEnteredThisTurn >= 2; }
+
 	// The city's blessing (Ascend, Rivals of Ixalan): a designation kept for the rest of the game (see CAscendSupport)
 	BOOL HasCityBlessing() const						{ return m_bCityBlessing; }
 	void GiveCityBlessing();
@@ -673,6 +678,7 @@ protected:
 	CSelectionSupport	m_DungeonSelection;		// Venture into the dungeon (Adventures in the Forgotten Realms)
 	int_	m_nCompletedDungeons;	// the number of dungeons completed
 	DWORD_	m_dwCompletedDungeons;	// a bit (1 << id) for each dungeon completed
+	int_	m_nNonlandPermanentsEnteredThisTurn;	// Celebration (Wilds of Eldraine), reset every turn
 };
 
 //____________________________________________________________________________

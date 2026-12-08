@@ -1586,3 +1586,38 @@ class CBirdACToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class COxLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COxLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CHorrorLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHorrorLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CNightmareLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CNightmareLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CPlantLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPlantLandToken);
+};
+
+//____________________________________________________________________________
+//

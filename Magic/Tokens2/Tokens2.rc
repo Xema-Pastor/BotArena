@@ -379,6 +379,15 @@ BEGIN
     IDS_STRING55277         "Phyrexian Hydra (B)\n{GW}\nCreature - Phyrexian Hydra\nToken\nLifelink\n3/3"
     IDS_STRING55278         "Phyrexian Saproling (A)\n{G}\nCreature - Phyrexian Saproling\nToken\n\n1/1"
     IDS_STRING55279         "First Mate Ragavan\n{R}\nLegendary Creature - Monkey Pirate\nToken\n\n2/1"
+    IDS_STRING55280         "Cursed Role\n\nEnchantment - Aura Role\nToken\nEnchant creature\rEnchanted creature has base power and toughness 1/1.\n"
+    IDS_STRING55281         "Monster Role\n\nEnchantment - Aura Role\nToken\nEnchant creature\rEnchanted creature gets +1/+1 and has trample.\n"
+    IDS_STRING55282         "Royal Role\n\nEnchantment - Aura Role\nToken\nEnchant creature\rEnchanted creature gets +1/+1 and has ward {1}.\n"
+    IDS_STRING55283         "Sorcerer Role\n\nEnchantment - Aura Role\nToken\nEnchant creature\rEnchanted creature gets +1/+1 and has 'Whenever this creature attacks, scry 1.'\n"
+    IDS_STRING55284         "Wicked Role\n\nEnchantment - Aura Role\nToken\nEnchant creature\rEnchanted creature gets +1/+1.\rWhen this token is put into a graveyard from the battlefield, each opponent loses 1 life.\n"
+    IDS_STRING55285         "Young Hero Role\n\nEnchantment - Aura Role\nToken\nEnchant creature\rEnchanted creature has 'Whenever this creature attacks, if its toughness is 3 or less, put a +1/+1 counter on it.'\n"
+    IDS_STRING55286         "Nightmare (B)\n{B}\nCreature - Nightmare\nToken\nAt the beginning of combat on your turn, if a card was put into exile this turn, put a +1/+1 counter on this token.\n1/1"
+    IDS_STRING55287         "Faerie (B)\n{U}\nCreature - Faerie\nToken\nFlying\rThis token can block only creatures with flying.\n1/1"
+    IDS_STRING55288         "Rat (E)\n{B}\nCreature - Rat\nToken\nThis token can't block.\n1/1"
 END
 
 #endif    // English (United States) resources

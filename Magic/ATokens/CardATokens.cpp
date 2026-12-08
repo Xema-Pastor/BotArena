@@ -229,6 +229,11 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CAetherwingGoldenScaleFlagshipVehicleToken);
 		DEFINE_TOKEN(CCityLandAToken);
 		DEFINE_TOKEN(CBirdACToken);
+		DEFINE_TOKEN(COxLandToken);
+		DEFINE_TOKEN(CHorrorLandToken);
+		DEFINE_TOKEN(CNightmareLandToken);
+		DEFINE_TOKEN(CElementalLandToken);
+		DEFINE_TOKEN(CPlantLandToken);
 						
 	} while (false);
 
@@ -3631,6 +3636,91 @@ CBirdACToken::CBirdACToken(CGame* pGame, UINT nID)
 	GetCreatureKeyword()->AddFlying(FALSE);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Animation of MAT Jolrael, Voice of Zhalfir (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+COxLandToken::COxLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ox"), CardType::Creature,
+		CREATURE_TYPE(Ox), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Red | CardType::White, CardType::_ColorMask);
+// Animation of WOE Restless Bivouac (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CHorrorLandToken::CHorrorLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Horror"), CardType::Creature,
+		CREATURE_TYPE(Horror), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
+// Animation of WOE Restless Cottage (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CNightmareLandToken::CNightmareLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Nightmare"), CardType::Creature,
+		CREATURE_TYPE(Nightmare), nID,
+		_T(""),
+		Power(1), Life(4))
+{
+	AddCardType(CardType::White | CardType::Black, CardType::_ColorMask);
+// Animation of WOE Restless Fortress (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+// The card belongs to the active player (during your turn)
+struct WoeYourTurnComparer : public CardComparer
+{
+	WoeYourTurnComparer(const CCard* pSource) : m_pSource(pSource) {}
+
+	virtual bool operator()(const CCard* pCard) const
+	{
+		return pCard == m_pSource && m_pSource->GetController() && m_pSource->GetGame()->GetActivePlayer() == m_pSource->GetController();
+	}
+
+	virtual WoeYourTurnComparer* Clone() const
+	{
+		return new WoeYourTurnComparer(m_pSource);
+	}
+
+protected:
+	const CCard* m_pSource;
+};
+
+CElementalLandToken::CElementalLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Blue | CardType::Red, CardType::_ColorMask);
+
+	// During your turn, this creature has first strike.
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this, new WoeYourTurnComparer(this), Power(+0), Life(+0), CreatureKeyword::FirstStrike));
+	AddAbility(cpAbility.GetPointer());
+// Animation of WOE Restless Spire (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CPlantLandToken::CPlantLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Plant"), CardType::Creature,
+		CREATURE_TYPE(Plant), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Animation of WOE Restless Vinestalk (until end of turn; the land stays a land)
 }
 
 //____________________________________________________________________________

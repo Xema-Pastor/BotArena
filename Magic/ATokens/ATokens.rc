@@ -316,6 +316,11 @@ BEGIN
     IDS_STRING64213         "Aetherwing, Golden-Scale Flagship (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\nFlying\rAetherwing's power is equal to the number of artifacts you control.\n*/4"
     IDS_STRING64214         "City Land (A)\n\nCreature\nToken\nVigilance\rMenace\n3/3"
     IDS_STRING64215         "Bird (AC)\n\nCreature - Bird\nToken\nFlying\rHaste\n0/0"
+    IDS_STRING64216         "Ox (Land)\n{RW}\nCreature - Ox\nToken\n\n2/2"
+    IDS_STRING64217         "Horror (Land)\n{BG}\nCreature - Horror\nToken\n\n4/4"
+    IDS_STRING64218         "Nightmare (Land)\n{WB}\nCreature - Nightmare\nToken\n\n1/4"
+    IDS_STRING64219         "Elemental (Land)\n{UR}\nCreature - Elemental\nToken\nDuring your turn, this creature has first strike.\n2/1"
+    IDS_STRING64220         "Plant (Land)\n{GU}\nCreature - Plant\nToken\nTrample\n5/5"
 END
 
 

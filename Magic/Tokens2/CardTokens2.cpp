@@ -292,6 +292,15 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CPhyrexianHydraBToken);
 		DEFINE_TOKEN(CPhyrexianSaprolingAToken);
 		DEFINE_TOKEN(CFirstMateRagavanToken);
+		DEFINE_TOKEN(CCursedRoleToken);
+		DEFINE_TOKEN(CMonsterRoleToken);
+		DEFINE_TOKEN(CRoyalRoleToken);
+		DEFINE_TOKEN(CSorcererRoleToken);
+		DEFINE_TOKEN(CWickedRoleToken);
+		DEFINE_TOKEN(CYoungHeroRoleToken);
+		DEFINE_TOKEN(CNightmareBToken);
+		DEFINE_TOKEN(CFaerieBToken);
+		DEFINE_TOKEN(CRatEToken);
 	} while (false);
 
 	return cpCard;
@@ -4708,6 +4717,279 @@ CFirstMateRagavanToken::CFirstMateRagavanToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Red, CardType::_ColorMask);
 // March of the Machine version: Baral and Kari Zev.
+}
+
+//____________________________________________________________________________
+//
+CCursedRoleToken::CCursedRoleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cursed Role"), CardType::EnchantCreature | CardType::Role | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// Enchant creature (a Role token: it's attached by the effect that creates it, it isn't cast)
+	counted_ptr<CChgPwrTghAttrEnchant> cpEnchant(
+		::CreateObject<CChgPwrTghAttrEnchant>(this, _T(""), Power(+0), Life(+0), CreatureKeyword::Null));
+	m_pEnchant = cpEnchant.GetPointer();
+	AddSpell(cpEnchant.GetPointer());
+	m_pEnchant->GetTargeting()->SetDefaultCharacteristic(Characteristic::Negative);
+
+	// Enchanted creature has base power and toughness 1/1.
+	CPowerModifier* pPower = new CPowerModifier;
+	pPower->SetPowerDelta(Power(1));
+	pPower->SetToBase(TRUE);
+	pPower->SetReplacement(TRUE);
+	pPower->SetOneTurnOnly(FALSE);
+	m_pEnchant->AddCreatureModifier(pPower);
+	CLifeModifier* pLife = new CLifeModifier;
+	pLife->SetLifeDelta(Life(1));
+	pLife->SetToBase(TRUE);
+	pLife->SetReplacement(TRUE);
+	pLife->SetOneTurnOnly(FALSE);
+	m_pEnchant->AddCreatureModifier(pLife);
+// Wilds of Eldraine: the Cursed Role (rule 111.10j).
+}
+
+//____________________________________________________________________________
+//
+CMonsterRoleToken::CMonsterRoleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Monster Role"), CardType::EnchantCreature | CardType::Role | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// Enchant creature (a Role token: it's attached by the effect that creates it, it isn't cast)
+	counted_ptr<CChgPwrTghAttrEnchant> cpEnchant(
+		::CreateObject<CChgPwrTghAttrEnchant>(this, _T(""), Power(+1), Life(+1), CreatureKeyword::Trample));
+	m_pEnchant = cpEnchant.GetPointer();
+	AddSpell(cpEnchant.GetPointer());
+// Wilds of Eldraine: the Monster Role (rule 111.10k).
+}
+
+//____________________________________________________________________________
+//
+CRoyalRoleToken::CRoyalRoleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Royal Role"), CardType::EnchantCreature | CardType::Role | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+	, m_Ward(this)
+{
+	// Enchant creature (a Role token: it's attached by the effect that creates it, it isn't cast)
+	counted_ptr<CChgPwrTghAttrEnchant> cpEnchant(
+		::CreateObject<CChgPwrTghAttrEnchant>(this, _T(""), Power(+1), Life(+1), CreatureKeyword::Null));
+	m_pEnchant = cpEnchant.GetPointer();
+	AddSpell(cpEnchant.GetPointer());
+
+	// Ward {1} for the enchanted creature
+	m_Ward.SetManaCost(_T("1"));
+	m_Ward.SetEnchantedCreature(TRUE);
+// Wilds of Eldraine: the Royal Role (rule 111.10m).
+}
+
+//____________________________________________________________________________
+//
+CSorcererRoleToken::CSorcererRoleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Sorcerer Role"), CardType::EnchantCreature | CardType::Role | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// Enchant creature (a Role token: it's attached by the effect that creates it, it isn't cast)
+	counted_ptr<CChgPwrTghAttrEnchant> cpEnchant(
+		::CreateObject<CChgPwrTghAttrEnchant>(this, _T(""), Power(+1), Life(+1), CreatureKeyword::Null));
+	m_pEnchant = cpEnchant.GetPointer();
+	AddSpell(cpEnchant.GetPointer());
+
+	// Enchanted creature has "Whenever this creature attacks, scry 1." (a trigger of the Role)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlocked,
+						   CWhenAttackedBlocked::PlayerEventCallback, &CWhenAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CSorcererRoleToken::SetAttackContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSorcererRoleToken::BeforeScry));
+	AddAbility(cpAbility.GetPointer());
+// Wilds of Eldraine: the Sorcerer Role (rule 111.10n).
+}
+
+bool CSorcererRoleToken::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCreatureCard* pCreature, AttackSubject attacked) const
+{
+	return pCreature && (const CCard*)pCreature == (const CCard*)m_pEnchant->GetEnchantedOnCard();
+}
+
+bool CSorcererRoleToken::BeforeScry(CAbilityAction* pAction)
+{
+	CScryModifier(GetGame(), 1, this).ApplyTo(pAction->GetController());
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CWickedRoleToken::CWickedRoleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wicked Role"), CardType::EnchantCreature | CardType::Role | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// Enchant creature (a Role token: it's attached by the effect that creates it, it isn't cast)
+	counted_ptr<CChgPwrTghAttrEnchant> cpEnchant(
+		::CreateObject<CChgPwrTghAttrEnchant>(this, _T(""), Power(+1), Life(+1), CreatureKeyword::Null));
+	m_pEnchant = cpEnchant.GetPointer();
+	AddSpell(cpEnchant.GetPointer());
+
+	// When this token is put into a graveyard from the battlefield, each opponent loses 1 life.
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfInplay,
+						   CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetLeaveEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetToThisZoneOnly(ZoneId::Graveyard);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CWickedRoleToken::BeforeLoseLife));
+	AddAbility(cpAbility.GetPointer());
+// Wilds of Eldraine: the Wicked Role (rule 111.10q).
+}
+
+bool CWickedRoleToken::BeforeLoseLife(CAbilityAction* pAction)
+{
+	CPlayer* pController = pAction->GetController();
+	CLifeModifier pModifier = CLifeModifier(Life(-1), this, PreventableType::NotPreventable, DamageType::NotDealingDamage);
+	for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
+		if (GetGame()->GetPlayer(ip) != pController)
+			pModifier.ApplyTo(GetGame()->GetPlayer(ip));
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CYoungHeroRoleToken::CYoungHeroRoleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Young Hero Role"), CardType::EnchantCreature | CardType::Role | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// Enchant creature (a Role token: it's attached by the effect that creates it, it isn't cast)
+	counted_ptr<CChgPwrTghAttrEnchant> cpEnchant(
+		::CreateObject<CChgPwrTghAttrEnchant>(this, _T(""), Power(+0), Life(+0), CreatureKeyword::Null));
+	m_pEnchant = cpEnchant.GetPointer();
+	AddSpell(cpEnchant.GetPointer());
+
+	// Enchanted creature has "Whenever this creature attacks, if its toughness is 3 or less, put a +1/+1 counter on it." (a trigger of
+	// the Role)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenAttackedBlocked,
+						   CWhenAttackedBlocked::PlayerEventCallback, &CWhenAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CYoungHeroRoleToken::SetAttackContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CYoungHeroRoleToken::BeforeCounter));
+	AddAbility(cpAbility.GetPointer());
+// Wilds of Eldraine: the Young Hero Role (rule 111.10r).
+}
+
+bool CYoungHeroRoleToken::SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCreatureCard* pCreature, AttackSubject attacked) const
+{
+	if (!pCreature || (const CCard*)pCreature != (const CCard*)m_pEnchant->GetEnchantedOnCard())
+		return false;
+	return GET_INTEGER(pCreature->GetToughness()) <= 3;
+}
+
+bool CYoungHeroRoleToken::BeforeCounter(CAbilityAction* pAction)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(m_pEnchant->GetEnchantedOnCard());
+	if (pCreature && pCreature->GetZoneId() == ZoneId::Battlefield && GET_INTEGER(pCreature->GetToughness()) <= 3)
+		CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(pCreature);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CNightmareBToken::CNightmareBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Nightmare"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Nightmare), nID,
+		_T(""),
+		Power(1), Life(1))
+	, m_nExileTurn(-1)
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+
+	// (remembers the turn a card was put into exile, without triggering)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenCardMoved > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, ZoneId::_AllZones, ZoneId::Exile));
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->GetTrigger().SetReportSelfMoves(TRUE);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CNightmareBToken::SetExileContext));
+		AddAbility(cpAbility.GetPointer());
+	}
+
+	// At the beginning of combat on your turn, if a card was put into exile this turn, put a +1/+1 counter on this token.
+	{
+		typedef
+			TTriggeredAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::BeginningOfCombatStep));
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CNightmareBToken::SetCombatContext));
+		cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CNightmareBToken::BeforeCounter));
+		AddAbility(cpAbility.GetPointer());
+	}
+// Wilds of Eldraine version: Ashiok, Wicked Manipulator.
+}
+
+bool CNightmareBToken::SetExileContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+	CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const
+{
+	m_nExileTurn = GetGame()->GetGameTurnNumber();
+	return false;
+}
+
+bool CNightmareBToken::SetCombatContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return m_nExileTurn == GetGame()->GetGameTurnNumber();
+}
+
+bool CNightmareBToken::BeforeCounter(CAbilityAction* pAction)
+{
+	if (GetZoneId() == ZoneId::Battlefield)
+		CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CFaerieBToken::CFaerieBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Faerie"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Faerie), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddCanOnlyBlockFlying(FALSE);
+// Wilds of Eldraine version: Faerie Slumber Party, Into the Fae Court.
+}
+
+//____________________________________________________________________________
+//
+CRatEToken::CRatEToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rat"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Rat), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+// Wilds of Eldraine version: Song of Totentanz.
 }
 
 //____________________________________________________________________________

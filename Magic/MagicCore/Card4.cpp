@@ -1262,6 +1262,25 @@ static std::map<const CCard*, CWardSupport*>& GetWardSupports()
 	return wardSupports;
 }
 
+// The permanent a ward protects (the card with the ward, or the creature its Aura enchants)
+struct WardProtectedCardComparer : public CardComparer
+{
+	WardProtectedCardComparer(const CWardSupport* pWard) : m_pWard(pWard) {}
+
+	virtual bool operator()(const CCard* pCard) const
+	{
+		return pCard && pCard == m_pWard->GetProtectedCard();
+	}
+
+	virtual WardProtectedCardComparer* Clone() const
+	{
+		return new WardProtectedCardComparer(m_pWard);
+	}
+
+protected:
+	const CWardSupport* m_pWard;
+};
+
 CWardSupport::CWardSupport(CCard* pCard)
 	: m_pCard(pCard)
 	, m_nLife(0)
@@ -1270,6 +1289,7 @@ CWardSupport::CWardSupport(CCard* pCard)
 	, m_nSacrificeCount(0)
 	, m_pSacrificeFilter(NULL)
 	, m_bCreatureOnly(FALSE)
+	, m_bEnchantedCreature(FALSE)
 {
 	GetWardSupports()[pCard] = this;
 
@@ -1283,7 +1303,7 @@ CWardSupport::CWardSupport(CCard* pCard)
 
 	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
 	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
-	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new SpecificCardComparer(pCard));
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new WardProtectedCardComparer(this));
 	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CWardSupport::SetTargetedContext));
 	cpAbility->SetDenialSetupCallback(TriggeredAbility::DenialSetupCallback(this, &CWardSupport::SetupDenial));
 	cpAbility->SetBeforeResolveSelectionCallback(TriggeredAbility::BeforeResolveSelectionCallback(this, &CWardSupport::BeforeCounter));
@@ -1295,6 +1315,20 @@ CWardSupport::~CWardSupport()
 	std::map<const CCard*, CWardSupport*>::iterator it = GetWardSupports().find(m_pCard);
 	if (it != GetWardSupports().end() && it->second == this)
 		GetWardSupports().erase(it);
+}
+
+CCard* CWardSupport::GetProtectedCard() const
+{
+	if (!m_bEnchantedCreature)
+		return m_pCard;
+
+	for (int i = 0; i < m_pCard->GetAbilityCount(); ++i)
+	{
+		CEnchant* pEnchant = dynamic_cast<CEnchant*>(m_pCard->GetAbility(i));
+		if (pEnchant)
+			return pEnchant->GetEnchantedOnCard();
+	}
+	return NULL;
 }
 
 CWardSupport* CWardSupport::Find(const CCard* pCard)
@@ -1341,10 +1375,15 @@ BOOL CWardSupport::TargetsCard(const CStackAbilityAction* pAction, const CCard* 
 // again from CStack::AddAction: only the second one is used.)
 bool CWardSupport::SetTargetedContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCard* pCard, CPlayer* pByPlayer) const
 {
-	if (!pByPlayer || pByPlayer == m_pCard->GetController() || m_pCard->GetZoneId() != ZoneId::Battlefield)
+	CCard* pProtected = GetProtectedCard();
+	if (!pProtected || !pByPlayer || m_pCard->GetZoneId() != ZoneId::Battlefield || pProtected->GetZoneId() != ZoneId::Battlefield)
 		return false;
 
-	if (m_bCreatureOnly && !m_pCard->GetCardType().IsCreature() && !m_pCard->GetIsAlsoA())
+	// (an opponent of the controller of the protected permanent)
+	if (pByPlayer == pProtected->GetController())
+		return false;
+
+	if (m_bCreatureOnly && !pProtected->GetCardType().IsCreature() && !pProtected->GetIsAlsoA())
 		return false;
 
 	CStack& stack = m_pCard->GetGame()->GetStack();
@@ -1352,7 +1391,7 @@ bool CWardSupport::SetTargetedContext(CTriggeredAbility<>::TriggerContextType& t
 		return false;
 
 	const CStackAbilityAction* pTopAction = stack.GetTopAction();
-	if (!pTopAction || pTopAction->GetController() != pByPlayer || !TargetsCard(pTopAction, m_pCard))
+	if (!pTopAction || pTopAction->GetController() != pByPlayer || !TargetsCard(pTopAction, pProtected))
 		return false;
 
 	triggerContext.nValue1 = (DWORD)pTopAction->GetActionID();

@@ -2076,3 +2076,98 @@ class CFirstMateRagavanToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CCursedRoleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCursedRoleToken);
+
+protected:
+	CChgPwrTghAttrEnchant* m_pEnchant;
+};
+
+//____________________________________________________________________________
+//
+class CMonsterRoleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMonsterRoleToken);
+
+protected:
+	CChgPwrTghAttrEnchant* m_pEnchant;
+};
+
+//____________________________________________________________________________
+//
+class CRoyalRoleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRoyalRoleToken);
+
+protected:
+	CChgPwrTghAttrEnchant* m_pEnchant;
+	CWardSupport m_Ward;
+};
+
+//____________________________________________________________________________
+//
+class CSorcererRoleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSorcererRoleToken);
+
+protected:
+	CChgPwrTghAttrEnchant* m_pEnchant;
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeScry(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CWickedRoleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWickedRoleToken);
+
+protected:
+	CChgPwrTghAttrEnchant* m_pEnchant;
+	bool BeforeLoseLife(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CYoungHeroRoleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CYoungHeroRoleToken);
+
+protected:
+	CChgPwrTghAttrEnchant* m_pEnchant;
+	bool SetAttackContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CCreatureCard* pCreature, AttackSubject attacked) const;
+	bool BeforeCounter(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CNightmareBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CNightmareBToken);
+
+protected:
+	bool SetExileContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool SetCombatContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeCounter(CAbilityAction* pAction);
+
+	mutable int m_nExileTurn;
+};
+
+//____________________________________________________________________________
+//
+class CFaerieBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFaerieBToken);
+};
+
+//____________________________________________________________________________
+//
+class CRatEToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRatEToken);
+};
+
+//____________________________________________________________________________
+//
