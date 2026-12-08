@@ -1572,3 +1572,17 @@ class CAetherwingGoldenScaleFlagshipVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CCityLandAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCityLandAToken);
+};
+
+//____________________________________________________________________________
+//
+class CBirdACToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBirdACToken);
+};
+
+//____________________________________________________________________________
+//

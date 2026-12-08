@@ -228,6 +228,8 @@
 #define IDS_STRING64211                 64211
 #define IDS_STRING64212                 64212
 #define IDS_STRING64213                 64213
+#define IDS_STRING64214                 64214
+#define IDS_STRING64215                 64215
 #define IDI_MODULE                      64998
 #define IDI_LARGE_MODULE                64999
 

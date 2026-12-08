@@ -227,6 +227,8 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CMaraudingDreadshipVehicleToken);
 		DEFINE_TOKEN(CElementalBIToken);
 		DEFINE_TOKEN(CAetherwingGoldenScaleFlagshipVehicleToken);
+		DEFINE_TOKEN(CCityLandAToken);
+		DEFINE_TOKEN(CBirdACToken);
 						
 	} while (false);
 
@@ -3602,6 +3604,33 @@ CAetherwingGoldenScaleFlagshipVehicleToken::CAetherwingGoldenScaleFlagshipVehicl
 	cpAbility->SetChangePowerOnly();
 	AddAbility(cpAbility.GetPointer());
 // Animation of MOM Aetherwing, Golden-Scale Flagship (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CCityLandAToken::CCityLandAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("City Land"), CardType::Creature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Animation of MAT Rebuild the City (the copies of the land stay lands)
+}
+
+//____________________________________________________________________________
+//
+CBirdACToken::CBirdACToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bird"), CardType::Creature,
+		CREATURE_TYPE(Bird), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Animation of MAT Jolrael, Voice of Zhalfir (until end of turn; the land stays a land)
 }
 
 //____________________________________________________________________________

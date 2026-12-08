@@ -314,6 +314,8 @@ BEGIN
     IDS_STRING64211         "Marauding Dreadship (Vehicle)\n{2R}\nArtifact Creature - Vehicle\nToken\nHaste\n4/1"
     IDS_STRING64212         "Elemental (BI)\n\nCreature - Elemental\nToken\nHaste\n4/4"
     IDS_STRING64213         "Aetherwing, Golden-Scale Flagship (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\nFlying\rAetherwing's power is equal to the number of artifacts you control.\n*/4"
+    IDS_STRING64214         "City Land (A)\n\nCreature\nToken\nVigilance\rMenace\n3/3"
+    IDS_STRING64215         "Bird (AC)\n\nCreature - Bird\nToken\nFlying\rHaste\n0/0"
 END
 
 

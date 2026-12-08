@@ -1007,6 +1007,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "March of the Machine", "Mar
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MarchOfTheMachine", "..\MarchOfTheMachine\MarchOfTheMachine.vcxproj", "{7844F05F-26C4-41F8-B435-C759DDAA2DAF}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MarchOfTheMachineAftermath", "..\MarchOfTheMachineAftermath\MarchOfTheMachineAftermath.vcxproj", "{52C47D3B-71FA-4741-AD42-7727895EECCD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1908,6 +1910,12 @@ Global
 		{7844F05F-26C4-41F8-B435-C759DDAA2DAF}.Release|Win32.Build.0 = Release|Win32
 		{7844F05F-26C4-41F8-B435-C759DDAA2DAF}.Template|Win32.ActiveCfg = Release|Win32
 		{7844F05F-26C4-41F8-B435-C759DDAA2DAF}.Template|Win32.Build.0 = Release|Win32
+		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Debug|Win32.ActiveCfg = Debug|Win32
+		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Debug|Win32.Build.0 = Debug|Win32
+		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Release|Win32.ActiveCfg = Release|Win32
+		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Release|Win32.Build.0 = Release|Win32
+		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Template|Win32.ActiveCfg = Release|Win32
+		{52C47D3B-71FA-4741-AD42-7727895EECCD}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2114,6 +2122,7 @@ Global
 		{25D313CB-A10E-42C4-97AD-1CD3D0721DBD} = {944C5D4B-4E70-4DE5-8F84-D3C6F76852F9}
 		{8829FC19-9782-407D-8DEA-8D40CC686E47} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{7844F05F-26C4-41F8-B435-C759DDAA2DAF} = {8829FC19-9782-407D-8DEA-8D40CC686E47}
+		{52C47D3B-71FA-4741-AD42-7727895EECCD} = {8829FC19-9782-407D-8DEA-8D40CC686E47}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

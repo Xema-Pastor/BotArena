@@ -1,0 +1,138 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#include ""..\\MagicCore\\MagicCore.rc2""\r\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MODULE              ICON                    "MarchOfTheMachineAftermath.ico"
+IDI_LARGE_MODULE        ICON                    "MarchOfTheMachineAftermathLarge.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_EXPANSION           "March of the Machine: The Aftermath"
+    IDS_EXPANSION_ABBREV    "MAT"
+    IDS_FIRST_CARD          "46948"
+    IDS_TOTAL_CARD          "58"
+    IDS_WHITE_BORDER        "0"
+    IDS_MODULE_ICON_ID      "47006"
+    IDS_MODULE_LARGE_ICON_ID "47007"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ALT_IMG_METHOD      "0"
+    IDS_RELEASE_DATE        "12-05-2023"
+    IDS_MWS_FOLDER          "MWS\\MAT\\"
+    IDS_PRODUCT_LIST        """March of the Machine: The Aftermath Starter Box"":R-3:U-10:C-32:BL-30,""March of the Machine: The Aftermath Booster Pack"":R-1:U-3:C-11"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_STRING46948         "Drannith Ruins\n\nLand\nMAT,R\n{T}: Add {C}.\r{2}, {T}: Put two +1/+1 counters on target non-Human creature that entered this turn."
+    IDS_STRING46949         "Deification\n{1W}\nEnchantment\nMAT,R\nAs this enchantment enters, choose a planeswalker type.\rPlaneswalkers you control of the chosen type have hexproof.\rAs long as you control a creature, if damage dealt to a planeswalker you control of the chosen type would result in all loyalty counters on it being removed, instead all but one of those counters are removed."
+    IDS_STRING46950         "Feast of the Victorious Dead\n{WB}\nEnchantment\nMAT,U\nAt the beginning of your end step, if one or more creatures died this turn, you gain that much life and distribute that many +1/+1 counters among any number of creatures you control."
+    IDS_STRING46951         "Nahiri's Resolve\n{3RW}\nEnchantment\nMAT,R\nCreatures you control get +1/+0 and have haste.\rAt the beginning of your end step, exile any number of nontoken artifacts and/or creatures you control. Return those cards to the battlefield under their owner's control at the beginning of your next upkeep."
+    IDS_STRING46952         "The Kenriths' Royal Funeral\n{2WB}\nLegendary Enchantment\nMAT,R\nWhen The Kenriths' Royal Funeral enters, exile up to two target legendary creature cards from your graveyard. You draw X cards and you lose X life, where X is the greatest mana value among cards exiled this way.\rLegendary spells you cast cost {1} less to cast for each card exiled with The Kenriths' Royal Funeral."
+    IDS_STRING46953         "Tolarian Contempt\n{3UU}\nEnchantment\nMAT,U\nWhen this enchantment enters, put a rejection counter on each creature your opponents control.\rAt the beginning of your end step, for each opponent, choose up to one target creature they control with a rejection counter on it. That creature's owner puts it on their choice of the top or bottom of their library."
+    IDS_STRING46954         "Gold-Forged Thopteryx\n{WU}\nArtifact Creature - Dinosaur Thopter\nMAT,U\nFlying, lifelink\rEach legendary permanent you control has ward {2}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\n1/3"
+    IDS_STRING46955         "Karn, Legacy Reforged\n{5}\nLegendary Artifact Creature - Golem\nMAT,MR\nKarn's power and toughness are each equal to the greatest mana value among artifacts you control.\rAt the beginning of your upkeep, add {C} for each artifact you control. This mana can't be spent to cast nonartifact spells. Until end of turn, you don't lose this mana as steps and phases end.\n*/*"
+    IDS_STRING46956         "Animist's Might\n{2G}\nSorcery\nMAT,U\nThis spell costs {2} less to cast if it targets a legendary creature you control.\rTarget creature you control deals damage equal to twice its power to target creature or planeswalker you don't control."
+    IDS_STRING46957         "Campus Renovation\n{3RW}\nSorcery\nMAT,U\nReturn up to one target artifact or enchantment card from your graveyard to the battlefield. Exile the top two cards of your library. Until the end of your next turn, you may play those cards."
+    IDS_STRING46958         "Open the Way\n{XGG}\nSorcery\nMAT,R\nX can't be greater than the number of players in the game.\rReveal cards from the top of your library until you reveal X land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order."
+    IDS_STRING46959         "Rebuild the City\n{3BRG}\nSorcery\nMAT,R\nChoose target land. Create three tokens that are copies of it, except they're 3/3 creatures in addition to their other types and they have vigilance and menace. (They're affected by summoning sickness.)"
+    IDS_STRING46960         "Reckless Handling\n{1R}\nSorcery\nMAT,U\nSearch your library for an artifact card, reveal it, put it into your hand, shuffle, then discard a card at random. If an artifact card was discarded this way, Reckless Handling deals 2 damage to each opponent."
+    IDS_STRING46961         "Undercity Upheaval\n{1GG}\nSorcery\nMAT,U\nUndergrowth - Distribute X +1/+1 counters among any number of target creatures you control, where X is the number of creature cards in your graveyard as you cast this spell. Creatures you control gain vigilance until end of turn."
+    IDS_STRING46962         "Blot Out\n{2B}\nInstant\nMAT,U\nTarget opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control."
+    IDS_STRING46963         "Cosmic Rebirth\n{1GW}\nInstant\nMAT,U\nChoose target permanent card in your graveyard. If it has mana value 3 or less, you may put it onto the battlefield. If you don't put it onto the battlefield, put it into your hand.\rYou gain 3 life."
+    IDS_STRING46964         "Filter Out\n{1UU}\nInstant\nMAT,U\nReturn all noncreature, nonland permanents to their owners' hands."
+    IDS_STRING46965         "Coppercoat Vanguard\n{1W}\nCreature - Human Soldier\nMAT,U\nEach other Human you control gets +1/+0 and has ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\n2/2"
+    IDS_STRING46966         "Harnessed Snubhorn\n{3W}\nCreature - Dinosaur\nMAT,U\nVigilance\rWhenever this creature deals combat damage to a player, return target artifact or enchantment card from your graveyard to the battlefield.\n2/5"
+    IDS_STRING46967         "Metropolis Reformer\n{2W}\nCreature - Angel Cleric\nMAT,R\nFlying, vigilance\rYou have hexproof.\rWhenever this creature is dealt damage, you gain that much life.\n2/3"
+    IDS_STRING46968         "Tazri, Stalwart Survivor\n{2W}\nLegendary Creature - Human Warrior\nMAT,R\nEach creature you control has ""{T}: Add one mana of any of this creature's colors. Spend this mana only to activate an ability of a creature. Activate only if this creature has another activated ability.""\r{W}{U}{B}{R}{G}, {T}: Mill five cards. Put all creature cards with activated abilities that aren't mana abilities from among the milled cards into your hand.\n3/3"
+    IDS_STRING46969         "Nissa, Resurgent Animist\n{2G}\nLegendary Creature - Elf Scout\nMAT,MR\nLandfall - Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.\n3/3"
+    IDS_STRING46970         "Tranquil Frillback\n{2G}\nCreature - Dinosaur\nMAT,R\nWhen this creature enters, you may pay {G} up to three times. When you pay this cost one or more times, choose up to that many -\r* Destroy target artifact or enchantment.\r* Exile target player's graveyard.\r* You gain 4 life.\n3/3"
+    IDS_STRING46971         "Arni Metalbrow\n{2R}\nLegendary Creature - Human Berserker\nMAT,R\nWhenever a creature you control attacks or enters attacking, you may pay {1}{R}. If you do, you may put a creature card with mana value less than that creature's mana value from your hand onto the battlefield tapped and attacking.\n3/3"
+    IDS_STRING46972         "Kolaghan Warmonger\n{2R}\nCreature - Ogre Warrior\nMAT,U\nHaste\rWhenever this creature attacks, look at the top six cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\n3/2"
+    IDS_STRING46973         "Ayara's Oathsworn\n{1B}\nCreature - Human Knight\nMAT,R\nMenace\rWhenever this creature deals combat damage to a player, if it has fewer than four +1/+1 counters on it, put a +1/+1 counter on it. Then if it has exactly four +1/+1 counters on it, search your library for a card, put it into your hand, then shuffle.\n2/2"
+    IDS_STRING46974         "Death-Rattle Oni\n{6B}\nCreature - Demon Spirit\nMAT,U\nFlash\rThis spell costs {2} less to cast for each creature that died this turn.\rWhen this creature enters, destroy all other creatures that were dealt damage this turn.\n5/4"
+    IDS_STRING46975         "Markov Baron\n{2B}\nCreature - Vampire Noble\nMAT,U\nConvoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\rLifelink\rOther Vampires you control get +1/+1.\rMadness {2}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)\n2/2"
+    IDS_STRING46976         "Urborg Scavengers\n{2B}\nCreature - Spirit\nMAT,R\nWhenever this creature enters or attacks, exile target card from a graveyard. Put a +1/+1 counter on this creature.\rThis creature has flying as long as a card exiled with it has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance.\n2/2"
+    IDS_STRING46977         "Calix, Guided by Fate\n{1GW}\nLegendary Enchantment Creature - Human Druid\nMAT,MR\nConstellation - Whenever Calix or another enchantment you control enters, put a +1/+1 counter on target creature.\rWhenever Calix or an enchanted creature you control deals combat damage to a player, you may create a token that's a copy of a nonlegendary enchantment you control. Do this only once each turn.\n2/2"
+    IDS_STRING46978         "Jirina, Dauntless General\n{WB}\nLegendary Creature - Human Soldier\nMAT,R\nWhen Jirina enters, exile target player's graveyard.\rSacrifice Jirina: Humans you control gain hexproof and indestructible until end of turn.\n2/2"
+    IDS_STRING46979         "Jolrael, Voice of Zhalfir\n{2GU}\nLegendary Creature - Human Druid\nMAT,R\nAt the beginning of combat on your turn, up to one target land you control becomes an X/X green and blue Bird creature with flying and haste until end of turn, where X is the number of cards in your hand. It's still a land.\rWhenever a land creature you control deals combat damage to a player, draw a card.\n3/3"
+    IDS_STRING46980         "Nahiri, Forged in Fury\n{4RW}\nLegendary Creature - Kor Artificer\nMAT,MR\nAffinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\rWhenever an equipped creature you control attacks, exile the top card of your library. You may play that card this turn. You may cast Equipment spells this way without paying their mana costs.\n5/4"
+    IDS_STRING46981         "Niv-Mizzet, Supreme\n{WUBRG}\nLegendary Creature - Dragon Avatar\nMAT,R\nFlying, hexproof from monocolored\rEach instant and sorcery card in your graveyard that's exactly two colors has jump-start. (You may cast that card from your graveyard by discarding a card in addition to paying its other costs. Then exile it.)\n5/5"
+    IDS_STRING46982         "Ob Nixilis, Captive Kingpin\n{2BR}\nLegendary Creature - Demon\nMAT,MR\nFlying, trample\rWhenever one or more opponents each lose exactly 1 life, put a +1/+1 counter on Ob Nixilis. Exile the top card of your library. Until your next end step, you may play that card.\n4/3"
+    IDS_STRING46983         "Pia Nalaar, Consul of Revival\n{RW}\nLegendary Creature - Human Artificer\nMAT,R\nThopters you control have haste.\rWhenever you play a land from exile or cast a spell from exile, create a 1/1 colorless Thopter artifact creature token with flying.\n2/3"
+    IDS_STRING46984         "Samut, Vizier of Naktamun\n{1RG}\nLegendary Creature - Human Warrior Cleric\nMAT,MR\nFirst strike, vigilance, haste\rWhenever a creature you control deals combat damage to a player, if that creature entered this turn, draw a card.\n2/3"
+    IDS_STRING46985         "Sarkhan, Soul Aflame\n{1UR}\nLegendary Creature - Human Shaman\nMAT,MR\nDragon spells you cast cost {1} less to cast.\rWhenever a Dragon you control enters, you may have Sarkhan become a copy of it until end of turn, except its name is Sarkhan, Soul Aflame and it's legendary in addition to its other types.\n2/4"
+    IDS_STRING46986         "Sigarda, Font of Blessings\n{2GW}\nLegendary Creature - Angel\nMAT,R\nFlying\rOther permanents you control have hexproof.\rYou may look at the top card of your library any time.\rYou may cast Angel spells and Human spells from the top of your library.\n4/4"
+    IDS_STRING46987         "Tyvar the Bellicose\n{2BG}\nLegendary Creature - Elf Warrior\nMAT,MR\nWhenever one or more Elves you control attack, they gain deathtouch until end of turn.\rEach creature you control has ""Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn.""\n5/4"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#include "..\MagicCore\MagicCore.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
