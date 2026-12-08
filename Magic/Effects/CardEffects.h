@@ -2643,3 +2643,20 @@ protected:
 
 //____________________________________________________________________________
 //
+class CTeferiAkosaofZhalfirEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CTeferiAkosaofZhalfirEmblemToken);
+};
+
+//____________________________________________________________________________
+//
+class CWrennandRealmbreakerEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CWrennandRealmbreakerEmblemToken);
+
+protected:
+	CCardFilter m_PermanentFilter;
+};
+
+//____________________________________________________________________________
+//

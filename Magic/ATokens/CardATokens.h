@@ -1537,3 +1537,38 @@ class CPhyrexianEyeAToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CElementalBGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBGToken);
+};
+
+//____________________________________________________________________________
+//
+class CFlywheelRacerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFlywheelRacerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CMaraudingDreadshipVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMaraudingDreadshipVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBIToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBIToken);
+};
+
+//____________________________________________________________________________
+//
+class CAetherwingGoldenScaleFlagshipVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAetherwingGoldenScaleFlagshipVehicleToken);
+};
+
+//____________________________________________________________________________
+//

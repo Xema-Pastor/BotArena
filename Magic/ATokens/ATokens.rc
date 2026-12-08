@@ -309,6 +309,11 @@ BEGIN
     IDS_STRING64206         "Meldweb Strider (Vehicle)\n{4U}\nArtifact Creature - Vehicle\nToken\nVigilance\n5/5"
     IDS_STRING64207         "Ribskiff (Vehicle)\n{4}\nArtifact Creature - Vehicle\nToken\nToxic 2\n4/4"
     IDS_STRING64208         "Phyrexian Eye (A)\n{2U}\nArtifact Creature - Phyrexian Eye\nToken\n\n4/4"
+    IDS_STRING64209         "Elemental (BG)\n\nCreature - Elemental\nToken\nVigilance, hexproof, haste\n3/3"
+    IDS_STRING64210         "Flywheel Racer (Vehicle)\n{2}\nArtifact Creature - Vehicle\nToken\nVigilance\n3/2"
+    IDS_STRING64211         "Marauding Dreadship (Vehicle)\n{2R}\nArtifact Creature - Vehicle\nToken\nHaste\n4/1"
+    IDS_STRING64212         "Elemental (BI)\n\nCreature - Elemental\nToken\nHaste\n4/4"
+    IDS_STRING64213         "Aetherwing, Golden-Scale Flagship (Vehicle)\n\nLegendary Artifact Creature - Vehicle\nToken\nFlying\rAetherwing's power is equal to the number of artifacts you control.\n*/4"
 END
 
 

@@ -222,6 +222,11 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CMeldwebStriderVehicleToken);
 		DEFINE_TOKEN(CRibskiffVehicleToken);
 		DEFINE_TOKEN(CPhyrexianEyeAToken);
+		DEFINE_TOKEN(CElementalBGToken);
+		DEFINE_TOKEN(CFlywheelRacerVehicleToken);
+		DEFINE_TOKEN(CMaraudingDreadshipVehicleToken);
+		DEFINE_TOKEN(CElementalBIToken);
+		DEFINE_TOKEN(CAetherwingGoldenScaleFlagshipVehicleToken);
 						
 	} while (false);
 
@@ -3527,6 +3532,76 @@ CPhyrexianEyeAToken::CPhyrexianEyeAToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Blue, CardType::_ColorMask);
 // Animation of ONE Eye of Malcator (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CElementalBGToken::CElementalBGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+	GetCardKeyword()->AddHexproof(FALSE);
+// Used by MOM Wrenn and Realmbreaker (+1: a land you control becomes this creature until your next turn)
+}
+
+//____________________________________________________________________________
+//
+CFlywheelRacerVehicleToken::CFlywheelRacerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Flywheel Racer (Vehicle)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T("2"),
+		Power(3), Life(2))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Animation of MOM Flywheel Racer (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CMaraudingDreadshipVehicleToken::CMaraudingDreadshipVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Marauding Dreadship (Vehicle)"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T("2") RED_MANA_TEXT,
+		Power(4), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Animation of MOM Marauding Dreadship (until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CElementalBIToken::CElementalBIToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by MOM Vengeant Earth (a land you control becomes this creature until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CAetherwingGoldenScaleFlagshipVehicleToken::CAetherwingGoldenScaleFlagshipVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Aetherwing, Golden-Scale Flagship (Vehicle)"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(0), Life(4))
+{
+	AddCardType(CardType::Blue | CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+
+	// Aetherwing's power is equal to the number of artifacts you control.
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this, ZoneId::Battlefield, new CardTypeComparer(CardType::Artifact, false)));
+	cpAbility->SetChangePowerOnly();
+	AddAbility(cpAbility.GetPointer());
+// Animation of MOM Aetherwing, Golden-Scale Flagship (until end of turn)
 }
 
 //____________________________________________________________________________

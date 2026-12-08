@@ -370,6 +370,15 @@ BEGIN
     IDS_STRING55268         "Phyrexian Golem (A)\n\nArtifact Creature - Phyrexian Golem\nToken\n\n3/3"
     IDS_STRING55269         "Phyrexian Horror (B)\n{R}\nCreature - Phyrexian Horror\nToken\nTrample, haste\n0/1"
     IDS_STRING55270         "The Hollow Sentinel\n\nLegendary Artifact Creature - Phyrexian Golem\nToken\n\n3/3"
+    IDS_STRING55271         "Incubator\n\nArtifact - Incubator\nToken\n{2}: Transform this token.\r(Back face: Phyrexian Token, a 0/0 colorless Phyrexian artifact creature.)"
+    IDS_STRING55272         "Knight (F)\n{WU}\nCreature - Knight\nToken\nVigilance\n2/2"
+    IDS_STRING55273         "Elemental (BH)\n{UR}\nCreature - Elemental\nToken\n\n1/1"
+    IDS_STRING55274         "Kraken (D)\n{U}\nCreature - Kraken\nToken\nTrample\n1/1"
+    IDS_STRING55275         "Warrior (F)\n{RW}\nCreature - Warrior\nToken\nWhenever this token and at least one other creature token attack, put a +1/+1 counter on this token.\n3/2"
+    IDS_STRING55276         "Phyrexian Hydra (A)\n{GW}\nCreature - Phyrexian Hydra\nToken\nReach\n3/3"
+    IDS_STRING55277         "Phyrexian Hydra (B)\n{GW}\nCreature - Phyrexian Hydra\nToken\nLifelink\n3/3"
+    IDS_STRING55278         "Phyrexian Saproling (A)\n{G}\nCreature - Phyrexian Saproling\nToken\n\n1/1"
+    IDS_STRING55279         "First Mate Ragavan\n{R}\nLegendary Creature - Monkey Pirate\nToken\n\n2/1"
 END
 
 #endif    // English (United States) resources

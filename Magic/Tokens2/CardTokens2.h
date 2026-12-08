@@ -2003,3 +2003,76 @@ class CTheHollowSentinelToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CIncubatorToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CIncubatorToken);
+
+public:
+	OVERRIDE (CString, GetCardName)(BOOL bIncludeDetails = TRUE) const;
+
+protected:
+	BOOL CanTransform(BOOL bIncludeTricks);
+	bool BeforeTransform(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CKnightFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKnightFToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBHToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBHToken);
+};
+
+//____________________________________________________________________________
+//
+class CKrakenDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKrakenDToken);
+};
+
+//____________________________________________________________________________
+//
+class CWarriorFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWarriorFToken);
+
+protected:
+	bool BeforeCounter(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianHydraAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianHydraAToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianHydraBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianHydraBToken);
+};
+
+//____________________________________________________________________________
+//
+class CPhyrexianSaprolingAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPhyrexianSaprolingAToken);
+};
+
+//____________________________________________________________________________
+//
+class CFirstMateRagavanToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFirstMateRagavanToken);
+};
+
+//____________________________________________________________________________
+//

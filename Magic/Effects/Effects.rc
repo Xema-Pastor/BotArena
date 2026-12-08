@@ -303,6 +303,8 @@ BEGIN
     IDS_STRING61190         "Karn, Living Legacy Emblem\n\nEmblem\nToken\nTap an untapped artifact you control: This emblem deals 1 damage to any target."
     IDS_STRING61191         "Saheeli, Filigree Master Emblem\n\nEmblem\nToken\nArtifact creatures you control get +1/+1.\rArtifact spells you cast cost {1} less to cast."
     IDS_STRING61192         "Koth, Fire of Resistance Emblem\n\nEmblem\nToken\nWhenever a Mountain you control enters, this emblem deals 4 damage to any target."
+    IDS_STRING61193         "Teferi Akosa of Zhalfir Emblem\n\nEmblem\nToken\nKnights you control get +1/+0 and have ward {1}."
+    IDS_STRING61194         "Wrenn and Realmbreaker Emblem\n\nEmblem\nToken\nYou may play lands and cast permanent spells from your graveyard."
 //	IDS_STRING61040          "Chancellor of the Annex Effect\n\nEffect\nToken\nWhen each opponent casts his or her first spell of the game, counter that spell unless that player pays {1}."
 END
 #endif    // English (United States) resources

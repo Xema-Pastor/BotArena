@@ -2373,3 +2373,114 @@ bool ToxicComparer::operator()(const CCard* pCard) const
 {
 	return pCard->GetToxic() > 0;
 }
+
+//____________________________________________________________________________
+//
+CCard* CIncubateSupport::Incubate(CCard* pSource, CPlayer* pPlayer, int nCount)
+{
+	CCountedCardContainer tokens;
+	CTokenCreationModifier(pSource->GetGame(), INCUBATOR_TOKEN_NAME, INCUBATOR_TOKEN_ID, 1, FALSE, ZoneId::Battlefield, &tokens).ApplyTo(pPlayer);
+	if (tokens.GetSize() == 0)
+		return NULL;
+
+	for (int i = 0; i < tokens.GetSize(); ++i)
+		if (nCount > 0 && tokens.GetAt(i)->GetZoneId() == ZoneId::Battlefield)
+			CCardCounterModifier(_T("+1/+1"), +nCount).ApplyTo(tokens.GetAt(i));
+	return tokens.GetAt(0);
+}
+
+BOOL CIncubateSupport::IsIncubatorToken(const CCard* pCard)
+{
+	if (!pCard || !pCard->GetCardType().IsToken())
+		return FALSE;
+	if ((pCard->GetCardType() & CardType::Incubator).Any())
+		return TRUE;
+	return IsTransformed(pCard);
+}
+
+BOOL CIncubateSupport::IsTransformed(const CCard* pCard)
+{
+	return pCard && pCard->GetCardType().IsToken() && pCard->GetOrientation()->IsSecondFaced() &&
+		pCard->GetCardName(FALSE) == INCUBATOR_BACK_FACE_NAME;
+}
+
+BOOL CIncubateSupport::CanTransform(const CCard* pCard)
+{
+	return pCard && pCard->GetZoneId() == ZoneId::Battlefield && pCard->GetCardType().IsToken() &&
+		(pCard->GetCardType() & CardType::Incubator).Any() && !pCard->GetOrientation()->IsSecondFaced();
+}
+
+void CIncubateSupport::Transform(CCard* pCard)
+{
+	if (!CanTransform(pCard))
+		return;
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (!pCreature)
+		return;
+
+	// The +1/+1 counters (and the other power/toughness counters) only change the power and toughness of a creature: they're
+	// removed while it isn't a creature and put back once it is
+	std::vector<std::pair<Counter*, int> > counters;
+	pCard->GetCounterContainer()->ForEachCounter([&counters](Counter* pCounter)
+	{
+		if (pCounter->IsPTCounter() && pCounter->GetCount() > 0)
+			counters.push_back(std::make_pair(pCounter, pCounter->GetCount()));
+	});
+	for (size_t i = 0; i < counters.size(); ++i)
+		counters[i].first->SetCount(0);
+
+	pCard->GetOrientation()->SecondFace();
+	CCardTypeModifier(CardType::Creature, FALSE, CardType::Incubator).ApplyTo(pCard);
+	CCreatureTypeModifier(SingleCreatureType::Phyrexian, TRUE).ApplyTo(pCreature);
+
+	for (size_t i = 0; i < counters.size(); ++i)
+		counters[i].first->SetCount(counters[i].second);
+
+	CSpecialEffectModifier modifier(pCard, TRANSFORM_TRIGGER_ID);
+	modifier.ApplyTo(pCard);
+}
+
+//____________________________________________________________________________
+//
+CMdfcBackFacePermanentCard::CMdfcBackFacePermanentCard(CGame* pGame, LPCTSTR strCardName, CardType cardType, UINT uID, CardType colors)
+	: CInPlaySpellCard(pGame, strCardName, cardType, uID, _T(""),
+		(cardType & CardType::Artifact).Any() ? AbilityType::Artifact : AbilityType::Enchantment)
+	, m_pFrontFace(NULL)
+	, m_nManaValue(0)
+{
+	// The colors of the back face (it has no mana cost of its own here)
+	AddCardType(colors, CardType::_ColorMask);
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(
+			GetSpells().GetAt(0),
+			CPlayableIfTrait::PlayableCallback(this, &CMdfcBackFacePermanentCard::CanCast)));
+	GetSpells().GetAt(0)->Add(cpTrait.GetPointer());
+}
+
+DWORD CMdfcBackFacePermanentCard::GetConvertedManaCost() const
+{
+	return (DWORD)m_nManaValue;
+}
+
+void CMdfcBackFacePermanentCard::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement, BOOL can_dredge)
+{
+	ZoneId toZoneId = pToZone->GetZoneId();
+
+	// Leaving the battlefield to a public or hidden zone: the card that moves is the card in exile (as
+	// CMdfcBackFaceCreatureCard)
+	if (m_pFrontFace && GetZoneId() == ZoneId::Battlefield &&
+		(toZoneId == ZoneId::Hand || toZoneId == ZoneId::Library || toZoneId == ZoneId::Graveyard || toZoneId == ZoneId::Exile))
+	{
+		CCard* pFrontFace = m_pFrontFace;
+		m_pFrontFace = NULL;
+
+		__super::Move(GetOwner()->GetZoneById(ZoneId::_Tokens), pByPlayer, moveType, cardPlacement, can_dredge);
+
+		if (pFrontFace->GetZoneId() == ZoneId::Exile && toZoneId != ZoneId::Exile)
+			pFrontFace->Move(pFrontFace->GetOwner()->GetZoneById(toZoneId), pByPlayer, moveType, cardPlacement, can_dredge);
+		return;
+	}
+
+	__super::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
+}

@@ -218,6 +218,8 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CKarnLivingLegacyEmblemToken);
 		DEFINE_TOKEN(CSaheeliFiligreeMasterEmblemToken);
 		DEFINE_TOKEN(CKothFireofResistanceEmblemToken);
+		DEFINE_TOKEN(CTeferiAkosaofZhalfirEmblemToken);
+		DEFINE_TOKEN(CWrennandRealmbreakerEmblemToken);
 
 		
 	} while (false);
@@ -13741,6 +13743,40 @@ bool CKothFireofResistanceEmblemToken::BeforeDamage(CAbilityAction* pAction)
 			pModifier.ApplyTo((CPlaneswalkerCard*)pCard);	// (a planeswalker or a battle)
 	}
 	return false;
+}
+
+//____________________________________________________________________________
+//
+CTeferiAkosaofZhalfirEmblemToken::CTeferiAkosaofZhalfirEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Teferi Akosa of Zhalfir Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Knights you control get +1/+0 and have ward {1}. (partial: without the ward, which can't be granted)
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new CreatureTypeComparer(CREATURE_TYPE(Knight), false),
+			Power(+1), Life(+0), CreatureKeyword::Null));
+	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+	cpAbility->SetAffectControllerCardsOnly();
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CWrennandRealmbreakerEmblemToken::CWrennandRealmbreakerEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Wrenn and Realmbreaker Emblem"), CardType::GlobalEnchantment, nID)
+	, m_PermanentFilter(_T("a permanent card"), _T("permanent cards"), new CardTypeComparer(CardType::_Permanent, false))
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// You may play lands and cast permanent spells from your graveyard. (as Yawgmoth's Will, with permanent cards)
+	counted_ptr<CPlayerEffectEnchantment> cpAbility(
+		::CreateObject<CPlayerEffectEnchantment>(this,
+			PlayerEffectType::PlayCardsFromGraveyard, (int)&m_PermanentFilter));
+	cpAbility->SetAffectControllerOnly();
+	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+	AddAbility(cpAbility.GetPointer());
 }
 
 //____________________________________________________________________________

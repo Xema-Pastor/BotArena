@@ -283,6 +283,15 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CPhyrexianGolemAToken);
 		DEFINE_TOKEN(CPhyrexianHorrorBToken);
 		DEFINE_TOKEN(CTheHollowSentinelToken);
+		DEFINE_TOKEN(CIncubatorToken);
+		DEFINE_TOKEN(CKnightFToken);
+		DEFINE_TOKEN(CElementalBHToken);
+		DEFINE_TOKEN(CKrakenDToken);
+		DEFINE_TOKEN(CWarriorFToken);
+		DEFINE_TOKEN(CPhyrexianHydraAToken);
+		DEFINE_TOKEN(CPhyrexianHydraBToken);
+		DEFINE_TOKEN(CPhyrexianSaprolingAToken);
+		DEFINE_TOKEN(CFirstMateRagavanToken);
 	} while (false);
 
 	return cpCard;
@@ -4528,6 +4537,177 @@ CTheHollowSentinelToken::CTheHollowSentinelToken(CGame* pGame, UINT nID)
 		Power(3), Life(3))
 {
 // Phyrexia: All Will Be One version: Venser, Corpse Puppet.
+}
+
+//____________________________________________________________________________
+//
+CIncubatorToken::CIncubatorToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Incubator"), CardType::Artifact | CardType::Incubator | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// {2}: Transform this token. (CIncubateSupport::Transform: the back face is a 0/0 colorless Phyrexian artifact creature named
+	// "Phyrexian Token")
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("2")));
+	cpAbility->SetAbilityText(_T("Transform this token. Activates"));
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(
+			cpAbility.GetPointer(),
+			CPlayableIfTrait::PlayableCallback(this, &CIncubatorToken::CanTransform)));
+	cpAbility->Add(cpTrait.GetPointer());
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CIncubatorToken::BeforeTransform));
+	AddAbility(cpAbility.GetPointer());
+// March of the Machine: Incubate.
+}
+
+CString CIncubatorToken::GetCardName(BOOL bIncludeDetails) const
+{
+	if (GetOrientation()->IsSecondFaced())
+		return INCUBATOR_BACK_FACE_NAME;
+	return __super::GetCardName(bIncludeDetails);
+}
+
+BOOL CIncubatorToken::CanTransform(BOOL bIncludeTricks)
+{
+	return CIncubateSupport::CanTransform(this);
+}
+
+bool CIncubatorToken::BeforeTransform(CAbilityAction* pAction)
+{
+	CIncubateSupport::Transform(this);
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CKnightFToken::CKnightFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Knight"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Knight), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White | CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// March of the Machine version: Invasion of New Phyrexia.
+}
+
+//____________________________________________________________________________
+//
+CElementalBHToken::CElementalBHToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue | CardType::Red, CardType::_ColorMask);
+// March of the Machine version: Ral's Reinforcements.
+}
+
+//____________________________________________________________________________
+//
+CKrakenDToken::CKrakenDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Kraken"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Kraken), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// March of the Machine version: Invasion of Segovia.
+}
+
+//____________________________________________________________________________
+//
+CWarriorFToken::CWarriorFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Warrior), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+	AddCardType(CardType::Red | CardType::White, CardType::_ColorMask);
+
+	// Whenever this token and at least one other creature token attack, put a +1/+1 counter on this token. (the other attacking token
+	// is checked as the ability resolves)
+	typedef
+		TTriggeredAbility< CTriggeredAbility<>, CWhenSelfAttackedBlocked,
+						   CWhenSelfAttackedBlocked::AttackEventCallback,
+						   &CWhenSelfAttackedBlocked::SetAttackingEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CWarriorFToken::BeforeCounter));
+	AddAbility(cpAbility.GetPointer());
+// March of the Machine version: Valor's Reach Tag Team (the back face of Invasion of Kylem).
+}
+
+bool CWarriorFToken::BeforeCounter(CAbilityAction* pAction)
+{
+	if (GetZoneId() != ZoneId::Battlefield)
+		return true;
+	CZone* pBattlefield = pAction->GetController()->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+	{
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pBattlefield->GetAt(i));
+		if (pCreature && pCreature != this && pCreature->GetCardType().IsToken() && pCreature->GetCardType().IsCreature() &&
+			pCreature->IsAttacking())
+		{
+			CCardCounterModifier(_T("+1/+1"), +1).ApplyTo(this);
+			break;
+		}
+	}
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianHydraAToken::CPhyrexianHydraAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Hydra"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Hydra), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddReach(FALSE);
+// March of the Machine version: Polukranos, Engine of Ruin.
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianHydraBToken::CPhyrexianHydraBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Hydra"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Hydra), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
+	GetCardKeyword()->AddLifelink(FALSE);
+// March of the Machine version: Polukranos, Engine of Ruin.
+}
+
+//____________________________________________________________________________
+//
+CPhyrexianSaprolingAToken::CPhyrexianSaprolingAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Phyrexian Saproling"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Phyrexian, Saproling), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// March of the Machine version: Blightsower Thallid.
+}
+
+//____________________________________________________________________________
+//
+CFirstMateRagavanToken::CFirstMateRagavanToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("First Mate Ragavan"), CardType::Creature | CardType::Token | CardType::Legendary,
+		CREATURE_TYPE2(Monkey, Pirate), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// March of the Machine version: Baral and Kari Zev.
 }
 
 //____________________________________________________________________________

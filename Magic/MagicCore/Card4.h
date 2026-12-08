@@ -261,7 +261,8 @@ protected:
 // artifact (a token or a card such as Gingerbrute, Artifact Creature - Food Golem), so the filters use the CardType flag,
 // never the name. The Treasure (55102, TREASURE_TOKEN_NAME in the module helpers) and the Clue (CLUE_TOKEN_NAME, Card3.h)
 // already existed.
-// Not created yet: Incubator (a double-faced token), Junk (play the exiled card this turn) and the Roles (Aura tokens).
+// Incubator (a double-faced token, March of the Machine): see CIncubateSupport.
+// Not created yet: Junk (play the exiled card this turn) and the Roles (Aura tokens).
 #define FOOD_TOKEN_NAME			_T("Food")
 #define FOOD_TOKEN_ID			55140
 #define GOLD_TOKEN_NAME			_T("Gold")
@@ -278,6 +279,9 @@ protected:
 #define SHARD_TOKEN_ID			55146
 #define WALKER_TOKEN_NAME		_T("Walker")
 #define WALKER_TOKEN_ID			55147
+#define INCUBATOR_TOKEN_NAME	_T("Incubator")
+#define INCUBATOR_TOKEN_ID		55271
+#define INCUBATOR_BACK_FACE_NAME	_T("Phyrexian Token")
 
 //____________________________________________________________________________
 //
@@ -1020,4 +1024,52 @@ struct CORE_EXPORT ToxicComparer : public CardComparer
 	{
 		return new ToxicComparer();
 	}
+};
+
+//____________________________________________________________________________
+//
+// Incubate (March of the Machine, rule 701.53): "Incubate N" creates an Incubator token with N +1/+1 counters on it. The
+// Incubator token (Tokens2, INCUBATOR_TOKEN_ID) is a double-faced token: its front face is a colorless Incubator artifact with
+// "{2}: Transform this token." and its back face is a 0/0 colorless Phyrexian artifact creature named "Phyrexian Token".
+// The token is a CTokenCreature without the creature type (as the Treasure); Transform gives it the creature type and the
+// creature type Phyrexian, removes the Incubator type, turns the orientation to its second face (its name is the back face's) and
+// fires TRANSFORM_TRIGGER_ID. It's the same object: it keeps its counters (their power and toughness are applied once it's a
+// creature), its Auras and Equipment and doesn't get summoning sickness.
+// Limitation: a token that's a copy of an Incubator isn't double-faced.
+class CORE_EXPORT CIncubateSupport
+{
+public:
+	// Incubate N: creates the Incubator token(s) with N +1/+1 counters and returns the (first) token
+	static CCard* Incubate(CCard* pSource, CPlayer* pPlayer, int nCount);
+
+	static BOOL IsIncubatorToken(const CCard* pCard);	// an Incubator token, either face up
+	static BOOL IsTransformed(const CCard* pCard);		// an Incubator token with its back face up (a Phyrexian Token)
+	static BOOL CanTransform(const CCard* pCard);		// an Incubator token on the battlefield with its front face up
+	static void Transform(CCard* pCard);
+};
+
+//____________________________________________________________________________
+//
+// The noncreature back face (an artifact or an enchantment) of a card that enters the battlefield as another object, as
+// CMdfcBackFaceCreatureCard: the back faces of the Sieges (March of the Machine) and the Sagas on the back of the Praetors. It has
+// its own .rc entry (the next ID after the front face's) and is never cast; when it leaves the battlefield, the card goes to that
+// zone.
+class CORE_EXPORT CMdfcBackFacePermanentCard : public CInPlaySpellCard
+{
+protected:
+	CMdfcBackFacePermanentCard(CGame* pGame, LPCTSTR strCardName, CardType cardType, UINT uID, CardType colors);
+
+public:
+	void SetFrontFace(CCard* pFrontFace) { m_pFrontFace = pFrontFace; }
+	CCard* GetFrontFace() const { return m_pFrontFace; }
+	void SetManaValue(int nManaValue) { m_nManaValue = nManaValue; }
+
+	OVERRIDE (DWORD, GetConvertedManaCost)() const;
+	OVERRIDE (void, Move)(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top, BOOL can_dredge = TRUE);
+
+protected:
+	BOOL CanCast(BOOL bIncludeTricks) { return FALSE; }	// the back face is never cast from this object
+
+	CCard* m_pFrontFace;	// the card in exile, NULL once the permanent has left the battlefield
+	int m_nManaValue;
 };
