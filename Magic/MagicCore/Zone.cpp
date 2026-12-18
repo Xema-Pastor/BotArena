@@ -191,6 +191,12 @@ BOOL CZone::AddCard(CCard* pCard, const CPlayer* pByPlayer, MoveType moveType, C
 			moveType != MoveType::Phasing && moveType != MoveType::Morph && !pCard->GetIsAlsoOf() && GetPlayer() &&
 			!pCard->GetCardType().IsLand())
 			GetPlayer()->IncreaseNonlandPermanentsEnteredThisTurn();
+		// Descend: a permanent card was put into its owner's graveyard (the owner of this zone) from anywhere. Tokens aren't
+		// cards, and an animation token (IsAlsoA) isn't the permanent.
+		if (GetZoneId() == ZoneId::Graveyard && pFromZone->GetZoneId() != ZoneId::Graveyard && GetPlayer() &&
+			!pCard->GetIsAlsoOf() && !(pCard->GetCardType() & CardType::Token).Any() &&
+			(pCard->GetCardType() & CardType::_Permanent).Any())
+			GetPlayer()->IncreaseDescendedThisTurn();
 		if ((pFromZone->GetZoneId() != ZoneId::Stack) || (GetZoneId() != ZoneId::Battlefield))
 			for (int ip = 0; ip < GetGame()->GetPlayerCount(); ++ip)
 				GetGame()->GetPlayer(ip)->RemoveFromDamageSourcesThisTurn(pCard);

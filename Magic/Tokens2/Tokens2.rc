@@ -388,6 +388,15 @@ BEGIN
     IDS_STRING55286         "Nightmare (B)\n{B}\nCreature - Nightmare\nToken\nAt the beginning of combat on your turn, if a card was put into exile this turn, put a +1/+1 counter on this token.\n1/1"
     IDS_STRING55287         "Faerie (B)\n{U}\nCreature - Faerie\nToken\nFlying\rThis token can block only creatures with flying.\n1/1"
     IDS_STRING55288         "Rat (E)\n{B}\nCreature - Rat\nToken\nThis token can't block.\n1/1"
+    IDS_STRING55289         "Vampire Demon (A)\n{WB}\nCreature - Vampire Demon\nToken\nFlying\n4/3"
+    IDS_STRING55290         "Skeleton Pirate (A)\n{B}\nCreature - Skeleton Pirate\nToken\n\n2/2"
+    IDS_STRING55291         "Dinosaur (C)\n{R}\nCreature - Dinosaur\nToken\n\n3/1"
+    IDS_STRING55292         "Golem (H)\n{WU}\nArtifact Creature - Golem\nToken\n\n4/4"
+    IDS_STRING55293         "Gnome Soldier (A)\n{W}\nArtifact Creature - Gnome Soldier\nToken\nThis token's power and toughness are each equal to the number of artifacts and/or creatures you control.\n*/*"
+    IDS_STRING55294         "Fungus Dinosaur (A)\n{G}\nCreature - Fungus Dinosaur\nToken\n\n0/0"
+    IDS_STRING55295         "Dinosaur (D)\n{G}\nCreature - Dinosaur\nToken\n\n3/3"
+    IDS_STRING55296         "Fungus (A)\n{B}\nCreature - Fungus\nToken\nThis token can't block.\n1/1"
+    IDS_STRING55297         "Dinosaur Egg (A)\n{G}\nCreature - Dinosaur Egg\nToken\n\n0/1"
 END
 
 #endif    // English (United States) resources

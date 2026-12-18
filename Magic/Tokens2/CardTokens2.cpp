@@ -301,6 +301,15 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CNightmareBToken);
 		DEFINE_TOKEN(CFaerieBToken);
 		DEFINE_TOKEN(CRatEToken);
+		DEFINE_TOKEN(CVampireDemonAToken);
+		DEFINE_TOKEN(CSkeletonPirateAToken);
+		DEFINE_TOKEN(CDinosaurCToken);
+		DEFINE_TOKEN(CGolemHToken);
+		DEFINE_TOKEN(CGnomeSoldierAToken);
+		DEFINE_TOKEN(CFungusDinosaurAToken);
+		DEFINE_TOKEN(CDinosaurDToken);
+		DEFINE_TOKEN(CFungusAToken);
+		DEFINE_TOKEN(CDinosaurEggAToken);
 	} while (false);
 
 	return cpCard;
@@ -4990,6 +4999,124 @@ CRatEToken::CRatEToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Black, CardType::_ColorMask);
 	GetCreatureKeyword()->AddCantBlock(FALSE);
 // Wilds of Eldraine version: Song of Totentanz.
+}
+
+//____________________________________________________________________________
+//
+CVampireDemonAToken::CVampireDemonAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vampire Demon"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Vampire, Demon), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	AddCardType(CardType::White | CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// The Lost Caverns of Ixalan version: Canonized in Blood.
+}
+
+//____________________________________________________________________________
+//
+CSkeletonPirateAToken::CSkeletonPirateAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Skeleton Pirate"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Skeleton, Pirate), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// The Lost Caverns of Ixalan version: Corpses of the Lost.
+}
+
+//____________________________________________________________________________
+//
+CDinosaurCToken::CDinosaurCToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Dinosaur), nID,
+		_T(""),
+		Power(3), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// The Lost Caverns of Ixalan version: Poetic Ingenuity.
+}
+
+//____________________________________________________________________________
+//
+CGolemHToken::CGolemHToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Golem"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Golem), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::White | CardType::Blue, CardType::_ColorMask);
+// The Lost Caverns of Ixalan version: Master's Guide-Mural, Master's Manufactory.
+}
+
+//____________________________________________________________________________
+//
+CGnomeSoldierAToken::CGnomeSoldierAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Gnome Soldier"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE2(Gnome, Soldier), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+
+	// This token's power and toughness are each equal to the number of artifacts and/or creatures you control. (as Construct (C))
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this,
+			ZoneId::Battlefield,
+			new CardTypeComparer(CardType::Artifact | CardType::Creature, false)));
+
+	AddAbility(cpAbility.GetPointer());
+// The Lost Caverns of Ixalan version: Thousand Moons Smithy.
+}
+
+//____________________________________________________________________________
+//
+CFungusDinosaurAToken::CFungusDinosaurAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fungus Dinosaur"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Fungus, Dinosaur), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// The Lost Caverns of Ixalan version: The Skullspore Nexus (its base power and toughness are set as it's created).
+}
+
+//____________________________________________________________________________
+//
+CDinosaurDToken::CDinosaurDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Dinosaur), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// The Lost Caverns of Ixalan version: Nurturing Bristleback, Roar of the Fifth People.
+}
+
+//____________________________________________________________________________
+//
+CFungusAToken::CFungusAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fungus"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Fungus), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBlock(FALSE);
+// The Lost Caverns of Ixalan version: Broodrage Mycoid, Synapse Necromage.
+}
+
+//____________________________________________________________________________
+//
+CDinosaurEggAToken::CDinosaurEggAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur Egg"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Dinosaur, Egg), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// The Lost Caverns of Ixalan version: Palani's Hatcher.
 }
 
 //____________________________________________________________________________

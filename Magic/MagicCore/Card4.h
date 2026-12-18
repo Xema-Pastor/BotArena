@@ -1078,3 +1078,52 @@ protected:
 	CCard* m_pFrontFace;	// the card in exile, NULL once the permanent has left the battlefield
 	int m_nManaValue;
 };
+
+//____________________________________________________________________________
+//
+// The land back face of a card that enters the battlefield as another object, as CMdfcBackFacePermanentCard (The Lost Caverns
+// of Ixalan: the back faces of the Craft artifacts and of the Ojer gods). It has its own .rc entry (the next ID after the front
+// face's) and is never played; when it leaves the battlefield, the card goes to that zone.
+class CORE_EXPORT CMdfcBackFaceLandCard : public CNonbasicLandCard
+{
+protected:
+	CMdfcBackFaceLandCard(CGame* pGame, LPCTSTR strCardName, UINT uID, CardType landType = CardType::NonbasicLand);
+
+public:
+	void SetFrontFace(CCard* pFrontFace) { m_pFrontFace = pFrontFace; }
+	CCard* GetFrontFace() const { return m_pFrontFace; }
+	void SetManaValue(int nManaValue) { m_nManaValue = nManaValue; }
+
+	OVERRIDE (DWORD, GetConvertedManaCost)() const;
+	OVERRIDE (void, Move)(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top, BOOL can_dredge = TRUE);
+
+protected:
+	CCard* m_pFrontFace;	// the card in exile, NULL once the permanent has left the battlefield
+	int m_nManaValue;
+};
+
+//____________________________________________________________________________
+//
+// Discover N (The Lost Caverns of Ixalan, rule 701.57). A card that discovers has a member CDiscoverSupport m_Discover
+// (m_Discover(this)), which adds a hidden triggered ability (CTriggeredDiscoverAbility, as cascade) that works in any zone (the
+// stack, the battlefield, the graveyard, exile). m_Discover.Discover(N) fires it (DISCOVER_TRIGGER_ID): it uses the stack and
+// discovers for the card's controller. SetDiscoveredCallback: called after discovering with the discovered card (NULL if
+// none), for "if the discovered card's mana value..." (Hit the Mother Lode).
+// Limitation: the discovered card can't be cast with an alternative cost (as cascade); if it isn't cast, it goes to the hand.
+#define DISCOVER_TRIGGER_ID		60366
+
+class CORE_EXPORT CDiscoverSupport
+{
+public:
+	CDiscoverSupport(CCard* pCard);
+
+	void Discover(int nValue);
+	void SetDiscoveredCallback(CTriggeredDiscoverAbility::DiscoveredCallback callback);
+
+protected:
+	bool SetDiscoverContext(CTriggeredDiscoverAbility::TriggerContextType& triggerContext, CCard* pCard, int nValue) const;
+
+	CCard* m_pCard;
+	CTriggeredDiscoverAbility* m_pAbility;
+	int m_nPendingValue;	// N, read by the context function when Discover fires the ability
+};

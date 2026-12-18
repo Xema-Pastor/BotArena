@@ -321,6 +321,22 @@ BEGIN
     IDS_STRING64218         "Nightmare (Land)\n{WB}\nCreature - Nightmare\nToken\n\n1/4"
     IDS_STRING64219         "Elemental (Land)\n{UR}\nCreature - Elemental\nToken\nDuring your turn, this creature has first strike.\n2/1"
     IDS_STRING64220         "Plant (Land)\n{GU}\nCreature - Plant\nToken\nTrample\n5/5"
+    IDS_STRING64221         "Bird (Land)\n{WU}\nCreature - Bird\nToken\nFlying\n2/3"
+    IDS_STRING64222         "Llama (Land)\n{GW}\nCreature - Llama\nToken\n\n3/3"
+    IDS_STRING64223         "Shark (Land)\n{UB}\nCreature - Shark\nToken\nDeathtouch\n4/4"
+    IDS_STRING64224         "Dinosaur (Land)\n{RG}\nCreature - Dinosaur\nToken\n\n3/4"
+    IDS_STRING64225         "Insect (Land)\n{BR}\nCreature - Insect\nToken\nMenace\n2/3"
+    IDS_STRING64226         "Elemental (Cave)\n\nCreature - Elemental\nToken\n\n3/3"
+    IDS_STRING64227         "Golem (Glyph)\n\nCreature - Golem\nToken\n\n5/4"
+    IDS_STRING64228         "Bladewheel Chariot (Vehicle)\n\nArtifact Creature\nToken\n\n5/5"
+    IDS_STRING64229         "Watertight Gondola (Vehicle)\n\nArtifact Creature\nToken\nVigilance\n4/4"
+    IDS_STRING64230         "Dinosaur (Slumber)\n\nCreature - Dinosaur\nToken\nReach, haste\n4/4"
+    IDS_STRING64231         "Dinosaur (Roar)\n\nArtifact Creature - Dinosaur\nToken\n\n4/3"
+    IDS_STRING64232         "Careening Mine Cart (Vehicle)\n\nArtifact Creature\nToken\n\n3/3"
+    IDS_STRING64233         "Magmatic Galleon (Vehicle)\n\nArtifact Creature\nToken\n\n5/5"
+    IDS_STRING64234         "Subterranean Schooner (Vehicle)\n\nArtifact Creature\nToken\n\n3/4"
+    IDS_STRING64235         "The Belligerent (Vehicle)\n\nLegendary Artifact Creature\nToken\n\n5/5"
+    IDS_STRING64236         "Fungus (Mycotyrant)\n\nCreature - Fungus\nToken\nHaste\n0/0"
 END
 
 

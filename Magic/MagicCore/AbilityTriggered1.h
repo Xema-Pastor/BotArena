@@ -1192,6 +1192,61 @@ private:
 };
 //____________________________________________________________________________
 //
+// Discover N (The Lost Caverns of Ixalan, rule 701.57), as CTriggeredCascadeAbility: exile cards from the top of your library
+// until you exile a nonland card with mana value N or less; you may cast it without paying its mana cost (only its spells
+// with mana value N or less), or else put it into your hand; the rest go on the bottom of your library in a random order.
+// N is in the trigger context. Use it through CDiscoverSupport (Card4.h).
+struct DiscoverCardActionsSelection : public FreecastCardActionsSelection
+{
+	DiscoverCardActionsSelection()
+		: nDiscoverValue(0)
+	{}
+
+	bool operator==(const DiscoverCardActionsSelection& v) const
+	{
+		return FreecastCardActionsSelection::operator==(v) && nDiscoverValue == v.nDiscoverValue;
+	}
+
+	bool operator!=(const DiscoverCardActionsSelection& v) const
+	{
+		return !operator==(v);
+	}
+
+	int nDiscoverValue;
+};
+
+class CORE_EXPORT CTriggeredDiscoverAbility
+	: public CTriggeredAbility<DiscoverCardActionsSelection>
+{
+public:
+	// Called after discovering: the discovered card (NULL if none: the whole library was exiled) and the player
+	typedef FastDelegate< void (CCard* pDiscovered, CPlayer* pPlayer) > DiscoveredCallback;
+	void SetDiscoveredCallback(DiscoveredCallback callback)	{ m_DiscoveredCallback = callback; }
+
+	// A nonland card with mana value N or less
+	static BOOL IsDiscoverable(CCard* pCard, int nValue);
+
+protected:
+	CTriggeredDiscoverAbility(CCard* pCard);
+
+	OVERRIDE(void, GetSelections)(CActionContainer& actions, CPlayer* pPlayer,
+		const TriggerContextType& triggerContext,
+		const TriggerInfo& info,
+		BOOL bSetNames) const;
+	OVERRIDE(BOOL, ResolveSelection)(CPlayer* pTriggeredPlayer, CTriggeredAction* pAction);
+
+private:
+	BOOL IsExiledByThis(CCard* pCard) const;
+	// A spell of the card that can be cast without paying its mana cost (from the hand, with mana value N or less)
+	static BOOL IsFreeCastSpell(CCard* pCard, int nSpell, int nValue);
+
+	CCardFlagModifier m_CardFlagModifier1;
+	CCardFlagModifier m_CardFlagModifier2;
+	DiscoveredCallback m_DiscoveredCallback;
+};
+
+//____________________________________________________________________________
+//
 struct _CTriggeredAllCounterSpellAbility_TriggerContextType
 {
 	_CTriggeredAllCounterSpellAbility_TriggerContextType()

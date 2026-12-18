@@ -1621,3 +1621,115 @@ class CPlantLandToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CBirdLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBirdLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CLlamaLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CLlamaLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CSharkLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSharkLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CInsectLandToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CInsectLandToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalCaveToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalCaveToken);
+};
+
+//____________________________________________________________________________
+//
+class CGolemGlyphToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGolemGlyphToken);
+};
+
+//____________________________________________________________________________
+//
+class CBladewheelChariotVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBladewheelChariotVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CWatertightGondolaVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWatertightGondolaVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurSlumberToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurSlumberToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurRoarToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurRoarToken);
+};
+
+//____________________________________________________________________________
+//
+class CCareeningMineCartVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCareeningMineCartVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CMagmaticGalleonVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMagmaticGalleonVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CSubterraneanSchoonerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSubterraneanSchoonerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CTheBelligerentVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTheBelligerentVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CFungusMycotyrantToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFungusMycotyrantToken);
+};
+
+//____________________________________________________________________________
+//

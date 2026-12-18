@@ -385,6 +385,12 @@ public:
 	int  GetNonlandPermanentsEnteredThisTurn() const	{ return m_nNonlandPermanentsEnteredThisTurn; }
 	BOOL HasCelebration() const							{ return m_nNonlandPermanentsEnteredThisTurn >= 2; }
 
+	// Descend (The Lost Caverns of Ixalan, rule 700.11): the permanent cards put into this player's graveyard from anywhere
+	// this turn ("the number of times you descended this turn"); tokens aren't cards
+	void IncreaseDescendedThisTurn()					{ m_nDescendedThisTurn += 1; }
+	int  GetDescendedThisTurn() const					{ return m_nDescendedThisTurn; }
+	BOOL HasDescended() const							{ return m_nDescendedThisTurn > 0; }
+
 	// The city's blessing (Ascend, Rivals of Ixalan): a designation kept for the rest of the game (see CAscendSupport)
 	BOOL HasCityBlessing() const						{ return m_bCityBlessing; }
 	void GiveCityBlessing();
@@ -679,6 +685,7 @@ protected:
 	int_	m_nCompletedDungeons;	// the number of dungeons completed
 	DWORD_	m_dwCompletedDungeons;	// a bit (1 << id) for each dungeon completed
 	int_	m_nNonlandPermanentsEnteredThisTurn;	// Celebration (Wilds of Eldraine), reset every turn
+	int_	m_nDescendedThisTurn;	// Descend (The Lost Caverns of Ixalan), reset every turn
 };
 
 //____________________________________________________________________________

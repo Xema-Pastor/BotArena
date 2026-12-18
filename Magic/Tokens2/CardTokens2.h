@@ -2171,3 +2171,66 @@ class CRatEToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CVampireDemonAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVampireDemonAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSkeletonPirateAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSkeletonPirateAToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurCToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurCToken);
+};
+
+//____________________________________________________________________________
+//
+class CGolemHToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGolemHToken);
+};
+
+//____________________________________________________________________________
+//
+class CGnomeSoldierAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGnomeSoldierAToken);
+};
+
+//____________________________________________________________________________
+//
+class CFungusDinosaurAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFungusDinosaurAToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurDToken);
+};
+
+//____________________________________________________________________________
+//
+class CFungusAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFungusAToken);
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurEggAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurEggAToken);
+};
+
+//____________________________________________________________________________
+//

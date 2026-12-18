@@ -2523,3 +2523,82 @@ void CMdfcBackFacePermanentCard::Move(CZone* pToZone, const CPlayer* pByPlayer, 
 
 	__super::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
 }
+
+//____________________________________________________________________________
+//
+CMdfcBackFaceLandCard::CMdfcBackFaceLandCard(CGame* pGame, LPCTSTR strCardName, UINT uID, CardType landType)
+	: CNonbasicLandCard(pGame, strCardName, uID, landType)
+	, m_pFrontFace(NULL)
+	, m_nManaValue(0)
+{
+}
+
+DWORD CMdfcBackFaceLandCard::GetConvertedManaCost() const
+{
+	return (DWORD)m_nManaValue;
+}
+
+void CMdfcBackFaceLandCard::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement, BOOL can_dredge)
+{
+	ZoneId toZoneId = pToZone->GetZoneId();
+
+	// Leaving the battlefield to a public or hidden zone: the card that moves is the card in exile (as
+	// CMdfcBackFacePermanentCard)
+	if (m_pFrontFace && GetZoneId() == ZoneId::Battlefield &&
+		(toZoneId == ZoneId::Hand || toZoneId == ZoneId::Library || toZoneId == ZoneId::Graveyard || toZoneId == ZoneId::Exile))
+	{
+		CCard* pFrontFace = m_pFrontFace;
+		m_pFrontFace = NULL;
+
+		__super::Move(GetOwner()->GetZoneById(ZoneId::_Tokens), pByPlayer, moveType, cardPlacement, can_dredge);
+
+		if (pFrontFace->GetZoneId() == ZoneId::Exile && toZoneId != ZoneId::Exile)
+			pFrontFace->Move(pFrontFace->GetOwner()->GetZoneById(toZoneId), pByPlayer, moveType, cardPlacement, can_dredge);
+		return;
+	}
+
+	__super::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
+}
+
+//____________________________________________________________________________
+//
+CDiscoverSupport::CDiscoverSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_pAbility(NULL)
+	, m_nPendingValue(0)
+{
+	typedef
+		TTriggeredAbility< CTriggeredDiscoverAbility, CSpecialTrigger > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(pCard));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->SetManaSourcesBeforeSelection(TRUE);
+	cpAbility->SetPlayableFrom(ZoneId::_AllZones);
+	cpAbility->GetTrigger().SetTriggerIndex(DISCOVER_TRIGGER_ID);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetFilterType(CCardFilterHelper::FilterType::Custom);
+	cpAbility->GetTrigger().GetCardFilterHelper().GetCustomFilter().AddComparer(new SpecificCardComparer(pCard));
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CDiscoverSupport::SetDiscoverContext));
+
+	m_pAbility = cpAbility.GetPointer();
+	// (CCard::AddAbility: a planeswalker would make it a loyalty ability)
+	pCard->CCard::AddAbility(cpAbility.GetPointer());
+}
+
+void CDiscoverSupport::Discover(int nValue)
+{
+	m_nPendingValue = nValue;
+	CSpecialEffectModifier modifier(m_pCard, DISCOVER_TRIGGER_ID);
+	modifier.ApplyTo(m_pCard);
+}
+
+void CDiscoverSupport::SetDiscoveredCallback(CTriggeredDiscoverAbility::DiscoveredCallback callback)
+{
+	m_pAbility->SetDiscoveredCallback(callback);
+}
+
+bool CDiscoverSupport::SetDiscoverContext(CTriggeredDiscoverAbility::TriggerContextType& triggerContext, CCard* pCard, int nValue) const
+{
+	triggerContext.nDiscoverValue = m_nPendingValue;
+	return true;
+}

@@ -1959,6 +1959,227 @@ BOOL CTriggeredCascadeAbility::ResolveSelection(CPlayer* pTriggeredPlayer, CTrig
 
 //____________________________________________________________________________
 //
+CTriggeredDiscoverAbility::CTriggeredDiscoverAbility(CCard* pCard)
+	: CTriggeredAbility(pCard)
+{
+	m_CardFlagModifier1.GetModifier().SetOneTurnOnly(FALSE);
+	m_CardFlagModifier1.GetModifier().SetToAdd(CardFlag::AbilityFlag);
+	m_CardFlagModifier1.GetModifier().SetAdditionData(GetInstanceID());
+
+	m_CardFlagModifier2.GetModifier().SetOneTurnOnly(FALSE);
+	m_CardFlagModifier2.GetModifier().SetToRemove(CardFlag::AbilityFlag);
+	m_CardFlagModifier2.GetModifier().SetRemovalData(m_CardFlagModifier1.GetModifier().GetAdditionData());
+}
+
+BOOL CTriggeredDiscoverAbility::IsDiscoverable(CCard* pCard, int nValue)
+{
+	return pCard && !pCard->GetCardType().IsLand() && (int)pCard->GetConvertedManaCost() <= nValue;
+}
+
+BOOL CTriggeredDiscoverAbility::IsExiledByThis(CCard* pCard) const
+{
+	return (CardFlag::AbilityFlag & pCard->GetCardFlag()->Get()).Any() &&
+		pCard->GetCardFlag()->GetData(CardFlag::AbilityFlag) == GetInstanceID();
+}
+
+BOOL CTriggeredDiscoverAbility::IsFreeCastSpell(CCard* pCard, int nSpell, int nValue)
+{
+	// Only the spells cast from the hand (not Foretell, Escape, Disturb...), and an Adventure or the back face of a modal
+	// double-faced card only if its own mana value is N or less
+	CStackAbility* pSpell = pCard->GetSpells().GetAt(nSpell);
+	return pSpell->GetPlayableFrom() == ZoneId::Hand && (int)pSpell->GetCost().GetOriginalManaCost().GetTotal() <= nValue;
+}
+
+void CTriggeredDiscoverAbility::GetSelections(CActionContainer& actions,
+	CPlayer* pPlayer,
+	const TriggerContextType& triggerContext,
+	const TriggerInfo& info,
+	BOOL bSetNames) const
+{
+	BOOL Tricks = TRUE;
+
+	CPlayer* pController = GetController();
+	int nValue = triggerContext.nDiscoverValue;
+	CZone* pLib = pController->GetZoneById(ZoneId::Library);
+
+	// The cards above the discovered card (or the whole library if there's none)
+	int nOthers = 0;
+	CCard* pDiscovered = NULL;
+	for (int i = pLib->GetSize() - 1; i > -1; i--)
+	{
+		CCard* pCard = pLib->GetAt(i);
+		m_CardFlagModifier1.ApplyTo(pCard);
+		if (IsDiscoverable(pCard, nValue))
+		{
+			pDiscovered = pCard;
+			break;
+		}
+		++nOthers;
+	}
+
+	if (nOthers > 0)
+	{
+		CZoneModifier pModifier1 = CZoneModifier(GetGame(), ZoneId::Library, nOthers, CZoneModifier::RoleType::PrimaryPlayer,
+			CardPlacement::Top, CZoneModifier::RoleType::AllPlayers);
+		pModifier1.AddSelection(MinimumValue(nOthers), MaximumValue(nOthers), // select cards to reorder
+			CZoneModifier::RoleType::PrimaryPlayer, // select by
+			CZoneModifier::RoleType::PrimaryPlayer, // reveal to
+			NULL, // what cards
+			ZoneId::Exile, // if selected, move cards to
+			CZoneModifier::RoleType::PrimaryPlayer, // select by this player
+			CardPlacement::Top, // put selected cards on
+			MoveType::Others, // move type
+			CZoneModifier::RoleType::PrimaryPlayer); // order selected cards by this player
+		pModifier1.ApplyTo(pController);
+	}
+
+	// The discovered card, on top of the other exiled cards
+	if (pDiscovered)
+	{
+		CZoneModifier pModifier2 = CZoneModifier(GetGame(), ZoneId::Library, 1, CZoneModifier::RoleType::PrimaryPlayer,
+			CardPlacement::Top, CZoneModifier::RoleType::AllPlayers);
+		pModifier2.AddSelection(MinimumValue(1), MaximumValue(1),
+			CZoneModifier::RoleType::PrimaryPlayer,
+			CZoneModifier::RoleType::PrimaryPlayer,
+			NULL,
+			ZoneId::Exile,
+			CZoneModifier::RoleType::PrimaryPlayer,
+			CardPlacement::Top,
+			MoveType::Others,
+			CZoneModifier::RoleType::PrimaryPlayer);
+		pModifier2.ApplyTo(pController);
+	}
+
+	// Don't cast it: put it into your hand
+	{
+		TriggerContextType tempTriggerContext(triggerContext);
+		tempTriggerContext.SpellIndex = 99999;
+		tempTriggerContext.ActionIndex = 99999;
+
+		counted_ptr<TTriggeredAction<TriggerContextType>> cpAction(CreateTriggeredAction(tempTriggerContext, info));
+		ATLASSERT(cpAction);
+		if (bSetNames)
+		{
+			CString strActionName;
+			if (pDiscovered)
+				strActionName.Format(_T("put %s into your hand"), pDiscovered->GetCardName(TRUE));
+			else
+				strActionName.Format(_T("discover %d: no card found"), nValue);
+			cpAction->SetActionName(strActionName);
+		}
+		actions.Add(cpAction.GetPointer());
+	}
+
+	if (!pDiscovered)
+		return;
+
+	// Cast it without paying its mana cost (as cascade)
+	for (int i = 0; i < pDiscovered->GetSpells().GetSize(); ++i)
+	{
+		if (!IsFreeCastSpell(pDiscovered, i, nValue))
+			continue;
+
+		TriggerContextType tempTriggerContext(triggerContext);
+		tempTriggerContext.SpellIndex = i;
+		tempTriggerContext.AddReductionCost(pDiscovered);
+
+		pDiscovered->GetCardKeyword()->AddFreecast(TRUE);
+
+		std::auto_ptr<CActionContainer> pActionContainer(pDiscovered->GetSpells().GetAt(i)->GetAbilityActions(Tricks, TRUE));
+		if (!pActionContainer.get())
+			continue;
+
+		for (int j = 0; j < pActionContainer->GetSize(); ++j)
+		{
+			tempTriggerContext.ActionIndex = j;
+
+			counted_ptr<TTriggeredAction<TriggerContextType>> cpAction(CreateTriggeredAction(tempTriggerContext, info));
+			ATLASSERT(cpAction);
+
+			if (bSetNames)
+			{
+				CString strActionName;
+				strActionName.Format(_T("%s"), (pActionContainer->GetAt(j).GetPointer())->GetActionText());
+				cpAction->SetActionName(strActionName);
+			}
+
+			actions.Add(cpAction.GetPointer());
+		}
+	}
+}
+
+BOOL CTriggeredDiscoverAbility::ResolveSelection(CPlayer* pTriggeredPlayer, CTriggeredAction* pAction)
+{
+	if (!__super::ResolveSelection(pTriggeredPlayer, pAction))
+		return FALSE;
+
+	const TTriggeredAction<TriggerContextType>* pAction1 = (const TTriggeredAction<TriggerContextType>*)pAction;
+	const TriggerContextType& triggerContext(pAction1->GetTriggerContext());
+
+	CPlayer* pController = GetController();
+	int nValue = triggerContext.nDiscoverValue;
+	CZone* pExile = pController->GetZoneById(ZoneId::Exile);
+
+	// The discovered card is the last card exiled, if it's a nonland card with mana value N or less (rule 701.57c)
+	CCard* pDiscovered = pExile->GetTopCard();
+	if (pDiscovered && (!IsExiledByThis(pDiscovered) || !IsDiscoverable(pDiscovered, nValue)))
+		pDiscovered = NULL;
+
+	if (pDiscovered)
+	{
+		if (triggerContext.SpellIndex != 99999 && triggerContext.ActionIndex != 99999)
+		{
+			triggerContext.PerformAction(pDiscovered);
+			pDiscovered->GetCardKeyword()->AddFreecast(TRUE);
+		}
+
+		// (the cost reductions added in GetSelections)
+		for (int i = 0; i < pDiscovered->GetSpells().GetSize(); ++i)
+		{
+			if (!IsFreeCastSpell(pDiscovered, i, nValue))
+				continue;
+			TriggerContextType tempTriggerContext(triggerContext);
+			tempTriggerContext.SpellIndex = i;
+			tempTriggerContext.RemoveReductionCost(pDiscovered);
+		}
+
+		// If you don't cast it (or it couldn't be cast), put it into your hand
+		if (pDiscovered->GetZoneId() == ZoneId::Exile)
+		{
+			m_CardFlagModifier2.ApplyTo(pDiscovered);
+			CMoveCardModifier pToHand = CMoveCardModifier(ZoneId::Exile, ZoneId::Hand, TRUE);
+			pToHand.ApplyTo(pDiscovered);
+		}
+	}
+
+	// The rest on the bottom of your library in a random order
+	CMoveCardModifier pModifier3 = CMoveCardModifier(ZoneId::Exile, ZoneId::Library, TRUE);
+	pModifier3.SetToTop(FALSE);
+
+	CCountedCardContainer pContainer;
+	for (int i = 0; i < pExile->GetSize(); ++i)
+	{
+		CCard* pCard = pExile->GetAt(i);
+		if (IsExiledByThis(pCard))
+			pContainer.AddCard(pCard, CardPlacement::Top);
+	}
+
+	pContainer.Shuffle(pController);
+
+	for (int i = 0; i < pContainer.GetSize(); ++i)
+	{
+		m_CardFlagModifier2.ApplyTo(pContainer.GetAt(i));
+		pModifier3.ApplyTo(pContainer.GetAt(i));
+	}
+
+	if (!m_DiscoveredCallback.empty())
+		m_DiscoveredCallback(pDiscovered, pController);
+
+	return TRUE;
+}
+
+//____________________________________________________________________________
+//
 CTriggeredAllCounterSpellAbility::CTriggeredAllCounterSpellAbility(CCard* pCard)
 	: CTriggeredAbility(pCard)		
 	, m_pStackAction(NULL)

@@ -584,7 +584,10 @@ const LPCTSTR SingleCreatureType::s_Text[SingleCreatureType::_SingleTypeCount] =
 	_T("Hamster"),
 	_T("Tiefling"),
 	_T("Raccoon"),
-	_T("Mite")
+	_T("Mite"),
+	_T("Capybara"),
+	_T("Llama"),
+	_T("Snail")
 };
 
 //____________________________________________________________________________
@@ -649,7 +652,8 @@ const LPCTSTR PlaneswalkerType::s_Text[PlaneswalkerType::_SubtypeCount] =
 	_T("Mordenkainen"),
 	_T("Ellywick"),
 	_T("Wrenn"),
-	_T("Kaito")
+	_T("Kaito"),
+	_T("Quintorius")
 };
 //____________________________________________________________________________
 //

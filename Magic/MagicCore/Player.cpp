@@ -75,6 +75,7 @@ CPlayer::CPlayer(CGame* pGame)
 	, m_nCompletedDungeons(0)
 	, m_dwCompletedDungeons(0)
 	, m_nNonlandPermanentsEnteredThisTurn(0)
+	, m_nDescendedThisTurn(0)
 	, s_hTypes()
 	, s_hfromZones()
 	, s_htoZones()
@@ -1853,6 +1854,7 @@ void CPlayer::ResetTurnInfo()
 	m_nTurnDrawCount					= 0;
 	m_nPermanentsLeftBattlefieldThisTurn = 0;
 	m_nNonlandPermanentsEnteredThisTurn = 0;
+	m_nDescendedThisTurn = 0;
 	m_pCardsDrawnThisTurn.RemoveAll();
 	m_pLastDrawThisTurn					= NULL;
 	m_pDamageSourcesThisTurn.RemoveAll();

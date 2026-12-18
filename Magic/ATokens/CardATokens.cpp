@@ -234,6 +234,22 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CNightmareLandToken);
 		DEFINE_TOKEN(CElementalLandToken);
 		DEFINE_TOKEN(CPlantLandToken);
+		DEFINE_TOKEN(CBirdLandToken);
+		DEFINE_TOKEN(CLlamaLandToken);
+		DEFINE_TOKEN(CSharkLandToken);
+		DEFINE_TOKEN(CDinosaurLandToken);
+		DEFINE_TOKEN(CInsectLandToken);
+		DEFINE_TOKEN(CElementalCaveToken);
+		DEFINE_TOKEN(CGolemGlyphToken);
+		DEFINE_TOKEN(CBladewheelChariotVehicleToken);
+		DEFINE_TOKEN(CWatertightGondolaVehicleToken);
+		DEFINE_TOKEN(CDinosaurSlumberToken);
+		DEFINE_TOKEN(CDinosaurRoarToken);
+		DEFINE_TOKEN(CCareeningMineCartVehicleToken);
+		DEFINE_TOKEN(CMagmaticGalleonVehicleToken);
+		DEFINE_TOKEN(CSubterraneanSchoonerVehicleToken);
+		DEFINE_TOKEN(CTheBelligerentVehicleToken);
+		DEFINE_TOKEN(CFungusMycotyrantToken);
 						
 	} while (false);
 
@@ -3721,6 +3737,194 @@ CPlantLandToken::CPlantLandToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
 	GetCreatureKeyword()->AddTrample(FALSE);
 // Animation of WOE Restless Vinestalk (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CBirdLandToken::CBirdLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bird"), CardType::Creature,
+		CREATURE_TYPE(Bird), nID,
+		_T(""),
+		Power(2), Life(3))
+{
+	AddCardType(CardType::White | CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Animation of LCI Restless Anchorage (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CLlamaLandToken::CLlamaLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Llama"), CardType::Creature,
+		CREATURE_TYPE(Llama), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
+// Animation of LCI Restless Prairie (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CSharkLandToken::CSharkLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Shark"), CardType::Creature,
+		CREATURE_TYPE(Shark), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Blue | CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddDeathtouch(FALSE);
+// Animation of LCI Restless Reef (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CDinosaurLandToken::CDinosaurLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur"), CardType::Creature,
+		CREATURE_TYPE(Dinosaur), nID,
+		_T(""),
+		Power(3), Life(4))
+{
+	AddCardType(CardType::Red | CardType::Green, CardType::_ColorMask);
+// Animation of LCI Restless Ridgeline (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CInsectLandToken::CInsectLandToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Insect"), CardType::Creature,
+		CREATURE_TYPE(Insect), nID,
+		_T(""),
+		Power(2), Life(3))
+{
+	AddCardType(CardType::Black | CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Animation of LCI Restless Vents (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CElementalCaveToken::CElementalCaveToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Animation of LCI Cavernous Maw (until end of turn; the land stays a land)
+}
+
+//____________________________________________________________________________
+//
+CGolemGlyphToken::CGolemGlyphToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Golem"), CardType::Creature,
+		CREATURE_TYPE(Golem), nID,
+		_T(""),
+		Power(5), Life(4))
+{
+// Animation of the artifact enchanted by LCI Zoetic Glyph (while the Aura stays on the battlefield; it's still an artifact)
+}
+
+//____________________________________________________________________________
+//
+CBladewheelChariotVehicleToken::CBladewheelChariotVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Bladewheel Chariot"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+// Used by LCI Bladewheel Chariot (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CWatertightGondolaVehicleToken::CWatertightGondolaVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Watertight Gondola"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Used by LCI Watertight Gondola (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CDinosaurSlumberToken::CDinosaurSlumberToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur"), CardType::Creature,
+		CREATURE_TYPE(Dinosaur), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	GetCreatureKeyword()->AddReach(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by LCI Disturbed Slumber (a land that becomes a creature until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CDinosaurRoarToken::CDinosaurRoarToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Dinosaur), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+// Used by LCI Relic's Roar (an artifact that becomes a creature until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CCareeningMineCartVehicleToken::CCareeningMineCartVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Careening Mine Cart"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Used by LCI Careening Mine Cart (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CMagmaticGalleonVehicleToken::CMagmaticGalleonVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Magmatic Galleon"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+// Used by LCI Magmatic Galleon (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CSubterraneanSchoonerVehicleToken::CSubterraneanSchoonerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Subterranean Schooner"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(4))
+{
+// Used by LCI Subterranean Schooner (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CTheBelligerentVehicleToken::CTheBelligerentVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("The Belligerent"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+// Used by LCI The Belligerent (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CFungusMycotyrantToken::CFungusMycotyrantToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fungus"), CardType::Creature,
+		CREATURE_TYPE(Fungus), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by LCI Tendril of the Mycotyrant (a land that becomes a 0/0 Fungus creature with haste)
 }
 
 //____________________________________________________________________________
