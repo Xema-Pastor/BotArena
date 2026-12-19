@@ -325,6 +325,13 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CZombieRogueAToken);
 		DEFINE_TOKEN(CVampireRogueAToken);
 		DEFINE_TOKEN(CBeauToken);
+		DEFINE_TOKEN(CFishBToken);
+		DEFINE_TOKEN(COtterAToken);
+		DEFINE_TOKEN(CRabbitAToken);
+		DEFINE_TOKEN(CWallEToken);
+		DEFINE_TOKEN(CSwordAToken);
+		DEFINE_TOKEN(CSnailAToken);
+		DEFINE_TOKEN(CCragflameAToken);
 	} while (false);
 
 	return cpCard;
@@ -5382,6 +5389,119 @@ CBeauToken::CBeauToken(CGame* pGame, UINT nID)
 			new CardTypeComparer(CardType::_Land, false)));
 	AddAbility(cpAbility.GetPointer());
 // Outlaws of Thunder Junction version: Bonny Pall, Clearcutter.
+}
+
+//____________________________________________________________________________
+//
+CFishBToken::CFishBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fish"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Fish), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Bloomburrow version: used by Fountainport and the gifts of a tapped Fish.
+}
+
+//____________________________________________________________________________
+//
+COtterAToken::COtterAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Otter"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Otter), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue | CardType::Red, CardType::_ColorMask);
+
+	// Prowess (as Goblin Wizard (A))
+	typedef
+		TTriggeredAbility< CTriggeredModifyCreatureAbility, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("non-creatures")));
+	cpAbility->GetPowerModifier().SetPowerDelta(Power(+1));
+	cpAbility->GetLifeModifier().SetLifeDelta(Life(+1));
+	cpAbility->GetLifeModifier().SetPreventable(PreventableType::NotPreventable);
+	cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+	AddAbility(cpAbility.GetPointer());
+// Bloomburrow version: used by Ral, Crackling Wit.
+}
+
+//____________________________________________________________________________
+//
+CRabbitAToken::CRabbitAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rabbit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Rabbit), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Bloomburrow version: used by Carrot Cake and other BLB cards.
+}
+
+//____________________________________________________________________________
+//
+CWallEToken::CWallEToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wall"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Wall), nID,
+		_T(""),
+		Power(0), Life(4))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddDefender(FALSE);
+// Bloomburrow version: used by Builder's Talent.
+}
+
+//____________________________________________________________________________
+//
+CSwordAToken::CSwordAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Sword"), CardType::Artifact | CardType::Equipment | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// Equipped creature gets +1/+1. Equip {2} (as Icingdeath, Frost Tongue)
+	counted_ptr<CEquipAbility> cpAbility(::CreateObject<CEquipAbility>(this, _T("2")));
+	cpAbility->AddCreatureModifier(new CPowerModifier(Power(+1), FALSE));
+	cpAbility->AddCreatureModifier(new CLifeModifier(Life(+1), this, PreventableType::NotPreventable, DamageType::NotDealingDamage, FALSE));
+	cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+	AddAbility(cpAbility.GetPointer());
+// Bloomburrow version: used by Blacksmith's Talent.
+}
+
+//____________________________________________________________________________
+//
+CSnailAToken::CSnailAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Snail"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Snail), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Used by Wick, the Whorled Mind (BLB)
+}
+
+//____________________________________________________________________________
+//
+CCragflameAToken::CCragflameAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cragflame"), CardType::Artifact | CardType::Equipment | CardType::Legendary | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// Equipped creature gets +1/+1 and has vigilance, trample, and haste. Equip {2} (as Sword (A) and Loxodon Warhammer)
+	counted_ptr<CEquipAbility> cpAbility(::CreateObject<CEquipAbility>(this, _T("2")));
+	cpAbility->AddCreatureModifier(new CPowerModifier(Power(+1), FALSE));
+	cpAbility->AddCreatureModifier(new CLifeModifier(Life(+1), this, PreventableType::NotPreventable, DamageType::NotDealingDamage, FALSE));
+	cpAbility->AddCreatureModifier(new CCreatureKeywordModifier(CreatureKeyword::Vigilance, true, false));
+	cpAbility->AddCreatureModifier(new CCreatureKeywordModifier(CreatureKeyword::Trample, true, false));
+	cpAbility->AddCreatureModifier(new CCreatureKeywordModifier(CreatureKeyword::Haste, true, false));
+	cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+	AddAbility(cpAbility.GetPointer());
+// Bloomburrow version: used by Mabel, Heir to Cragflame.
 }
 
 //____________________________________________________________________________

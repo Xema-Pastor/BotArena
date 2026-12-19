@@ -412,6 +412,13 @@ BEGIN
     IDS_STRING55310         "Zombie Rogue (A)\n{U}{B}\nCreature - Zombie Rogue\nToken\n\n2/2"
     IDS_STRING55311         "Vampire Rogue (A)\n{B}\nCreature - Vampire Rogue\nToken\nLifelink\n1/1"
     IDS_STRING55312         "Beau\n{U}\nLegendary Creature - Ox\nToken\nBeau's power and toughness are each equal to the number of lands you control.\n0/0"
+    IDS_STRING55313         "Fish (B)\n{U}\nCreature - Fish\nToken\n\n1/1"
+    IDS_STRING55314         "Otter (A)\n{U}{R}\nCreature - Otter\nToken\nProwess\n1/1"
+    IDS_STRING55315         "Rabbit (A)\n{W}\nCreature - Rabbit\nToken\n\n1/1"
+    IDS_STRING55316         "Wall (E)\n{W}\nCreature - Wall\nToken\nDefender\n0/4"
+    IDS_STRING55317         "Sword (A)\n\nArtifact - Equipment\nToken\nEquipped creature gets +1/+1.\rEquip {2}"
+    IDS_STRING55318         "Snail (A)\n{B}\nCreature - Snail\nToken\n\n1/1"
+    IDS_STRING55319         "Cragflame (A)\n\nLegendary Artifact - Equipment\nToken\nEquipped creature gets +1/+1 and has vigilance, trample, and haste.\rEquip {2}"
 END
 
 #endif    // English (United States) resources

@@ -256,6 +256,7 @@
 #define IDS_STRING64239                 64239
 #define IDS_STRING64240                 64240
 #define IDS_STRING64241                 64241
+#define IDS_STRING64242                 64242
 #define IDI_MODULE                      64998
 #define IDI_LARGE_MODULE                64999
 

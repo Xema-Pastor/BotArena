@@ -89,6 +89,9 @@ void CStack::AddAction(CStackAbilityAction* pAction)
 			//pAction->GetController()->AddTurnCastedSpellTypes(pCard->GetCardType());
 		
 			m_cpCastSpellEventSource->FireEvent(pCard);
+
+			// Expend (Bloomburrow): the mana spent to cast spells this turn
+			CExpendSupport::OnSpellCast(pCard, pAction->GetController(), (int)pAction->GetCostManaPool().GetTotal());
 		}
 	}
 	else if (isCycling)

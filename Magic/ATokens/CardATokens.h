@@ -1768,3 +1768,10 @@ class CSpiritHauntingToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CTangleTumblerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTangleTumblerVehicleToken);
+};
+
+//____________________________________________________________________________
+//

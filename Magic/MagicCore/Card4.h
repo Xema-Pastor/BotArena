@@ -1292,3 +1292,21 @@ public:
 	// The number of crimes pPlayer committed this turn
 	static int CountCrimesThisTurn(const CPlayer* pPlayer);
 };
+
+//____________________________________________________________________________
+//
+// Expend (Bloomburrow): "You expend N as you spend your Nth total mana to cast spells during a turn." CStack::AddAction calls
+// OnSpellCast with the mana paid for each spell cast (copies are not cast). It adds it to the total of the player this turn and
+// fires EXPEND_4_TRIGGER_ID / EXPEND_8_TRIGGER_ID on the spell's card when the total reaches 4 / 8 ("Whenever you expend 4": a
+// CSpecialTrigger with SetTriggerIndex and a CardControllerComparer, as "whenever you commit a crime").
+#define EXPEND_4_TRIGGER_ID		60397
+#define EXPEND_8_TRIGGER_ID		60398
+
+class CORE_EXPORT CExpendSupport
+{
+public:
+	// pController cast the spell pSpell paying nMana mana
+	static void OnSpellCast(CCard* pSpell, CPlayer* pController, int nMana);
+	// The total mana pPlayer spent to cast spells this turn
+	static int GetManaSpentThisTurn(const CPlayer* pPlayer);
+};

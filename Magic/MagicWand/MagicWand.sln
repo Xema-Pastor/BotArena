@@ -1025,6 +1025,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Outlaws of Thunder Junction
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OutlawsOfThunderJunction", "..\OutlawsOfThunderJunction\OutlawsOfThunderJunction.vcxproj", "{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Bloomburrow", "Bloomburrow", "{4F1818EE-DD83-4FBD-940D-78EF4B2D6EE3}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Bloomburrow", "..\Bloomburrow\Bloomburrow.vcxproj", "{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1956,6 +1960,12 @@ Global
 		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Release|Win32.Build.0 = Release|Win32
 		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Template|Win32.ActiveCfg = Release|Win32
 		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Template|Win32.Build.0 = Release|Win32
+		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7}.Debug|Win32.ActiveCfg = Debug|Win32
+		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7}.Debug|Win32.Build.0 = Debug|Win32
+		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7}.Release|Win32.ActiveCfg = Release|Win32
+		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7}.Release|Win32.Build.0 = Release|Win32
+		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7}.Template|Win32.ActiveCfg = Release|Win32
+		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2171,6 +2181,8 @@ Global
 		{161FABFA-F571-4271-BEB1-B733D8DCE854} = {8C0E5A12-EB10-43BB-943E-B7EE8819DF0E}
 		{9CA190FA-63B8-4415-B051-B12AA92F99CE} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB} = {9CA190FA-63B8-4415-B051-B12AA92F99CE}
+		{4F1818EE-DD83-4FBD-940D-78EF4B2D6EE3} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7} = {4F1818EE-DD83-4FBD-940D-78EF4B2D6EE3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

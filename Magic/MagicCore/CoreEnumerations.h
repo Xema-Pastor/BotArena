@@ -1596,6 +1596,8 @@ struct CORE_EXPORT SingleCreatureType
 		Porcupine,
 		Possum,
 		Varmint,
+		Skunk,
+		Weasel,
 
 		_SingleTypeCount,
 	};

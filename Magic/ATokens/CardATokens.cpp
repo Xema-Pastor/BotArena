@@ -255,6 +255,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CLuxuriousLocomotiveVehicleToken);
 		DEFINE_TOKEN(CMobileHomesteadVehicleToken);
 		DEFINE_TOKEN(CSpiritHauntingToken);
+		DEFINE_TOKEN(CTangleTumblerVehicleToken);
 						
 	} while (false);
 
@@ -3990,6 +3991,18 @@ CSpiritHauntingToken::CSpiritHauntingToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Blue, CardType::_ColorMask);
 	GetCreatureKeyword()->AddFlying(FALSE);
 // Animation of OTJ Emergent Haunting (IsAlsoA: the enchantment becomes a 3/3 Spirit creature with flying)
+}
+
+//____________________________________________________________________________
+//
+CTangleTumblerVehicleToken::CTangleTumblerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Tangle Tumbler"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(6))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Used by BLB Tangle Tumbler (the creature it becomes, as CCrewSupport::Animate).
 }
 
 //____________________________________________________________________________

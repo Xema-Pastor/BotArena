@@ -3099,3 +3099,50 @@ int CCrimeSupport::CountCrimesThisTurn(const CPlayer* pPlayer)
 		return 0;
 	return it->second.second;
 }
+
+//____________________________________________________________________________
+//
+// The mana each player spent to cast spells: the turn and the total that turn
+static std::map<const CPlayer*, std::pair<int, int> >& GetExpendTotals()
+{
+	static std::map<const CPlayer*, std::pair<int, int> > totals;
+	return totals;
+}
+
+void CExpendSupport::OnSpellCast(CCard* pSpell, CPlayer* pController, int nMana)
+{
+	if (!pSpell || !pController || nMana <= 0)
+		return;
+
+	int nTurn = pSpell->GetGame()->GetGameTurnNumber();
+	std::pair<int, int>& total = GetExpendTotals()[pController];
+	if (total.first != nTurn)
+	{
+		total.first = nTurn;
+		total.second = 0;
+	}
+	int nBefore = total.second;
+	total.second += nMana;
+
+	// "Whenever you expend 4" / "Whenever you expend 8"
+	if (nBefore < 4 && total.second >= 4)
+	{
+		CSpecialEffectModifier expendEffect(pSpell, EXPEND_4_TRIGGER_ID);
+		expendEffect.ApplyTo(pSpell);
+	}
+	if (nBefore < 8 && total.second >= 8)
+	{
+		CSpecialEffectModifier expendEffect(pSpell, EXPEND_8_TRIGGER_ID);
+		expendEffect.ApplyTo(pSpell);
+	}
+}
+
+int CExpendSupport::GetManaSpentThisTurn(const CPlayer* pPlayer)
+{
+	if (!pPlayer)
+		return 0;
+	std::map<const CPlayer*, std::pair<int, int> >::const_iterator it = GetExpendTotals().find(pPlayer);
+	if (it == GetExpendTotals().end() || it->second.first != pPlayer->GetGame()->GetGameTurnNumber())
+		return 0;
+	return it->second.second;
+}

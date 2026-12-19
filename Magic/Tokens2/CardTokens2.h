@@ -2348,3 +2348,52 @@ class CBeauToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CFishBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFishBToken);
+};
+
+//____________________________________________________________________________
+//
+class COtterAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COtterAToken);
+};
+
+//____________________________________________________________________________
+//
+class CRabbitAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRabbitAToken);
+};
+
+//____________________________________________________________________________
+//
+class CWallEToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWallEToken);
+};
+
+//____________________________________________________________________________
+//
+class CSwordAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSwordAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSnailAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSnailAToken);
+};
+
+//____________________________________________________________________________
+//
+class CCragflameAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCragflameAToken);
+};
+
+//____________________________________________________________________________
+//

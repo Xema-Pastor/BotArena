@@ -342,6 +342,7 @@ BEGIN
     IDS_STRING64239         "Luxurious Locomotive (Vehicle)\n\nArtifact Creature\nToken\n\n6/5"
     IDS_STRING64240         "Mobile Homestead (Vehicle)\n\nArtifact Creature\nToken\n\n3/3"
     IDS_STRING64241         "Spirit (Haunting)\n{U}\nCreature - Spirit\nToken\nFlying\n3/3"
+    IDS_STRING64242         "Tangle Tumbler (Vehicle)\n\nArtifact Creature\nToken\nVigilance\n6/6"
 END
 
 
