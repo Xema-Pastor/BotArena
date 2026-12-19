@@ -403,6 +403,15 @@ BEGIN
     IDS_STRING55301         "Detective (A)\n{WU}\nCreature - Detective\nToken\n\n2/2"
     IDS_STRING55302         "Spider (G)\n{BG}\nCreature - Spider\nToken\nReach, menace\n2/1"
     IDS_STRING55303         "Voja Fenstalker\n{GW}\nLegendary Creature - Wolf\nToken\nTrample\n5/5"
+    IDS_STRING55304         "Mercenary (A)\n{R}\nCreature - Mercenary\nToken\n{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.\n1/1"
+    IDS_STRING55305         "Ox (B)\n{W}\nCreature - Ox\nToken\n\n2/2"
+    IDS_STRING55306         "Varmint (A)\n{G}\nCreature - Varmint\nToken\n\n2/1"
+    IDS_STRING55307         "Elemental (BJ)\n{G}\nCreature - Elemental\nToken\n\n0/0"
+    IDS_STRING55308         "Sheep (A)\n{W}\nCreature - Sheep\nToken\n\n1/1"
+    IDS_STRING55309         "Scorpion Dragon (A)\n{R}\nCreature - Scorpion Dragon\nToken\nFlying, haste\n4/4"
+    IDS_STRING55310         "Zombie Rogue (A)\n{U}{B}\nCreature - Zombie Rogue\nToken\n\n2/2"
+    IDS_STRING55311         "Vampire Rogue (A)\n{B}\nCreature - Vampire Rogue\nToken\nLifelink\n1/1"
+    IDS_STRING55312         "Beau\n{U}\nLegendary Creature - Ox\nToken\nBeau's power and toughness are each equal to the number of lands you control.\n0/0"
 END
 
 #endif    // English (United States) resources

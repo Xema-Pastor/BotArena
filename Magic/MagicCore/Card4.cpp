@@ -2792,3 +2792,310 @@ CCard* CCloakSupport::TurnFaceUp(CCard* pPermanent)
 	modifier.ApplyTo(pCard);
 	return pCard;
 }
+
+//____________________________________________________________________________
+//
+// Every card with plot registers its Plot support here (see Find)
+static std::map<const CCard*, CPlotSupport*>& GetPlotSupports()
+{
+	static std::map<const CCard*, CPlotSupport*> plotSupports;
+	return plotSupports;
+}
+
+CPlotSupport::CPlotSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_nPlottedTurn(-1)
+	, m_bPlottedCard(FALSE)
+	, m_bCastPlotted(FALSE)
+	, m_bPlottedPermanent(FALSE)
+	, m_cpAListener(VAR_NAME(m_cpAListener), CardMovementEventSource::Listener::EventCallback(this, &CPlotSupport::OnZoneChanged))
+{
+	GetPlotSupports()[pCard] = this;
+	pCard->GetMovedEventSource()->AddListener(m_cpAListener.GetPointer());
+}
+
+CPlotSupport::~CPlotSupport()
+{
+	std::map<const CCard*, CPlotSupport*>::iterator it = GetPlotSupports().find(m_pCard);
+	if (it != GetPlotSupports().end() && it->second == this)
+		GetPlotSupports().erase(it);
+}
+
+CPlotSupport* CPlotSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CPlotSupport*>::const_iterator it = GetPlotSupports().find(pCard);
+	return it != GetPlotSupports().end() ? it->second : NULL;
+}
+
+BOOL CPlotSupport::IsPlottedSpell(const CAbility* pAbility)
+{
+	return pAbility && pAbility->GetAbilityName() == PLOTTED_ABILITY_NAME;
+}
+
+BOOL CPlotSupport::IsCardPlotted(const CCard* pCard)
+{
+	CPlotSupport* pPlot = Find(pCard);
+	return pPlot && pPlot->IsPlottedCard();
+}
+
+int CPlotSupport::CountPlotted(const CPlayer* pPlayer)
+{
+	if (!pPlayer)
+		return 0;
+	int nCount = 0;
+	CZone* pExile = pPlayer->GetZoneById(ZoneId::Exile);
+	for (int i = 0; i < pExile->GetSize(); ++i)
+		if (IsCardPlotted(pExile->GetAt(i)))
+			++nCount;
+	return nCount;
+}
+
+// The plot cost reduced by {2} (Doc Aurlock): only the generic part (the leading number)
+static CString ReducePlotCost(LPCTSTR strPlotCost)
+{
+	CString strCost(strPlotCost);
+	int nDigits = 0;
+	while (nDigits < strCost.GetLength() && _istdigit(strCost[nDigits]))
+		++nDigits;
+	int nGeneric = nDigits > 0 ? _ttoi(strCost.Left(nDigits)) : 0;
+	CString strRest = strCost.Mid(nDigits);
+	nGeneric = nGeneric > 2 ? nGeneric - 2 : 0;
+	if (nGeneric > 0)
+	{
+		CString strGeneric;
+		strGeneric.Format(_T("%d"), nGeneric);
+		return strGeneric + strRest;
+	}
+	return strRest.IsEmpty() ? CString(_T("0")) : strRest;
+}
+
+void CPlotSupport::AddPlotAbility(LPCTSTR strPlotCost, BOOL bDocAurlock)
+{
+	// "You may pay [cost] and exile this card from your hand. Plot only as a sorcery." (an activated ability from the hand, as
+	// Foretell)
+	CString strCost = bDocAurlock ? ReducePlotCost(strPlotCost) : CString(strPlotCost);
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(m_pCard, (LPCTSTR)strCost));
+	cpAbility->SetPlayableFrom(ZoneId::Hand);
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	cpAbility->SetAbilityName(PLOT_ABILITY_NAME);
+	if (bDocAurlock)
+		cpAbility->SetAbilityText(_T("Plot, {2} less with Doc Aurlock (exile it from your hand; cast it on a later turn without paying its mana cost). Activates"));
+	else
+		cpAbility->SetAbilityText(_T("Plot (exile it from your hand; cast it on a later turn without paying its mana cost). Activates"));
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(cpAbility.GetPointer(),
+			bDocAurlock ? CPlayableIfTrait::PlayableCallback(this, &CPlotSupport::CanPlotDocAurlock)
+						: CPlayableIfTrait::PlayableCallback(this, &CPlotSupport::CanPlot)));
+	cpAbility->Add(cpTrait.GetPointer());
+
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CPlotSupport::BeforePlot));
+	m_pCard->AddAbility(cpAbility.GetPointer());
+}
+
+void CPlotSupport::SetPlottedSpell(CSpell* pSpell)
+{
+	// Cast only from exile, as a sorcery, on a later turn, while the card is plotted
+	pSpell->SetPlayableFrom(ZoneId::Exile);
+	pSpell->SetMainSpell(FALSE);
+	pSpell->SetAbilityName(PLOTTED_ABILITY_NAME);
+	pSpell->SetAbilityText(_T("Casts plotted (from exile, without paying its mana cost)"));
+	if (pSpell->GetAbilityType() == AbilityType::Instant)
+		pSpell->SetAbilityType(m_pCard->GetCardType().IsCreature() ? AbilityType::Creature :
+			m_pCard->GetCardType().IsArtifact() ? AbilityType::Artifact :
+			m_pCard->GetCardType().IsEnchantment() ? AbilityType::Enchantment : AbilityType::Sorcery);
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(pSpell,
+			CPlayableIfTrait::PlayableCallback(this, &CPlotSupport::CanCastPlotted)));
+	pSpell->Add(cpTrait.GetPointer());
+}
+
+CSpell* CPlotSupport::AddPlot(LPCTSTR strPlotCost)
+{
+	AddPlotAbility(strPlotCost, FALSE);
+	AddPlotAbility(strPlotCost, TRUE);
+
+	counted_ptr<CSpell> cpSpell(
+		::CreateObject<CSpell>(m_pCard, m_pCard->GetSpells().GetAt(0)->GetAbilityType(), PLOTTED_SPELL_COST, TRUE));
+	SetPlottedSpell(cpSpell.GetPointer());
+	m_pCard->AddSpell(cpSpell.GetPointer());
+	return cpSpell.GetPointer();
+}
+
+void CPlotSupport::AddPlot(LPCTSTR strPlotCost, CSpell* pPlottedSpell)
+{
+	AddPlotAbility(strPlotCost, FALSE);
+	AddPlotAbility(strPlotCost, TRUE);
+	SetPlottedSpell(pPlottedSpell);
+}
+
+BOOL CPlotSupport::IsPlottedCard() const
+{
+	return m_bPlottedCard && m_pCard->GetZoneId() == ZoneId::Exile;
+}
+
+BOOL CPlotSupport::IsCastPlotted() const
+{
+	ZoneId zone = m_pCard->GetZoneId();
+	if (zone == ZoneId::Stack)
+		return m_bCastPlotted;
+	return m_bPlottedPermanent && zone == ZoneId::Battlefield;
+}
+
+// Does pPlayer control Doc Aurlock, Grizzled Genius ("Plotting cards from your hand costs {2} less")?
+static BOOL ControlsDocAurlock(const CPlayer* pPlayer)
+{
+	if (!pPlayer)
+		return FALSE;
+	CZone* pBattlefield = pPlayer->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetPrintedCardName() == _T("Doc Aurlock, Grizzled Genius"))
+			return TRUE;
+	return FALSE;
+}
+
+BOOL CPlotSupport::CanPlot(BOOL bIncludeTricks)
+{
+	// Only from the hand (the ability is activated as a sorcery)
+	return m_pCard->GetZoneId() == ZoneId::Hand;
+}
+
+BOOL CPlotSupport::CanPlotDocAurlock(BOOL bIncludeTricks)
+{
+	return m_pCard->GetZoneId() == ZoneId::Hand && ControlsDocAurlock(m_pCard->GetController());
+}
+
+BOOL CPlotSupport::CanCastPlotted(BOOL bIncludeTricks)
+{
+	// On a later turn than the one it was plotted
+	return IsPlottedCard() && m_pCard->GetGame()->GetGameTurnNumber() != m_nPlottedTurn;
+}
+
+BOOL CPlotSupport::MakePlotted(CPlayer* pByPlayer)
+{
+	if (m_pCard->GetZoneId() != ZoneId::Exile)
+		m_pCard->Move(m_pCard->GetOwner()->GetZoneById(ZoneId::Exile), pByPlayer, MoveType::Others);
+	if (m_pCard->GetZoneId() != ZoneId::Exile)
+		return FALSE;
+
+	// The move cleared the flags (OnZoneChanged): it's plotted now
+	m_bPlottedCard = TRUE;
+	m_nPlottedTurn = m_pCard->GetGame()->GetGameTurnNumber();
+
+	// "When this card becomes plotted"
+	CSpecialEffectModifier plotEffect(m_pCard, PLOT_TRIGGER_ID);
+	plotEffect.ApplyTo(m_pCard);
+	return TRUE;
+}
+
+bool CPlotSupport::BeforePlot(CAbilityAction* pAction)
+{
+	if (m_pCard->GetZoneId() != ZoneId::Hand)
+		return true;
+
+	MakePlotted(pAction->GetController());
+	return true;
+}
+
+void CPlotSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
+{
+	if (pCard != m_pCard || !pFromZone || !pToZone)
+		return;
+
+	ZoneId from = pFromZone->GetZoneId();
+	ZoneId to = pToZone->GetZoneId();
+
+	if (to == ZoneId::Stack)
+	{
+		// Only the plotted spell can be cast from exile while the card is plotted
+		m_bCastPlotted = (from == ZoneId::Exile && m_bPlottedCard);
+		m_bPlottedCard = FALSE;
+		m_bPlottedPermanent = FALSE;
+		return;
+	}
+
+	if (from == ZoneId::Stack && to == ZoneId::Battlefield)
+	{
+		m_bPlottedPermanent = m_bCastPlotted;
+		m_bCastPlotted = FALSE;
+		return;
+	}
+
+	// Any other move: it isn't plotted any more (MakePlotted sets it again once the card is in exile)
+	m_bPlottedCard = FALSE;
+	m_bCastPlotted = FALSE;
+	m_bPlottedPermanent = FALSE;
+}
+
+//____________________________________________________________________________
+//
+// The crimes of each player: the turn and the number of crimes that turn
+static std::map<const CPlayer*, std::pair<int, int> >& GetCrimes()
+{
+	static std::map<const CPlayer*, std::pair<int, int> > crimes;
+	return crimes;
+}
+
+BOOL CCrimeSupport::IsCrime(const CPlayer* pController, const CSubjectGroup& group)
+{
+	if (!pController)
+		return FALSE;
+
+	for (CSubjectGroup::PlayerSubjectIterator it = group.PlayerSubjectBegin(); it != group.PlayerSubjectEnd(); ++it)
+	{
+		const CPlayer* pPlayer = *it;
+		if (pPlayer && pPlayer != pController)
+			return TRUE;
+	}
+
+	for (CSubjectGroup::CardSubjectIterator it = group.CardSubjectBegin(); it != group.CardSubjectEnd(); ++it)
+	{
+		const CCard* pCard = it->GetPointer();
+		if (!pCard)
+			continue;
+		ZoneId zone = pCard->GetZoneId();
+		if ((zone == ZoneId::Battlefield || zone == ZoneId::Stack) && pCard->GetController() && pCard->GetController() != pController)
+			return TRUE;
+		if (zone == ZoneId::Graveyard && pCard->GetOwner() && pCard->GetOwner() != pController)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+void CCrimeSupport::OnTargets(CCard* pSource, CPlayer* pController, const CSubjectGroup* pGroup1, const CSubjectGroup* pGroup2)
+{
+	if (!pSource || !pController)
+		return;
+	if (!(pGroup1 && IsCrime(pController, *pGroup1)) && !(pGroup2 && IsCrime(pController, *pGroup2)))
+		return;
+
+	int nTurn = pSource->GetGame()->GetGameTurnNumber();
+	std::pair<int, int>& crimes = GetCrimes()[pController];
+	if (crimes.first != nTurn)
+	{
+		crimes.first = nTurn;
+		crimes.second = 0;
+	}
+	++crimes.second;
+
+	// "Whenever you commit a crime"
+	CSpecialEffectModifier crimeEffect(pSource, CRIME_TRIGGER_ID);
+	crimeEffect.ApplyTo(pSource);
+}
+
+BOOL CCrimeSupport::HasCommittedCrimeThisTurn(const CPlayer* pPlayer)
+{
+	return CountCrimesThisTurn(pPlayer) > 0;
+}
+
+int CCrimeSupport::CountCrimesThisTurn(const CPlayer* pPlayer)
+{
+	if (!pPlayer)
+		return 0;
+	std::map<const CPlayer*, std::pair<int, int> >::const_iterator it = GetCrimes().find(pPlayer);
+	if (it == GetCrimes().end() || it->second.first != pPlayer->GetGame()->GetGameTurnNumber())
+		return 0;
+	return it->second.second;
+}

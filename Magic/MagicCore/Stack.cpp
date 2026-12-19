@@ -143,6 +143,22 @@ void CStack::AddAction(CStackAbilityAction* pAction)
 			}
 		}
 	}
+
+	// Crime (Outlaws of Thunder Junction, rule 700.13): a spell or ability that targets an opponent, anything an opponent
+	// controls or a card in an opponent's graveyard
+	if (pAction->IsTargeting())
+	{
+		const CTargetActionCommon* pTargetAction = dynamic_cast<const CTargetActionCommon*>(pAction);
+		if (pTargetAction)
+			CCrimeSupport::OnTargets(pCard, pAction->GetController(), &pTargetAction->GetTargetGroup(), NULL);
+	}
+	else if (pAction->IsDoubleTargeting())
+	{
+		const CDoubleTargetActionCommon* pTargetAction = dynamic_cast<const CDoubleTargetActionCommon*>(pAction);
+		if (pTargetAction)
+			CCrimeSupport::OnTargets(pCard, pAction->GetController(), &pTargetAction->GetTargetGroup1(),
+				&pTargetAction->GetTargetGroup2());
+	}
 }
 
 const CStackAbilityAction* CStack::GetTopAction() const

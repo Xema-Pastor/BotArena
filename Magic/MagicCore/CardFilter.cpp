@@ -291,6 +291,18 @@ CreatureTypeComparer::CreatureTypeComparer(const CreatureType& creatureType, boo
 {
 }
 
+OutlawComparer::OutlawComparer()
+	: CreatureTypeComparer(GetOutlawTypes(), false)
+{
+}
+
+CreatureType OutlawComparer::GetOutlawTypes()
+{
+	CreatureType types = CREATURE_TYPE4(Assassin, Mercenary, Pirate, Rogue);
+	types.AddType(SingleCreatureType::Warlock);
+	return types;
+}
+
 bool CreatureTypeComparer::operator()(const CCard* pCard) const
 {
 	if (pCard->GetCardType().IsCreature())
@@ -1373,6 +1385,7 @@ void CCardFilter::AddPredefinedFilters()
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Sphere"), _T("Spheres"), new CardTypeComparer(CardType::Sphere, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Cave"), _T("Caves"), new CardTypeComparer(CardType::Cave, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Case"), _T("Cases"), new CardTypeComparer(CardType::Case, false))));
+		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("an outlaw"), _T("outlaws"), new OutlawComparer())));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Gate"), _T("Gates"), new CardTypeComparer(CardType::Gate, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Lair"), _T("Lairs"), new CardTypeComparer(CardType::Lair, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Locus"), _T("Loci"), new CardTypeComparer(CardType::Locus, false))));

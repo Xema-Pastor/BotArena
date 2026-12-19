@@ -1021,6 +1021,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Murders at Karlov Manor", "
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MurdersAtKarlovManor", "..\MurdersAtKarlovManor\MurdersAtKarlovManor.vcxproj", "{161FABFA-F571-4271-BEB1-B733D8DCE854}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Outlaws of Thunder Junction", "Outlaws of Thunder Junction", "{9CA190FA-63B8-4415-B051-B12AA92F99CE}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OutlawsOfThunderJunction", "..\OutlawsOfThunderJunction\OutlawsOfThunderJunction.vcxproj", "{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1946,6 +1950,12 @@ Global
 		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Release|Win32.Build.0 = Release|Win32
 		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Template|Win32.ActiveCfg = Release|Win32
 		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Template|Win32.Build.0 = Release|Win32
+		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Debug|Win32.ActiveCfg = Debug|Win32
+		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Debug|Win32.Build.0 = Debug|Win32
+		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Release|Win32.ActiveCfg = Release|Win32
+		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Release|Win32.Build.0 = Release|Win32
+		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Template|Win32.ActiveCfg = Release|Win32
+		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2159,6 +2169,8 @@ Global
 		{686588CB-2952-41ED-9EC7-F699A10F8753} = {C2E8A1EC-BC00-44A8-BE0D-4AE57CAEAD7E}
 		{8C0E5A12-EB10-43BB-943E-B7EE8819DF0E} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{161FABFA-F571-4271-BEB1-B733D8DCE854} = {8C0E5A12-EB10-43BB-943E-B7EE8819DF0E}
+		{9CA190FA-63B8-4415-B051-B12AA92F99CE} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{E132E0F5-C4F4-4D36-AF88-804587B9A7DB} = {9CA190FA-63B8-4415-B051-B12AA92F99CE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

@@ -252,6 +252,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CFungusMycotyrantToken);
 		DEFINE_TOKEN(CGorgonCaseToken);
 		DEFINE_TOKEN(CKyloxsVoltstriderVehicleToken);
+		DEFINE_TOKEN(CLuxuriousLocomotiveVehicleToken);
+		DEFINE_TOKEN(CMobileHomesteadVehicleToken);
+		DEFINE_TOKEN(CSpiritHauntingToken);
 						
 	} while (false);
 
@@ -3952,6 +3955,41 @@ CKyloxsVoltstriderVehicleToken::CKyloxsVoltstriderVehicleToken(CGame* pGame, UIN
 		Power(4), Life(4))
 {
 // Used by MKM Kylox's Voltstrider (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CLuxuriousLocomotiveVehicleToken::CLuxuriousLocomotiveVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Luxurious Locomotive"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+// Used by OTJ Luxurious Locomotive (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CMobileHomesteadVehicleToken::CMobileHomesteadVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Mobile Homestead"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Used by OTJ Mobile Homestead (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CSpiritHauntingToken::CSpiritHauntingToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Animation of OTJ Emergent Haunting (IsAlsoA: the enchantment becomes a 3/3 Spirit creature with flying)
 }
 
 //____________________________________________________________________________

@@ -300,6 +300,56 @@ protected:
 	CString m_strCreature;
 	UINT m_uID;
 };
+
+//____________________________________________________________________________
+//
+// Saddle N (Outlaws of Thunder Junction, rule 702.171): "Tap any number of other untapped creatures you control with total power N
+// or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery." As Crew: the cost is CCost::AddCrewCost. The
+// Mount has a CSaddleSupport member (initialized with the card) and calls AddSaddleAbility(N).
+// The Mount is saddled until end of turn or until it leaves the battlefield. It remembers the creatures that saddled it this turn
+// (SaddledIt, GetSaddlers: "a creature that saddled it this turn"). Becoming saddled fires SADDLE_TRIGGER_ID on the Mount
+// ("Whenever this creature becomes saddled": a CSpecialTrigger with SetTriggerIndex, as "whenever you exert");
+// GetSaddledCountThisTurn() is 1 the first time each turn. "Whenever this creature attacks while saddled": an attack trigger whose
+// context checks IsSaddled().
+#define SADDLE_ABILITY_NAME		_T("Saddle")
+#define SADDLE_TRIGGER_ID		60367
+
+class CORE_EXPORT CSaddleSupport
+{
+public:
+	CSaddleSupport(CCard* pMount);
+	virtual ~CSaddleSupport();
+
+	// The saddle support of a Mount (NULL if the card doesn't have saddle)
+	static CSaddleSupport* Find(const CCard* pCard);
+	// Is the card a saddled Mount?
+	static BOOL IsCardSaddled(const CCard* pCard);
+
+	// Adds the saddle ability to the Mount; returns it
+	CAbility* AddSaddleAbility(int nSaddle);
+
+	// Is the Mount saddled (this turn, on the battlefield)?
+	BOOL IsSaddled() const;
+	// Did pCard saddle the Mount this turn?
+	BOOL SaddledIt(const CCard* pCard) const;
+	// The creatures that saddled the Mount this turn and are still on the battlefield
+	void GetSaddlers(std::vector<CCard*>& saddlers) const;
+	// The number of times the Mount became saddled this turn
+	int GetSaddledCountThisTurn() const;
+
+	// The Mount becomes saddled (the saddle ability, or an effect); pSaddlers: the creatures that saddled it (may be NULL)
+	void Saddle(const std::vector<CCard*>* pSaddlers);
+
+protected:
+	bool OnSaddleResolving(CAbilityAction* pAction);
+	void OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
+
+	CCard* m_pMount;
+	int m_nSaddledTurn;				// the turn the Mount was saddled (-1: not saddled)
+	int m_nSaddledCount;			// the number of times it became saddled that turn
+	std::vector<CCard*> m_Saddlers;	// the creatures that saddled it that turn
+	ListenerPtr<CardMovementEventSource::Listener> m_cpAListener;
+};
 //____________________________________________________________________________
 //
 // Aftermath (Amonkhet): a split card whose first half is cast only from the hand and whose second half

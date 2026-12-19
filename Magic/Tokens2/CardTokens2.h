@@ -2285,3 +2285,66 @@ class CVojaFenstalkerToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CMercenaryAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMercenaryAToken);
+};
+
+//____________________________________________________________________________
+//
+class COxBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COxBToken);
+};
+
+//____________________________________________________________________________
+//
+class CVarmintAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVarmintAToken);
+};
+
+//____________________________________________________________________________
+//
+class CElementalBJToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElementalBJToken);
+};
+
+//____________________________________________________________________________
+//
+class CSheepAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSheepAToken);
+};
+
+//____________________________________________________________________________
+//
+class CScorpionDragonAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CScorpionDragonAToken);
+};
+
+//____________________________________________________________________________
+//
+class CZombieRogueAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CZombieRogueAToken);
+};
+
+//____________________________________________________________________________
+//
+class CVampireRogueAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVampireRogueAToken);
+};
+
+//____________________________________________________________________________
+//
+class CBeauToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBeauToken);
+};
+
+//____________________________________________________________________________
+//

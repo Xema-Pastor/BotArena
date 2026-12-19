@@ -518,6 +518,142 @@ void CCrewSupport::Animate(CPlayer* pController)
 
 //____________________________________________________________________________
 //
+// Every Mount registers its saddle support here (see Find)
+static std::map<const CCard*, CSaddleSupport*>& GetSaddleSupports()
+{
+	static std::map<const CCard*, CSaddleSupport*> saddleSupports;
+	return saddleSupports;
+}
+
+CSaddleSupport::CSaddleSupport(CCard* pMount)
+	: m_pMount(pMount)
+	, m_nSaddledTurn(-1)
+	, m_nSaddledCount(0)
+	, m_cpAListener(VAR_NAME(m_cpAListener), CardMovementEventSource::Listener::EventCallback(this, &CSaddleSupport::OnZoneChanged))
+{
+	GetSaddleSupports()[pMount] = this;
+	pMount->GetMovedEventSource()->AddListener(m_cpAListener.GetPointer());
+}
+
+CSaddleSupport::~CSaddleSupport()
+{
+	std::map<const CCard*, CSaddleSupport*>::iterator it = GetSaddleSupports().find(m_pMount);
+	if (it != GetSaddleSupports().end() && it->second == this)
+		GetSaddleSupports().erase(it);
+}
+
+CSaddleSupport* CSaddleSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CSaddleSupport*>::const_iterator it = GetSaddleSupports().find(pCard);
+	return it != GetSaddleSupports().end() ? it->second : NULL;
+}
+
+BOOL CSaddleSupport::IsCardSaddled(const CCard* pCard)
+{
+	CSaddleSupport* pSaddle = Find(pCard);
+	return pSaddle && pSaddle->IsSaddled();
+}
+
+CAbility* CSaddleSupport::AddSaddleAbility(int nSaddle)
+{
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(m_pMount,
+			_T("")));
+
+	// The same cost as Crew N
+	cpAbility->GetCost().AddCrewCost(m_pMount, nSaddle);
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	cpAbility->SetAbilityName(SADDLE_ABILITY_NAME);
+
+	CString strText;
+	strText.Format(_T("Saddle %d (this Mount becomes saddled until end of turn). Activates"), nSaddle);
+	cpAbility->SetAbilityText(strText);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CSaddleSupport::OnSaddleResolving));
+
+	m_pMount->AddAbility(cpAbility.GetPointer());
+	return cpAbility.GetPointer();
+}
+
+BOOL CSaddleSupport::IsSaddled() const
+{
+	return m_nSaddledTurn >= 0 && m_nSaddledTurn == m_pMount->GetGame()->GetGameTurnNumber() &&
+		m_pMount->GetZoneId() == ZoneId::Battlefield;
+}
+
+BOOL CSaddleSupport::SaddledIt(const CCard* pCard) const
+{
+	if (m_nSaddledTurn < 0 || m_nSaddledTurn != m_pMount->GetGame()->GetGameTurnNumber())
+		return FALSE;
+	for (size_t i = 0; i < m_Saddlers.size(); ++i)
+		if (m_Saddlers[i] == pCard)
+			return TRUE;
+	return FALSE;
+}
+
+void CSaddleSupport::GetSaddlers(std::vector<CCard*>& saddlers) const
+{
+	if (m_nSaddledTurn < 0 || m_nSaddledTurn != m_pMount->GetGame()->GetGameTurnNumber())
+		return;
+	for (size_t i = 0; i < m_Saddlers.size(); ++i)
+		if (m_Saddlers[i]->GetZoneId() == ZoneId::Battlefield && m_Saddlers[i]->GetCardType().IsCreature())
+			saddlers.push_back(m_Saddlers[i]);
+}
+
+int CSaddleSupport::GetSaddledCountThisTurn() const
+{
+	if (m_nSaddledTurn < 0 || m_nSaddledTurn != m_pMount->GetGame()->GetGameTurnNumber())
+		return 0;
+	return m_nSaddledCount;
+}
+
+void CSaddleSupport::Saddle(const std::vector<CCard*>* pSaddlers)
+{
+	if (m_pMount->GetZoneId() != ZoneId::Battlefield)
+		return;
+
+	int nTurn = m_pMount->GetGame()->GetGameTurnNumber();
+	if (m_nSaddledTurn != nTurn)
+	{
+		m_nSaddledTurn = nTurn;
+		m_nSaddledCount = 0;
+		m_Saddlers.clear();
+	}
+	++m_nSaddledCount;
+	if (pSaddlers)
+		for (size_t i = 0; i < pSaddlers->size(); ++i)
+			m_Saddlers.push_back((*pSaddlers)[i]);
+
+	// "Whenever this creature becomes saddled"
+	CSpecialEffectModifier saddleEffect(m_pMount, SADDLE_TRIGGER_ID);
+	saddleEffect.ApplyTo(m_pMount);
+}
+
+bool CSaddleSupport::OnSaddleResolving(CAbilityAction* pAction)
+{
+	// The creatures tapped by the crew cost (as Subterranean Schooner in The Lost Caverns of Ixalan)
+	std::vector<CCard*> saddlers;
+	const CCountedCardContainer* pCards = pAction->GetCostConfigEntry().find<CCrewCostEntry>()->GetCards();
+	if (pCards)
+		for (int i = 0; i < pCards->GetSize(); ++i)
+			saddlers.push_back(pCards->GetAt(i));
+
+	Saddle(&saddlers);
+	return true;
+}
+
+void CSaddleSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
+{
+	// A Mount that leaves the battlefield isn't saddled any more
+	if (pCard == m_pMount && pFromZone && pFromZone->GetZoneId() == ZoneId::Battlefield)
+	{
+		m_nSaddledTurn = -1;
+		m_nSaddledCount = 0;
+		m_Saddlers.clear();
+	}
+}
+
+//____________________________________________________________________________
+//
 void CAftermathSupport::SetFirstHalf(CSpell* pSpell)
 {
 	pSpell->SetHandOnly();

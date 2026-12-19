@@ -453,6 +453,20 @@ protected:
 
 //____________________________________________________________________________
 //
+// Outlaws (Outlaws of Thunder Junction): Assassins, Mercenaries, Pirates, Rogues and Warlocks (and changelings)
+struct CORE_EXPORT OutlawComparer : public CreatureTypeComparer
+{
+	OutlawComparer();
+	static CreatureType GetOutlawTypes();
+
+	virtual OutlawComparer* Clone() const
+	{
+		return new OutlawComparer();
+	}
+};
+
+//____________________________________________________________________________
+//
 struct CORE_EXPORT LeastPowerCreatureComparer : public CardComparer
 {
 	virtual bool operator()(const CCard* pCard) const;

@@ -1747,3 +1747,24 @@ class CKyloxsVoltstriderVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CLuxuriousLocomotiveVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CLuxuriousLocomotiveVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CMobileHomesteadVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMobileHomesteadVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritHauntingToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritHauntingToken);
+};
+
+//____________________________________________________________________________
+//

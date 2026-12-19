@@ -316,6 +316,15 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CDetectiveAToken);
 		DEFINE_TOKEN(CSpiderGToken);
 		DEFINE_TOKEN(CVojaFenstalkerToken);
+		DEFINE_TOKEN(CMercenaryAToken);
+		DEFINE_TOKEN(COxBToken);
+		DEFINE_TOKEN(CVarmintAToken);
+		DEFINE_TOKEN(CElementalBJToken);
+		DEFINE_TOKEN(CSheepAToken);
+		DEFINE_TOKEN(CScorpionDragonAToken);
+		DEFINE_TOKEN(CZombieRogueAToken);
+		DEFINE_TOKEN(CVampireRogueAToken);
+		DEFINE_TOKEN(CBeauToken);
 	} while (false);
 
 	return cpCard;
@@ -5242,6 +5251,137 @@ CVojaFenstalkerToken::CVojaFenstalkerToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
 	GetCreatureKeyword()->AddTrample(FALSE);
 // Used by Tolsimir, Midnight's Light (MKM)
+}
+
+//____________________________________________________________________________
+//
+CMercenaryAToken::CMercenaryAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Mercenary"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Mercenary), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+
+	// {T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.
+	counted_ptr<CActivatedAbility<CTargetChgPwrTghAttrSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CTargetChgPwrTghAttrSpell>>(this,
+			_T(""),
+			Power(+1), Life(+0),
+			CreatureKeyword::Null, CreatureKeyword::Null,
+			TRUE, PreventableType::NotPreventable));
+	cpAbility->AddTapCost();
+	cpAbility->GetTargeting()->SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting()->SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetAbilityType((cpAbility->GetAbilityType() & ~AbilityType::Activated) | AbilityType::AsSorcery);
+	AddAbility(cpAbility.GetPointer());
+// Outlaws of Thunder Junction version: At Knifepoint, Brimstone Roundup, Lassoed by the Law, Rakish Crew and others.
+}
+
+//____________________________________________________________________________
+//
+COxBToken::COxBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ox"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Ox), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Used by Bovine Intervention (OTJ)
+}
+
+//____________________________________________________________________________
+//
+CVarmintAToken::CVarmintAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Varmint"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Varmint), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Used by Rise of the Varmints (OTJ)
+}
+
+//____________________________________________________________________________
+//
+CElementalBJToken::CElementalBJToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elemental"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Elemental), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// X/X with +1/+1 counters: Dance of the Tumbleweeds, Tumbleweed Rising (OTJ)
+}
+
+//____________________________________________________________________________
+//
+CSheepAToken::CSheepAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Sheep"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Sheep), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Used by Bridled Bighorn (OTJ)
+}
+
+//____________________________________________________________________________
+//
+CScorpionDragonAToken::CScorpionDragonAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Scorpion Dragon"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Scorpion, Dragon), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by Magda, the Hoardmaster (OTJ)
+}
+
+//____________________________________________________________________________
+//
+CZombieRogueAToken::CZombieRogueAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Zombie Rogue"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Zombie, Rogue), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Blue | CardType::Black, CardType::_ColorMask);
+// Used by Gisa, the Hellraiser and Rictus Robber (OTJ)
+}
+
+//____________________________________________________________________________
+//
+CVampireRogueAToken::CVampireRogueAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vampire Rogue"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Vampire, Rogue), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Used by Baron Bertram Graywater (OTJ)
+}
+
+//____________________________________________________________________________
+//
+CBeauToken::CBeauToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Beau"), CardType::Creature | CardType::Token | CardType::Legendary,
+		CREATURE_TYPE(Ox), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+
+	// Beau's power and toughness are each equal to the number of lands you control. (as Molimo, Maro-Sorcerer)
+	counted_ptr<CTriggeredChgPwrTghWhenCardPlayedAbility> cpAbility(
+		::CreateObject<CTriggeredChgPwrTghWhenCardPlayedAbility>(this,
+			ZoneId::Battlefield,
+			new CardTypeComparer(CardType::_Land, false)));
+	AddAbility(cpAbility.GetPointer());
+// Outlaws of Thunder Junction version: Bonny Pall, Clearcutter.
 }
 
 //____________________________________________________________________________

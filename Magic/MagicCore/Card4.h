@@ -1204,3 +1204,91 @@ public:
 	// Turns a face-down permanent face up (a token: puts its card onto the battlefield; returns the face-up permanent)
 	static CCard* TurnFaceUp(CCard* pPermanent);
 };
+
+//____________________________________________________________________________
+//
+// Plot (Outlaws of Thunder Junction, rule 702.170): "You may pay [cost] and exile this card from your hand. Cast it as a sorcery on
+// a later turn without paying its mana cost. Plot only as a sorcery." As Foretell (CForetellSupport). The card has a CPlotSupport
+// member (initialized with the card) and:
+//   - a permanent card calls AddPlot(plot cost): adds the plot ability and a copy of its spell without mana cost (the plotted
+//     spell), castable only from exile after it was plotted;
+//   - an instant or sorcery (or any card whose spell has targets or a callback) builds its plotted spell with the cost
+//     PLOTTED_SPELL_COST and calls AddPlot(plot cost, spell) before AddSpell.
+// The plot ability (PLOT_ABILITY_NAME) is activated only from the hand, as a sorcery; while its owner controls Doc Aurlock, Grizzled
+// Genius (checked by name) there is also a version {2} cheaper. Plotting fires PLOT_TRIGGER_ID on the card, in exile ("When this
+// card becomes plotted": a CSpecialTrigger with SetTriggerIndex and SetTriggerinZone(ZoneId::Exile)). The plotted spell
+// (PLOTTED_ABILITY_NAME) is cast only from exile, as a sorcery, on a later turn, while the card is plotted.
+// MakePlotted: another effect exiles the card and it becomes plotted ("It becomes plotted"); only cards with a CPlotSupport can
+// be cast later.
+// Limitations: plotting uses the stack (it's a special action in the rules); the engine can't give plot to other cards.
+#define PLOT_ABILITY_NAME		_T("Plot")
+#define PLOTTED_ABILITY_NAME	_T("Plotted")
+#define PLOTTED_SPELL_COST		_T("0")
+#define PLOT_TRIGGER_ID			60368
+
+class CORE_EXPORT CPlotSupport
+{
+public:
+	CPlotSupport(CCard* pCard);
+	virtual ~CPlotSupport();
+
+	// The Plot support of a card (NULL if the card can't be plotted)
+	static CPlotSupport* Find(const CCard* pCard);
+	// Is the ability a plotted spell (cast from exile without paying its mana cost)?
+	static BOOL IsPlottedSpell(const CAbility* pAbility);
+	// Is the card plotted (in exile)?
+	static BOOL IsCardPlotted(const CCard* pCard);
+	// The number of plotted cards pPlayer owns in exile
+	static int CountPlotted(const CPlayer* pPlayer);
+
+	// Permanents: the plot ability and a copy of the card's spell without mana cost; returns the plotted spell
+	CSpell* AddPlot(LPCTSTR strPlotCost);
+	// Instants and sorceries: the plot ability; pPlottedSpell is built by the card (cost PLOTTED_SPELL_COST), before AddSpell
+	void AddPlot(LPCTSTR strPlotCost, CSpell* pPlottedSpell);
+
+	// Is the card plotted (exiled by its plot ability or by another effect, so it can be cast later)?
+	BOOL IsPlottedCard() const;
+	// Was the spell on the stack (or the permanent it became) cast plotted?
+	BOOL IsCastPlotted() const;
+
+	// "It becomes plotted": exiles the card (if it isn't in exile) and it becomes plotted; returns FALSE if it couldn't be exiled
+	BOOL MakePlotted(CPlayer* pByPlayer);
+
+protected:
+	void AddPlotAbility(LPCTSTR strPlotCost, BOOL bDocAurlock);
+	void SetPlottedSpell(CSpell* pSpell);
+	BOOL CanPlot(BOOL bIncludeTricks);
+	BOOL CanPlotDocAurlock(BOOL bIncludeTricks);
+	BOOL CanCastPlotted(BOOL bIncludeTricks);
+	bool BeforePlot(CAbilityAction* pAction);
+	void OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
+
+	CCard* m_pCard;
+	int m_nPlottedTurn;				// the turn the card was plotted (it can't be cast that turn)
+	BOOL_ m_bPlottedCard;			// the card is plotted in exile
+	BOOL_ m_bCastPlotted;			// the card was cast plotted (it's on the stack)
+	BOOL_ m_bPlottedPermanent;		// the permanent was cast plotted (it's on the battlefield)
+	ListenerPtr<CardMovementEventSource::Listener> m_cpAListener;
+};
+
+//____________________________________________________________________________
+//
+// Crime (Outlaws of Thunder Junction, rule 700.13): "Targeting opponents, anything they control, and/or cards in their graveyards is
+// a crime." CStack::AddAction calls OnTargets when a spell or ability with targets is put onto the stack (one crime for each spell
+// or ability). It counts the crimes of each player this turn and fires CRIME_TRIGGER_ID on the spell's card or the ability's
+// source ("Whenever you commit a crime": a CSpecialTrigger with SetTriggerIndex and a CardControllerComparer, as "whenever you
+// foretell a card").
+#define CRIME_TRIGGER_ID		60369
+
+class CORE_EXPORT CCrimeSupport
+{
+public:
+	// A spell or ability of pController (its card pSource) with these targets was put onto the stack (pGroup2 may be NULL)
+	static void OnTargets(CCard* pSource, CPlayer* pController, const CSubjectGroup* pGroup1, const CSubjectGroup* pGroup2);
+	// Are these targets a crime of pController?
+	static BOOL IsCrime(const CPlayer* pController, const CSubjectGroup& group);
+	// "If you've committed a crime this turn"
+	static BOOL HasCommittedCrimeThisTurn(const CPlayer* pPlayer);
+	// The number of crimes pPlayer committed this turn
+	static int CountCrimesThisTurn(const CPlayer* pPlayer);
+};

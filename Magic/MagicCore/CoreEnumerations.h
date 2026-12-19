@@ -1589,6 +1589,13 @@ struct CORE_EXPORT SingleCreatureType
 		Llama,
 		Snail,
 		Detective,
+		Armadillo,
+		Beaver,
+		Coyote,
+		Mount,
+		Porcupine,
+		Possum,
+		Varmint,
 
 		_SingleTypeCount,
 	};
