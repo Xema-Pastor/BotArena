@@ -2234,3 +2234,54 @@ class CDinosaurEggAToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CCloakedToken : public CTokenCreature, public CCloakedPermanent
+{
+	DECLARE_CARD_CSTOR(CCloakedToken);
+
+public:
+	OVERRIDE (void, Move)(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top, BOOL can_dredge = TRUE);
+
+protected:
+	BOOL CanTurnFaceUp(BOOL bIncludeTricks);
+	bool BeforeTurnFaceUp(CAbilityAction* pAction);
+
+	CWardSupport m_Ward;
+};
+
+//____________________________________________________________________________
+//
+class CMerfolkBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMerfolkBToken);
+};
+
+//____________________________________________________________________________
+//
+class CSkeletonDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSkeletonDToken);
+};
+
+//____________________________________________________________________________
+//
+class CDetectiveAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDetectiveAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiderGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiderGToken);
+};
+
+//____________________________________________________________________________
+//
+class CVojaFenstalkerToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVojaFenstalkerToken);
+};
+
+//____________________________________________________________________________
+//

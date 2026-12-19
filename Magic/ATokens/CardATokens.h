@@ -1733,3 +1733,17 @@ class CFungusMycotyrantToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CGorgonCaseToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGorgonCaseToken);
+};
+
+//____________________________________________________________________________
+//
+class CKyloxsVoltstriderVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CKyloxsVoltstriderVehicleToken);
+};
+
+//____________________________________________________________________________
+//

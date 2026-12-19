@@ -681,6 +681,8 @@ public:
 	void SetCreatureOnly(BOOL bCreatureOnly)						{ m_bCreatureOnly = bCreatureOnly; }
 	// Ward for the creature this Aura enchants, not for the Aura itself (the Royal Role of Wilds of Eldraine)
 	void SetEnchantedCreature(BOOL bEnchantedCreature)			{ m_bEnchantedCreature = bEnchantedCreature; }
+	// Ward only while the permanent is face down (Disguise and Cloak, Murders at Karlov Manor)
+	void SetFaceDownOnly(BOOL bFaceDownOnly)					{ m_bFaceDownOnly = bFaceDownOnly; }
 	// The permanent the ward protects: the card, or the creature it enchants (NULL if it doesn't enchant any)
 	CCard* GetProtectedCard() const;
 	void SetCostCallback(CostCallback callback)					{ m_CostCallback = callback; }
@@ -705,6 +707,7 @@ protected:
 	CostCallback m_CostCallback;
 	BOOL m_bCreatureOnly;
 	BOOL m_bEnchantedCreature;
+	BOOL m_bFaceDownOnly;
 };
 
 //____________________________________________________________________________
@@ -1126,4 +1129,78 @@ protected:
 	CCard* m_pCard;
 	CTriggeredDiscoverAbility* m_pAbility;
 	int m_nPendingValue;	// N, read by the context function when Discover fires the ability
+};
+
+//____________________________________________________________________________
+//
+// Suspect (Murders at Karlov Manor, rule 701.60). A suspected permanent has the flag CardFlag::Suspected (removed when it changes
+// zones), menace and "can't block". Suspect and Unsuspect do nothing if it already is / isn't suspected.
+class CORE_EXPORT CSuspectSupport
+{
+public:
+	static BOOL IsSuspected(const CCard* pCard);
+	static void Suspect(CCard* pCard);
+	static void Unsuspect(CCard* pCard);
+
+protected:
+	static void ApplyFlag(CCard* pCard, BOOL bAdd);
+};
+
+//____________________________________________________________________________
+//
+// Disguise (Murders at Karlov Manor, rule 702.168): as Morph (CMorphCreatureCard: cast face down for {3} as a 2/2 colorless
+// creature, turned face up for the disguise cost, UNMORPH_TRIGGER_ID), and the face-down permanent has ward {2}.
+// AddDisguiseCost: another disguise cost (one for each combination of hybrid mana).
+class CORE_EXPORT CDisguiseCreatureCard : public CMorphCreatureCard
+{
+protected:
+	CDisguiseCreatureCard(CGame* pGame, LPCTSTR strCardName, CardType cardType, const CreatureType& creatureType, UINT uID,
+		LPCTSTR strCostText, Power nPower, Life nToughness, LPCTSTR strDisguiseCost);
+
+public:
+	void AddDisguiseCost(LPCTSTR strDisguiseCost);
+
+protected:
+	CWardSupport m_FaceDownWard;
+};
+
+//____________________________________________________________________________
+//
+// Cloak (Murders at Karlov Manor, rule 701.58): put a card onto the battlefield face down as a 2/2 creature with ward {2}; it can
+// be turned face up for its mana cost if it's a creature card. A card with disguise or morph (CMorphCreatureCard) is put onto
+// the battlefield face down itself. Any other card is exiled and a "Cloaked" token (Tokens2, a CCloakedPermanent) linked to it
+// enters instead: turning it face up puts the card onto the battlefield (with the token's +1/+1 counters, and haste if the token
+// was under its controller's control since the start of the turn); when the token leaves the battlefield to a graveyard, a hand
+// or a library, the card goes there.
+// Limitations: a cloaked card with disguise or morph is turned face up only for its disguise or morph cost; a turned face up
+// token's card is a new object (Auras, Equipment and other counters are lost).
+#define CLOAKED_TOKEN_NAME		_T("Cloaked")
+#define CLOAKED_TOKEN_ID		55298
+
+class CORE_EXPORT CCloakedPermanent
+{
+public:
+	CCloakedPermanent() : m_pCloakedCard(NULL), m_pTurnFaceUpAbility(NULL) {}
+	virtual ~CCloakedPermanent() {}
+
+	CCard* GetCloakedCard() const						{ return m_pCloakedCard; }
+	void SetCloakedCard(CCard* pCard)					{ m_pCloakedCard = pCard; }
+	CAbility* GetTurnFaceUpAbility() const				{ return m_pTurnFaceUpAbility; }
+
+protected:
+	CCard* m_pCloakedCard;				// the card in exile, NULL once turned face up or gone
+	CAbility* m_pTurnFaceUpAbility;		// its cost is the cloaked card's mana cost
+};
+
+class CORE_EXPORT CCloakSupport
+{
+public:
+	// Cloaks the card for pController: returns the face-down permanent (the card or the token), NULL if it couldn't
+	static CCard* Cloak(CCard* pCard, CPlayer* pController);
+	// A face-down permanent (morph, disguise or cloak)
+	static BOOL IsFaceDown(const CCard* pCard);
+	// A Cloaked token whose card can be turned face up (a creature card)
+	static BOOL CanTurnFaceUp(const CCard* pPermanent);
+	// Turns a face-down permanent face up (a token: puts its card onto the battlefield; returns the face-up permanent)
+	static CCard* TurnFaceUp(CCard* pPermanent);
 };

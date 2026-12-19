@@ -785,6 +785,7 @@ class TSelectCostEntry : public CAbstractCostEntry
 	typedef TSelectCostEntry<Code> Me;
 	friend TThisCardCost<Code>; //the creators
 	friend TCardFilterCost<Code>;
+	template<class Code2> friend class TCollectEvidenceCost;	// Collect evidence (Murders at Karlov Manor)
 public:
 	typedef CCountedCardContainer CardVector;
 
@@ -1505,6 +1506,165 @@ typedef CExileGraveyardFilterCost::Code::EntryType CExileGraveyardCostEntry;
 
 //____________________________________________________________________________
 //
+// Collect evidence N (Murders at Karlov Manor, rule 701.59): exile any number of cards from your graveyard with total mana value N
+// or greater. One configuration for each minimal group of cards (removing any of them would leave less than N), at most 32,
+// from the cards with the greatest mana value. The exiled cards: GetCostConfigEntry().GetExileGraveyardCards().
+template<class Code2>
+class TCollectEvidenceCost : public TMoveFilterCost<Code2>
+{
+	typedef TMoveFilterCost<Code2> Parent;
+	typedef TCollectEvidenceCost<Code2> Me;
+
+public:
+	typedef TMoveCostCode<Code2> Code;
+	typedef TCheapList<typename Code::EntryType,CAbstractCostEntry> OutType;
+
+	TCollectEvidenceCost(int nEvidence
+#ifdef _MY_DEBUG
+							=0
+#endif
+						, const CCardFilter* pFilter
+#ifdef _MY_DEBUG
+							=NULL
+#endif
+						)
+		: Parent(SpecialNumber::Any, pFilter)
+		, m_nEvidence(nEvidence)
+	{}
+	TCollectEvidenceCost(const Me& c)
+		: Parent(c)
+		, m_nEvidence(c.m_nEvidence)
+	{}
+	Me& operator=(const Me& c)
+	{
+		Parent::operator=(c);
+		m_nEvidence = c.m_nEvidence;
+		return *this;
+	}
+	friend bool operator==(const Me& i, const Me& j)
+	{
+		return i.m_nEvidence == j.m_nEvidence &&
+			static_cast<const TCardFilterCost<Code>&>(i) == static_cast<const TCardFilterCost<Code>&>(j);
+	}
+
+	int GetEvidence() const								{return m_nEvidence;}
+
+	OVERRIDE(BOOL, IsPlayable)
+						(const CPlayer* pByPlayer,
+						  BOOL bIncludeTricks,
+						  BOOL bAssumeSufficientMana) const
+	{
+		CCountedCardContainer cards;
+		this->FillContainer(pByPlayer, cards);
+		int nTotal = 0;
+		for (int i = 0; i < cards.GetSize(); ++i)
+			nTotal += (int)cards.GetAt(i)->GetConvertedManaCost();
+		return (nTotal >= m_nEvidence) ? TRUE : FALSE;
+	}
+
+	OVERRIDE(bool,GetConfigurations)
+						(const CPlayer* pByPlayer,
+						  BOOL bIncludeTricks, BOOL bSetNames,
+						  CostConfigurationArray& configurations,
+						  size_t start) const
+	{
+		CCountedCardContainer Cards;
+		this->FillContainer(pByPlayer, Cards);
+
+		// The cards with mana value 1 or greater, from the greatest mana value to the least
+		std::vector<int> order;
+		for (int i = 0; i < Cards.GetSize(); ++i)
+		{
+			int nValue = (int)Cards.GetAt(i)->GetConvertedManaCost();
+			if (nValue <= 0)
+				continue;
+			size_t k = order.size();
+			order.push_back(i);
+			while (k > 0 && (int)Cards.GetAt(order[k - 1])->GetConvertedManaCost() < nValue)
+			{
+				order[k] = order[k - 1];
+				--k;
+			}
+			order[k] = i;
+		}
+		std::vector<int> remaining(order.size() + 1, 0);	// the total mana value from each position to the end
+		for (int k = (int)order.size() - 1; k >= 0; --k)
+			remaining[k] = remaining[k + 1] + (int)Cards.GetAt(order[k])->GetConvertedManaCost();
+
+		std::vector< std::vector<int> > groups;
+		std::vector<int> current;
+		FindGroups(Cards, order, remaining, 0, 0, current, groups);
+		if (groups.empty())
+			return false;
+
+		if (!configurations.size())
+			configurations.push_back(CCostConfigEntry());	// Add an empty entry for multiplication
+
+		size_t end = configurations.size();
+		CostConfigurationArray configurations2(configurations.begin() + start, configurations.end());
+		std::vector<OutType*> newConfigs(end - start, NULL);
+		this->CheckPointers(newConfigs, Cards, configurations2, 0, end - start);
+
+		bool bFirst = true;
+		for (size_t g = 0; g < groups.size(); ++g)
+		{
+			for (size_t i = 0; i < end - start; ++i)
+			{
+				OutType& newConfig = *newConfigs[i];
+				OutType oldConfig = newConfig;
+
+				for (size_t j = 0; j < groups[g].size(); ++j)
+				{
+					CCard* pCard = Cards.GetAt(groups[g][j]);
+					newConfig->AddCard(pCard);
+
+					if (bSetNames)
+					{
+						CString strCostName1;
+						strCostName1.Format(this->m_Code.sText, pCard->GetCardName());
+						newConfig->AppendToCostName(strCostName1);
+					}
+				}
+
+				if (!bFirst)
+					configurations.push_back(configurations2[i]);
+				else
+					configurations[start + i] = configurations2[i];
+
+				newConfig->newCards(oldConfig->GetCards());
+				if (bSetNames)
+					newConfig->ResetCostName(oldConfig->GetCostName());
+			}
+			bFirst = false;
+		}
+
+		return true;
+	}
+
+protected:
+	void FindGroups(const CCountedCardContainer& cards, const std::vector<int>& order, const std::vector<int>& remaining,
+		size_t from, int nTotal, std::vector<int>& current, std::vector< std::vector<int> >& groups) const
+	{
+		for (size_t k = from; k < order.size() && groups.size() < 32; ++k)
+		{
+			if (nTotal + remaining[k] < m_nEvidence)
+				return;
+			int nValue = (int)cards.GetAt(order[k])->GetConvertedManaCost();
+			current.push_back(order[k]);
+			if (nTotal + nValue >= m_nEvidence)
+				groups.push_back(current);
+			else
+				FindGroups(cards, order, remaining, k + 1, nTotal + nValue, current, groups);
+			current.pop_back();
+		}
+	}
+
+	int m_nEvidence;
+};
+typedef TCollectEvidenceCost<ExileGraveyardCostBase> CCollectEvidenceCost;
+
+//____________________________________________________________________________
+//
 struct CORE_EXPORT ExileStackCostBase : CCostCode
 {
 	enum
@@ -1666,6 +1826,7 @@ public:
 	typedef TCheapList<CRevealFilterCost,CAbstractCost> RevealFilterCost;
 	typedef TCheapList<CExileHandFilterCost,CAbstractCost> ExileHandFilterCost;
 	typedef TCheapList<CExileGraveyardFilterCost,CAbstractCost> ExileGraveyardFilterCost;
+	typedef TCheapList<CCollectEvidenceCost,CAbstractCost> CollectEvidenceCost;
 	typedef TCheapList<CExileStackFilterCost,CAbstractCost> ExileStackFilterCost;
 	
 	typedef TCheapList<CThisCounterCost,CAbstractCost> ThisCounterCost;
@@ -2224,6 +2385,14 @@ public:
 	{
 		ExileGraveyardFilterCost& cost=find<CExileGraveyardFilterCost>();
 		return cost->GetCardCount();
+	}
+
+	// Collect evidence N (Murders at Karlov Manor): exile cards from your graveyard with total mana value N or greater
+	void AddCollectEvidenceCost(int nEvidence,
+							const CCardFilter* pCardFilter,	// the cards of the graveyard that can be exiled (CCardFilter::GetFilter(_T("cards")))
+							bool bOptional = false)
+	{
+		AddMoveCost(new CollectEvidenceCost(nEvidence, pCardFilter), bOptional);
 	}
 
 	// Exile from stack cost

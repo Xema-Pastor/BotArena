@@ -250,6 +250,8 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSubterraneanSchoonerVehicleToken);
 		DEFINE_TOKEN(CTheBelligerentVehicleToken);
 		DEFINE_TOKEN(CFungusMycotyrantToken);
+		DEFINE_TOKEN(CGorgonCaseToken);
+		DEFINE_TOKEN(CKyloxsVoltstriderVehicleToken);
 						
 	} while (false);
 
@@ -3925,6 +3927,31 @@ CFungusMycotyrantToken::CFungusMycotyrantToken(CGame* pGame, UINT nID)
 {
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Used by LCI Tendril of the Mycotyrant (a land that becomes a 0/0 Fungus creature with haste)
+}
+
+//____________________________________________________________________________
+//
+CGorgonCaseToken::CGorgonCaseToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Gorgon"), CardType::Creature,
+		CREATURE_TYPE(Gorgon), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCardKeyword()->AddDeathtouch(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Animation of MKM Case of the Gorgon's Kiss (solved)
+}
+
+//____________________________________________________________________________
+//
+CKyloxsVoltstriderVehicleToken::CKyloxsVoltstriderVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Kylox's Voltstrider"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+// Used by MKM Kylox's Voltstrider (the creature it becomes when crewed, see CCrewSupport)
 }
 
 //____________________________________________________________________________

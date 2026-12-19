@@ -397,6 +397,12 @@ BEGIN
     IDS_STRING55295         "Dinosaur (D)\n{G}\nCreature - Dinosaur\nToken\n\n3/3"
     IDS_STRING55296         "Fungus (A)\n{B}\nCreature - Fungus\nToken\nThis token can't block.\n1/1"
     IDS_STRING55297         "Dinosaur Egg (A)\n{G}\nCreature - Dinosaur Egg\nToken\n\n0/1"
+    IDS_STRING55298         "Cloaked\n\nCreature\nToken\nWard {2}\r(A face-down permanent. Turn it face up any time for the mana cost of its card if it's a creature card.)\n2/2"
+    IDS_STRING55299         "Merfolk (B)\n{U}\nCreature - Merfolk\nToken\n\n1/1"
+    IDS_STRING55300         "Skeleton (D)\n{B}\nCreature - Skeleton\nToken\n\n2/1"
+    IDS_STRING55301         "Detective (A)\n{WU}\nCreature - Detective\nToken\n\n2/2"
+    IDS_STRING55302         "Spider (G)\n{BG}\nCreature - Spider\nToken\nReach, menace\n2/1"
+    IDS_STRING55303         "Voja Fenstalker\n{GW}\nLegendary Creature - Wolf\nToken\nTrample\n5/5"
 END
 
 #endif    // English (United States) resources

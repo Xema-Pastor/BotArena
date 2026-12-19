@@ -57,6 +57,7 @@ bool LeylineCardNameComparer::operator()(const CCard* pCard) const
 		   _T("Leyline of Singularity") == pCard->GetPrintedCardName() ||
 		   _T("Leyline of Vitality") == pCard->GetPrintedCardName() ||
 		   _T("Leyline of the Meek") == pCard->GetPrintedCardName() ||
+		   _T("Leyline of the Guildpact") == pCard->GetPrintedCardName() ||
 		   _T("Leyline of the Void") == pCard->GetPrintedCardName())
 		;
 }
@@ -1371,6 +1372,7 @@ void CCardFilter::AddPredefinedFilters()
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Desert"), _T("Deserts"), new CardTypeComparer(CardType::Desert, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Sphere"), _T("Spheres"), new CardTypeComparer(CardType::Sphere, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Cave"), _T("Caves"), new CardTypeComparer(CardType::Cave, false))));
+		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Case"), _T("Cases"), new CardTypeComparer(CardType::Case, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Gate"), _T("Gates"), new CardTypeComparer(CardType::Gate, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Lair"), _T("Lairs"), new CardTypeComparer(CardType::Lair, false))));
 		AddFilter(std::auto_ptr<CCardFilter>(new CCardFilter(_T("a Locus"), _T("Loci"), new CardTypeComparer(CardType::Locus, false))));

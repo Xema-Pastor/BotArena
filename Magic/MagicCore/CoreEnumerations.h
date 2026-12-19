@@ -941,6 +941,8 @@ struct CardFlag
 		DealtNonCombatDamage			= 0x0000000000000040,
 		_DealtDamage					= DealtCombatDamage | DealtNonCombatDamage,
 
+		Suspected						= 0x0000000000000080,	// suspected (Murders at Karlov Manor, rule 701.60)
+
 		_NegativeCardFlags				= (0),
 		_PositiveCardFlags				= (0),
 
@@ -1236,6 +1238,7 @@ struct CardType
 		Siege               = 0x1000000000000000,	// battle type (rule 310.11)
 		Sphere              = 0x2000000000000000,	// land type (Phyrexia: All Will Be One)
 		Cave                = 0x4000000000000000,	// land type (The Lost Caverns of Ixalan)
+		Case                = 0x8000000000000000,	// enchantment type (Murders at Karlov Manor)
 
 		_Land				= BasicLand | NonbasicLand | PseudoBasicLand,
 		_SnowLand			= Snow | _Land,
@@ -1585,6 +1588,7 @@ struct CORE_EXPORT SingleCreatureType
 		Capybara,
 		Llama,
 		Snail,
+		Detective,
 
 		_SingleTypeCount,
 	};

@@ -1290,6 +1290,7 @@ CWardSupport::CWardSupport(CCard* pCard)
 	, m_pSacrificeFilter(NULL)
 	, m_bCreatureOnly(FALSE)
 	, m_bEnchantedCreature(FALSE)
+	, m_bFaceDownOnly(FALSE)
 {
 	GetWardSupports()[pCard] = this;
 
@@ -1384,6 +1385,9 @@ bool CWardSupport::SetTargetedContext(CTriggeredAbility<>::TriggerContextType& t
 		return false;
 
 	if (m_bCreatureOnly && !pProtected->GetCardType().IsCreature() && !pProtected->GetIsAlsoA())
+		return false;
+
+	if (m_bFaceDownOnly && !pProtected->GetOrientation()->IsMorphed())
 		return false;
 
 	CStack& stack = m_pCard->GetGame()->GetStack();
@@ -2601,4 +2605,190 @@ bool CDiscoverSupport::SetDiscoverContext(CTriggeredDiscoverAbility::TriggerCont
 {
 	triggerContext.nDiscoverValue = m_nPendingValue;
 	return true;
+}
+
+//____________________________________________________________________________
+//
+BOOL CSuspectSupport::IsSuspected(const CCard* pCard)
+{
+	return pCard && (pCard->GetCardFlag()->Get() & CardFlag::Suspected).Any();
+}
+
+void CSuspectSupport::ApplyFlag(CCard* pCard, BOOL bAdd)
+{
+	CCardFlagModifier modifier;
+	modifier.GetModifier().SetToAdd(CardFlag::Suspected);
+	modifier.GetModifier().SetOneTurnOnly(FALSE);
+	if (bAdd)
+		modifier.ApplyTo(pCard);
+	else
+		modifier.RemoveFrom(pCard);
+}
+
+void CSuspectSupport::Suspect(CCard* pCard)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (!pCreature || pCard->GetZoneId() != ZoneId::Battlefield || IsSuspected(pCard))
+		return;
+
+	ApplyFlag(pCard, TRUE);
+	pCreature->GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+	pCreature->GetCreatureKeyword()->AddCantBlock(FALSE);
+}
+
+void CSuspectSupport::Unsuspect(CCard* pCard)
+{
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (!pCreature || !IsSuspected(pCard))
+		return;
+
+	ApplyFlag(pCard, FALSE);
+	pCreature->GetCreatureKeyword()->RemoveCantBeBlockedByOne(FALSE, NULL);
+	pCreature->GetCreatureKeyword()->RemoveCantBlock(FALSE, NULL);
+}
+
+//____________________________________________________________________________
+//
+CDisguiseCreatureCard::CDisguiseCreatureCard(CGame* pGame, LPCTSTR strCardName, CardType cardType, const CreatureType& creatureType,
+	UINT uID, LPCTSTR strCostText, Power nPower, Life nToughness, LPCTSTR strDisguiseCost)
+	: CMorphCreatureCard(pGame, strCardName, cardType, creatureType, uID, strCostText, nPower, nToughness, strDisguiseCost)
+	, m_FaceDownWard(this)
+{
+	// The face-down permanent has ward {2}
+	m_FaceDownWard.SetManaCost(_T("2"));
+	m_FaceDownWard.SetFaceDownOnly(TRUE);
+}
+
+void CDisguiseCreatureCard::AddDisguiseCost(LPCTSTR strDisguiseCost)
+{
+	counted_ptr<CMorphAbility1> cpAbility(::CreateObject<CMorphAbility1>(this, strDisguiseCost));
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(
+			cpAbility.GetPointer(),
+			CPlayableIfTrait::PlayableCallback(this, &CMorphCreatureCard::CanPlayMorph)));
+	cpAbility->Add(cpTrait.GetPointer());
+
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CCard* CCloakSupport::Cloak(CCard* pCard, CPlayer* pController)
+{
+	if (!pCard || !pController)
+		return NULL;
+	ZoneId fromZone = pCard->GetZoneId();
+	if (fromZone == ZoneId::Battlefield || fromZone == ZoneId::Stack)
+		return NULL;
+
+	// A card with disguise or morph: face down itself (as a morph spell that resolves)
+	CMorphCreatureCard* pMorph = dynamic_cast<CMorphCreatureCard*>(pCard);
+	if (pMorph)
+	{
+		pMorph->Morph();
+		CMoveCardModifier move(fromZone, ZoneId::Battlefield, TRUE, MoveType::Others, pController);
+		move.SetToPlayer(pController);
+		move.ApplyTo(pCard);
+		if (pCard->GetZoneId() != ZoneId::Battlefield)
+			return NULL;
+
+		for (int i = 0; i < pCard->GetAbilityCount(); ++i)
+		{
+			CEnchantment* pEnchantmentAbility = dynamic_cast<CEnchantment*>(pCard->GetAbility(i));
+			if (pEnchantmentAbility && pEnchantmentAbility->GetAbilityName() == _T("Morph Enchantment"))
+				pEnchantmentAbility->EndEnchantment();
+		}
+		return pCard;
+	}
+
+	// Any other card: exiled, and a Cloaked token linked to it
+	CMoveCardModifier(fromZone, ZoneId::Exile, TRUE, MoveType::Others, pController).ApplyTo(pCard);
+	if (pCard->GetZoneId() != ZoneId::Exile)
+		return NULL;
+
+	CCountedCardContainer tokens;
+	CTokenCreationModifier(pCard->GetGame(), CLOAKED_TOKEN_NAME, CLOAKED_TOKEN_ID, 1, FALSE, ZoneId::Battlefield, &tokens).ApplyTo(pController);
+	if (tokens.GetSize() == 0)
+		return NULL;
+
+	CCard* pToken = tokens.GetAt(0);
+	CCloakedPermanent* pLink = dynamic_cast<CCloakedPermanent*>(pToken);
+	if (pLink)
+	{
+		pLink->SetCloakedCard(pCard);
+		if (pLink->GetTurnFaceUpAbility() && pCard->GetSpells().GetSize() > 0)
+			pLink->GetTurnFaceUpAbility()->GetCost().SetManaCost(pCard->GetSpells().GetAt(0)->GetCost().GetManaCost().ToString());
+	}
+	return pToken;
+}
+
+BOOL CCloakSupport::IsFaceDown(const CCard* pCard)
+{
+	if (!pCard)
+		return FALSE;
+	if (pCard->GetOrientation()->IsMorphed())
+		return TRUE;
+	const CCloakedPermanent* pLink = dynamic_cast<const CCloakedPermanent*>(pCard);
+	return (pLink && pLink->GetCloakedCard()) ? TRUE : FALSE;
+}
+
+BOOL CCloakSupport::CanTurnFaceUp(const CCard* pPermanent)
+{
+	const CCloakedPermanent* pLink = dynamic_cast<const CCloakedPermanent*>(pPermanent);
+	if (!pLink || !pLink->GetCloakedCard() || pPermanent->GetZoneId() != ZoneId::Battlefield)
+		return FALSE;
+	CCard* pCard = pLink->GetCloakedCard();
+	return (pCard->GetZoneId() == ZoneId::Exile && (pCard->GetCardType() & CardType::Creature).Any()) ? TRUE : FALSE;
+}
+
+CCard* CCloakSupport::TurnFaceUp(CCard* pPermanent)
+{
+	if (!pPermanent || pPermanent->GetZoneId() != ZoneId::Battlefield)
+		return NULL;
+
+	// Morph or disguise
+	CMorphCreatureCard* pMorph = dynamic_cast<CMorphCreatureCard*>(pPermanent);
+	if (pMorph)
+	{
+		if (pPermanent->GetOrientation()->IsMorphed())
+			pMorph->UnMorph();
+		return pPermanent;
+	}
+
+	// A Cloaked token
+	if (!CanTurnFaceUp(pPermanent))
+		return NULL;
+	CCloakedPermanent* pLink = dynamic_cast<CCloakedPermanent*>(pPermanent);
+	CCard* pCard = pLink->GetCloakedCard();
+	CPlayer* pController = pPermanent->GetController();
+
+	BOOL bHaste = FALSE;
+	CCreatureCard* pToken = dynamic_cast<CCreatureCard*>(pPermanent);
+	if (pToken)
+	{
+		int nTurnInControl = pToken->GetControllerTurnChanged();
+		bHaste = pToken->GetCreatureKeyword()->HasteTap() ||
+			(nTurnInControl >= 0 && nTurnInControl < pController->GetPlayerTurnNumber());
+	}
+	int nCounters = pPermanent->GetCounterContainer()->GetCount(_T("+1/+1"));
+
+	pLink->SetCloakedCard(NULL);
+	pPermanent->Move(pPermanent->GetOwner()->GetZoneById(ZoneId::_Tokens), pController, MoveType::Others);
+
+	CMoveCardModifier move(ZoneId::Exile, ZoneId::Battlefield, TRUE, MoveType::Others, pController);
+	move.SetToPlayer(pController);
+	move.ApplyTo(pCard);
+	if (pCard->GetZoneId() != ZoneId::Battlefield)
+		return NULL;
+
+	if (nCounters > 0)
+		CCardCounterModifier(_T("+1/+1"), nCounters).ApplyTo(pCard);
+	CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+	if (bHaste && pCreature)
+		pCreature->GetCreatureKeyword()->AddHaste(TRUE);
+
+	CSpecialEffectModifier modifier(pCard, UNMORPH_TRIGGER_ID);
+	modifier.ApplyTo(pCard);
+	return pCard;
 }

@@ -337,6 +337,8 @@ BEGIN
     IDS_STRING64234         "Subterranean Schooner (Vehicle)\n\nArtifact Creature\nToken\n\n3/4"
     IDS_STRING64235         "The Belligerent (Vehicle)\n\nLegendary Artifact Creature\nToken\n\n5/5"
     IDS_STRING64236         "Fungus (Mycotyrant)\n\nCreature - Fungus\nToken\nHaste\n0/0"
+    IDS_STRING64237         "Gorgon (Case)\n{B}\nCreature - Gorgon\nToken\nDeathtouch, lifelink\n4/4"
+    IDS_STRING64238         "Kylox's Voltstrider (Vehicle)\n\nArtifact Creature\nToken\n\n4/4"
 END
 
 

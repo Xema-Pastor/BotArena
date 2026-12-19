@@ -310,6 +310,12 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CDinosaurDToken);
 		DEFINE_TOKEN(CFungusAToken);
 		DEFINE_TOKEN(CDinosaurEggAToken);
+		DEFINE_TOKEN(CCloakedToken);
+		DEFINE_TOKEN(CMerfolkBToken);
+		DEFINE_TOKEN(CSkeletonDToken);
+		DEFINE_TOKEN(CDetectiveAToken);
+		DEFINE_TOKEN(CSpiderGToken);
+		DEFINE_TOKEN(CVojaFenstalkerToken);
 	} while (false);
 
 	return cpCard;
@@ -5117,6 +5123,125 @@ CDinosaurEggAToken::CDinosaurEggAToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Green, CardType::_ColorMask);
 // The Lost Caverns of Ixalan version: Palani's Hatcher.
+}
+
+//____________________________________________________________________________
+//
+CCloakedToken::CCloakedToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cloaked"), CardType::Creature | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(2), Life(2))
+	, m_Ward(this)
+{
+	// Ward {2}
+	m_Ward.SetManaCost(_T("2"));
+
+	// Turn it face up any time for its mana cost if it's a creature card. (CCloakSupport::Cloak sets the cost)
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	cpAbility->SetAbilityText(_T("Turn this creature face up. Activates"));
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(
+			cpAbility.GetPointer(),
+			CPlayableIfTrait::PlayableCallback(this, &CCloakedToken::CanTurnFaceUp)));
+	cpAbility->Add(cpTrait.GetPointer());
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CCloakedToken::BeforeTurnFaceUp));
+	m_pTurnFaceUpAbility = cpAbility.GetPointer();
+	AddAbility(cpAbility.GetPointer());
+// Murders at Karlov Manor: Cloak.
+}
+
+BOOL CCloakedToken::CanTurnFaceUp(BOOL bIncludeTricks)
+{
+	return CCloakSupport::CanTurnFaceUp(this);
+}
+
+bool CCloakedToken::BeforeTurnFaceUp(CAbilityAction* pAction)
+{
+	CCloakSupport::TurnFaceUp(this);
+	return true;
+}
+
+void CCloakedToken::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement, BOOL can_dredge)
+{
+	// Leaving the battlefield to a graveyard, a hand or a library: the cloaked card goes there (as CMdfcBackFaceLandCard)
+	ZoneId toZoneId = pToZone->GetZoneId();
+	CCard* pCard = NULL;
+	if (GetZoneId() == ZoneId::Battlefield && toZoneId != ZoneId::Battlefield)
+	{
+		pCard = m_pCloakedCard;
+		m_pCloakedCard = NULL;
+	}
+
+	__super::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
+
+	if (pCard && pCard->GetZoneId() == ZoneId::Exile &&
+		(toZoneId == ZoneId::Hand || toZoneId == ZoneId::Library || toZoneId == ZoneId::Graveyard))
+		pCard->Move(pCard->GetOwner()->GetZoneById(toZoneId), pByPlayer, moveType, cardPlacement, can_dredge);
+}
+
+//____________________________________________________________________________
+//
+CMerfolkBToken::CMerfolkBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Merfolk"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Merfolk), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Murders at Karlov Manor version: A Killer Among Us.
+}
+
+//____________________________________________________________________________
+//
+CSkeletonDToken::CSkeletonDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Skeleton"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Skeleton), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Murders at Karlov Manor version: Case of the Stashed Skeleton.
+}
+
+//____________________________________________________________________________
+//
+CDetectiveAToken::CDetectiveAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Detective"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Detective), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White | CardType::Blue, CardType::_ColorMask);
+// Murders at Karlov Manor version: Chalk Outline.
+}
+
+//____________________________________________________________________________
+//
+CSpiderGToken::CSpiderGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spider"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spider), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddReach(FALSE);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Used by Izoni, Center of the Web (MKM)
+}
+
+//____________________________________________________________________________
+//
+CVojaFenstalkerToken::CVojaFenstalkerToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Voja Fenstalker"), CardType::Creature | CardType::Legendary | CardType::Token,
+		CREATURE_TYPE(Wolf), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Green | CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by Tolsimir, Midnight's Light (MKM)
 }
 
 //____________________________________________________________________________

@@ -1017,6 +1017,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lost Caverns of Ixalan", "L
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LostCavernsOfIxalan", "..\LostCavernsOfIxalan\LostCavernsOfIxalan.vcxproj", "{686588CB-2952-41ED-9EC7-F699A10F8753}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Murders at Karlov Manor", "Murders at Karlov Manor", "{8C0E5A12-EB10-43BB-943E-B7EE8819DF0E}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MurdersAtKarlovManor", "..\MurdersAtKarlovManor\MurdersAtKarlovManor.vcxproj", "{161FABFA-F571-4271-BEB1-B733D8DCE854}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1936,6 +1940,12 @@ Global
 		{686588CB-2952-41ED-9EC7-F699A10F8753}.Release|Win32.Build.0 = Release|Win32
 		{686588CB-2952-41ED-9EC7-F699A10F8753}.Template|Win32.ActiveCfg = Release|Win32
 		{686588CB-2952-41ED-9EC7-F699A10F8753}.Template|Win32.Build.0 = Release|Win32
+		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Debug|Win32.ActiveCfg = Debug|Win32
+		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Debug|Win32.Build.0 = Debug|Win32
+		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Release|Win32.ActiveCfg = Release|Win32
+		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Release|Win32.Build.0 = Release|Win32
+		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Template|Win32.ActiveCfg = Release|Win32
+		{161FABFA-F571-4271-BEB1-B733D8DCE854}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2147,6 +2157,8 @@ Global
 		{1992332F-6789-4481-8292-0A7F502F10EF} = {D98A5D3D-0764-4CCF-9126-458C143ABCCD}
 		{C2E8A1EC-BC00-44A8-BE0D-4AE57CAEAD7E} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{686588CB-2952-41ED-9EC7-F699A10F8753} = {C2E8A1EC-BC00-44A8-BE0D-4AE57CAEAD7E}
+		{8C0E5A12-EB10-43BB-943E-B7EE8819DF0E} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{161FABFA-F571-4271-BEB1-B733D8DCE854} = {8C0E5A12-EB10-43BB-943E-B7EE8819DF0E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

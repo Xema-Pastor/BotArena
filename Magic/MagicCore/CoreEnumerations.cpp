@@ -587,7 +587,8 @@ const LPCTSTR SingleCreatureType::s_Text[SingleCreatureType::_SingleTypeCount] =
 	_T("Mite"),
 	_T("Capybara"),
 	_T("Llama"),
-	_T("Snail")
+	_T("Snail"),
+	_T("Detective")
 };
 
 //____________________________________________________________________________

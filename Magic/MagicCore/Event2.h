@@ -920,7 +920,7 @@ public:
 		for (int i = m_Bitflags.GetSize() - 1; i >= 0; --i)
 		{
 			const BitflagEntry& entry(m_Bitflags[i]);
-			if ((entry.m_Bitflag & CardFlag::EquippedEnchantedOnPhaseFlag).Any())
+			if ((entry.m_Bitflag & (CardFlag::EquippedEnchantedOnPhaseFlag | CardFlag::Suspected)).Any())
 				m_Bitflags.RemoveAt(i);
 		}
 
