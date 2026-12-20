@@ -257,6 +257,20 @@
 #define IDS_STRING64240                 64240
 #define IDS_STRING64241                 64241
 #define IDS_STRING64242                 64242
+#define IDS_STRING64243                 64243
+#define IDS_STRING64244                 64244
+#define IDS_STRING64245                 64245
+#define IDS_STRING64246                 64246
+#define IDS_STRING64247                 64247
+#define IDS_STRING64248                 64248
+#define IDS_STRING64249                 64249
+#define IDS_STRING64250                 64250
+#define IDS_STRING64251                 64251
+#define IDS_STRING64252                 64252
+#define IDS_STRING64253                 64253
+#define IDS_STRING64254                 64254
+#define IDS_STRING64255                 64255
+#define IDS_STRING64256                 64256
 #define IDI_MODULE                      64998
 #define IDI_LARGE_MODULE                64999
 

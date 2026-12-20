@@ -1775,3 +1775,101 @@ class CTangleTumblerVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CAnimatedKaitoBaneofNightmaresToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAnimatedKaitoBaneofNightmaresToken);
+};
+
+//____________________________________________________________________________
+//
+class CHauntedScreenSpiritToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHauntedScreenSpiritToken);
+};
+
+//____________________________________________________________________________
+//
+class CHedgeShredderVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHedgeShredderVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CUnidentifiedHovershipVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CUnidentifiedHovershipVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class COverlordoftheMistmoorsOverlordToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COverlordoftheMistmoorsOverlordToken);
+};
+
+//____________________________________________________________________________
+//
+class CEnduringInnocenceEnduringToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEnduringInnocenceEnduringToken);
+};
+
+//____________________________________________________________________________
+//
+class COverlordoftheHauntwoodsOverlordToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COverlordoftheHauntwoodsOverlordToken);
+};
+
+//____________________________________________________________________________
+//
+class CEnduringVitalityEnduringToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEnduringVitalityEnduringToken);
+};
+
+//____________________________________________________________________________
+//
+class COverlordoftheBoilerbilgesOverlordToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COverlordoftheBoilerbilgesOverlordToken);
+};
+
+//____________________________________________________________________________
+//
+class CEnduringCourageEnduringToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEnduringCourageEnduringToken);
+};
+
+//____________________________________________________________________________
+//
+class COverlordoftheBalemurkOverlordToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COverlordoftheBalemurkOverlordToken);
+};
+
+//____________________________________________________________________________
+//
+class CEnduringTenacityEnduringToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEnduringTenacityEnduringToken);
+};
+
+//____________________________________________________________________________
+//
+class COverlordoftheFloodpitsOverlordToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(COverlordoftheFloodpitsOverlordToken);
+};
+
+//____________________________________________________________________________
+//
+class CEnduringCuriosityEnduringToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEnduringCuriosityEnduringToken);
+};
+
+//____________________________________________________________________________
+//

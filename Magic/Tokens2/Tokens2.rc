@@ -419,6 +419,20 @@ BEGIN
     IDS_STRING55317         "Sword (A)\n\nArtifact - Equipment\nToken\nEquipped creature gets +1/+1.\rEquip {2}"
     IDS_STRING55318         "Snail (A)\n{B}\nCreature - Snail\nToken\n\n1/1"
     IDS_STRING55319         "Cragflame (A)\n\nLegendary Artifact - Equipment\nToken\nEquipped creature gets +1/+1 and has vigilance, trample, and haste.\rEquip {2}"
+    IDS_STRING55320         "Manifested\n\nCreature\nToken\n(A face-down permanent. Turn it face up any time for the mana cost of its card if it's a creature card.)\n2/2"
+    IDS_STRING55321         "Glimmer (A)\n{W}\nEnchantment Creature - Glimmer\nToken\n\n1/1"
+    IDS_STRING55322         "Horror (D)\n{B}\nEnchantment Creature - Horror\nToken\n\n2/2"
+    IDS_STRING55323         "Toy (A)\n{W}\nArtifact Creature - Toy\nToken\n\n1/1"
+    IDS_STRING55324         "Demon (G)\n{B}\nCreature - Demon\nToken\nFlying\n6/6"
+    IDS_STRING55325         "Spirit (AN)\n{U}\nCreature - Spirit\nToken\nFlying\n0/0"
+    IDS_STRING55326         "Gremlin (A)\n{R}\nCreature - Gremlin\nToken\n\n1/1"
+    IDS_STRING55327         "Insect (AB)\n{W}\nCreature - Insect\nToken\nFlying\n2/1"
+    IDS_STRING55328         "Spirit (AO)\n{W}\nCreature - Spirit\nToken\nFlying\n3/1"
+    IDS_STRING55329         "Beast (AD)\n{W}\nCreature - Beast\nToken\n\n4/4"
+    IDS_STRING55330         "Spider (H)\n{G}\nCreature - Spider\nToken\nReach\n2/2"
+    IDS_STRING55331         "Everywhere\n\nLand - Plains Island Swamp Mountain Forest\nToken\n({T}: Add {W}, {U}, {B}, {R}, or {G}.)"
+    IDS_STRING55332         "Insect (AC)\n{B}{G}\nCreature - Insect\nToken\nFlying\n1/1"
+    IDS_STRING55333         "Primo, the Indivisible\n{G}{U}\nLegendary Creature - Fractal\nToken\n\n0/0"
 END
 
 #endif    // English (United States) resources

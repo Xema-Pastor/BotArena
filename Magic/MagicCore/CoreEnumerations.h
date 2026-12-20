@@ -1598,6 +1598,10 @@ struct CORE_EXPORT SingleCreatureType
 		Varmint,
 		Skunk,
 		Weasel,
+		Clown,
+		Doctor,
+		Glimmer,
+		Toy,
 
 		_SingleTypeCount,
 	};

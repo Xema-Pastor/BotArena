@@ -332,6 +332,20 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSwordAToken);
 		DEFINE_TOKEN(CSnailAToken);
 		DEFINE_TOKEN(CCragflameAToken);
+		DEFINE_TOKEN(CManifestedToken);
+		DEFINE_TOKEN(CGlimmerAToken);
+		DEFINE_TOKEN(CHorrorDToken);
+		DEFINE_TOKEN(CToyAToken);
+		DEFINE_TOKEN(CDemonGToken);
+		DEFINE_TOKEN(CSpiritANToken);
+		DEFINE_TOKEN(CGremlinAToken);
+		DEFINE_TOKEN(CInsectABToken);
+		DEFINE_TOKEN(CSpiritAOToken);
+		DEFINE_TOKEN(CBeastADToken);
+		DEFINE_TOKEN(CSpiderHToken);
+		DEFINE_TOKEN(CEverywhereToken);
+		DEFINE_TOKEN(CInsectACToken);
+		DEFINE_TOKEN(CPrimotheIndivisibleToken);
 	} while (false);
 
 	return cpCard;
@@ -5502,6 +5516,230 @@ CCragflameAToken::CCragflameAToken(CGame* pGame, UINT nID)
 	cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
 	AddAbility(cpAbility.GetPointer());
 // Bloomburrow version: used by Mabel, Heir to Cragflame.
+}
+
+//____________________________________________________________________________
+//
+CManifestedToken::CManifestedToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Manifested"), CardType::Creature | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	// Turn it face up any time for its mana cost if it's a creature card. (CCloakSupport::Manifest sets the cost)
+	counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+		::CreateObject<CActivatedAbility<CGenericSpell>>(this, _T("")));
+	cpAbility->SetAbilityText(_T("Turn this creature face up. Activates"));
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(
+			cpAbility.GetPointer(),
+			CPlayableIfTrait::PlayableCallback(this, &CManifestedToken::CanTurnFaceUp)));
+	cpAbility->Add(cpTrait.GetPointer());
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CManifestedToken::BeforeTurnFaceUp));
+	m_pTurnFaceUpAbility = cpAbility.GetPointer();
+	AddAbility(cpAbility.GetPointer());
+// Duskmourn: House of Horror: Manifest dread.
+}
+
+BOOL CManifestedToken::CanTurnFaceUp(BOOL bIncludeTricks)
+{
+	return CCloakSupport::CanTurnFaceUp(this);
+}
+
+bool CManifestedToken::BeforeTurnFaceUp(CAbilityAction* pAction)
+{
+	CCloakSupport::TurnFaceUp(this);
+	return true;
+}
+
+void CManifestedToken::Move(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement, BOOL can_dredge)
+{
+	// Leaving the battlefield to a graveyard, a hand or a library: the manifested card goes there (as CCloakedToken)
+	ZoneId toZoneId = pToZone->GetZoneId();
+	CCard* pCard = NULL;
+	if (GetZoneId() == ZoneId::Battlefield && toZoneId != ZoneId::Battlefield)
+	{
+		pCard = m_pCloakedCard;
+		m_pCloakedCard = NULL;
+	}
+
+	__super::Move(pToZone, pByPlayer, moveType, cardPlacement, can_dredge);
+
+	if (pCard && pCard->GetZoneId() == ZoneId::Exile &&
+		(toZoneId == ZoneId::Hand || toZoneId == ZoneId::Library || toZoneId == ZoneId::Graveyard))
+		pCard->Move(pCard->GetOwner()->GetZoneById(toZoneId), pByPlayer, moveType, cardPlacement, can_dredge);
+}
+
+//____________________________________________________________________________
+//
+CGlimmerAToken::CGlimmerAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Glimmer"), CardType::Creature | CardType::GlobalEnchantment | CardType::Token,
+		CREATURE_TYPE(Glimmer), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Duskmourn: House of Horror version: Glimmerlight, Grand Entryway, Glimmer Seeker...
+}
+
+//____________________________________________________________________________
+//
+CHorrorDToken::CHorrorDToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Horror"), CardType::Creature | CardType::GlobalEnchantment | CardType::Token,
+		CREATURE_TYPE(Horror), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Duskmourn: House of Horror version: Defiled Crypt.
+}
+
+//____________________________________________________________________________
+//
+CToyAToken::CToyAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Toy"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Toy), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Duskmourn: House of Horror version: Dollmaker's Shop.
+}
+
+//____________________________________________________________________________
+//
+CDemonGToken::CDemonGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Demon"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Demon), nID,
+		_T(""),
+		Power(6), Life(6))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Duskmourn: House of Horror version: Ritual Chamber.
+}
+
+//____________________________________________________________________________
+//
+CSpiritANToken::CSpiritANToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Duskmourn: House of Horror version: Misty Salon (X/X with +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CGremlinAToken::CGremlinAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Gremlin"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Gremlin), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// Duskmourn: House of Horror version: Midnight Mayhem.
+}
+
+//____________________________________________________________________________
+//
+CInsectABToken::CInsectABToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Insect"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Insect), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DSK Overlord of the Mistmoors
+}
+
+//____________________________________________________________________________
+//
+CSpiritAOToken::CSpiritAOToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(3), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DSK Ghostly Dancers
+}
+
+//____________________________________________________________________________
+//
+CBeastADToken::CBeastADToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Beast"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Beast), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Used by DSK Toby, Beastie Befriender (not implemented: This token can't attack or block alone.)
+}
+
+//____________________________________________________________________________
+//
+CSpiderHToken::CSpiderHToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spider"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spider), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddReach(FALSE);
+// Used by DSK Twitching Doll
+}
+
+//____________________________________________________________________________
+//
+CEverywhereToken::CEverywhereToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Everywhere"),
+		CardType::NonbasicLand | CardType::Plains | CardType::Island | CardType::Swamp | CardType::Mountain | CardType::Forest |
+		CardType::Token,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	// A colorless land that is every basic land type: {T}: Add {W}, {U}, {B}, {R}, or {G}.
+	LPCTSTR mana[5] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < 5; ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, mana[i]));
+		cpAbility->AddTapCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+// Used by DSK Overlord of the Hauntwoods
+}
+
+//____________________________________________________________________________
+//
+CInsectACToken::CInsectACToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Insect"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Insect), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Black | CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DSK Broodspinner and The Swarmweaver
+}
+
+//____________________________________________________________________________
+//
+CPrimotheIndivisibleToken::CPrimotheIndivisibleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Primo, the Indivisible"), CardType::Creature | CardType::Legendary | CardType::Token,
+		CREATURE_TYPE(Fractal), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
+// Used by DSK Zimone, All-Questioning
 }
 
 //____________________________________________________________________________

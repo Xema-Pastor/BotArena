@@ -1176,6 +1176,9 @@ protected:
 // token's card is a new object (Auras, Equipment and other counters are lost).
 #define CLOAKED_TOKEN_NAME		_T("Cloaked")
 #define CLOAKED_TOKEN_ID		55298
+// Manifest (Duskmourn: House of Horror, rule 701.40): as Cloak, without ward {2} (the "Manifested" token of Tokens2)
+#define MANIFESTED_TOKEN_NAME	_T("Manifested")
+#define MANIFESTED_TOKEN_ID		55320
 
 class CORE_EXPORT CCloakedPermanent
 {
@@ -1197,6 +1200,8 @@ class CORE_EXPORT CCloakSupport
 public:
 	// Cloaks the card for pController: returns the face-down permanent (the card or the token), NULL if it couldn't
 	static CCard* Cloak(CCard* pCard, CPlayer* pController);
+	// Manifests the card for pController (as Cloak, without ward {2}): returns the face-down permanent, NULL if it couldn't
+	static CCard* Manifest(CCard* pCard, CPlayer* pController);
 	// A face-down permanent (morph, disguise or cloak)
 	static BOOL IsFaceDown(const CCard* pCard);
 	// A Cloaked token whose card can be turned face up (a creature card)

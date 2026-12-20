@@ -2397,3 +2397,108 @@ class CCragflameAToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CManifestedToken : public CTokenCreature, public CCloakedPermanent
+{
+	DECLARE_CARD_CSTOR(CManifestedToken);
+
+public:
+	OVERRIDE (void, Move)(CZone* pToZone, const CPlayer* pByPlayer, MoveType moveType, CardPlacement cardPlacement = CardPlacement::Top, BOOL can_dredge = TRUE);
+
+protected:
+	BOOL CanTurnFaceUp(BOOL bIncludeTricks);
+	bool BeforeTurnFaceUp(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CGlimmerAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGlimmerAToken);
+};
+
+//____________________________________________________________________________
+//
+class CHorrorDToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHorrorDToken);
+};
+
+//____________________________________________________________________________
+//
+class CToyAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CToyAToken);
+};
+
+//____________________________________________________________________________
+//
+class CDemonGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDemonGToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritANToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritANToken);
+};
+
+//____________________________________________________________________________
+//
+class CGremlinAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGremlinAToken);
+};
+
+//____________________________________________________________________________
+//
+class CInsectABToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CInsectABToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritAOToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritAOToken);
+};
+
+//____________________________________________________________________________
+//
+class CBeastADToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBeastADToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiderHToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiderHToken);
+};
+
+//____________________________________________________________________________
+//
+class CEverywhereToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEverywhereToken);
+};
+
+//____________________________________________________________________________
+//
+class CInsectACToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CInsectACToken);
+};
+
+//____________________________________________________________________________
+//
+class CPrimotheIndivisibleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPrimotheIndivisibleToken);
+};
+
+//____________________________________________________________________________
+//

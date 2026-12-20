@@ -2674,7 +2674,8 @@ void CDisguiseCreatureCard::AddDisguiseCost(LPCTSTR strDisguiseCost)
 
 //____________________________________________________________________________
 //
-CCard* CCloakSupport::Cloak(CCard* pCard, CPlayer* pController)
+// Cloak and Manifest: puts pCard onto the battlefield face down; any card but a morph is exiled and the token strToken enters
+static CCard* PutOntoBattlefieldFaceDown(CCard* pCard, CPlayer* pController, LPCTSTR strToken, UINT uTokenID)
 {
 	if (!pCard || !pController)
 		return NULL;
@@ -2708,7 +2709,7 @@ CCard* CCloakSupport::Cloak(CCard* pCard, CPlayer* pController)
 		return NULL;
 
 	CCountedCardContainer tokens;
-	CTokenCreationModifier(pCard->GetGame(), CLOAKED_TOKEN_NAME, CLOAKED_TOKEN_ID, 1, FALSE, ZoneId::Battlefield, &tokens).ApplyTo(pController);
+	CTokenCreationModifier(pCard->GetGame(), strToken, uTokenID, 1, FALSE, ZoneId::Battlefield, &tokens).ApplyTo(pController);
 	if (tokens.GetSize() == 0)
 		return NULL;
 
@@ -2721,6 +2722,16 @@ CCard* CCloakSupport::Cloak(CCard* pCard, CPlayer* pController)
 			pLink->GetTurnFaceUpAbility()->GetCost().SetManaCost(pCard->GetSpells().GetAt(0)->GetCost().GetManaCost().ToString());
 	}
 	return pToken;
+}
+
+CCard* CCloakSupport::Cloak(CCard* pCard, CPlayer* pController)
+{
+	return PutOntoBattlefieldFaceDown(pCard, pController, CLOAKED_TOKEN_NAME, CLOAKED_TOKEN_ID);
+}
+
+CCard* CCloakSupport::Manifest(CCard* pCard, CPlayer* pController)
+{
+	return PutOntoBattlefieldFaceDown(pCard, pController, MANIFESTED_TOKEN_NAME, MANIFESTED_TOKEN_ID);
 }
 
 BOOL CCloakSupport::IsFaceDown(const CCard* pCard)

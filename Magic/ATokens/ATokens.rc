@@ -343,6 +343,20 @@ BEGIN
     IDS_STRING64240         "Mobile Homestead (Vehicle)\n\nArtifact Creature\nToken\n\n3/3"
     IDS_STRING64241         "Spirit (Haunting)\n{U}\nCreature - Spirit\nToken\nFlying\n3/3"
     IDS_STRING64242         "Tangle Tumbler (Vehicle)\n\nArtifact Creature\nToken\nVigilance\n6/6"
+    IDS_STRING64243         "Animated Kaito, Bane of Nightmares\n{2UB}\nCreature - Ninja\nToken\nHexproof\n3/4"
+    IDS_STRING64244         "Haunted Screen (Spirit)\n{1}\nCreature - Spirit\nToken\n\n0/0"
+    IDS_STRING64245         "Hedge Shredder (Vehicle)\n{1}\nArtifact Creature\nToken\n\n5/5"
+    IDS_STRING64246         "Unidentified Hovership (Vehicle)\n{1}\nArtifact Creature\nToken\nFlying\n2/2"
+    IDS_STRING64247         "Overlord of the Mistmoors (Overlord)\n{W}\nCreature - Avatar Horror\nToken\n\n6/6"
+    IDS_STRING64248         "Enduring Innocence (Enduring)\n{W}\nCreature - Sheep Glimmer\nToken\nLifelink\n2/1"
+    IDS_STRING64249         "Overlord of the Hauntwoods (Overlord)\n{G}\nCreature - Avatar Horror\nToken\n\n6/5"
+    IDS_STRING64250         "Enduring Vitality (Enduring)\n{G}\nCreature - Elk Glimmer\nToken\nVigilance\n3/3"
+    IDS_STRING64251         "Overlord of the Boilerbilges (Overlord)\n{R}\nCreature - Avatar Horror\nToken\n\n5/5"
+    IDS_STRING64252         "Enduring Courage (Enduring)\n{R}\nCreature - Dog Glimmer\nToken\n\n3/3"
+    IDS_STRING64253         "Overlord of the Balemurk (Overlord)\n{B}\nCreature - Avatar Horror\nToken\n\n5/5"
+    IDS_STRING64254         "Enduring Tenacity (Enduring)\n{B}\nCreature - Snake Glimmer\nToken\n\n4/3"
+    IDS_STRING64255         "Overlord of the Floodpits (Overlord)\n{U}\nCreature - Avatar Horror\nToken\nFlying\n5/3"
+    IDS_STRING64256         "Enduring Curiosity (Enduring)\n{U}\nCreature - Cat Glimmer\nToken\n\n4/3"
 END
 
 

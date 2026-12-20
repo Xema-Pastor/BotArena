@@ -2660,3 +2660,10 @@ protected:
 
 //____________________________________________________________________________
 //
+class CKaitoBaneofNightmaresEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CKaitoBaneofNightmaresEmblemToken);
+};
+
+//____________________________________________________________________________
+//

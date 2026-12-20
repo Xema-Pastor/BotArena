@@ -220,6 +220,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CKothFireofResistanceEmblemToken);
 		DEFINE_TOKEN(CTeferiAkosaofZhalfirEmblemToken);
 		DEFINE_TOKEN(CWrennandRealmbreakerEmblemToken);
+		DEFINE_TOKEN(CKaitoBaneofNightmaresEmblemToken);
 
 		
 	} while (false);
@@ -13776,6 +13777,23 @@ CWrennandRealmbreakerEmblemToken::CWrennandRealmbreakerEmblemToken(CGame* pGame,
 			PlayerEffectType::PlayCardsFromGraveyard, (int)&m_PermanentFilter));
 	cpAbility->SetAffectControllerOnly();
 	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+	AddAbility(cpAbility.GetPointer());
+}
+
+//____________________________________________________________________________
+//
+CKaitoBaneofNightmaresEmblemToken::CKaitoBaneofNightmaresEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Kaito, Bane of Nightmares Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Ninjas you control get +1/+1. (as Saheeli, Filigree Master Emblem)
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new CreatureTypeComparer(CREATURE_TYPE(Ninja), false),
+			Power(+1), Life(+1)));
+	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+	cpAbility->SetAffectControllerCardsOnly();
 	AddAbility(cpAbility.GetPointer());
 }
 

@@ -256,6 +256,20 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CMobileHomesteadVehicleToken);
 		DEFINE_TOKEN(CSpiritHauntingToken);
 		DEFINE_TOKEN(CTangleTumblerVehicleToken);
+		DEFINE_TOKEN(CAnimatedKaitoBaneofNightmaresToken);
+		DEFINE_TOKEN(CHauntedScreenSpiritToken);
+		DEFINE_TOKEN(CHedgeShredderVehicleToken);
+		DEFINE_TOKEN(CUnidentifiedHovershipVehicleToken);
+		DEFINE_TOKEN(COverlordoftheMistmoorsOverlordToken);
+		DEFINE_TOKEN(CEnduringInnocenceEnduringToken);
+		DEFINE_TOKEN(COverlordoftheHauntwoodsOverlordToken);
+		DEFINE_TOKEN(CEnduringVitalityEnduringToken);
+		DEFINE_TOKEN(COverlordoftheBoilerbilgesOverlordToken);
+		DEFINE_TOKEN(CEnduringCourageEnduringToken);
+		DEFINE_TOKEN(COverlordoftheBalemurkOverlordToken);
+		DEFINE_TOKEN(CEnduringTenacityEnduringToken);
+		DEFINE_TOKEN(COverlordoftheFloodpitsOverlordToken);
+		DEFINE_TOKEN(CEnduringCuriosityEnduringToken);
 						
 	} while (false);
 
@@ -4003,6 +4017,176 @@ CTangleTumblerVehicleToken::CTangleTumblerVehicleToken(CGame* pGame, UINT nID)
 {
 	GetCreatureKeyword()->AddVigilance(FALSE);
 // Used by BLB Tangle Tumbler (the creature it becomes, as CCrewSupport::Animate).
+}
+
+//____________________________________________________________________________
+//
+CAnimatedKaitoBaneofNightmaresToken::CAnimatedKaitoBaneofNightmaresToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Animated Kaito, Bane of Nightmares"), CardType::Creature,
+		CREATURE_TYPE(Ninja), nID,
+		_T("2") BLUE_MANA_TEXT BLACK_MANA_TEXT,
+		Power(3), Life(4))
+{
+	GetCardKeyword()->AddHexproof(FALSE);
+
+// Animation of DSK Kaito, Bane of Nightmares during your turn (as Animated Gideon Blackblade, without damage prevention)
+}
+
+//____________________________________________________________________________
+//
+CHauntedScreenSpiritToken::CHauntedScreenSpiritToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Haunted Screen"), CardType::Creature,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+// Animation of DSK Haunted Screen (IsAlsoA, with seven +1/+1 counters).
+}
+
+//____________________________________________________________________________
+//
+CHedgeShredderVehicleToken::CHedgeShredderVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Hedge Shredder"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+// Used by DSK Hedge Shredder (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CUnidentifiedHovershipVehicleToken::CUnidentifiedHovershipVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Unidentified Hovership"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DSK Unidentified Hovership (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+COverlordoftheMistmoorsOverlordToken::COverlordoftheMistmoorsOverlordToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Overlord of the Mistmoors"), CardType::Creature,
+		CREATURE_TYPE2(Avatar, Horror), nID,
+		_T(""),
+		Power(6), Life(6))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// The creature of DSK Overlord of the Mistmoors while it has no time counters (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+CEnduringInnocenceEnduringToken::CEnduringInnocenceEnduringToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Enduring Innocence"), CardType::Creature,
+		CREATURE_TYPE2(Sheep, Glimmer), nID,
+		_T(""),
+		Power(2), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCardKeyword()->AddLifelink(FALSE);
+// The creature of DSK Enduring Innocence (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+COverlordoftheHauntwoodsOverlordToken::COverlordoftheHauntwoodsOverlordToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Overlord of the Hauntwoods"), CardType::Creature,
+		CREATURE_TYPE2(Avatar, Horror), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// The creature of DSK Overlord of the Hauntwoods while it has no time counters (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+CEnduringVitalityEnduringToken::CEnduringVitalityEnduringToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Enduring Vitality"), CardType::Creature,
+		CREATURE_TYPE2(Elk, Glimmer), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// The creature of DSK Enduring Vitality (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+COverlordoftheBoilerbilgesOverlordToken::COverlordoftheBoilerbilgesOverlordToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Overlord of the Boilerbilges"), CardType::Creature,
+		CREATURE_TYPE2(Avatar, Horror), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// The creature of DSK Overlord of the Boilerbilges while it has no time counters (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+CEnduringCourageEnduringToken::CEnduringCourageEnduringToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Enduring Courage"), CardType::Creature,
+		CREATURE_TYPE2(Dog, Glimmer), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// The creature of DSK Enduring Courage (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+COverlordoftheBalemurkOverlordToken::COverlordoftheBalemurkOverlordToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Overlord of the Balemurk"), CardType::Creature,
+		CREATURE_TYPE2(Avatar, Horror), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// The creature of DSK Overlord of the Balemurk while it has no time counters (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+CEnduringTenacityEnduringToken::CEnduringTenacityEnduringToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Enduring Tenacity"), CardType::Creature,
+		CREATURE_TYPE2(Snake, Glimmer), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// The creature of DSK Enduring Tenacity (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+COverlordoftheFloodpitsOverlordToken::COverlordoftheFloodpitsOverlordToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Overlord of the Floodpits"), CardType::Creature,
+		CREATURE_TYPE2(Avatar, Horror), nID,
+		_T(""),
+		Power(5), Life(3))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// The creature of DSK Overlord of the Floodpits while it has no time counters (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+CEnduringCuriosityEnduringToken::CEnduringCuriosityEnduringToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Enduring Curiosity"), CardType::Creature,
+		CREATURE_TYPE2(Cat, Glimmer), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// The creature of DSK Enduring Curiosity (CDskEnchantmentCreatureSupport)
 }
 
 //____________________________________________________________________________
