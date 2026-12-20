@@ -346,6 +346,9 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CEverywhereToken);
 		DEFINE_TOKEN(CInsectACToken);
 		DEFINE_TOKEN(CPrimotheIndivisibleToken);
+		DEFINE_TOKEN(CPilotBToken);
+		DEFINE_TOKEN(CVehicleAToken);
+		DEFINE_TOKEN(CDinosaurDragonAToken);
 	} while (false);
 
 	return cpCard;
@@ -4073,9 +4076,9 @@ CPilotAToken::CPilotAToken(CGame* pGame, UINT nID)
 		CREATURE_TYPE(Pilot), nID,
 		_T(""),
 		Power(1), Life(1))
+	, m_Crewer(this, 2)
 {
-	// This token crews Vehicles as though its power were 2 greater.
-	// Not implemented: the crew cost only counts the power.
+	// This token crews Vehicles as though its power were 2 greater. (CCrewerSupport, since Aetherdrift; it also counts for saddle)
 // Kamigawa: Neon Dynasty version: used by Born to Drive.
 }
 
@@ -5740,6 +5743,47 @@ CPrimotheIndivisibleToken::CPrimotheIndivisibleToken(CGame* pGame, UINT nID)
 {
 	AddCardType(CardType::Green | CardType::Blue, CardType::_ColorMask);
 // Used by DSK Zimone, All-Questioning
+}
+
+//____________________________________________________________________________
+//
+CPilotBToken::CPilotBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Pilot"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Pilot), nID,
+		_T(""),
+		Power(1), Life(1))
+	, m_Crewer(this, 2)
+{
+	// This token saddles Mounts and crews Vehicles as though its power were 2 greater. (CCrewerSupport)
+// Aetherdrift version: used by Back on Track, Cloudspire Coordinator, Defend the Rider, Roadside Assistance, Valor's Flagship and
+// the Roads (Country Roads, Foul Roads, Reef Roads, Rocky Roads, Wild Roads).
+}
+
+//____________________________________________________________________________
+//
+CVehicleAToken::CVehicleAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vehicle"), CardType::Artifact | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(1))
+	, m_Crew(this)
+{
+	// Crew 1 (the 3/2 creature it becomes is Vehicle (A) (Vehicle) in ATokens)
+	m_Crew.AddCrewAbility(1, _T("Vehicle (A) (Vehicle)"), 64257);
+// Aetherdrift version: used by Mu Yanling, Wind Rider and Chandra, Spark Hunter.
+}
+
+//____________________________________________________________________________
+//
+CDinosaurDragonAToken::CDinosaurDragonAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dinosaur Dragon"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Dinosaur, Dragon), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by Draconautics Engineer (DFT)
 }
 
 //____________________________________________________________________________

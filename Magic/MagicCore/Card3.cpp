@@ -459,6 +459,7 @@ static std::map<const CCard*, CCrewSupport*>& GetCrewSupports()
 CCrewSupport::CCrewSupport(CCard* pVehicle)
 	: m_pVehicle(pVehicle)
 	, m_uID(0)
+	, m_nCrewedTurn(-1)
 {
 	GetCrewSupports()[pVehicle] = this;
 }
@@ -499,8 +500,73 @@ CAbility* CCrewSupport::AddCrewAbility(int nCrew, LPCTSTR strCreature, UINT uID)
 
 bool CCrewSupport::OnCrewResolving(CAbilityAction* pAction)
 {
+	// The creatures tapped by the crew cost (Aetherdrift: "Whenever this creature crews a Vehicle")
+	int nTurn = m_pVehicle->GetGame()->GetGameTurnNumber();
+	if (m_nCrewedTurn != nTurn)
+	{
+		m_nCrewedTurn = nTurn;
+		m_Crewers.clear();
+	}
+	const CCountedCardContainer* pCards = NULL;
+	if (!pAction->GetCostConfigEntry().find<CCrewCostEntry>().empty())
+		pCards = pAction->GetCostConfigEntry().find<CCrewCostEntry>()->GetCards();
+	if (pCards)
+		for (int i = 0; i < pCards->GetSize(); ++i)
+			m_Crewers.push_back(pCards->GetAt(i));
+
 	Animate(pAction->GetController());
+
+	// "Whenever this Vehicle becomes crewed", "Whenever this creature crews a Vehicle"
+	if (m_pVehicle->GetZoneId() == ZoneId::Battlefield)
+	{
+		CSpecialEffectModifier crewEffect(m_pVehicle, CREWED_TRIGGER_ID);
+		crewEffect.ApplyTo(m_pVehicle);
+	}
 	return true;
+}
+
+BOOL CCrewSupport::CrewedIt(const CCard* pCard) const
+{
+	if (m_nCrewedTurn < 0 || m_nCrewedTurn != m_pVehicle->GetGame()->GetGameTurnNumber())
+		return FALSE;
+	for (size_t i = 0; i < m_Crewers.size(); ++i)
+		if (m_Crewers[i] == pCard)
+			return TRUE;
+	return FALSE;
+}
+
+//____________________________________________________________________________
+//
+// Every creature that crews with a bonus registers here (see GetCrewPower)
+static std::map<const CCard*, CCrewerSupport*>& GetCrewerSupports()
+{
+	static std::map<const CCard*, CCrewerSupport*> crewerSupports;
+	return crewerSupports;
+}
+
+CCrewerSupport::CCrewerSupport(CCard* pCreature, int nPowerBonus, BOOL bUseToughness)
+	: m_pCreature(pCreature)
+	, m_nPowerBonus(nPowerBonus)
+	, m_bUseToughness(bUseToughness)
+{
+	GetCrewerSupports()[pCreature] = this;
+}
+
+CCrewerSupport::~CCrewerSupport()
+{
+	std::map<const CCard*, CCrewerSupport*>::iterator it = GetCrewerSupports().find(m_pCreature);
+	if (it != GetCrewerSupports().end() && it->second == this)
+		GetCrewerSupports().erase(it);
+}
+
+int CCrewerSupport::GetCrewPower(const CCard* pCard, const CCreatureCard* pCreature)
+{
+	std::map<const CCard*, CCrewerSupport*>::const_iterator it = GetCrewerSupports().find(pCard);
+	if (it == GetCrewerSupports().end())
+		return GET_INTEGER(pCreature->GetPower());
+
+	int nPower = it->second->m_bUseToughness ? GET_INTEGER(pCreature->GetToughness()) : GET_INTEGER(pCreature->GetPower());
+	return nPower + it->second->m_nPowerBonus;
 }
 
 void CCrewSupport::Animate(CPlayer* pController)
@@ -639,6 +705,15 @@ bool CSaddleSupport::OnSaddleResolving(CAbilityAction* pAction)
 
 	Saddle(&saddlers);
 	return true;
+}
+
+BOOL CCrewSupport::CrewedOrSaddledBy(const CCard* pVehicle, const CCard* pCreature)
+{
+	CCrewSupport* pCrew = CCrewSupport::Find(pVehicle);
+	if (pCrew && pCrew->CrewedIt(pCreature))
+		return TRUE;
+	CSaddleSupport* pSaddle = CSaddleSupport::Find(pVehicle);
+	return pSaddle && pSaddle->SaddledIt(pCreature);
 }
 
 void CSaddleSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)

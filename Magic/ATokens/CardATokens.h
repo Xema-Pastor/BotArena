@@ -1873,3 +1873,248 @@ class CEnduringCuriosityEnduringToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CVehicleAVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVehicleAVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CAirResponseUnitVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAirResponseUnitVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CApocalypseRunnerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CApocalypseRunnerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CBoommobileVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBoommobileVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CBoostedSloopVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBoostedSloopVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CBroadcastRamblerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBroadcastRamblerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CBurnerRocketVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBurnerRocketVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CCarrionCruiserVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCarrionCruiserVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CClamorousIroncladVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CClamorousIroncladVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CCloudspireSkycycleVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCloudspireSkycycleVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CCryptcallerChariotVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCryptcallerChariotVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CDebrisBeetleVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDebrisBeetleVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CDemonicJunkerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDemonicJunkerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CDetentionChariotVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDetentionChariotVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CEarthrumblerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEarthrumblerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CGastalThrillrollerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGastalThrillrollerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CGuidelightPathmakerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGuidelightPathmakerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CHauntedHellrideVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHauntedHellrideVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CHulldrifterVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHulldrifterVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CMarshalsPathcruiserVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMarshalsPathcruiserVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CMidnightManglerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMidnightManglerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CRangersAetherhiveVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRangersAetherhiveVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CRangersRefuelerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRangersRefuelerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CRipclawWranglerVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRipclawWranglerVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CRocketeerBoostbuggyVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRocketeerBoostbuggyVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CSalvationEngineVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSalvationEngineVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CSkyboxFerryVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSkyboxFerryVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpireMechcycleVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpireMechcycleVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpotcycleScouterVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpotcycleScouterVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CThopterFabricatorVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CThopterFabricatorVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CThunderingBroodwagonVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CThunderingBroodwagonVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CThunderousVelocipedeVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CThunderousVelocipedeVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CValorsFlagshipVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CValorsFlagshipVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CVeloheartBikeVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVeloheartBikeVehicleToken);
+};
+
+//____________________________________________________________________________
+//
+class CVoyagerGlidecarVehicleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVoyagerGlidecarVehicleToken);
+};
+
+//____________________________________________________________________________
+//

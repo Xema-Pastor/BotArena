@@ -1602,6 +1602,8 @@ struct CORE_EXPORT SingleCreatureType
 		Doctor,
 		Glimmer,
 		Toy,
+		Robot,
+		Seal,
 
 		_SingleTypeCount,
 	};

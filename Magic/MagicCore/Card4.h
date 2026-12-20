@@ -1315,3 +1315,74 @@ public:
 	// The total mana pPlayer spent to cast spells this turn
 	static int GetManaSpentThisTurn(const CPlayer* pPlayer);
 };
+
+//____________________________________________________________________________
+//
+// Speed (Aetherdrift, rule 702.179). The speed is kept by the player: CPlayer::GetSpeed (0 = no speed, 1 to 4), HasMaxSpeed (4).
+// "Start your engines!" (702.179a, "If you have no speed, it starts at 1.") is a static ability: the permanents with it have a member
+// CSpeedSupport m_Speed(this), which registers them; CZone::AddCard calls OnEnteringBattlefield every time a card enters a
+// battlefield, before the "enters" events (as Ascend), and the controller gets speed 1 if they had none.
+// The inherent triggered ability of speed ("Whenever one or more opponents lose life during your turn, if your speed is less than 4,
+// increase your speed by 1. This ability triggers only once each turn.") is CPlayer::IncreaseSpeed, called by CPlayer::SetLife,
+// without the stack. "Max speed - [ability]": the card checks HasMaxSpeed (a comparer for static abilities, a CPlayableIfTrait for
+// activated abilities, the context function for triggered abilities).
+class CORE_EXPORT CSpeedSupport
+{
+public:
+	CSpeedSupport(CCard* pPermanent);
+	virtual ~CSpeedSupport();
+
+	// Does the card have "Start your engines!"?
+	static BOOL HasStartYourEngines(const CCard* pCard);
+	// pCard entered the battlefield of pController: "Start your engines!"
+	static void OnEnteringBattlefield(CCard* pCard, CPlayer* pController);
+
+	// The speed of the player (0 if pPlayer is NULL or has no speed) and "you have max speed"
+	static int GetSpeed(const CPlayer* pPlayer);
+	static BOOL HasMaxSpeed(const CPlayer* pPlayer);
+
+protected:
+	CCard* m_pPermanent;
+};
+
+//____________________________________________________________________________
+//
+// Exhaust (Aetherdrift, rule 702.177): "Exhaust - [cost]: [effect]. (Activate each exhaust ability only once.)" The card builds its
+// exhaust ability (any activated ability) and, before AddAbility, calls m_Exhaust.SetExhaustAbility(pAbility) on its
+// CExhaustSupport member (initialized with the card): the ability is named EXHAUST_ABILITY_NAME and can be activated only if it
+// wasn't activated since the card became this object (one exhaust ability per card; the mark is removed when the card changes
+// zones). Elvish Refueler (checked by name, as Birgi): "During your turn, as long as you haven't activated an exhaust ability this
+// turn, you may activate exhaust abilities as though they haven't been activated."
+// CStack calls OnExhaustActivated when an exhaust ability is put onto the stack: it marks the card, remembers that its controller
+// activated an exhaust ability this turn (CPlayer::HasActivatedExhaustThisTurn) and fires EXHAUST_TRIGGER_ID on the card
+// ("Whenever you activate an exhaust ability": a CSpecialTrigger with SetTriggerIndex and a CardControllerComparer, as "whenever
+// you activate a boast ability").
+#define EXHAUST_ABILITY_NAME	_T("Exhaust")
+#define EXHAUST_TRIGGER_ID		60405
+
+class CORE_EXPORT CExhaustSupport
+{
+public:
+	CExhaustSupport(CCard* pCard);
+	virtual ~CExhaustSupport();
+
+	// The Exhaust support of a card (NULL if the card doesn't have exhaust)
+	static CExhaustSupport* Find(const CCard* pCard);
+	// Is the ability an exhaust ability?
+	static BOOL IsExhaustAbility(const CAbility* pAbility);
+
+	// The card's exhaust ability (built by the card, before AddAbility)
+	void SetExhaustAbility(CAbility* pAbility);
+	// Called by CStack when the exhaust ability is activated
+	void OnExhaustActivated(CPlayer* pController);
+	// Was the exhaust ability activated (since the card became this object)?
+	BOOL IsExhausted() const						{ return m_bExhausted; }
+
+protected:
+	BOOL CanExhaust(BOOL bIncludeTricks);
+	void OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType);
+
+	CCard* m_pCard;
+	BOOL_ m_bExhausted;
+	ListenerPtr<CardMovementEventSource::Listener> m_cpAListener;
+};

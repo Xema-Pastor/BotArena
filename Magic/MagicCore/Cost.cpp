@@ -609,7 +609,8 @@ void CCrewCost::GetCrewCreatures(const CPlayer* pByPlayer, std::vector<std::pair
 		if (!pCreature)
 			continue;
 
-		int nPower = GET_INTEGER(pCreature->GetPower());
+		// Aetherdrift: "crews Vehicles as though its power were 2 greater", "using its toughness rather than its power"
+		int nPower = CCrewerSupport::GetCrewPower(pCard, pCreature);
 		if (nPower <= 0)
 			continue;
 

@@ -433,6 +433,9 @@ BEGIN
     IDS_STRING55331         "Everywhere\n\nLand - Plains Island Swamp Mountain Forest\nToken\n({T}: Add {W}, {U}, {B}, {R}, or {G}.)"
     IDS_STRING55332         "Insect (AC)\n{B}{G}\nCreature - Insect\nToken\nFlying\n1/1"
     IDS_STRING55333         "Primo, the Indivisible\n{G}{U}\nLegendary Creature - Fractal\nToken\n\n0/0"
+    IDS_STRING55334         "Pilot (B)\n\nCreature - Pilot\nToken\nThis token saddles Mounts and crews Vehicles as though its power were 2 greater.\n1/1"
+    IDS_STRING55335         "Vehicle (A)\n\nArtifact - Vehicle\nToken\nCrew 1\n3/2"
+    IDS_STRING55336         "Dinosaur Dragon (A)\n{R}\nCreature - Dinosaur Dragon\nToken\nFlying\n4/4"
 END
 
 #endif    // English (United States) resources

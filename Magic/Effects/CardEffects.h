@@ -2667,3 +2667,15 @@ class CKaitoBaneofNightmaresEmblemToken : public CEffectCard
 
 //____________________________________________________________________________
 //
+class CChandraSparkHunterEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CChandraSparkHunterEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext,
+		CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType) const;
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

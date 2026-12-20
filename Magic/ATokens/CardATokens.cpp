@@ -270,6 +270,41 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CEnduringTenacityEnduringToken);
 		DEFINE_TOKEN(COverlordoftheFloodpitsOverlordToken);
 		DEFINE_TOKEN(CEnduringCuriosityEnduringToken);
+		DEFINE_TOKEN(CVehicleAVehicleToken);
+		DEFINE_TOKEN(CAirResponseUnitVehicleToken);
+		DEFINE_TOKEN(CApocalypseRunnerVehicleToken);
+		DEFINE_TOKEN(CBoommobileVehicleToken);
+		DEFINE_TOKEN(CBoostedSloopVehicleToken);
+		DEFINE_TOKEN(CBroadcastRamblerVehicleToken);
+		DEFINE_TOKEN(CBurnerRocketVehicleToken);
+		DEFINE_TOKEN(CCarrionCruiserVehicleToken);
+		DEFINE_TOKEN(CClamorousIroncladVehicleToken);
+		DEFINE_TOKEN(CCloudspireSkycycleVehicleToken);
+		DEFINE_TOKEN(CCryptcallerChariotVehicleToken);
+		DEFINE_TOKEN(CDebrisBeetleVehicleToken);
+		DEFINE_TOKEN(CDemonicJunkerVehicleToken);
+		DEFINE_TOKEN(CDetentionChariotVehicleToken);
+		DEFINE_TOKEN(CEarthrumblerVehicleToken);
+		DEFINE_TOKEN(CGastalThrillrollerVehicleToken);
+		DEFINE_TOKEN(CGuidelightPathmakerVehicleToken);
+		DEFINE_TOKEN(CHauntedHellrideVehicleToken);
+		DEFINE_TOKEN(CHulldrifterVehicleToken);
+		DEFINE_TOKEN(CMarshalsPathcruiserVehicleToken);
+		DEFINE_TOKEN(CMidnightManglerVehicleToken);
+		DEFINE_TOKEN(CRangersAetherhiveVehicleToken);
+		DEFINE_TOKEN(CRangersRefuelerVehicleToken);
+		DEFINE_TOKEN(CRipclawWranglerVehicleToken);
+		DEFINE_TOKEN(CRocketeerBoostbuggyVehicleToken);
+		DEFINE_TOKEN(CSalvationEngineVehicleToken);
+		DEFINE_TOKEN(CSkyboxFerryVehicleToken);
+		DEFINE_TOKEN(CSpireMechcycleVehicleToken);
+		DEFINE_TOKEN(CSpotcycleScouterVehicleToken);
+		DEFINE_TOKEN(CThopterFabricatorVehicleToken);
+		DEFINE_TOKEN(CThunderingBroodwagonVehicleToken);
+		DEFINE_TOKEN(CThunderousVelocipedeVehicleToken);
+		DEFINE_TOKEN(CValorsFlagshipVehicleToken);
+		DEFINE_TOKEN(CVeloheartBikeVehicleToken);
+		DEFINE_TOKEN(CVoyagerGlidecarVehicleToken);
 						
 	} while (false);
 
@@ -4187,6 +4222,414 @@ CEnduringCuriosityEnduringToken::CEnduringCuriosityEnduringToken(CGame* pGame, U
 {
 	AddCardType(CardType::Blue, CardType::_ColorMask);
 // The creature of DSK Enduring Curiosity (CDskEnchantmentCreatureSupport)
+}
+
+//____________________________________________________________________________
+//
+CVehicleAVehicleToken::CVehicleAVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Vehicle"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+// Used by the Tokens2 Vehicle (A) (Aetherdrift: the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CAirResponseUnitVehicleToken::CAirResponseUnitVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Air Response Unit"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Used by DFT Air Response Unit (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CApocalypseRunnerVehicleToken::CApocalypseRunnerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Apocalypse Runner"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+// Used by DFT Apocalypse Runner (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CBoommobileVehicleToken::CBoommobileVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Boommobile"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+// Used by DFT Boommobile (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CBoostedSloopVehicleToken::CBoostedSloopVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Boosted Sloop"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Used by DFT Boosted Sloop (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CBroadcastRamblerVehicleToken::CBroadcastRamblerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Broadcast Rambler"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(4))
+{
+// Used by DFT Broadcast Rambler (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CBurnerRocketVehicleToken::CBurnerRocketVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Burner Rocket"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(1))
+{
+// Used by DFT Burner Rocket (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CCarrionCruiserVehicleToken::CCarrionCruiserVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Carrion Cruiser"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+// Used by DFT Carrion Cruiser (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CClamorousIroncladVehicleToken::CClamorousIroncladVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Clamorous Ironclad"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(3))
+{
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Used by DFT Clamorous Ironclad (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CCloudspireSkycycleVehicleToken::CCloudspireSkycycleVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cloudspire Skycycle"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(2), Life(3))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DFT Cloudspire Skycycle (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CCryptcallerChariotVehicleToken::CCryptcallerChariotVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cryptcaller Chariot"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Used by DFT Cryptcaller Chariot (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CDebrisBeetleVehicleToken::CDebrisBeetleVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Debris Beetle"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(6))
+{
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by DFT Debris Beetle (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CDemonicJunkerVehicleToken::CDemonicJunkerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Demonic Junker"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+// Used by DFT Demonic Junker (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CDetentionChariotVehicleToken::CDetentionChariotVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Detention Chariot"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(6))
+{
+// Used by DFT Detention Chariot (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CEarthrumblerVehicleToken::CEarthrumblerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Earthrumbler"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(7), Life(6))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by DFT Earthrumbler (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CGastalThrillrollerVehicleToken::CGastalThrillrollerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Gastal Thrillroller"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(2))
+{
+	GetCreatureKeyword()->AddTrample(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by DFT Gastal Thrillroller (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CGuidelightPathmakerVehicleToken::CGuidelightPathmakerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Guidelight Pathmaker"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Used by DFT Guidelight Pathmaker (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CHauntedHellrideVehicleToken::CHauntedHellrideVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Haunted Hellride"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Used by DFT Haunted Hellride (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CHulldrifterVehicleToken::CHulldrifterVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Hulldrifter"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DFT Hulldrifter (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CMarshalsPathcruiserVehicleToken::CMarshalsPathcruiserVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Marshals' Pathcruiser"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+// Used by DFT Marshals' Pathcruiser (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CMidnightManglerVehicleToken::CMidnightManglerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Midnight Mangler"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Used by DFT Midnight Mangler (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CRangersAetherhiveVehicleToken::CRangersAetherhiveVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rangers' Aetherhive"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(5))
+{
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Used by DFT Rangers' Aetherhive (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CRangersRefuelerVehicleToken::CRangersRefuelerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rangers' Refueler"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+// Used by DFT Rangers' Refueler (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CRipclawWranglerVehicleToken::CRipclawWranglerVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Ripclaw Wrangler"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+// Used by DFT Ripclaw Wrangler (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CRocketeerBoostbuggyVehicleToken::CRocketeerBoostbuggyVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rocketeer Boostbuggy"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+// Used by DFT Rocketeer Boostbuggy (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CSalvationEngineVehicleToken::CSalvationEngineVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Salvation Engine"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(10))
+{
+// Used by DFT Salvation Engine (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CSkyboxFerryVehicleToken::CSkyboxFerryVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Skybox Ferry"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DFT Skybox Ferry (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CSpireMechcycleVehicleToken::CSpireMechcycleVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spire Mechcycle"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(4))
+{
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by DFT Spire Mechcycle (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CSpotcycleScouterVehicleToken::CSpotcycleScouterVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spotcycle Scouter"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+// Used by DFT Spotcycle Scouter (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CThopterFabricatorVehicleToken::CThopterFabricatorVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Thopter Fabricator"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by DFT Thopter Fabricator (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CThunderingBroodwagonVehicleToken::CThunderingBroodwagonVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Thundering Broodwagon"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	GetCreatureKeyword()->AddReach(FALSE);
+	GetCreatureKeyword()->AddCantBeBlockedByOne(FALSE);
+// Used by DFT Thundering Broodwagon (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CThunderousVelocipedeVehicleToken::CThunderousVelocipedeVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Thunderous Velocipede"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by DFT Thunderous Velocipede (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CValorsFlagshipVehicleToken::CValorsFlagshipVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Valor's Flagship"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(7), Life(7))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddFirstStrike(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Used by DFT Valor's Flagship (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CVeloheartBikeVehicleToken::CVeloheartBikeVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Veloheart Bike"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(2))
+{
+// Used by DFT Veloheart Bike (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CVoyagerGlidecarVehicleToken::CVoyagerGlidecarVehicleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Voyager Glidecar"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(2), Life(3))
+{
+// Used by DFT Voyager Glidecar (the creature it becomes when crewed, see CCrewSupport)
 }
 
 //____________________________________________________________________________

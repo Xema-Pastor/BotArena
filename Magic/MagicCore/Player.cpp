@@ -76,6 +76,9 @@ CPlayer::CPlayer(CGame* pGame)
 	, m_dwCompletedDungeons(0)
 	, m_nNonlandPermanentsEnteredThisTurn(0)
 	, m_nDescendedThisTurn(0)
+	, m_nSpeed(0)
+	, m_nSpeedIncreasedTurn(-1)
+	, m_nExhaustActivatedTurn(-1)
 	, s_hTypes()
 	, s_hfromZones()
 	, s_htoZones()
@@ -312,6 +315,15 @@ void CPlayer::SetLife(Life nLife)
 	m_nLife = nLife;
 
 	m_cpChangeLifeEventSource->FireEvent(this, nPreviousLife, nLife);
+
+	// Speed (Aetherdrift, rule 702.179d): "Whenever one or more opponents lose life during your turn, if your speed is less than
+	// 4, increase your speed by 1. This ability triggers only once each turn." (without the stack)
+	if (nLife < nPreviousLife)
+	{
+		CPlayer* pActivePlayer = m_pGame->GetActivePlayer();
+		if (pActivePlayer && pActivePlayer != this)
+			pActivePlayer->IncreaseSpeed();
+	}
 }
 
 void CPlayer::ChangeLife(Damage damage, int rep_index)
@@ -1240,6 +1252,57 @@ void CPlayer::AddEnergyCounters(int nCount)
 {
 	int nEnergy = m_nEnergyCounters + nCount;
 	m_nEnergyCounters = nEnergy < 0 ? 0 : nEnergy;
+}
+
+void CPlayer::SetSpeed(int nSpeed)
+{
+	if (nSpeed < 0)
+		nSpeed = 0;
+	if (nSpeed > 4)
+		nSpeed = 4;
+	if (nSpeed == m_nSpeed)
+		return;
+
+	m_nSpeed = nSpeed;
+
+	// The conditions on speed of the static abilities are evaluated again (same life: CWhenPlayerLifeChanged ignores it, as
+	// SetPoisonCounters)
+	m_cpChangeLifeEventSource->FireEvent(this, m_nLife, m_nLife);
+
+	// The interface doesn't show the speed: it's shown in a message
+	if (!m_pGame->IsThinking())
+	{
+		CString strMessage;
+		if (nSpeed >= 4)
+			strMessage.Format(_T("%s has max speed"), GetPlayerName());
+		else
+			strMessage.Format(_T("%s's speed is %d"), GetPlayerName(), nSpeed);
+		m_pGame->Message(
+			strMessage,
+			IsComputer() ? m_pGame->GetComputerImage() : m_pGame->GetHumanImage(),
+			MessageImportance::High
+			);
+	}
+}
+
+void CPlayer::IncreaseSpeed()
+{
+	int nTurn = m_pGame->GetGameTurnNumber();
+	if (m_nSpeed <= 0 || m_nSpeed >= 4 || m_nSpeedIncreasedTurn == nTurn)
+		return;
+
+	m_nSpeedIncreasedTurn = nTurn;
+	SetSpeed(m_nSpeed + 1);
+}
+
+BOOL CPlayer::HasActivatedExhaustThisTurn() const
+{
+	return m_nExhaustActivatedTurn == m_pGame->GetGameTurnNumber();
+}
+
+void CPlayer::SetActivatedExhaustThisTurn()
+{
+	m_nExhaustActivatedTurn = m_pGame->GetGameTurnNumber();
 }
 
 void CPlayer::AddCompletedDungeon(int nDungeonId)

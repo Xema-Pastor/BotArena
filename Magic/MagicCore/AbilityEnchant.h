@@ -74,6 +74,7 @@ public:
 	void SetConditionIsMaximum() {m_ConditionIsMaximum=TRUE;}
 	void SetConditionCheckLife() {m_ConditionCheckLife=TRUE;}
 	void SetConditionCheckPoison() {m_ConditionCheckPoison=TRUE;}	// poison counters (Corrupted: CheckOpponentsOnly, 3)
+	void SetConditionCheckSpeed() {m_ConditionCheckPoison=2;}		// speed (Aetherdrift; Max speed: SetConditionValue(4))
 	void SetConditionCountCardTypes() {m_ConditionCountCardTypes=TRUE;}	// count card types instead of cards (Delirium)
 	bool EvaluateCondition();
 

@@ -3157,3 +3157,129 @@ int CExpendSupport::GetManaSpentThisTurn(const CPlayer* pPlayer)
 		return 0;
 	return it->second.second;
 }
+
+//____________________________________________________________________________
+//
+// Every permanent with "Start your engines!" registers here (see HasStartYourEngines)
+static std::map<const CCard*, CSpeedSupport*>& GetSpeedSupports()
+{
+	static std::map<const CCard*, CSpeedSupport*> speedSupports;
+	return speedSupports;
+}
+
+CSpeedSupport::CSpeedSupport(CCard* pPermanent)
+	: m_pPermanent(pPermanent)
+{
+	GetSpeedSupports()[pPermanent] = this;
+}
+
+CSpeedSupport::~CSpeedSupport()
+{
+	std::map<const CCard*, CSpeedSupport*>::iterator it = GetSpeedSupports().find(m_pPermanent);
+	if (it != GetSpeedSupports().end() && it->second == this)
+		GetSpeedSupports().erase(it);
+}
+
+BOOL CSpeedSupport::HasStartYourEngines(const CCard* pCard)
+{
+	return GetSpeedSupports().find(pCard) != GetSpeedSupports().end();
+}
+
+void CSpeedSupport::OnEnteringBattlefield(CCard* pCard, CPlayer* pController)
+{
+	// "If you have no speed, it starts at 1."
+	if (pController && pController->GetSpeed() <= 0 && HasStartYourEngines(pCard))
+		pController->SetSpeed(1);
+}
+
+int CSpeedSupport::GetSpeed(const CPlayer* pPlayer)
+{
+	return pPlayer ? pPlayer->GetSpeed() : 0;
+}
+
+BOOL CSpeedSupport::HasMaxSpeed(const CPlayer* pPlayer)
+{
+	return pPlayer && pPlayer->HasMaxSpeed();
+}
+
+//____________________________________________________________________________
+//
+// Every card with exhaust registers its Exhaust support here (see Find)
+static std::map<const CCard*, CExhaustSupport*>& GetExhaustSupports()
+{
+	static std::map<const CCard*, CExhaustSupport*> exhaustSupports;
+	return exhaustSupports;
+}
+
+CExhaustSupport::CExhaustSupport(CCard* pCard)
+	: m_pCard(pCard)
+	, m_bExhausted(FALSE)
+	, m_cpAListener(VAR_NAME(m_cpAListener), CardMovementEventSource::Listener::EventCallback(this, &CExhaustSupport::OnZoneChanged))
+{
+	GetExhaustSupports()[pCard] = this;
+	pCard->GetMovedEventSource()->AddListener(m_cpAListener.GetPointer());
+}
+
+CExhaustSupport::~CExhaustSupport()
+{
+	std::map<const CCard*, CExhaustSupport*>::iterator it = GetExhaustSupports().find(m_pCard);
+	if (it != GetExhaustSupports().end() && it->second == this)
+		GetExhaustSupports().erase(it);
+}
+
+CExhaustSupport* CExhaustSupport::Find(const CCard* pCard)
+{
+	std::map<const CCard*, CExhaustSupport*>::const_iterator it = GetExhaustSupports().find(pCard);
+	return it != GetExhaustSupports().end() ? it->second : NULL;
+}
+
+BOOL CExhaustSupport::IsExhaustAbility(const CAbility* pAbility)
+{
+	return pAbility && pAbility->GetAbilityName() == EXHAUST_ABILITY_NAME;
+}
+
+void CExhaustSupport::SetExhaustAbility(CAbility* pAbility)
+{
+	pAbility->SetAbilityName(EXHAUST_ABILITY_NAME);
+
+	counted_ptr<CPlayableIfTrait> cpTrait(
+		::CreateObject<CPlayableIfTrait>(pAbility,
+			CPlayableIfTrait::PlayableCallback(this, &CExhaustSupport::CanExhaust)));
+	pAbility->Add(cpTrait.GetPointer());
+}
+
+void CExhaustSupport::OnExhaustActivated(CPlayer* pController)
+{
+	m_bExhausted = TRUE;
+	if (pController)
+		pController->SetActivatedExhaustThisTurn();
+
+	// "Whenever you activate an exhaust ability"
+	CSpecialEffectModifier exhaustEffect(m_pCard, EXHAUST_TRIGGER_ID);
+	exhaustEffect.ApplyTo(m_pCard);
+}
+
+BOOL CExhaustSupport::CanExhaust(BOOL bIncludeTricks)
+{
+	if (!m_bExhausted)
+		return TRUE;
+
+	// Elvish Refueler: "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust
+	// abilities as though they haven't been activated."
+	CPlayer* pController = m_pCard->GetController();
+	if (!pController || pController != m_pCard->GetGame()->GetActivePlayer() || pController->HasActivatedExhaustThisTurn())
+		return FALSE;
+
+	CZone* pBattlefield = pController->GetZoneById(ZoneId::Battlefield);
+	for (int i = 0; i < pBattlefield->GetSize(); ++i)
+		if (pBattlefield->GetAt(i)->GetPrintedCardName() == _T("Elvish Refueler"))
+			return TRUE;
+	return FALSE;
+}
+
+void CExhaustSupport::OnZoneChanged(CCard* pCard, CZone* pFromZone, CZone* pToZone, CPlayer* pByPlayer, MoveType moveType)
+{
+	// A card that changes zones is a new object: its exhaust ability can be activated again
+	if (pCard == m_pCard)
+		m_bExhausted = FALSE;
+}

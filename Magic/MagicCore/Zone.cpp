@@ -219,6 +219,10 @@ BOOL CZone::AddCard(CCard* pCard, const CPlayer* pByPlayer, MoveType moveType, C
 	if (GetZoneId() == ZoneId::Battlefield && moveType != MoveType::Morph)
 		CAscendSupport::CheckPermanents(GetPlayer());
 
+	// Start your engines! (Aetherdrift): "If you have no speed, it starts at 1." (before the "enters" events)
+	if (GetZoneId() == ZoneId::Battlefield)
+		CSpeedSupport::OnEnteringBattlefield(pCard, GetPlayer());
+
 	// Day and night, disturb (Innistrad: Midnight Hunt): a card can enter the battlefield transformed (before the "enters"
 	// events); a card cast with disturb is no longer it in another zone
 	if (GetZoneId() == ZoneId::Battlefield && moveType != MoveType::Morph && moveType != MoveType::Phasing)

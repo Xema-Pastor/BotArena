@@ -276,6 +276,11 @@ protected:
 // Vehicle becomes an artifact creature until end of turn." The vehicle becomes the creature strCreature/uID (an
 // IsAlsoA entry with the vehicle's power, toughness and keywords, e.g. in ATokens) until the cleanup step, as
 // Tezzeret the Seeker's -5 in Shards of Alara. The cost is CCost::AddCrewCost.
+// When the crew ability resolves (Aetherdrift), the Vehicle remembers the creatures that crewed it this turn (CrewedIt) and fires
+// CREWED_TRIGGER_ID on itself ("Whenever this Vehicle becomes crewed"; "Whenever this creature crews a Vehicle": a CSpecialTrigger
+// with SetTriggerIndex(CREWED_TRIGGER_ID) or SADDLE_TRIGGER_ID and a comparer that checks CrewedOrSaddledBy(vehicle, creature)).
+#define CREWED_TRIGGER_ID		60404
+
 class CORE_EXPORT CCrewSupport
 {
 public:
@@ -293,12 +298,40 @@ public:
 	// artifact creature until end of turn"). Call AddCrewAbility first: it sets the creature.
 	void Animate(CPlayer* pController);
 
+	// Did pCard crew the Vehicle this turn (a crew ability that resolved this turn)?
+	BOOL CrewedIt(const CCard* pCard) const;
+	// Did pCreature crew the Vehicle pVehicle, or saddle the Mount pVehicle, this turn?
+	static BOOL CrewedOrSaddledBy(const CCard* pVehicle, const CCard* pCreature);
+
 protected:
 	bool OnCrewResolving(CAbilityAction* pAction);
 
 	CCard* m_pVehicle;
 	CString m_strCreature;
 	UINT m_uID;
+	int m_nCrewedTurn;				// the turn the Vehicle was last crewed (-1: never)
+	std::vector<CCard*> m_Crewers;	// the creatures that crewed it that turn
+};
+
+//____________________________________________________________________________
+//
+// "This creature saddles Mounts and crews Vehicles as though its power were N greater" (Aetherdrift, the Pilot tokens) and
+// "This creature saddles Mounts and crews Vehicles using its toughness rather than its power" (Interface Ace): the creature has a
+// member CCrewerSupport m_Crewer(this, N) or m_Crewer(this, 0, TRUE), which registers it. CCrewCost (the cost of crew and saddle)
+// counts the power of each creature with GetCrewPower.
+class CORE_EXPORT CCrewerSupport
+{
+public:
+	CCrewerSupport(CCard* pCreature, int nPowerBonus, BOOL bUseToughness = FALSE);
+	virtual ~CCrewerSupport();
+
+	// The power the creature pCard (pCreature: its creature card, pCard itself or its IsAlsoA entry) counts to crew and saddle
+	static int GetCrewPower(const CCard* pCard, const CCreatureCard* pCreature);
+
+protected:
+	CCard* m_pCreature;
+	int m_nPowerBonus;
+	BOOL m_bUseToughness;
 };
 
 //____________________________________________________________________________

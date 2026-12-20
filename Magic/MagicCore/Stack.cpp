@@ -103,6 +103,13 @@ void CStack::AddAction(CStackAbilityAction* pAction)
 		if (pBoast)
 			pBoast->OnBoastActivated();
 	}
+	else if (CExhaustSupport::IsExhaustAbility(pAbility))
+	{
+		// Exhaust (Aetherdrift): marks the card and fires "whenever you activate an exhaust ability"
+		CExhaustSupport* pExhaust = CExhaustSupport::Find(pCard);
+		if (pExhaust)
+			pExhaust->OnExhaustActivated(pAction->GetController());
+	}
 
 	// No need to change priority player here, see official rule 408.1c
 	//if (m_pGame->GetPriorityPlayer() != m_pGame->GetActivePlayer())

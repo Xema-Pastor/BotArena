@@ -1,0 +1,370 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#include ""..\\MagicCore\\MagicCore.rc2""\r\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MODULE              ICON                    "Aetherdrift.ico"
+IDI_LARGE_MODULE        ICON                    "AetherdriftLarge.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_EXPANSION           "Aetherdrift"
+    IDS_EXPANSION_ABBREV    "DFT"
+    IDS_FIRST_CARD          "48876"
+    IDS_TOTAL_CARD          "298"
+    IDS_WHITE_BORDER        "0"
+    IDS_MODULE_ICON_ID      "49174"
+    IDS_MODULE_LARGE_ICON_ID "49175"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ALT_IMG_METHOD      "0"
+    IDS_RELEASE_DATE        "14-02-2025"
+    IDS_MWS_FOLDER          "MWS\\DFT\\"
+    IDS_PRODUCT_LIST        """Aetherdrift Starter Box"":R-3:U-10:C-32:BL-30,""Aetherdrift Booster Pack"":R-1:U-3:C-11"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_STRING48876         "Amonkhet Raceway\n\nLand\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{T}: Add {C}.\rMax speed - {T}: Target creature gains haste until end of turn."
+    IDS_STRING48877         "Avishkar Raceway\n\nLand\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{T}: Add {C}.\rMax speed - {3}, {T}, Discard a card: Draw a card."
+    IDS_STRING48878         "Bleachbone Verge\n\nLand\nDFT,R\n{T}: Add {B}.\r{T}: Add {W}. Activate only if you control a Plains or a Swamp."
+    IDS_STRING48879         "Bloodfell Caves\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {B} or {R}."
+    IDS_STRING48880         "Blossoming Sands\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {G} or {W}."
+    IDS_STRING48881         "Country Roads\n\nLand\nDFT,U\nThis land enters tapped unless you control a Mount or Vehicle.\r{T}: Add {W}.\r{1}{W}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater."" Activate only as a sorcery."
+    IDS_STRING48882         "Dismal Backwater\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {U} or {B}."
+    IDS_STRING48883         "Foul Roads\n\nLand\nDFT,U\nThis land enters tapped unless you control a Mount or Vehicle.\r{T}: Add {B}.\r{1}{B}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater."" Activate only as a sorcery."
+    IDS_STRING48884         "Jungle Hollow\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {B} or {G}."
+    IDS_STRING48885         "Muraganda Raceway\n\nLand\nDFT,R\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{T}: Add {C}.\rMax speed - {T}: Add {C}{C}."
+    IDS_STRING48886         "Night Market\n\nLand\nDFT,C\nThis land enters tapped. As it enters, choose a color.\r{T}: Add one mana of the chosen color.\rCycling {3} ({3}, Discard this card: Draw a card.)"
+    IDS_STRING48887         "Reef Roads\n\nLand\nDFT,U\nThis land enters tapped unless you control a Mount or Vehicle.\r{T}: Add {U}.\r{1}{U}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater."" Activate only as a sorcery."
+    IDS_STRING48888         "Riverpyre Verge\n\nLand\nDFT,R\n{T}: Add {R}.\r{T}: Add {U}. Activate only if you control an Island or a Mountain."
+    IDS_STRING48889         "Rocky Roads\n\nLand\nDFT,U\nThis land enters tapped unless you control a Mount or Vehicle.\r{T}: Add {R}.\r{1}{R}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater."" Activate only as a sorcery."
+    IDS_STRING48890         "Rugged Highlands\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {R} or {G}."
+    IDS_STRING48891         "Scoured Barrens\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {W} or {B}."
+    IDS_STRING48892         "Sunbillow Verge\n\nLand\nDFT,R\n{T}: Add {W}.\r{T}: Add {R}. Activate only if you control a Mountain or a Plains."
+    IDS_STRING48893         "Swiftwater Cliffs\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {U} or {R}."
+    IDS_STRING48894         "Thornwood Falls\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {G} or {U}."
+    IDS_STRING48895         "Tranquil Cove\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {W} or {U}."
+    IDS_STRING48896         "Wastewood Verge\n\nLand\nDFT,R\n{T}: Add {G}.\r{T}: Add {B}. Activate only if you control a Swamp or a Forest."
+    IDS_STRING48897         "Wild Roads\n\nLand\nDFT,U\nThis land enters tapped unless you control a Mount or Vehicle.\r{T}: Add {G}.\r{1}{G}, {T}, Sacrifice this land: Create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater."" Activate only as a sorcery."
+    IDS_STRING48898         "Willowrush Verge\n\nLand\nDFT,R\n{T}: Add {U}.\r{T}: Add {G}. Activate only if you control a Forest or an Island."
+    IDS_STRING48899         "Wind-Scarred Crag\n\nLand\nDFT,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {R} or {W}."
+    IDS_STRING48900         "Chandra, Spark Hunter\n{3R}\nPlaneswalker - Chandra\nDFT,MR\nAt the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.\r[+2]: You may sacrifice an artifact or discard a card. If you do, draw a card.\r[0]: Create a 3/2 colorless Vehicle artifact token with crew 1.\r[-7]: You get an emblem with ""Whenever an artifact you control enters, this emblem deals 3 damage to any target.""\n4"
+    IDS_STRING48901         "Plains\n\nBasic Land - Plains\nDFT,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING48902         "Plains\n\nBasic Land - Plains\nDFT,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING48903         "Plains\n\nBasic Land - Plains\nDFT,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING48904         "Plains\n\nBasic Land - Plains\nDFT,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING48905         "Island\n\nBasic Land - Island\nDFT,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING48906         "Island\n\nBasic Land - Island\nDFT,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING48907         "Island\n\nBasic Land - Island\nDFT,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING48908         "Island\n\nBasic Land - Island\nDFT,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING48909         "Swamp\n\nBasic Land - Swamp\nDFT,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING48910         "Swamp\n\nBasic Land - Swamp\nDFT,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING48911         "Swamp\n\nBasic Land - Swamp\nDFT,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING48912         "Swamp\n\nBasic Land - Swamp\nDFT,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING48913         "Mountain\n\nBasic Land - Mountain\nDFT,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING48914         "Mountain\n\nBasic Land - Mountain\nDFT,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING48915         "Mountain\n\nBasic Land - Mountain\nDFT,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING48916         "Mountain\n\nBasic Land - Mountain\nDFT,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING48917         "Forest\n\nBasic Land - Forest\nDFT,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING48918         "Forest\n\nBasic Land - Forest\nDFT,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING48919         "Forest\n\nBasic Land - Forest\nDFT,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING48920         "Forest\n\nBasic Land - Forest\nDFT,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING48921         "Aether Syphon\n{1UU}\nArtifact\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{2}, {T}: Draw a card.\rMax speed - Whenever you draw a card, each opponent mills two cards. (Each opponent puts the top two cards of their library into their graveyard.)"
+    IDS_STRING48922         "Alacrian Armory\n{3W}\nArtifact\nDFT,U\nCreatures you control get +0/+1 and have vigilance.\rAt the beginning of combat on your turn, choose up to one target Mount or Vehicle you control. Until end of turn, that permanent becomes saddled if it's a Mount and becomes an artifact creature if it's a Vehicle."
+    IDS_STRING48923         "Broodheart Engine\n{BG}\nArtifact\nDFT,U\nAt the beginning of your upkeep, surveil 1.\r{2}{B}{G}, {T}, Sacrifice this artifact: Return target creature or Vehicle card from your graveyard to the battlefield. Activate only as a sorcery."
+    IDS_STRING48924         "Grim Bauble\n{B}\nArtifact\nDFT,C\nWhen this artifact enters, target creature an opponent controls gets -2/-2 until end of turn.\r{2}{B}, {T}, Sacrifice this artifact: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)"
+    IDS_STRING48925         "Guidelight Matrix\n{2}\nArtifact\nDFT,C\nWhen this artifact enters, draw a card.\r{2}, {T}: Target Mount you control becomes saddled until end of turn. Activate only as a sorcery.\r{2}, {T}: Target Vehicle you control becomes an artifact creature until end of turn."
+    IDS_STRING48926         "Monument to Endurance\n{3}\nArtifact\nDFT,R\nWhenever you discard a card, choose one that hasn't been chosen this turn -\r* Draw a card.\r* Create a Treasure token.\r* Each opponent loses 3 life."
+    IDS_STRING48927         "Perilous Snare\n{2W}\nArtifact\nDFT,R\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this artifact enters, exile target nonland permanent an opponent controls until this artifact leaves the battlefield.\rMax speed - {T}: Put a +1/+1 counter on target creature or Vehicle you control. Activate only as a sorcery."
+    IDS_STRING48928         "Racers' Scoreboard\n{4}\nArtifact\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this artifact enters, draw two cards, then discard a card.\rMax speed - Spells you cast cost {1} less to cast."
+    IDS_STRING48929         "Riverchurn Monument\n{1U}\nArtifact\nDFT,R\n{1}, {T}: Any number of target players each mill two cards. (Each of them puts the top two cards of their library into their graveyard.)\rExhaust - {2}{U}{U}, {T}: Any number of target players each mill cards equal to the number of cards in their graveyard. (Activate each exhaust ability only once.)"
+    IDS_STRING48930         "Scrap Compactor\n{1}\nArtifact\nDFT,C\n{3}, {T}, Sacrifice this artifact: It deals 3 damage to target creature.\r{6}, {T}, Sacrifice this artifact: Destroy target creature or Vehicle."
+    IDS_STRING48931         "Starting Column\n{3}\nArtifact\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{T}: Add one mana of any color.\rMax speed - {T}, Sacrifice this artifact: Draw two cards, then discard a card."
+    IDS_STRING48932         "Dredger's Insight\n{1G}\nEnchantment\nDFT,U\nWhenever one or more artifact and/or creature cards leave your graveyard, you gain 1 life.\rWhen this enchantment enters, mill four cards. You may put an artifact, creature, or land card from among the milled cards into your hand. (To mill four cards, put the top four cards of your library into your graveyard.)"
+    IDS_STRING48933         "Flood the Engine\n{2U}\nEnchantment - Aura\nDFT,C\nEnchant creature or Vehicle\rWhen this Aura enters, tap enchanted permanent.\rEnchanted permanent loses all abilities and doesn't untap during its controller's untap step."
+    IDS_STRING48934         "Hour of Victory\n{2B}\nEnchantment\nDFT,U\nStart your engines!\rWhen this enchantment enters, create a 2/2 black Zombie creature token.\rMax speed - {1}{B}, Sacrifice this enchantment: Search your library for a card, put it into your hand, then shuffle. Activate only as a sorcery."
+    IDS_STRING48935         "Kickoff Celebrations\n{1R}\nEnchantment\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this enchantment enters, you may discard a card. If you do, draw two cards.\rMax speed - Sacrifice this enchantment: Creatures and Vehicles you control gain haste until end of turn."
+    IDS_STRING48936         "Lightwheel Enhancements\n{W}\nEnchantment - Aura\nDFT,C\nEnchant creature or Vehicle\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rEnchanted permanent gets +1/+1 and has vigilance.\rMax speed - You may cast this card from your graveyard."
+    IDS_STRING48937         "Momentum Breaker\n{1B}\nEnchantment\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this enchantment enters, each opponent sacrifices a creature or Vehicle of their choice. Each opponent who can't discards a card.\r{2}, Sacrifice this enchantment: You gain life equal to your speed."
+    IDS_STRING48938         "Outpace Oblivion\n{2R}\nEnchantment\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this enchantment enters, it deals 5 damage to up to one target creature or planeswalker.\r{2}, Sacrifice this enchantment: It deals 2 damage to each player who doesn't have max speed."
+    IDS_STRING48939         "Point the Way\n{G}\nEnchantment\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{3}{G}, Sacrifice this enchantment: Search your library for up to X basic land cards, where X is your speed. Put those cards onto the battlefield tapped, then shuffle."
+    IDS_STRING48940         "Roadside Assistance\n{2W}\nEnchantment - Aura\nDFT,U\nEnchant creature or Vehicle\rWhen this Aura enters, create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater.""\rEnchanted permanent gets +1/+1 and has lifelink."
+    IDS_STRING48941         "Silken Strength\n{1G}\nEnchantment - Aura\nDFT,C\nFlash\rEnchant creature or Vehicle\rWhen this Aura enters, untap enchanted permanent.\rEnchanted permanent gets +1/+2 and has reach."
+    IDS_STRING48942         "Unstoppable Plan\n{2U}\nEnchantment\nDFT,R\nAt the beginning of your end step, untap all nonland permanents you control."
+    IDS_STRING48943         "Ancient Vendetta\n{3B}\nSorcery\nDFT,U\nChoose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. Then that player shuffles."
+    IDS_STRING48944         "Back on Track\n{4B}\nSorcery\nDFT,U\nReturn target creature or Vehicle card from your graveyard to the battlefield. Create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater."""
+    IDS_STRING48945         "Collision Course\n{1W}\nSorcery\nDFT,C\nChoose one -\r* Collision Course deals X damage to target creature, where X is the number of permanents you control that are creatures and/or Vehicles.\r* Destroy target artifact."
+    IDS_STRING48946         "Explosive Getaway\n{3RW}\nSorcery\nDFT,R\nExile up to one target artifact or creature. Return it to the battlefield under its owner's control at the beginning of the next end step.\rExplosive Getaway deals 4 damage to each creature."
+    IDS_STRING48947         "Full Throttle\n{4RR}\nSorcery\nDFT,R\nAfter this main phase, there are two additional combat phases.\rAt the beginning of each combat this turn, untap all creatures that attacked this turn."
+    IDS_STRING48948         "Haunt the Network\n{3UB}\nSorcery\nDFT,U\nChoose target opponent. Create two 1/1 colorless Thopter artifact creature tokens with flying. Then the chosen player loses X life and you gain X life, where X is the number of artifacts you control."
+    IDS_STRING48949         "Hellish Sideswipe\n{B}\nSorcery\nDFT,U\nAs an additional cost to cast this spell, sacrifice an artifact or creature.\rDestroy target creature or Vehicle. If the sacrificed permanent was a Vehicle, draw a card."
+    IDS_STRING48950         "Intimidation Tactics\n{B}\nSorcery\nDFT,U\nTarget opponent reveals their hand. You choose an artifact or creature card from it. Exile that card.\rCycling {3} ({3}, Discard this card: Draw a card.)"
+    IDS_STRING48951         "Plow Through\n{G}\nSorcery\nDFT,U\nChoose one -\r* Target creature you control fights target creature an opponent controls. (Each deals damage equal to its power to the other.)\r* Destroy target Vehicle."
+    IDS_STRING48952         "Push the Limit\n{5RR}\nSorcery\nDFT,U\nReturn all Mount and Vehicle cards from your graveyard to the battlefield. Sacrifice them at the beginning of the next end step.\rVehicles you control become artifact creatures until end of turn. Creatures you control gain haste until end of turn."
+    IDS_STRING48953         "Quag Feast\n{1B}\nSorcery\nDFT,R\nChoose target creature, planeswalker, or Vehicle. Mill two cards, then destroy the chosen permanent if its mana value is less than or equal to the number of cards in your graveyard."
+    IDS_STRING48954         "Risky Shortcut\n{2B}\nSorcery\nDFT,C\nDraw two cards. Each player loses 2 life."
+    IDS_STRING48955         "Roadside Blowout\n{2U}\nSorcery\nDFT,U\nThis spell costs {2} less to cast if it targets a permanent with mana value 1.\rReturn target creature or Vehicle an opponent controls to its owner's hand.\rDraw a card."
+    IDS_STRING48956         "Spectacular Pileup\n{3WW}\nSorcery\nDFT,R\nAll creatures and Vehicles lose indestructible until end of turn, then destroy all creatures and Vehicles.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING48957         "Stall Out\n{1U}\nSorcery\nDFT,C\nTap target creature or Vehicle, then put three stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING48958         "Stock Up\n{2U}\nSorcery\nDFT,U\nLook at the top five cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order."
+    IDS_STRING48959         "Trade the Helm\n{4U}\nSorcery\nDFT,U\nExchange control of target artifact or creature you control and target artifact or creature an opponent controls.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING48960         "Tune Up\n{3W}\nSorcery\nDFT,U\nReturn target artifact card from your graveyard to the battlefield. If it's a Vehicle, it becomes an artifact creature."
+    IDS_STRING48961         "Voyage Home\n{5WU}\nSorcery\nDFT,U\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\rYou draw three cards and gain 3 life."
+    IDS_STRING48962         "Bestow Greatness\n{2G}\nInstant\nDFT,C\nTarget creature gets +4/+4 and gains trample until end of turn."
+    IDS_STRING48963         "Bounce Off\n{U}\nInstant\nDFT,C\nReturn target creature or Vehicle to its owner's hand."
+    IDS_STRING48964         "Broadside Barrage\n{1UR}\nInstant\nDFT,U\nBroadside Barrage deals 5 damage to target creature or planeswalker. Draw a card, then discard a card."
+    IDS_STRING48965         "Broken Wings\n{2G}\nInstant\nDFT,C\nDestroy target artifact, enchantment, or creature with flying."
+    IDS_STRING48966         "Crash and Burn\n{3R}\nInstant\nDFT,C\nChoose one -\r* Destroy target Vehicle.\r* Crash and Burn deals 6 damage to target creature or planeswalker."
+    IDS_STRING48967         "Defend the Rider\n{G}\nInstant\nDFT,U\nChoose one -\r* Target permanent you control gains hexproof and indestructible until end of turn.\r* Create a 1/1 colorless Pilot creature token with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater."""
+    IDS_STRING48968         "Fuel the Flames\n{2R}\nInstant\nDFT,U\nFuel the Flames deals 2 damage to each creature.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING48969         "Gallant Strike\n{1W}\nInstant\nDFT,U\nDestroy target creature with toughness 4 or greater.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING48970         "Lightning Strike\n{1R}\nInstant\nDFT,C\nLightning Strike deals 3 damage to any target."
+    IDS_STRING48971         "Lightshield Parry\n{W}\nInstant\nDFT,C\nTarget creature gets +2/+2 until end of turn.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING48972         "Locust Spray\n{B}\nInstant\nDFT,U\nTarget creature gets -1/-1 until end of turn.\rCycling {B} ({B}, Discard this card: Draw a card.)"
+    IDS_STRING48973         "Maximum Overdrive\n{1B}\nInstant\nDFT,C\nPut a +1/+1 counter on target creature. It gains deathtouch and indestructible until end of turn."
+    IDS_STRING48974         "Pedal to the Metal\n{XR}\nInstant\nDFT,C\nTarget creature gets +X/+0 and gains first strike until end of turn."
+    IDS_STRING48975         "Ride's End\n{4W}\nInstant\nDFT,C\nThis spell costs {3} less to cast if it targets a tapped permanent.\rExile target creature or Vehicle."
+    IDS_STRING48976         "Road Rage\n{R}\nInstant\nDFT,U\nRoad Rage deals X damage to target creature or planeswalker, where X is 2 plus the number of Mounts and Vehicles you control."
+    IDS_STRING48977         "Run Over\n{1G}\nInstant\nDFT,C\nThis spell costs {1} less to cast if it targets a Mount or Vehicle you control.\rTarget creature you control deals damage equal to its power to target creature an opponent controls."
+    IDS_STRING48978         "Skycrash\n{1R}\nInstant\nDFT,U\nDestroy target artifact.\rCycling {R} ({R}, Discard this card: Draw a card.)"
+    IDS_STRING48979         "Spectral Interference\n{1U}\nInstant\nDFT,C\nCounter target artifact or creature spell unless its controller pays {4}."
+    IDS_STRING48980         "Spell Pierce\n{U}\nInstant\nDFT,U\nCounter target noncreature spell unless its controller pays {2}."
+    IDS_STRING48981         "Spin Out\n{1BB}\nInstant\nDFT,C\nDestroy target creature or Vehicle."
+    IDS_STRING48982         "Syphon Fuel\n{4B}\nInstant\nDFT,C\nTarget creature gets -6/-6 until end of turn. You gain 2 life."
+    IDS_STRING48983         "Trip Up\n{3U}\nInstant\nDFT,C\nTarget nonland permanent's owner puts it on their choice of the top or bottom of their library.\rCycling {2} ({2}, Discard this card: Draw a card.)"
+    IDS_STRING48984         "Air Response Unit\n{2W}\nArtifact - Vehicle\nDFT,U\nFlying, vigilance\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/3"
+    IDS_STRING48985         "Apocalypse Runner\n{2BR}\nArtifact - Vehicle\nDFT,U\n{T}: Target creature you control with power 2 or less gains lifelink until end of turn and can't be blocked this turn.\rCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)\n6/5"
+    IDS_STRING48986         "Boommobile\n{2RR}\nArtifact - Vehicle\nDFT,R\nWhen this Vehicle enters, add four mana of any one color. Spend this mana only to activate abilities.\rExhaust - {X}{2}{R}: This Vehicle deals X damage to any target. Put a +1/+1 counter on this Vehicle. (Activate each exhaust ability only once.)\rCrew 2\n5/5"
+    IDS_STRING48987         "Boosted Sloop\n{1UR}\nArtifact - Vehicle\nDFT,U\nMenace\rWhenever you attack, draw a card, then discard a card.\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/3"
+    IDS_STRING48988         "Broadcast Rambler\n{4W}\nArtifact - Vehicle\nDFT,C\nWhen this Vehicle enters, create a 1/1 colorless Thopter artifact creature token with flying.\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n5/4"
+    IDS_STRING48989         "Burner Rocket\n{1R}\nArtifact - Vehicle\nDFT,C\nFlash\rWhen this Vehicle enters, target creature you control gets +2/+0 and gains trample until end of turn.\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/1"
+    IDS_STRING48990         "Carrion Cruiser\n{2B}\nArtifact - Vehicle\nDFT,U\nWhen this Vehicle enters, mill two cards. Then return a creature or Vehicle card from your graveyard to your hand. (To mill two cards, put the top two cards of your library into your graveyard.)\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/2"
+    IDS_STRING48991         "Clamorous Ironclad\n{3R}\nArtifact - Vehicle\nDFT,C\nMenace (This creature can't be blocked except by two or more creatures.)\rCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)\rCycling {R} ({R}, Discard this card: Draw a card.)\n6/3"
+    IDS_STRING48992         "Cloudspire Skycycle\n{2RW}\nArtifact - Vehicle\nDFT,U\nFlying\rWhen this Vehicle enters, distribute two +1/+1 counters among one or two other target Vehicles and/or creatures you control.\rCrew 1\n2/3"
+    IDS_STRING48993         "Cryptcaller Chariot\n{3B}\nArtifact - Vehicle\nDFT,R\nMenace\rWhenever you discard one or more cards, create that many tapped 2/2 black Zombie creature tokens.\rCrew 2\n5/5"
+    IDS_STRING48994         "Debris Beetle\n{2BG}\nArtifact - Vehicle\nDFT,R\nTrample\rWhen this Vehicle enters, each opponent loses 3 life and you gain 3 life.\rCrew 2\n6/6"
+    IDS_STRING48995         "Demonic Junker\n{6B}\nArtifact - Vehicle\nDFT,R\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\rWhen this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle.\rCrew 2\n4/3"
+    IDS_STRING48996         "Detention Chariot\n{4WW}\nArtifact - Vehicle\nDFT,U\nWhen this Vehicle enters, exile target artifact or creature an opponent controls until this Vehicle leaves the battlefield.\rCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)\rCycling {W} ({W}, Discard this card: Draw a card.)\n6/6"
+    IDS_STRING48997         "Earthrumbler\n{4G}\nArtifact - Vehicle\nDFT,U\nVigilance, trample\rExile an artifact or creature card from your graveyard: This Vehicle becomes an artifact creature until end of turn.\rCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)\n7/6"
+    IDS_STRING48998         "Gastal Thrillroller\n{2R}\nArtifact - Vehicle\nDFT,R\nTrample, haste\rWhen this Vehicle enters, it becomes an artifact creature until end of turn.\rCrew 2\r{2}{R}, Discard a card: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only as a sorcery.\n4/2"
+    IDS_STRING48999         "Guidelight Pathmaker\n{4WU}\nArtifact - Vehicle\nDFT,U\nVigilance\rWhen this Vehicle enters, you may search your library for an artifact card and reveal it. Put it onto the battlefield if its mana value is 2 or less. Otherwise, put it into your hand. If you search your library this way, shuffle.\rCrew 2\n6/5"
+    IDS_STRING49000         "Haunted Hellride\n{1UB}\nArtifact - Vehicle\nDFT,U\nWhenever you attack, target creature you control gets +1/+0 and gains deathtouch until end of turn. Untap it.\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/3"
+    IDS_STRING49001         "Hulldrifter\n{3UU}\nArtifact - Vehicle\nDFT,C\nFlying\rWhen this Vehicle enters, draw two cards.\rCrew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/2"
+    IDS_STRING49002         "Marshals' Pathcruiser\n{3}\nArtifact - Vehicle\nDFT,U\nWhen this Vehicle enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle.\rExhaust - {W}{U}{B}{R}{G}: This Vehicle becomes an artifact creature. Put two +1/+1 counters on it. (Activate each exhaust ability only once.)\rCrew 5\n6/5"
+    IDS_STRING49003         "Midnight Mangler\n{1U}\nArtifact - Vehicle\nDFT,C\nDuring turns other than yours, this Vehicle is an artifact creature.\rCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/3"
+    IDS_STRING49004         "Rangers' Aetherhive\n{1GU}\nArtifact - Vehicle\nDFT,U\nVigilance\rWhenever you activate an exhaust ability, create a 1/1 colorless Thopter artifact creature token with flying.\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/5"
+    IDS_STRING49005         "Rangers' Refueler\n{1U}\nArtifact - Vehicle\nDFT,U\nWhenever you activate an exhaust ability, draw a card.\rExhaust - {4}: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it. (Activate each exhaust ability only once.)\rCrew 2\n3/3"
+    IDS_STRING49006         "Ripclaw Wrangler\n{3B}\nArtifact - Vehicle\nDFT,C\nWhen this Vehicle enters, each opponent discards a card.\rCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)\n4/3"
+    IDS_STRING49007         "Rocketeer Boostbuggy\n{RG}\nArtifact - Vehicle\nDFT,U\nWhenever this Vehicle attacks, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\rExhaust - {3}: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it. (Activate each exhaust ability only once.)\rCrew 1\n3/2"
+    IDS_STRING49008         "Salvation Engine\n{4W}\nArtifact - Vehicle\nDFT,MR\nOther artifact creatures you control get +2/+2.\rWhenever this Vehicle attacks, return up to one target artifact card from your graveyard to the battlefield.\rCrew 6\n6/10"
+    IDS_STRING49009         "Skybox Ferry\n{5}\nArtifact - Vehicle\nDFT,C\nFlying\rCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)\rCycling {2} ({2}, Discard this card: Draw a card.)\n4/4"
+    IDS_STRING49010         "Spire Mechcycle\n{4R}\nArtifact - Vehicle\nDFT,U\nHaste\rExhaust - Tap another untapped Mount or Vehicle you control: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it for each Mount and/or Vehicle you control other than this Vehicle. (Activate each exhaust ability only once.)\rCrew 2\n5/4"
+    IDS_STRING49011         "Spotcycle Scouter\n{1W}\nArtifact - Vehicle\nDFT,C\nWhen this Vehicle enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)\rCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)\n3/2"
+    IDS_STRING49012         "Thopter Fabricator\n{2U}\nArtifact - Vehicle\nDFT,R\nFlying\rWhenever you draw your second card each turn, create a 1/1 colorless Thopter artifact creature token with flying.\rCrew 2\n4/4"
+    IDS_STRING49013         "Thundering Broodwagon\n{2BBGG}\nArtifact - Vehicle\nDFT,U\nReach, menace\rWhen this Vehicle enters, destroy target nonland permanent an opponent controls with mana value 4 or less.\rCrew 3\rCycling {2} ({2}, Discard this card: Draw a card.)\n6/5"
+    IDS_STRING49014         "Thunderous Velocipede\n{1GG}\nArtifact - Vehicle\nDFT,MR\nTrample\rEach other Vehicle and creature you control enters with an additional +1/+1 counter on it if its mana value is 4 or less. Otherwise, it enters with three additional +1/+1 counters on it.\rCrew 3\n5/5"
+    IDS_STRING49015         "Valor's Flagship\n{4WWW}\nLegendary Artifact - Vehicle\nDFT,MR\nFlying, first strike, lifelink\rCrew 3\rCycling {X}{2}{W} ({X}{2}{W}, Discard this card: Draw a card.)\rWhen you cycle this card, create X 1/1 colorless Pilot creature tokens with ""This token saddles Mounts and crews Vehicles as though its power were 2 greater.""\n7/7"
+    IDS_STRING49016         "Veloheart Bike\n{2G}\nArtifact - Vehicle\nDFT,C\nWhen this Vehicle enters, you gain 2 life.\r{T}: Add one mana of any color.\rCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)\n4/2"
+    IDS_STRING49017         "Voyager Glidecar\n{W}\nArtifact - Vehicle\nDFT,R\nWhen this Vehicle enters, scry 1.\rTap three other untapped creatures you control: Until end of turn, this Vehicle becomes an artifact creature and gains flying. Put a +1/+1 counter on it.\rCrew 1\n2/3"
+    IDS_STRING49018         "Basri, Tomorrow's Champion\n{W}\nLegendary Creature - Human Knight\nDFT,R\n{W}, {T}, Exert Basri: Create a 1/1 white Cat creature token with lifelink. (An exerted creature won't untap during your next untap step.)\rCycling {2}{W} ({2}{W}, Discard this card: Draw a card.)\rWhen you cycle this card, Cats you control gain hexproof and indestructible until end of turn.\n2/1"
+    IDS_STRING49019         "Brightfield Glider\n{W}\nCreature - Possum Mount\nDFT,C\nVigilance\rWhenever this creature attacks while saddled, it gets +1/+2 and gains flying until end of turn.\rSaddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n1/1"
+    IDS_STRING49020         "Brightfield Mustang\n{3W}\nCreature - Horse Mount\nDFT,C\nWhenever this creature attacks while saddled, untap it and put a +1/+1 counter on it.\rSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n3/3"
+    IDS_STRING49021         "Bulwark Ox\n{1W}\nCreature - Ox Mount\nDFT,R\nWhenever this creature attacks while saddled, put a +1/+1 counter on target creature.\rSacrifice this creature: Creatures you control with counters on them gain hexproof and indestructible until end of turn.\rSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n2/2"
+    IDS_STRING49022         "Canyon Vaulter\n{1W}\nCreature - Kor Pilot\nDFT,U\nWhenever this creature saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gains flying until end of turn.\n3/1"
+    IDS_STRING49023         "Cloudspire Captain\n{2W}\nCreature - Human Pilot\nDFT,U\nMounts and Vehicles you control get +1/+1.\rThis creature saddles Mounts and crews Vehicles as though its power were 2 greater.\n2/3"
+    IDS_STRING49024         "Daring Mechanic\n{2W}\nCreature - Human Artificer\nDFT,C\n{3}{W}: Put a +1/+1 counter on target Mount or Vehicle.\n3/3"
+    IDS_STRING49025         "Gloryheath Lynx\n{1W}\nCreature - Cat Mount\nDFT,U\nLifelink\rWhenever this creature attacks while saddled, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.\rSaddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n2/3"
+    IDS_STRING49026         "Guardian Sunmare\n{3WW}\nCreature - Horse Mount\nDFT,R\nWard {2}\rWhenever this creature attacks while saddled, search your library for a nonland permanent card with mana value 3 or less, put it onto the battlefield, then shuffle.\rSaddle 4\n5/5"
+    IDS_STRING49027         "Guidelight Synergist\n{3W}\nArtifact Creature - Robot Artificer\nDFT,U\nFlying\rThis creature gets +1/+0 for each artifact you control.\n0/4"
+    IDS_STRING49028         "Interface Ace\n{1W}\nArtifact Creature - Robot Pilot\nDFT,C\nThis creature saddles Mounts and crews Vehicles using its toughness rather than its power.\rWhenever this creature becomes tapped during your turn, untap it. This ability triggers only once each turn.\n0/4"
+    IDS_STRING49029         "Leonin Surveyor\n{1W}\nCreature - Cat Scout\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rDuring your turn, this creature has first strike.\rMax speed - {3}, Exile this card from your graveyard: Draw a card.\n2/2"
+    IDS_STRING49030         "Lotusguard Disciple\n{2W}\nCreature - Bird Cleric\nDFT,C\nFlying\rWhen this creature enters, target creature or Vehicle gains lifelink and indestructible until end of turn.\n2/2"
+    IDS_STRING49031         "Nesting Bot\n{W}\nArtifact Creature - Robot\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this creature dies, create a 1/1 colorless Servo artifact creature token.\rMax speed - This creature gets +1/+0.\n1/1"
+    IDS_STRING49032         "Pride of the Road\n{3W}\nCreature - Zombie Cat Warrior\nDFT,U\nVigilance\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - At the beginning of combat on your turn, target creature or Vehicle you control gains double strike until end of turn.\n2/5"
+    IDS_STRING49033         "Sundial, Dawn Tyrant\n{1W}\nLegendary Artifact Creature - Construct\nDFT,U\n\n3/3"
+    IDS_STRING49034         "Swiftwing Assailant\n{3W}\nCreature - Bird Warrior\nDFT,C\nFlying\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - This creature gets +0/+1 and has vigilance.\n3/3"
+    IDS_STRING49035         "Unswerving Sloth\n{3WW}\nCreature - Sloth Mount\nDFT,U\nWhenever this creature attacks while saddled, it gains indestructible until end of turn. Untap all creatures you control.\rSaddle 4 (Tap any number of other creatures you control with total power 4 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n5/5"
+    IDS_STRING49036         "Voyager Quickwelder\n{2W}\nArtifact Creature - Robot Artificer\nDFT,C\nArtifact spells you cast cost {1} less to cast.\n2/4"
+    IDS_STRING49037         "Afterburner Expert\n{2G}\nCreature - Goblin Artificer\nDFT,R\nExhaust - {2}{G}{G}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)\rWhenever you activate an exhaust ability, return this card from your graveyard to the battlefield.\n4/2"
+    IDS_STRING49038         "Agonasaur Rex\n{3GG}\nCreature - Dinosaur\nDFT,R\nTrample\rCycling {2}{G} ({2}{G}, Discard this card: Draw a card.)\rWhen you cycle this card, put two +1/+1 counters on up to one target creature or Vehicle. It gains trample and indestructible until end of turn.\n8/8"
+    IDS_STRING49039         "Alacrian Jaguar\n{4G}\nCreature - Cat Mount\nDFT,C\nVigilance\rWhenever this creature attacks while saddled, it gets +2/+2 until end of turn.\rSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n4/4"
+    IDS_STRING49040         "Autarch Mammoth\n{4GG}\nCreature - Elephant Mount\nDFT,U\nWhen this creature enters and whenever it attacks while saddled, create a 3/3 green Elephant creature token.\rSaddle 5 (Tap any number of other creatures you control with total power 5 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n5/5"
+    IDS_STRING49041         "Beastrider Vanguard\n{1G}\nCreature - Human Knight\nDFT,C\n{4}{G}: Look at the top three cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\n2/2"
+    IDS_STRING49042         "District Mascot\n{G}\nCreature - Dog Mount\nDFT,R\nThis creature enters with a +1/+1 counter on it.\r{1}{G}, Remove two +1/+1 counters from this creature: Destroy target artifact.\rWhenever this creature attacks while saddled, put a +1/+1 counter on it.\rSaddle 1\n0/0"
+    IDS_STRING49043         "Elvish Refueler\n{2G}\nCreature - Elf Druid\nDFT,U\nDuring your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated.\rExhaust - {1}{G}: Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)\n2/3"
+    IDS_STRING49044         "Fang-Druid Summoner\n{3G}\nCreature - Ape Druid\nDFT,U\nReach\rWhen this creature enters, you may search your library and/or graveyard for a creature card with no abilities, reveal it, and put it into your hand. If you search your library this way, shuffle.\n2/4"
+    IDS_STRING49045         "Fang Guardian\n{3G}\nCreature - Ape Druid\nDFT,U\nFlash\rWhen this creature enters, another target creature or Vehicle you control gets +2/+2 until end of turn.\n4/2"
+    IDS_STRING49046         "Greenbelt Guardian\n{1G}\nCreature - Elf Ranger\nDFT,U\n{G}: Target creature gains trample until end of turn.\rExhaust - {3}{G}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)\n2/2"
+    IDS_STRING49047         "Hazard of the Dunes\n{3G}\nCreature - Wurm\nDFT,C\nReach, trample\rExhaust - {6}{G}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)\n4/4"
+    IDS_STRING49048         "Jibbirik Omnivore\n{1G}\nCreature - Beast\nDFT,C\n\n3/2"
+    IDS_STRING49049         "Loxodon Surveyor\n{2G}\nCreature - Elephant Scout\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - {3}, Exile this card from your graveyard: Draw a card.\n3/3"
+    IDS_STRING49050         "Migrating Ketradon\n{4GG}\nCreature - Dinosaur\nDFT,C\nReach\rWhen this creature enters, you gain 4 life.\rCycling {2} ({2}, Discard this card: Draw a card.)\n6/6"
+    IDS_STRING49051         "Molt Tender\n{G}\nCreature - Insect Druid\nDFT,U\n{T}: Mill a card. (Put the top card of your library into your graveyard.)\r{T}, Exile a card from your graveyard: Add one mana of any color.\n1/1"
+    IDS_STRING49052         "Ooze Patrol\n{3G}\nCreature - Ooze\nDFT,U\nWhen this creature enters, mill two cards, then put a +1/+1 counter on this creature for each artifact and/or creature card in your graveyard. (To mill two cards, put the top two cards of your library into your graveyard.)\n2/2"
+    IDS_STRING49053         "Oviya, Automech Artisan\n{3G}\nLegendary Creature - Human Artificer\nDFT,R\nEach creature that's attacking one of your opponents has trample.\r{G}, {T}: You may put a creature or Vehicle card from your hand onto the battlefield. If you put an artifact onto the battlefield this way, put two +1/+1 counters on it.\n1/2"
+    IDS_STRING49054         "Pothole Mole\n{2G}\nCreature - Mole\nDFT,C\nWhen this creature enters, mill three cards, then you may return a land card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)\n2/3"
+    IDS_STRING49055         "Regal Imperiosaur\n{1GG}\nCreature - Dinosaur\nDFT,R\nOther Dinosaurs you control get +1/+1.\n5/4"
+    IDS_STRING49056         "Stampeding Scurryfoot\n{G}\nCreature - Mouse\nDFT,C\nExhaust - {3}{G}: Put a +1/+1 counter on this creature. Create a 3/3 green Elephant creature token. (Activate each exhaust ability only once.)\n1/1"
+    IDS_STRING49057         "Terrian, World Tyrant\n{2GGG}\nLegendary Creature - Dinosaur Ooze\nDFT,U\n\n9/7"
+    IDS_STRING49058         "Venomsac Lagac\n{1G}\nCreature - Lizard Mount\nDFT,C\nDeathtouch\rWhenever this creature attacks while saddled, it gets +0/+3 until end of turn.\rSaddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n2/1"
+    IDS_STRING49059         "Webstrike Elite\n{GG}\nCreature - Insect Archer\nDFT,R\nReach\rCycling {X}{G}{G} ({X}{G}{G}, Discard this card: Draw a card.)\rWhen you cycle this card, destroy up to one target artifact or enchantment with mana value X.\n3/3"
+    IDS_STRING49060         "Adrenaline Jockey\n{2R}\nCreature - Minotaur Pilot\nDFT,U\nWhenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them.\rWhenever you activate an exhaust ability, put a +1/+1 counter on this creature.\n3/3"
+    IDS_STRING49061         "Burnout Bashtronaut\n{R}\nCreature - Goblin Warrior\nDFT,R\nMenace\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{2}: This creature gets +1/+0 until end of turn.\rMax speed - This creature has double strike.\n1/1"
+    IDS_STRING49062         "Daretti, Rocketeer Engineer\n{4R}\nLegendary Creature - Goblin Artificer\nDFT,R\nDaretti's power is equal to the greatest mana value among artifacts you control.\rWhenever Daretti enters or attacks, choose target artifact card in your graveyard. You may sacrifice an artifact. If you do, return the chosen card to the battlefield.\n*/5"
+    IDS_STRING49063         "Draconautics Engineer\n{1R}\nCreature - Goblin Artificer\nDFT,R\nExhaust - {R}: Other creatures you control gain haste until end of turn. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)\rExhaust - {3}{R}: Create a 4/4 red Dinosaur Dragon creature token with flying.\n2/2"
+    IDS_STRING49064         "Dracosaur Auxiliary\n{4RR}\nCreature - Dinosaur Dragon Mount\nDFT,U\nFlying, haste\rWhenever this creature attacks while saddled, it deals 2 damage to any target.\rSaddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n4/4"
+    IDS_STRING49065         "Dynamite Diver\n{R}\nCreature - Goblin Pilot\nDFT,C\nThis creature saddles Mounts and crews Vehicles as though its power were 2 greater.\rWhen this creature dies, it deals 1 damage to any target.\n1/1"
+    IDS_STRING49066         "Endrider Catalyzer\n{1R}\nCreature - Human Warrior\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - {T}: Add {R}{R}.\n3/1"
+    IDS_STRING49067         "Gastal Blockbuster\n{2R}\nCreature - Human Berserker\nDFT,C\nWhen this creature enters, you may sacrifice a creature or Vehicle. When you do, destroy target artifact an opponent controls.\n3/2"
+    IDS_STRING49068         "Gilded Ghoda\n{1R}\nCreature - Horse Mount\nDFT,C\nWhenever this creature attacks while saddled, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\rSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n2/2"
+    IDS_STRING49069         "Goblin Surveyor\n{2R}\nCreature - Goblin Scout\nDFT,C\nTrample\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - {3}, Exile this card from your graveyard: Draw a card.\n3/2"
+    IDS_STRING49070         "Greasewrench Goblin\n{R}\nCreature - Goblin Artificer\nDFT,U\nExhaust - {2}{R}: Discard up to two cards, then draw that many cards. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)\n2/1"
+    IDS_STRING49071         "Hazoret, Godseeker\n{1R}\nLegendary Creature - God\nDFT,MR\nIndestructible, haste\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{1}, {T}: Target creature with power 2 or less can't be blocked this turn.\rHazoret can't attack or block unless you have max speed.\n5/3"
+    IDS_STRING49072         "Howlsquad Heavy\n{2R}\nCreature - Goblin Mercenary\nDFT,R\nStart your engines!\rOther Goblins you control have haste.\rAt the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token attacks this combat if able.\rMax speed - {T}: Add {R} for each Goblin you control.\n2/3"
+    IDS_STRING49073         "Magmakin Artillerist\n{2R}\nCreature - Elemental Pirate\nDFT,C\nWhenever you discard one or more cards, this creature deals that much damage to each opponent.\rCycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\rWhen you cycle this card, it deals 1 damage to each opponent.\n1/4"
+    IDS_STRING49074         "Marauding Mako\n{R}\nCreature - Shark Pirate\nDFT,U\nWhenever you discard one or more cards, put that many +1/+1 counters on this creature.\rCycling {2} ({2}, Discard this card: Draw a card.)\n1/1"
+    IDS_STRING49075         "Pacesetter Paragon\n{2R}\nCreature - Human Pilot\nDFT,U\nExhaust - {2}{R}: Put a +1/+1 counter on this creature. It gains double strike until end of turn. (Activate each exhaust ability only once.)\n2/3"
+    IDS_STRING49076         "Prowcatcher Specialist\n{1R}\nCreature - Goblin Warrior\nDFT,C\nHaste\rExhaust - {3}{R}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)\n2/1"
+    IDS_STRING49077         "Reckless Velocitaur\n{3R}\nCreature - Minotaur Pilot\nDFT,U\nWhenever this creature saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gets +2/+0 and gains trample until end of turn.\n3/3"
+    IDS_STRING49078         "Thunderhead Gunner\n{4R}\nCreature - Shark Pirate\nDFT,C\nReach\rDiscard a card: Draw a card. Activate only as a sorcery and only once each turn.\n4/5"
+    IDS_STRING49079         "Tyrox, Saurid Tyrant\n{1R}\nLegendary Creature - Dinosaur Warrior\nDFT,U\n\n4/1"
+    IDS_STRING49080         "Bloodghast\n{BB}\nCreature - Vampire Spirit\nDFT,R\nThis creature can't block.\rThis creature has haste as long as an opponent has 10 or less life.\rLandfall - Whenever a land you control enters, you may return this card from your graveyard to the battlefield.\n2/1"
+    IDS_STRING49081         "Chitin Gravestalker\n{5B}\nCreature - Insect Warrior\nDFT,C\nThis spell costs {1} less to cast for each artifact and/or creature card in your graveyard.\rCycling {2} ({2}, Discard this card: Draw a card.)\n5/4"
+    IDS_STRING49082         "Deathless Pilot\n{1B}\nCreature - Zombie Pilot\nDFT,C\nThis creature saddles Mounts and crews Vehicles as though its power were 2 greater.\r{3}{B}: Return this card from your graveyard to your hand.\n2/2"
+    IDS_STRING49083         "Engine Rat\n{B}\nCreature - Zombie Rat\nDFT,C\nDeathtouch\r{5}{B}: Each opponent loses 2 life.\n1/1"
+    IDS_STRING49084         "Gas Guzzler\n{B}\nCreature - Vampire Rogue\nDFT,R\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rThis creature enters tapped.\rMax speed - {B}, Sacrifice another creature or Vehicle: Draw a card.\n2/1"
+    IDS_STRING49085         "Gastal Raider\n{2B}\nCreature - Vampire Rogue\nDFT,U\nStart your engines!\rWhen this creature enters, target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.\rMax speed - This creature gets +1/+1 and has menace.\n2/1"
+    IDS_STRING49086         "Grim Javelineer\n{2B}\nCreature - Human Warrior\nDFT,C\nWhenever you attack, target attacking creature gets +1/+0 until end of turn. When that creature dies this turn, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\n3/2"
+    IDS_STRING49087         "Kalakscion, Hunger Tyrant\n{1BB}\nLegendary Creature - Crocodile\nDFT,U\n\n7/2"
+    IDS_STRING49088         "Mutant Surveyor\n{2B}\nCreature - Mutant Scout\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\r{2}: This creature gets +1/+1 until end of turn.\rMax speed - {3}, Exile this card from your graveyard: Draw a card.\n2/3"
+    IDS_STRING49089         "Pactdoll Terror\n{3B}\nArtifact Creature - Toy\nDFT,C\nWhenever this creature or another artifact you control enters, each opponent loses 1 life and you gain 1 life.\n3/4"
+    IDS_STRING49090         "Risen Necroregent\n{4B}\nCreature - Zombie Cat Knight\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - At the beginning of your end step, create a 2/2 black Zombie creature token.\n5/4"
+    IDS_STRING49091         "Shefet Archfiend\n{5BB}\nCreature - Demon\nDFT,U\nFlying\rWhen this creature enters, all other creatures get -2/-2 until end of turn.\rCycling {2} ({2}, Discard this card: Draw a card.)\n5/5"
+    IDS_STRING49092         "Streaking Oilgorger\n{4B}\nCreature - Vampire\nDFT,C\nFlying, haste\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - This creature has lifelink.\n3/3"
+    IDS_STRING49093         "The Speed Demon\n{3BB}\nLegendary Creature - Demon\nDFT,MR\nFlying, trample\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rAt the beginning of your end step, you draw X cards and lose X life, where X is your speed.\n5/5"
+    IDS_STRING49094         "Wickerfolk Indomitable\n{3B}\nArtifact Creature - Scarecrow\nDFT,U\nYou may cast this card from your graveyard by paying 2 life and sacrificing an artifact or creature in addition to paying its other costs.\n4/3"
+    IDS_STRING49095         "Wreckage Wickerfolk\n{1B}\nArtifact Creature - Scarecrow\nDFT,C\nFlying\rWhen this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\n1/3"
+    IDS_STRING49096         "Wretched Doll\n{1B}\nArtifact Creature - Toy\nDFT,U\n{B}, {T}: Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\n3/1"
+    IDS_STRING49097         "Caelorna, Coral Tyrant\n{1U}\nLegendary Creature - Octopus\nDFT,U\n\n0/8"
+    IDS_STRING49098         "Diversion Unit\n{1U}\nArtifact Creature - Robot\nDFT,U\nFlying\r{U}, Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {3}.\n2/1"
+    IDS_STRING49099         "Gearseeker Serpent\n{5UU}\nCreature - Serpent\nDFT,C\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\r{5}{U}: This creature can't be blocked this turn.\n5/6"
+    IDS_STRING49100         "Glitch Ghost Surveyor\n{2U}\nCreature - Spirit Scout\nDFT,C\nFlying\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - {3}, Exile this card from your graveyard: Draw a card.\n2/2"
+    IDS_STRING49101         "Guidelight Optimizer\n{1U}\nArtifact Creature - Robot\nDFT,C\n{T}: Add {U}. Spend this mana only to cast an artifact spell or activate an ability.\n2/1"
+    IDS_STRING49102         "Howler's Heavy\n{3U}\nCreature - Seal Pirate\nDFT,C\nCycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\rWhen you cycle this card, target creature or Vehicle an opponent controls gets -3/-0 until end of turn.\n3/4"
+    IDS_STRING49103         "Keen Buccaneer\n{2U}\nCreature - Octopus Pirate\nDFT,C\nVigilance\rExhaust - {1}{U}: Draw a card, then discard a card. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)\n2/3"
+    IDS_STRING49104         "Memory Guardian\n{4U}\nArtifact Creature - Robot Artificer\nDFT,U\nAffinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\rFlying\n3/4"
+    IDS_STRING49105         "Mindspring Merfolk\n{U}\nCreature - Merfolk Wizard\nDFT,R\nExhaust - {X}{U}{U}, {T}: Draw X cards. Put a +1/+1 counter on each Merfolk creature you control. (Activate each exhaust ability only once.)\n1/1"
+    IDS_STRING49106         "Mu Yanling, Wind Rider\n{2UU}\nLegendary Creature - Human Wizard Pilot\nDFT,MR\nWhen Mu Yanling enters, create a 3/2 colorless Vehicle artifact token with crew 1.\rVehicles you control have flying.\rWhenever one or more creatures you control with flying deal combat damage to a player, draw a card.\n2/4"
+    IDS_STRING49107         "Nimble Thopterist\n{3U}\nCreature - Vedalken Artificer\nDFT,C\nWhen this creature enters, create a 1/1 colorless Thopter artifact creature token with flying.\n3/2"
+    IDS_STRING49108         "Sabotage Strategist\n{2UU}\nCreature - Vedalken Ranger\nDFT,U\nFlying, vigilance\rWhenever one or more creatures attack you, those creatures get -1/-0 until end of turn.\rExhaust - {5}{U}{U}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)\n2/2"
+    IDS_STRING49109         "Scrounging Skyray\n{1U}\nCreature - Fish Pirate\nDFT,U\nFlying\rWhenever you discard one or more cards, put that many +1/+1 counters on this creature.\rCycling {2} ({2}, Discard this card: Draw a card.)\n1/2"
+    IDS_STRING49110         "Skystreak Engineer\n{1U}\nCreature - Human Pilot\nDFT,C\nFlying\rExhaust - {4}{U}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)\n1/3"
+    IDS_STRING49111         "Slick Imitator\n{1U}\nCreature - Ooze\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - {1}, Sacrifice this creature: Copy target spell you control. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)\n1/3"
+    IDS_STRING49112         "Spikeshell Harrier\n{4U}\nArtifact Creature - Robot Turtle\nDFT,U\nWhen this creature enters, return target creature or Vehicle an opponent controls to its owner's hand. If that opponent's speed is greater than each other player's speed, reduce that opponent's speed by 1. This effect can't reduce their speed below 1.\n4/4"
+    IDS_STRING49113         "Transit Mage\n{2U}\nCreature - Human Wizard\nDFT,U\nWhen this creature enters, you may search your library for an artifact card with mana value 4 or 5, reveal it, put it into your hand, then shuffle.\n2/2"
+    IDS_STRING49114         "Vnwxt, Verbose Host\n{1U}\nLegendary Creature - Homunculus\nDFT,R\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rYou have no maximum hand size.\rMax speed - If you would draw a card, draw two cards instead.\n0/4"
+    IDS_STRING49115         "Aatchik, Emerald Radian\n{3BBG}\nLegendary Creature - Insect Druid\nDFT,R\nWhen Aatchik enters, create a 1/1 green Insect creature token for each artifact and/or creature card in your graveyard.\rWhenever another Insect you control dies, put a +1/+1 counter on Aatchik. Each opponent loses 1 life.\n3/3"
+    IDS_STRING49116         "Boom Scholar\n{1RG}\nCreature - Goblin Advisor\nDFT,U\nExhaust abilities of other permanents you control cost {2} less to activate.\rExhaust - {4}{R}{G}: Creatures and Vehicles you control gain trample until end of turn. Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)\n3/3"
+    IDS_STRING49117         "Brightglass Gearhulk\n{GGWW}\nArtifact Creature - Construct\nDFT,MR\nFirst strike, trample\rWhen this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.\n4/4"
+    IDS_STRING49118         "Captain Howler, Sea Scourge\n{2UR}\nLegendary Creature - Shark Pirate\nDFT,R\nWard-{2}, Pay 2 life.\rWhenever you discard one or more cards, target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat damage to a player this turn, you draw a card.\n5/4"
+    IDS_STRING49119         "Caradora, Heart of Alacria\n{2GW}\nLegendary Creature - Human Knight\nDFT,R\nWhen Caradora enters, you may search your library for a Mount or Vehicle card, reveal it, put it into your hand, then shuffle.\rIf one or more +1/+1 counters would be put on a creature or Vehicle you control, that many plus one +1/+1 counters are put on it instead.\n4/2"
+    IDS_STRING49120         "Cloudspire Coordinator\n{RW}\nCreature - Human Pilot\nDFT,U\nWhen this creature enters, scry 2.\r{T}: Create X 1/1 colorless Pilot creature tokens, where X is the number of Mounts and/or Vehicles that entered the battlefield under your control this turn. The tokens have ""This token saddles Mounts and crews Vehicles as though its power were 2 greater.""\n3/1"
+    IDS_STRING49121         "Coalstoke Gearhulk\n{1BBRR}\nArtifact Creature - Construct\nDFT,MR\nMenace, deathtouch\rWhen this creature enters, put target creature card with mana value 4 or less from a graveyard onto the battlefield under your control with a finality counter on it. That creature gains menace, deathtouch, and haste. At the beginning of your next end step, exile that creature.\n5/4"
+    IDS_STRING49122         "Embalmed Ascendant\n{1WB}\nCreature - Zombie\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this creature enters, create a 2/2 black Zombie creature token.\rMax speed - Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.\n1/2"
+    IDS_STRING49123         "Far Fortune, End Boss\n{2BR}\nLegendary Creature - Human Mercenary\nDFT,R\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhenever you attack, Far Fortune deals 1 damage to each opponent.\rMax speed - If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.\n4/5"
+    IDS_STRING49124         "Fearless Swashbuckler\n{1UR}\nCreature - Fish Pirate\nDFT,R\nHaste\rVehicles you control have haste.\rWhenever you attack, if a Pirate and a Vehicle attacked this combat, draw three cards, then discard two cards.\n3/3"
+    IDS_STRING49125         "Gastal Thrillseeker\n{BR}\nCreature - Lizard Berserker\nDFT,U\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rWhen this creature enters, it deals 1 damage to target opponent and you gain 1 life.\rMax speed - This creature has deathtouch and haste.\n2/3"
+    IDS_STRING49126         "Ketramose, the New Dawn\n{1WB}\nLegendary Creature - God\nDFT,MR\nMenace, lifelink, indestructible\rKetramose can't attack or block unless there are seven or more cards in exile.\rWhenever one or more cards are put into exile from graveyards and/or the battlefield during your turn, you draw a card and lose 1 life.\n4/4"
+    IDS_STRING49127         "Kolodin, Triumph Caster\n{RW}\nLegendary Creature - Human Pilot\nDFT,R\nMounts and Vehicles you control have haste.\rWhenever a Mount you control enters, it becomes saddled until end of turn.\rWhenever a Vehicle you control enters, it becomes an artifact creature until end of turn.\n2/3"
+    IDS_STRING49128         "Lagorin, Soul of Alacria\n{GW}\nLegendary Creature - Beast Mount\nDFT,U\nFlying\rWhenever Lagorin attacks while saddled, put a +1/+1 counter on each of up to two target Mounts and/or Vehicles.\rSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)\n1/1"
+    IDS_STRING49129         "Loot, the Pathfinder\n{2GUR}\nLegendary Creature - Beast Noble\nDFT,MR\nDouble strike, vigilance, haste\rExhaust - {G}, {T}: Add three mana of any one color. (Activate each exhaust ability only once.)\rExhaust - {U}, {T}: Draw three cards.\rExhaust - {R}, {T}: Loot deals 3 damage to any target.\n2/4"
+    IDS_STRING49130         "Mendicant Core, Guidelight\n{WU}\nLegendary Artifact Creature - Robot\nDFT,R\nMendicant Core's power is equal to the number of artifacts you control.\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - Whenever you cast an artifact spell, you may pay {1}. If you do, copy it. (The copy becomes a token.)\n*/3"
+    IDS_STRING49131         "Oildeep Gearhulk\n{UUBB}\nArtifact Creature - Construct\nDFT,MR\nLifelink, ward {1}\rWhen this creature enters, look at target player's hand. You may choose a card from it. If you do, that player discards that card, then draws a card.\n4/4"
+    IDS_STRING49132         "Pyrewood Gearhulk\n{2RRGG}\nArtifact Creature - Construct\nDFT,MR\nVigilance, menace\rWhen this creature enters, other creatures you control get +2/+2 and gain vigilance and menace until end of turn. Damage can't be prevented this turn.\n7/7"
+    IDS_STRING49133         "Redshift, Rocketeer Chief\n{RG}\nLegendary Creature - Goblin Pilot\nDFT,R\nVigilance\r{T}: Add X mana of any one color, where X is Redshift's power. Spend this mana only to activate abilities.\rExhaust - {10}{R}{G}: Put any number of permanent cards from your hand onto the battlefield. (Activate each exhaust ability only once.)\n2/3"
+    IDS_STRING49134         "Riptide Gearhulk\n{1WWUU}\nArtifact Creature - Construct\nDFT,MR\nDouble strike\rProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\rWhen this creature enters, for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the top.\n2/5"
+    IDS_STRING49135         "Sab-Sunen, Luxa Embodied\n{3GU}\nLegendary Creature - God\nDFT,MR\nReach, trample, indestructible\rSab-Sunen can't attack or block unless it has an even number of counters on it. (Zero is even.)\rAt the beginning of your first main phase, put a +1/+1 counter on Sab-Sunen. Then if it has an odd number of counters on it, draw two cards.\n6/6"
+    IDS_STRING49136         "Samut, the Driving Force\n{3RGW}\nLegendary Creature - Human Warrior Cleric\nDFT,R\nFirst strike, vigilance, haste\rStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rOther creatures you control get +X/+0, where X is your speed.\rNoncreature spells you cast cost {X} less to cast, where X is your speed.\n4/5"
+    IDS_STRING49137         "Sita Varma, Masked Racer\n{GU}\nLegendary Creature - Human Rogue\nDFT,R\nExhaust - {X}{G}{G}{U}: Put X +1/+1 counters on Sita Varma. Then you may have the base power and toughness of each other creature you control become equal to Sita Varma's power until end of turn. (Activate each exhaust ability only once.)\n2/3"
+    IDS_STRING49138         "Skyserpent Seeker\n{GU}\nCreature - Snake\nDFT,U\nFlying, deathtouch\rExhaust - {4}: Reveal cards from the top of your library until you reveal two land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)\n1/1"
+    IDS_STRING49139         "Veteran Beastrider\n{1GW}\nCreature - Human Knight\nDFT,U\nAt the beginning of your end step, untap each creature you control.\r{2}{G}{W}: Creatures you control get +1/+1 until end of turn.\n3/4"
+    IDS_STRING49140         "Winter, Cursed Rider\n{UB}\nLegendary Creature - Human Warlock\nDFT,R\nWard-Pay 2 life.\rArtifacts you control have ""Ward-Pay 2 life.""\rExhaust - {2}{U}{B}, {T}, Exile X artifact cards from your graveyard: Each other nonartifact creature gets -X/-X until end of turn. (Activate each exhaust ability only once.)\n3/2"
+    IDS_STRING49141         "Zahur, Glory's Past\n{WB}\nLegendary Creature - Zombie Cat Warrior\nDFT,R\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rSacrifice another creature: Surveil 1. Activate only once each turn.\rMax speed - Whenever a nontoken creature you control dies, create a tapped 2/2 black Zombie creature token.\n3/2"
+    IDS_STRING49142         "Aetherjacket\n{3}\nArtifact Creature - Thopter\nDFT,C\nFlying, vigilance\r{2}, {T}, Sacrifice this creature: Destroy another target artifact. Activate only as a sorcery.\n2/1"
+    IDS_STRING49143         "Camera Launcher\n{3}\nArtifact Creature - Construct\nDFT,C\nExhaust - {3}: Put a +1/+1 counter on this creature. Create a 1/1 colorless Thopter artifact creature token with flying. (Activate each exhaust ability only once.)\n2/2"
+    IDS_STRING49144         "Pit Automaton\n{2}\nArtifact Creature - Construct\nDFT,U\nDefender\r{T}: Add {C}{C}. Spend this mana only to activate abilities.\r{2}, {T}: When you next activate an exhaust ability that isn't a mana ability this turn, copy it. You may choose new targets for the copy.\n0/4"
+    IDS_STRING49145         "Ticket Tortoise\n{2}\nArtifact Creature - Turtle\nDFT,C\nDefender\rWhen this creature enters, if an opponent controls more lands than you, you create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\n3/1"
+    IDS_STRING49146         "Walking Sarcophagus\n{2}\nArtifact Creature - Zombie Cat\nDFT,C\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\rMax speed - This creature gets +1/+2.\n2/1"
+    IDS_STRING49147         "Wreck Remover\n{4}\nArtifact Creature - Construct\nDFT,C\nWhenever this creature enters or attacks, exile up to one target card from a graveyard. You gain 1 life.\rCycling {2} ({2}, Discard this card: Draw a card.)\n3/4"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#include "..\MagicCore\MagicCore.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

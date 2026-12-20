@@ -1033,6 +1033,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Duskmourn", "Duskmourn", "{
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Duskmourn", "..\Duskmourn\Duskmourn.vcxproj", "{74EF8349-8CCB-4E8C-9FC2-9F067FDE1A4B}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Aetherdrift", "Aetherdrift", "{023EF8A0-2C45-464E-9235-AFED88850C6C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Aetherdrift", "..\Aetherdrift\Aetherdrift.vcxproj", "{6C77C3AC-309B-43E1-83B5-C024C1F11C33}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1976,6 +1980,12 @@ Global
 		{74EF8349-8CCB-4E8C-9FC2-9F067FDE1A4B}.Release|Win32.Build.0 = Release|Win32
 		{74EF8349-8CCB-4E8C-9FC2-9F067FDE1A4B}.Template|Win32.ActiveCfg = Release|Win32
 		{74EF8349-8CCB-4E8C-9FC2-9F067FDE1A4B}.Template|Win32.Build.0 = Release|Win32
+		{6C77C3AC-309B-43E1-83B5-C024C1F11C33}.Debug|Win32.ActiveCfg = Debug|Win32
+		{6C77C3AC-309B-43E1-83B5-C024C1F11C33}.Debug|Win32.Build.0 = Debug|Win32
+		{6C77C3AC-309B-43E1-83B5-C024C1F11C33}.Release|Win32.ActiveCfg = Release|Win32
+		{6C77C3AC-309B-43E1-83B5-C024C1F11C33}.Release|Win32.Build.0 = Release|Win32
+		{6C77C3AC-309B-43E1-83B5-C024C1F11C33}.Template|Win32.ActiveCfg = Release|Win32
+		{6C77C3AC-309B-43E1-83B5-C024C1F11C33}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2195,6 +2205,8 @@ Global
 		{7ED4A4CE-8FB7-43BC-B21A-DE97AD9CDAE7} = {4F1818EE-DD83-4FBD-940D-78EF4B2D6EE3}
 		{8D7D55B9-E3DC-4589-B72F-E9EC00A8AE21} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{74EF8349-8CCB-4E8C-9FC2-9F067FDE1A4B} = {8D7D55B9-E3DC-4589-B72F-E9EC00A8AE21}
+		{023EF8A0-2C45-464E-9235-AFED88850C6C} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{6C77C3AC-309B-43E1-83B5-C024C1F11C33} = {023EF8A0-2C45-464E-9235-AFED88850C6C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

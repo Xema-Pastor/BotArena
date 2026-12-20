@@ -395,6 +395,16 @@ public:
 	BOOL HasCityBlessing() const						{ return m_bCityBlessing; }
 	void GiveCityBlessing();
 
+	// Speed (Aetherdrift, rule 702.179, see CSpeedSupport): 0 if the player has no speed, else 1 to 4 (4 is max speed)
+	int  GetSpeed() const								{ return m_nSpeed; }
+	BOOL HasMaxSpeed() const							{ return m_nSpeed >= 4; }
+	void SetSpeed(int nSpeed);		// 0 to 4 (with a message)
+	void IncreaseSpeed();			// the inherent triggered ability of speed: +1 (up to 4) once each turn, if the player has speed
+
+	// Exhaust (Aetherdrift, see CExhaustSupport): did the player activate an exhaust ability this turn?
+	BOOL HasActivatedExhaustThisTurn() const;
+	void SetActivatedExhaustThisTurn();
+
 	// Dungeons (Adventures in the Forgotten Realms, see CDungeonSupport): the dungeons the player has completed
 	void AddCompletedDungeon(int nDungeonId);
 	int GetCompletedDungeonCount() const				{ return m_nCompletedDungeons; }
@@ -686,6 +696,9 @@ protected:
 	DWORD_	m_dwCompletedDungeons;	// a bit (1 << id) for each dungeon completed
 	int_	m_nNonlandPermanentsEnteredThisTurn;	// Celebration (Wilds of Eldraine), reset every turn
 	int_	m_nDescendedThisTurn;	// Descend (The Lost Caverns of Ixalan), reset every turn
+	int_	m_nSpeed;				// Speed (Aetherdrift): 0 = no speed, 1 to 4
+	int_	m_nSpeedIncreasedTurn;	// the turn the speed last increased (-1: never)
+	int_	m_nExhaustActivatedTurn;	// Exhaust (Aetherdrift): the turn the player last activated an exhaust ability (-1: never)
 };
 
 //____________________________________________________________________________

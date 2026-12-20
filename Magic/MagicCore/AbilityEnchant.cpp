@@ -870,9 +870,11 @@ BOOL CEnchantment::OnEnchantmentStarted(BOOL bNotify)
 	return TRUE;
 }
 
-// The value of a player for a condition on life or on poison counters (Corrupted)
+// The value of a player for a condition on life, on poison counters (Corrupted) or on speed (bPoison == 2, Aetherdrift)
 static int GetConditionPlayerValue(const CPlayer* pPlayer, BOOL bPoison)
 {
+	if (bPoison == 2)
+		return pPlayer->GetSpeed();
 	return bPoison ? pPlayer->GetPoisonCounters() : GET_INTEGER(pPlayer->GetLife());
 }
 

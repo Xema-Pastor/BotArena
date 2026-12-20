@@ -1752,6 +1752,9 @@ class CRatRogueAToken : public CTokenCreature
 class CPilotAToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CPilotAToken);
+
+protected:
+	CCrewerSupport m_Crewer;
 };
 
 //____________________________________________________________________________
@@ -2498,6 +2501,33 @@ class CInsectACToken : public CTokenCreature
 class CPrimotheIndivisibleToken : public CTokenCreature
 {
 	DECLARE_CARD_CSTOR(CPrimotheIndivisibleToken);
+};
+
+//____________________________________________________________________________
+//
+class CPilotBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPilotBToken);
+
+protected:
+	CCrewerSupport m_Crewer;
+};
+
+//____________________________________________________________________________
+//
+class CVehicleAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CVehicleAToken);
+
+protected:
+	CCrewSupport m_Crew;
+};
+
+//____________________________________________________________________________
+//
+class CDinosaurDragonAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDinosaurDragonAToken);
 };
 
 //____________________________________________________________________________
