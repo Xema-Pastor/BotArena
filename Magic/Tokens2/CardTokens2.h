@@ -2532,3 +2532,62 @@ class CDinosaurDragonAToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CWarriorMobilizeToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWarriorMobilizeToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritAPToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritAPToken);
+};
+
+//____________________________________________________________________________
+//
+class CElephantFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CElephantFToken);
+};
+
+//____________________________________________________________________________
+//
+class CSoldierVToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSoldierVToken);
+};
+
+//____________________________________________________________________________
+//
+class CZombieDruidAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CZombieDruidAToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpiritAQToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpiritAQToken);
+};
+
+//____________________________________________________________________________
+//
+class CWarriorGToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWarriorGToken);
+};
+
+//____________________________________________________________________________
+//
+class CReliquaryDragonAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CReliquaryDragonAToken);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

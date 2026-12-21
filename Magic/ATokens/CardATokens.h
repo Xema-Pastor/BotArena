@@ -2118,3 +2118,10 @@ class CVoyagerGlidecarVehicleToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CReverberatingSummonsMonkToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CReverberatingSummonsMonkToken);
+};
+
+//____________________________________________________________________________
+//

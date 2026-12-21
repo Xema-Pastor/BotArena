@@ -392,6 +392,7 @@ BEGIN
     IDS_STRING64289         "Valor's Flagship (Vehicle)\n{1}\nLegendary Artifact Creature\nToken\nFlying, first strike, lifelink\n7/7"
     IDS_STRING64290         "Veloheart Bike (Vehicle)\n{1}\nArtifact Creature\nToken\n\n4/2"
     IDS_STRING64291         "Voyager Glidecar (Vehicle)\n{1}\nArtifact Creature\nToken\n\n2/3"
+    IDS_STRING64292         "Reverberating Summons (Monk)\n{R}\nCreature - Monk\nToken\nHaste\n3/3"
 END
 
 

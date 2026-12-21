@@ -305,6 +305,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CValorsFlagshipVehicleToken);
 		DEFINE_TOKEN(CVeloheartBikeVehicleToken);
 		DEFINE_TOKEN(CVoyagerGlidecarVehicleToken);
+		DEFINE_TOKEN(CReverberatingSummonsMonkToken);
 						
 	} while (false);
 
@@ -4630,6 +4631,19 @@ CVoyagerGlidecarVehicleToken::CVoyagerGlidecarVehicleToken(CGame* pGame, UINT nI
 		Power(2), Life(3))
 {
 // Used by DFT Voyager Glidecar (the creature it becomes when crewed, see CCrewSupport)
+}
+
+//____________________________________________________________________________
+//
+CReverberatingSummonsMonkToken::CReverberatingSummonsMonkToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Reverberating Summons"), CardType::Creature,
+		CREATURE_TYPE(Monk), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by TDM Reverberating Summons (the creature it becomes until end of turn)
 }
 
 //____________________________________________________________________________

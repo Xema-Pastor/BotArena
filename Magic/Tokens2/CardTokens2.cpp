@@ -349,6 +349,14 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CPilotBToken);
 		DEFINE_TOKEN(CVehicleAToken);
 		DEFINE_TOKEN(CDinosaurDragonAToken);
+		DEFINE_TOKEN(CWarriorMobilizeToken);
+		DEFINE_TOKEN(CSpiritAPToken);
+		DEFINE_TOKEN(CElephantFToken);
+		DEFINE_TOKEN(CSoldierVToken);
+		DEFINE_TOKEN(CZombieDruidAToken);
+		DEFINE_TOKEN(CSpiritAQToken);
+		DEFINE_TOKEN(CWarriorGToken);
+		DEFINE_TOKEN(CReliquaryDragonAToken);
 	} while (false);
 
 	return cpCard;
@@ -5784,6 +5792,155 @@ CDinosaurDragonAToken::CDinosaurDragonAToken(CGame* pGame, UINT nID)
 	AddCardType(CardType::Red, CardType::_ColorMask);
 	GetCreatureKeyword()->AddFlying(FALSE);
 // Used by Draconautics Engineer (DFT)
+}
+
+//____________________________________________________________________________
+//
+CWarriorMobilizeToken::CWarriorMobilizeToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Warrior), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+
+	// Mobilize (TDM): "Sacrifice them at the beginning of the next end step." (as Elemental (Y), sacrificed instead of exiled)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredMoveCardAbility, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::EndStep));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetMoveCardModifier().SetToZone(ZoneId::Graveyard);
+		cpAbility->GetMoveCardModifier().SetMoveType(MoveType::Sacrifice);
+
+		cpAbility->AddAbilityTag(AbilityTag(ZoneId::Battlefield, ZoneId::Graveyard));
+
+		AddAbility(cpAbility.GetPointer());
+	}
+// TDM: Mobilize; sacrificed at the beginning of the next end step
+}
+
+//____________________________________________________________________________
+//
+CSpiritAPToken::CSpiritAPToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// TDM: Great Arashin City, Revival of the Ancestors
+}
+
+//____________________________________________________________________________
+//
+CElephantFToken::CElephantFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Elephant"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Elephant), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// TDM: Mammoth Bellow, Roar of Endless Song
+}
+
+//____________________________________________________________________________
+//
+CSoldierVToken::CSoldierVToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Soldier"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Soldier), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Used by TDM Teeming Dragonstorm
+}
+
+//____________________________________________________________________________
+//
+CZombieDruidAToken::CZombieDruidAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Zombie Druid"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Zombie, Druid), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+// Used by TDM The Sibsig Ceremony
+}
+
+//____________________________________________________________________________
+//
+CSpiritAQToken::CSpiritAQToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Spirit"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Spirit), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+// Used by TDM Abzan Monument and Endure (X/X: SetBasePowerToughness)
+}
+
+//____________________________________________________________________________
+//
+CWarriorGToken::CWarriorGToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Warrior"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Warrior), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+// Used by TDM Mardu Monument
+}
+
+//____________________________________________________________________________
+//
+CReliquaryDragonAToken::CReliquaryDragonAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Reliquary Dragon"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Dragon), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::White | CardType::Blue | CardType::Black | CardType::Red | CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+
+	// When this token enters, it deals 3 damage to any target. (as Human Rogue (A))
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSelfInplay,
+								 CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetEnterEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(
+		new CardTypeComparer(CardType::Creature | CardType::Planeswalker, false));
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CReliquaryDragonAToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+// Used by TDM Dragonbroods' Relic
+}
+
+bool CReliquaryDragonAToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CLifeModifier pModifier = CLifeModifier(Life(-3), this, PreventableType::Preventable,
+		DamageType::AbilityDamage | DamageType::NonCombatDamage);
+
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pPlayer)
+		pModifier.ApplyTo(pPlayer);
+	else if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+	{
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard);
+		if (pCreature && pCard->GetCardType().IsCreature())
+			pModifier.ApplyTo(pCreature);
+		else if (pCard->GetCardType().IsPlaneswalker())
+			CCardCounterModifier(LOYALTY_COUNTER, -3).ApplyTo(pCard);	// (the planeswalkers lose loyalty)
+	}
+	return false;
 }
 
 //____________________________________________________________________________

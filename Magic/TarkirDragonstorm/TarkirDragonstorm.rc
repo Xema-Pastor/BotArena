@@ -1,0 +1,385 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#include ""..\\MagicCore\\MagicCore.rc2""\r\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_MODULE              ICON                    "TarkirDragonstorm.ico"
+IDI_LARGE_MODULE        ICON                    "TarkirDragonstormLarge.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_EXPANSION           "Tarkir: Dragonstorm"
+    IDS_EXPANSION_ABBREV    "TDM"
+    IDS_FIRST_CARD          "49176"
+    IDS_TOTAL_CARD          "298"
+    IDS_WHITE_BORDER        "0"
+    IDS_MODULE_ICON_ID      "49474"
+    IDS_MODULE_LARGE_ICON_ID "49475"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ALT_IMG_METHOD      "0"
+    IDS_RELEASE_DATE        "11-04-2025"
+    IDS_MWS_FOLDER          "MWS\\TDM\\"
+    IDS_PRODUCT_LIST        """Tarkir: Dragonstorm Starter Box"":R-3:U-10:C-32:BL-30,""Tarkir: Dragonstorm Booster Pack"":R-1:U-3:C-11"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_STRING49176         "Bloodfell Caves\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {B} or {R}."
+    IDS_STRING49177         "Blossoming Sands\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {G} or {W}."
+    IDS_STRING49178         "Cori Mountain Monastery\n\nLand\nTDM,R\nThis land enters tapped unless you control a Plains or an Island.\r{T}: Add {R}.\r{3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card."
+    IDS_STRING49179         "Dalkovan Encampment\n\nLand\nTDM,R\nThis land enters tapped unless you control a Swamp or a Mountain.\r{T}: Add {W}.\r{2}{W}, {T}: Whenever you attack this turn, create two 1/1 red Warrior creature tokens that are tapped and attacking. Sacrifice them at the beginning of the next end step."
+    IDS_STRING49180         "Dismal Backwater\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {U} or {B}."
+    IDS_STRING49181         "Evolving Wilds\n\nLand\nTDM,C\n{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+    IDS_STRING49182         "Frontier Bivouac\n\nLand\nTDM,U\nThis land enters tapped.\r{T}: Add {G}, {U}, or {R}."
+    IDS_STRING49183         "Great Arashin City\n\nLand\nTDM,R\nThis land enters tapped unless you control a Forest or a Plains.\r{T}: Add {B}.\r{1}{B}, {T}, Exile a creature card from your graveyard: Create a 1/1 white Spirit creature token."
+    IDS_STRING49184         "Jungle Hollow\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {B} or {G}."
+    IDS_STRING49185         "Kishla Village\n\nLand\nTDM,R\nThis land enters tapped unless you control an Island or a Swamp.\r{T}: Add {G}.\r{3}{G}, {T}: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)"
+    IDS_STRING49186         "Maelstrom of the Spirit Dragon\n\nLand\nTDM,R\n{T}: Add {C}.\r{T}: Add one mana of any color. Spend this mana only to cast a Dragon spell or an Omen spell.\r{4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle."
+    IDS_STRING49187         "Mistrise Village\n\nLand\nTDM,R\nThis land enters tapped unless you control a Mountain or a Forest.\r{T}: Add {U}.\r{U}, {T}: The next spell you cast this turn can't be countered."
+    IDS_STRING49188         "Mystic Monastery\n\nLand\nTDM,U\nThis land enters tapped.\r{T}: Add {U}, {R}, or {W}."
+    IDS_STRING49189         "Nomad Outpost\n\nLand\nTDM,U\nThis land enters tapped.\r{T}: Add {R}, {W}, or {B}."
+    IDS_STRING49190         "Opulent Palace\n\nLand\nTDM,U\nThis land enters tapped.\r{T}: Add {B}, {G}, or {U}."
+    IDS_STRING49191         "Rugged Highlands\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {R} or {G}."
+    IDS_STRING49192         "Sandsteppe Citadel\n\nLand\nTDM,U\nThis land enters tapped.\r{T}: Add {W}, {B}, or {G}."
+    IDS_STRING49193         "Scoured Barrens\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {W} or {B}."
+    IDS_STRING49194         "Swiftwater Cliffs\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {U} or {R}."
+    IDS_STRING49195         "Thornwood Falls\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {G} or {U}."
+    IDS_STRING49196         "Tranquil Cove\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {W} or {U}."
+    IDS_STRING49197         "Wind-Scarred Crag\n\nLand\nTDM,C\nThis land enters tapped.\rWhen this land enters, you gain 1 life.\r{T}: Add {R} or {W}."
+    IDS_STRING49198         "Elspeth, Storm Slayer\n{3WW}\nPlaneswalker - Elspeth\nTDM,MR\nIf one or more tokens would be created under your control, twice that many of those tokens are created instead.\r[+1]: Create a 1/1 white Soldier creature token.\r[0]: Put a +1/+1 counter on each creature you control. Those creatures gain flying until your next turn.\r[-3]: Destroy target creature an opponent controls with mana value 3 or greater.\n5"
+    IDS_STRING49199         "Ugin, Eye of the Storms\n{7}\nPlaneswalker - Ugin\nTDM,MR\nWhen you cast this spell, exile up to one target permanent that's one or more colors.\rWhenever you cast a colorless spell, exile up to one target permanent that's one or more colors.\r[+2]: You gain 3 life and draw a card.\r[0]: Add {C}{C}{C}.\r[-11]: Search your library for any number of colorless nonland cards, exile them, then shuffle. Until end of turn, you may cast those cards without paying their mana costs.\n7"
+    IDS_STRING49200         "Plains\n\nBasic Land - Plains\nTDM,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING49201         "Plains\n\nBasic Land - Plains\nTDM,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING49202         "Plains\n\nBasic Land - Plains\nTDM,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING49203         "Plains\n\nBasic Land - Plains\nTDM,BL\n{T}: Add {W} to your mana pool."
+    IDS_STRING49204         "Island\n\nBasic Land - Island\nTDM,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING49205         "Island\n\nBasic Land - Island\nTDM,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING49206         "Island\n\nBasic Land - Island\nTDM,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING49207         "Island\n\nBasic Land - Island\nTDM,BL\n{T}: Add {U} to your mana pool."
+    IDS_STRING49208         "Swamp\n\nBasic Land - Swamp\nTDM,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING49209         "Swamp\n\nBasic Land - Swamp\nTDM,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING49210         "Swamp\n\nBasic Land - Swamp\nTDM,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING49211         "Swamp\n\nBasic Land - Swamp\nTDM,BL\n{T}: Add {B} to your mana pool."
+    IDS_STRING49212         "Mountain\n\nBasic Land - Mountain\nTDM,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING49213         "Mountain\n\nBasic Land - Mountain\nTDM,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING49214         "Mountain\n\nBasic Land - Mountain\nTDM,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING49215         "Mountain\n\nBasic Land - Mountain\nTDM,BL\n{T}: Add {R} to your mana pool."
+    IDS_STRING49216         "Forest\n\nBasic Land - Forest\nTDM,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING49217         "Forest\n\nBasic Land - Forest\nTDM,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING49218         "Forest\n\nBasic Land - Forest\nTDM,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING49219         "Forest\n\nBasic Land - Forest\nTDM,BL\n{T}: Add {G} to your mana pool."
+    IDS_STRING49220         "Aggressive Negotiations\n{2B}\nSorcery\nTDM,C\nTarget opponent reveals their hand. You choose a nonland card from it and exile that card. Put a +1/+1 counter on up to one target creature you control."
+    IDS_STRING49221         "Channeled Dragonfire\n{R}\nSorcery\nTDM,U\nChanneled Dragonfire deals 2 damage to any target.\rHarmonize {5}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49222         "Death Begets Life\n{5BGU}\nSorcery\nTDM,MR\nDestroy all creatures and enchantments. Draw a card for each permanent destroyed this way."
+    IDS_STRING49223         "Defibrillating Current\n{2/R2/W2/B}\nSorcery\nTDM,U\nDefibrillating Current deals 4 damage to target creature or planeswalker and you gain 2 life."
+    IDS_STRING49224         "Dragonclaw Strike\n{2/G2/U2/R}\nSorcery\nTDM,U\nDouble the power and toughness of target creature you control until end of turn. Then it fights up to one target creature an opponent controls. (Each deals damage equal to its power to the other.)"
+    IDS_STRING49225         "Glacial Dragonhunt\n{UR}\nSorcery\nTDM,U\nDraw a card, then you may discard a card. When you discard a nonland card this way, Glacial Dragonhunt deals 3 damage to target creature.\rHarmonize {4}{U}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49226         "Knockout Maneuver\n{2G}\nSorcery\nTDM,U\nPut a +1/+1 counter on target creature you control, then it deals damage equal to its power to target creature an opponent controls."
+    IDS_STRING49227         "Lie in Wait\n{BGU}\nSorcery\nTDM,U\nReturn target creature card from your graveyard to your hand. Lie in Wait deals damage equal to that card's power to target creature."
+    IDS_STRING49228         "Mammoth Bellow\n{2GUR}\nSorcery\nTDM,U\nCreate a 5/5 green Elephant creature token.\rHarmonize {5}{G}{U}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49229         "Molten Exhale\n{1R}\nSorcery\nTDM,C\nYou may cast this spell as though it had flash if you behold a Dragon as an additional cost to cast it. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)\rMolten Exhale deals 4 damage to target creature or planeswalker."
+    IDS_STRING49230         "Nature's Rhythm\n{XGG}\nSorcery\nTDM,R\nSearch your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.\rHarmonize {X}{G}{G}{G}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell.)"
+    IDS_STRING49231         "Perennation\n{3WBG}\nSorcery\nTDM,MR\nReturn target permanent card from your graveyard to the battlefield with a hexproof counter and an indestructible counter on it."
+    IDS_STRING49232         "Rite of Renewal\n{3G}\nSorcery\nTDM,U\nReturn up to two target permanent cards from your graveyard to your hand. Target player shuffles up to four target cards from their graveyard into their library. Exile Rite of Renewal."
+    IDS_STRING49233         "Riverwheel Sweep\n{2/U2/R2/W}\nSorcery\nTDM,U\nTap target creature. Put three stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\rExile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card."
+    IDS_STRING49234         "Roamer's Routine\n{2G}\nSorcery\nTDM,C\nSearch your library for a basic land card, put it onto the battlefield tapped, then shuffle.\rHarmonize {4}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49235         "Salt Road Skirmish\n{3B}\nSorcery\nTDM,U\nDestroy target creature. Create two 1/1 red Warrior creature tokens. They gain haste until end of turn. Sacrifice them at the beginning of the next end step."
+    IDS_STRING49236         "Strategic Betrayal\n{1B}\nSorcery\nTDM,U\nTarget opponent exiles a creature they control and their graveyard."
+    IDS_STRING49237         "Synchronized Charge\n{1G}\nSorcery\nTDM,U\nDistribute two +1/+1 counters among one or two target creatures you control. Creatures you control with counters on them gain vigilance and trample until end of turn.\rHarmonize {4}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49238         "Unending Whisper\n{U}\nSorcery\nTDM,C\nDraw a card.\rHarmonize {5}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49239         "United Battlefront\n{3W}\nSorcery\nTDM,R\nLook at the top seven cards of your library. Put up to two noncreature, nonland permanent cards with mana value 3 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order."
+    IDS_STRING49240         "Ureni's Rebuff\n{1U}\nSorcery\nTDM,U\nReturn target creature to its owner's hand.\rHarmonize {5}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49241         "Wild Ride\n{R}\nSorcery\nTDM,C\nTarget creature gets +3/+0 and gains haste until end of turn.\rHarmonize {4}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49242         "Winternight Stories\n{2U}\nSorcery\nTDM,R\nDraw three cards. Then discard two cards unless you discard a creature card.\rHarmonize {4}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)"
+    IDS_STRING49243         "Worthy Cost\n{B}\nSorcery\nTDM,C\nAs an additional cost to cast this spell, sacrifice a creature.\rExile target creature or planeswalker."
+    IDS_STRING49244         "Alesha's Legacy\n{1B}\nInstant\nTDM,C\nTarget creature you control gains deathtouch and indestructible until end of turn. (Damage and effects that say ""destroy"" don't destroy it.)"
+    IDS_STRING49245         "Auroral Procession\n{GU}\nInstant\nTDM,U\nReturn target card from your graveyard to your hand."
+    IDS_STRING49246         "Bewildering Blizzard\n{4UU}\nInstant\nTDM,U\nDraw three cards. Creatures your opponents control get -3/-0 until end of turn."
+    IDS_STRING49247         "Caustic Exhale\n{B}\nInstant\nTDM,C\nAs an additional cost to cast this spell, behold a Dragon or pay {1}. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)\rTarget creature gets -3/-3 until end of turn."
+    IDS_STRING49248         "Coordinated Maneuver\n{1W}\nInstant\nTDM,C\nChoose one -\r* Coordinated Maneuver deals damage equal to the number of creatures you control to target creature or planeswalker.\r* Destroy target enchantment."
+    IDS_STRING49249         "Cruel Truths\n{3B}\nInstant\nTDM,C\nSurveil 2, then draw two cards. You lose 2 life. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)"
+    IDS_STRING49250         "Desperate Measures\n{B}\nInstant\nTDM,U\nTarget creature gets +1/-1 until end of turn. When it dies under your control this turn, draw two cards."
+    IDS_STRING49251         "Dispelling Exhale\n{1U}\nInstant\nTDM,C\nAs an additional cost to cast this spell, you may behold a Dragon. (You may choose a Dragon you control or reveal a Dragon card from your hand.)\rCounter target spell unless its controller pays {2}. If a Dragon was beheld, counter that spell unless its controller pays {4} instead."
+    IDS_STRING49252         "Dragon's Prey\n{2B}\nInstant\nTDM,C\nThis spell costs {2} more to cast if it targets a Dragon.\rDestroy target creature."
+    IDS_STRING49253         "Duty Beyond Death\n{1W}\nInstant\nTDM,U\nAs an additional cost to cast this spell, sacrifice a creature.\rCreatures you control gain indestructible until end of turn. Put a +1/+1 counter on each creature you control. (Damage and effects that say ""destroy"" don't destroy those creatures.)"
+    IDS_STRING49254         "Focus the Mind\n{4U}\nInstant\nTDM,C\nThis spell costs {2} less to cast if you've cast another spell this turn.\rDraw three cards, then discard a card."
+    IDS_STRING49255         "Frontline Rush\n{RW}\nInstant\nTDM,U\nChoose one -\r* Create two 1/1 red Goblin creature tokens.\r* Target creature gets +X/+X until end of turn, where X is the number of creatures you control."
+    IDS_STRING49256         "Heritage Reclamation\n{1G}\nInstant\nTDM,C\nChoose one -\r* Destroy target artifact.\r* Destroy target enchantment.\r* Exile up to one target card from a graveyard. Draw a card."
+    IDS_STRING49257         "Inevitable Defeat\n{1RWB}\nInstant\nTDM,R\nThis spell can't be countered.\rExile target nonland permanent. Its controller loses 3 life and you gain 3 life."
+    IDS_STRING49258         "Jeskai Revelation\n{4URW}\nInstant\nTDM,MR\nReturn target spell or permanent to its owner's hand. Jeskai Revelation deals 4 damage to any target. Create two 1/1 white Monk creature tokens with prowess. Draw two cards. You gain 4 life."
+    IDS_STRING49259         "Kin-Tree Severance\n{2/W2/B2/G}\nInstant\nTDM,U\nExile target permanent with mana value 3 or greater."
+    IDS_STRING49260         "Lightfoot Technique\n{1W}\nInstant\nTDM,C\nPut a +1/+1 counter on target creature. It gains flying and indestructible until end of turn. (Damage and effects that say ""destroy"" don't destroy it.)"
+    IDS_STRING49261         "Narset's Rebuke\n{4R}\nInstant\nTDM,C\nNarset's Rebuke deals 5 damage to target creature. Add {U}{R}{W}. If that creature would die this turn, exile it instead."
+    IDS_STRING49262         "Osseous Exhale\n{1W}\nInstant\nTDM,C\nAs an additional cost to cast this spell, you may behold a Dragon. (You may choose a Dragon you control or reveal a Dragon card from your hand.)\rOsseous Exhale deals 5 damage to target attacking or blocking creature. If a Dragon was beheld, you gain 2 life."
+    IDS_STRING49263         "Overwhelming Surge\n{2R}\nInstant\nTDM,U\nChoose one or both -\r* Overwhelming Surge deals 3 damage to target creature.\r* Destroy target noncreature artifact."
+    IDS_STRING49264         "Piercing Exhale\n{1G}\nInstant\nTDM,C\nAs an additional cost to cast this spell, you may behold a Dragon. (You may choose a Dragon you control or reveal a Dragon card from your hand.)\rTarget creature you control deals damage equal to its power to target creature or planeswalker. If a Dragon was beheld, surveil 2."
+    IDS_STRING49265         "Rakshasa's Bargain\n{2/B2/G2/U}\nInstant\nTDM,U\nLook at the top four cards of your library. Put two of them into your hand and the rest into your graveyard."
+    IDS_STRING49266         "Rally the Monastery\n{3W}\nInstant\nTDM,U\nThis spell costs {2} less to cast if you've cast another spell this turn.\rChoose one -\r* Create two 1/1 white Monk creature tokens with prowess.\r* Up to two target creatures you control each get +2/+2 until end of turn.\r* Destroy target creature with power 4 or greater."
+    IDS_STRING49267         "Rebellious Strike\n{1W}\nInstant\nTDM,C\nTarget creature gets +3/+0 until end of turn.\rDraw a card."
+    IDS_STRING49268         "Riverwalk Technique\n{3U}\nInstant\nTDM,C\nChoose one -\r* The owner of target nonland permanent puts it on their choice of the top or bottom of their library.\r* Counter target noncreature spell."
+    IDS_STRING49269         "Sarkhan's Resolve\n{1G}\nInstant\nTDM,C\nChoose one -\r* Target creature gets +3/+3 until end of turn.\r* Destroy target creature with flying."
+    IDS_STRING49270         "Seize Opportunity\n{2R}\nInstant\nTDM,C\nChoose one -\r* Exile the top two cards of your library. Until the end of your next turn, you may play those cards.\r* Up to two target creatures each get +2/+1 until end of turn."
+    IDS_STRING49271         "Snakeskin Veil\n{G}\nInstant\nTDM,C\nPut a +1/+1 counter on target creature you control. It gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)"
+    IDS_STRING49272         "Spectral Denial\n{XU}\nInstant\nTDM,U\nThis spell costs {1} less to cast for each creature you control with power 4 or greater.\rCounter target spell unless its controller pays {X}."
+    IDS_STRING49273         "Twin Bolt\n{1R}\nInstant\nTDM,C\nTwin Bolt deals 2 damage divided as you choose among one or two targets."
+    IDS_STRING49274         "Wail of War\n{2B}\nInstant\nTDM,U\nChoose one -\r* Creatures target opponent controls get -1/-1 until end of turn.\r* Return up to two target creature cards from your graveyard to your hand."
+    IDS_STRING49275         "All-Out Assault\n{2RWB}\nEnchantment\nTDM,MR\nCreatures you control get +1/+1 and have deathtouch.\rWhen this enchantment enters, if it's your main phase, there is an additional combat phase after this phase followed by an additional main phase. When you next attack this turn, untap each creature you control."
+    IDS_STRING49276         "Awaken the Honored Dead\n{BGU}\nEnchantment - Saga\nTDM,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Destroy target nonland permanent.\rII - Mill three cards.\rIII - You may discard a card. When you do, return target creature or land card from your graveyard to your hand."
+    IDS_STRING49277         "Barrensteppe Siege\n{2WB}\nEnchantment\nTDM,R\nAs this enchantment enters, choose Abzan or Mardu.\r* Abzan - At the beginning of your end step, put a +1/+1 counter on each creature you control.\r* Mardu - At the beginning of your end step, if a creature died under your control this turn, each opponent sacrifices a creature of their choice."
+    IDS_STRING49278         "Breaching Dragonstorm\n{4R}\nEnchantment\nTDM,U\nWhen this enchantment enters, exile cards from the top of your library until you exile a nonland card. You may cast it without paying its mana cost if that spell's mana value is 8 or less. If you don't, put that card into your hand.\rWhen a Dragon you control enters, return this enchantment to its owner's hand."
+    IDS_STRING49279         "Call the Spirit Dragons\n{WUBRG}\nEnchantment\nTDM,MR\nDragons you control have indestructible.\rAt the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game."
+    IDS_STRING49280         "Corroding Dragonstorm\n{1B}\nEnchantment\nTDM,U\nWhen this enchantment enters, each opponent loses 2 life and you gain 2 life. Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\rWhen a Dragon you control enters, return this enchantment to its owner's hand."
+    IDS_STRING49281         "Dragonback Assault\n{3GUR}\nEnchantment\nTDM,MR\nWhen this enchantment enters, it deals 3 damage to each creature and each planeswalker.\rLandfall - Whenever a land you control enters, create a 4/4 red Dragon creature token with flying."
+    IDS_STRING49282         "Encroaching Dragonstorm\n{3G}\nEnchantment\nTDM,U\nWhen this enchantment enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.\rWhen a Dragon you control enters, return this enchantment to its owner's hand."
+    IDS_STRING49283         "Fire-Rim Form\n{1R}\nEnchantment - Aura\nTDM,C\nFlash\rEnchant creature\rWhen this Aura enters, enchanted creature gains first strike until end of turn.\rEnchanted creature gets +2/+0."
+    IDS_STRING49284         "Fresh Start\n{1U}\nEnchantment - Aura\nTDM,U\nFlash\rEnchant creature\rEnchanted creature gets -5/-0 and loses all abilities."
+    IDS_STRING49285         "Frostcliff Siege\n{1UR}\nEnchantment\nTDM,R\nAs this enchantment enters, choose Jeskai or Temur.\r* Jeskai - Whenever one or more creatures you control deal combat damage to a player, draw a card.\r* Temur - Creatures you control get +1/+0 and have trample and haste."
+    IDS_STRING49286         "Glacierwood Siege\n{1GU}\nEnchantment\nTDM,R\nAs this enchantment enters, choose Temur or Sultai.\r* Temur - Whenever you cast an instant or sorcery spell, target player mills four cards.\r* Sultai - You may play lands from your graveyard."
+    IDS_STRING49287         "Hollowmurk Siege\n{BG}\nEnchantment\nTDM,R\nAs this enchantment enters, choose Sultai or Abzan.\r* Sultai - Whenever a counter is put on a creature you control, draw a card. This ability triggers only once each turn.\r* Abzan - Whenever you attack, put a +1/+1 counter on target attacking creature. It gains menace until end of turn."
+    IDS_STRING49288         "Rediscover the Way\n{URW}\nEnchantment - Saga\nTDM,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI, II - Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\rIII - Whenever you cast a noncreature spell this turn, target creature you control gains double strike until end of turn."
+    IDS_STRING49289         "Reverberating Summons\n{1R}\nEnchantment\nTDM,U\nAt the beginning of each combat, if you've cast two or more spells this turn, this enchantment becomes a 3/3 Monk creature with haste in addition to its other types until end of turn.\r{1}{R}, Discard your hand, Sacrifice this enchantment: Draw two cards."
+    IDS_STRING49290         "Revival of the Ancestors\n{1WBG}\nEnchantment - Saga\nTDM,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - Create three 1/1 white Spirit creature tokens.\rII - Distribute three +1/+1 counters among one, two, or three target creatures you control.\rIII - Creatures you control gain trample and lifelink until end of turn."
+    IDS_STRING49291         "Ringing Strike Mastery\n{U}\nEnchantment - Aura\nTDM,C\nEnchant creature\rWhen this Aura enters, tap enchanted creature.\rEnchanted creature doesn't untap during its controller's untap step.\rEnchanted creature has ""{5}: Untap this creature."""
+    IDS_STRING49292         "Roar of Endless Song\n{2GUR}\nEnchantment - Saga\nTDM,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI, II - Create a 5/5 green Elephant creature token.\rIII - Double the power and toughness of each creature you control until end of turn."
+    IDS_STRING49293         "Roiling Dragonstorm\n{1U}\nEnchantment\nTDM,U\nWhen this enchantment enters, draw two cards, then discard a card.\rWhen a Dragon you control enters, return this enchantment to its owner's hand."
+    IDS_STRING49294         "Smile at Death\n{3WW}\nEnchantment\nTDM,MR\nAt the beginning of your upkeep, return up to two target creature cards with power 2 or less from your graveyard to the battlefield. Put a +1/+1 counter on each of those creatures."
+    IDS_STRING49295         "Static Snare\n{4W}\nEnchantment\nTDM,U\nFlash\rThis spell costs {1} less to cast for each attacking creature.\rWhen this enchantment enters, exile target artifact or creature an opponent controls until this enchantment leaves the battlefield."
+    IDS_STRING49296         "Stillness in Motion\n{1U}\nEnchantment\nTDM,R\nAt the beginning of your upkeep, mill three cards. Then if your library has no cards in it, exile this enchantment and put five cards from your graveyard on top of your library in any order."
+    IDS_STRING49297         "Stormplain Detainment\n{2W}\nEnchantment\nTDM,C\nWhen this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
+    IDS_STRING49298         "Teeming Dragonstorm\n{3W}\nEnchantment\nTDM,U\nWhen this enchantment enters, create two 2/2 white Soldier creature tokens.\rWhen a Dragon you control enters, return this enchantment to its owner's hand."
+    IDS_STRING49299         "The Sibsig Ceremony\n{BBB}\nLegendary Enchantment\nTDM,R\nCreature spells you cast cost {2} less to cast.\rWhenever a creature you control enters, if you cast it, destroy that creature, then create a 2/2 black Zombie Druid creature token."
+    IDS_STRING49300         "Thunder of Unity\n{RWB}\nEnchantment - Saga\nTDM,R\n(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\rI - You draw two cards and you lose 2 life.\rII, III - Whenever a creature you control enters this turn, each opponent loses 1 life and you gain 1 life."
+    IDS_STRING49301         "War Effort\n{3R}\nEnchantment\nTDM,U\nCreatures you control get +1/+0.\rWhenever you attack, create a 1/1 red Warrior creature token that's tapped and attacking. Sacrifice it at the beginning of the next end step."
+    IDS_STRING49302         "Windcrag Siege\n{1RW}\nEnchantment\nTDM,R\nAs this enchantment enters, choose Mardu or Jeskai.\r* Mardu - If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\r* Jeskai - At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn."
+    IDS_STRING49303         "Wingspan Stride\n{U}\nEnchantment - Aura\nTDM,C\nEnchant creature\rEnchanted creature gets +1/+1 and has flying.\r{2}{U}: Return this Aura to its owner's hand."
+    IDS_STRING49304         "Abzan Monument\n{2}\nArtifact\nTDM,U\nWhen this artifact enters, search your library for a basic Plains, Swamp, or Forest card, reveal it, put it into your hand, then shuffle.\r{1}{W}{B}{G}, {T}, Sacrifice this artifact: Create an X/X white Spirit creature token, where X is the greatest toughness among creatures you control. Activate only as a sorcery."
+    IDS_STRING49305         "Cori-Steel Cutter\n{1R}\nArtifact - Equipment\nTDM,R\nEquipped creature gets +1/+1 and has trample and haste.\rFlurry - Whenever you cast your second spell each turn, create a 1/1 white Monk creature token with prowess. You may attach this Equipment to it. (Whenever you cast a noncreature spell, the token gets +1/+1 until end of turn.)\rEquip {1}{R}"
+    IDS_STRING49306         "Dragonbroods' Relic\n{1G}\nArtifact\nTDM,U\n{T}, Tap an untapped creature you control: Add one mana of any color.\r{3}{W}{U}{B}{R}{G}, Sacrifice this artifact: Create a 4/4 Dragon creature token named Reliquary Dragon that's all colors. It has flying, lifelink, and ""When this token enters, it deals 3 damage to any target."" Activate only as a sorcery."
+    IDS_STRING49307         "Dragonfire Blade\n{1}\nArtifact - Equipment\nTDM,R\nEquipped creature gets +2/+2 and has hexproof from monocolored.\rEquip {4}. This ability costs {1} less to activate for each color of the creature it targets."
+    IDS_STRING49308         "Dragonstorm Globe\n{3}\nArtifact\nTDM,C\nEach Dragon you control enters with an additional +1/+1 counter on it.\r{T}: Add one mana of any color."
+    IDS_STRING49309         "Essence Anchor\n{2U}\nArtifact\nTDM,U\nAt the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\r{T}: Create a 2/2 black Zombie Druid creature token. Activate only during your turn and only if a card left your graveyard this turn."
+    IDS_STRING49310         "Herd Heirloom\n{1G}\nArtifact\nTDM,R\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell.\r{T}: Until end of turn, target creature you control with power 4 or greater gains trample and ""Whenever this creature deals combat damage to a player, draw a card."""
+    IDS_STRING49311         "Jeskai Monument\n{2}\nArtifact\nTDM,U\nWhen this artifact enters, search your library for a basic Island, Mountain, or Plains card, reveal it, put it into your hand, then shuffle.\r{1}{U}{R}{W}, {T}, Sacrifice this artifact: Create two 1/1 white Bird creature tokens with flying. Activate only as a sorcery."
+    IDS_STRING49312         "Mardu Monument\n{2}\nArtifact\nTDM,U\nWhen this artifact enters, search your library for a basic Mountain, Plains, or Swamp card, reveal it, put it into your hand, then shuffle.\r{2}{R}{W}{B}, {T}, Sacrifice this artifact: Create three 1/1 red Warrior creature tokens. They gain menace and haste until end of turn. Activate only as a sorcery. (A creature with menace can't be blocked except by two or more creatures.)"
+    IDS_STRING49313         "Mox Jasper\n{0}\nLegendary Artifact\nTDM,MR\n{T}: Add one mana of any color. Activate only if you control a Dragon."
+    IDS_STRING49314         "Stormbeacon Blade\n{1W}\nArtifact - Equipment\nTDM,U\nEquipped creature gets +3/+0.\rWhenever equipped creature attacks, draw a card if you control three or more attacking creatures.\rEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+    IDS_STRING49315         "Sultai Monument\n{2}\nArtifact\nTDM,U\nWhen this artifact enters, search your library for a basic Swamp, Forest, or Island card, reveal it, put it into your hand, then shuffle.\r{2}{B}{G}{U}, {T}, Sacrifice this artifact: Create two 2/2 black Zombie Druid creature tokens. Activate only as a sorcery."
+    IDS_STRING49316         "Temur Monument\n{2}\nArtifact\nTDM,U\nWhen this artifact enters, search your library for a basic Forest, Island, or Mountain card, reveal it, put it into your hand, then shuffle.\r{3}{G}{U}{R}, {T}, Sacrifice this artifact: Create a 5/5 green Elephant creature token. Activate only as a sorcery."
+    IDS_STRING49317         "Anafenza, Unyielding Lineage\n{2W}\nLegendary Creature - Spirit Soldier\nTDM,R\nFlash\rFirst strike\rWhenever another nontoken creature you control dies, Anafenza endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)\n2/2"
+    IDS_STRING49318         "Arashin Sunshield\n{3W}\nCreature - Human Warrior\nTDM,C\nWhen this creature enters, exile up to two target cards from a single graveyard.\r{W}, {T}: Tap target creature.\n3/4"
+    IDS_STRING49319         "Bearer of Glory\n{1W}\nCreature - Human Soldier\nTDM,C\nDuring your turn, this creature has first strike.\r{4}{W}: Creatures you control get +1/+1 until end of turn.\n2/1"
+    IDS_STRING49320         "Clarion Conqueror\n{2W}\nCreature - Dragon\nTDM,R\nFlying\rActivated abilities of artifacts, creatures, and planeswalkers can't be activated.\n3/3"
+    IDS_STRING49321         "Dalkovan Packbeasts\n{2W}\nCreature - Ox\nTDM,U\nVigilance\rMobilize 3 (Whenever this creature attacks, create three tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\n0/4"
+    IDS_STRING49322         "Descendant of Storms\n{W}\nCreature - Human Soldier\nTDM,U\nWhenever this creature attacks, you may pay {1}{W}. If you do, it endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)\n2/1"
+    IDS_STRING49323         "Dragonback Lancer\n{3W}\nCreature - Human Soldier\nTDM,C\nFlying\rMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\n3/3"
+    IDS_STRING49324         "Fortress Kin-Guard\n{1W}\nCreature - Dog Soldier\nTDM,C\nWhen this creature enters, it endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)\n1/2"
+    IDS_STRING49325         "Furious Forebear\n{1W}\nCreature - Spirit Warrior\nTDM,U\nWhenever a creature you control dies while this card is in your graveyard, you may pay {1}{W}. If you do, return this card from your graveyard to your hand.\n3/1"
+    IDS_STRING49326         "Loxodon Battle Priest\n{4W}\nCreature - Elephant Cleric\nTDM,U\nAt the beginning of combat on your turn, put a +1/+1 counter on another target creature you control.\n3/5"
+    IDS_STRING49327         "Mardu Devotee\n{W}\nCreature - Human Scout\nTDM,C\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)\r{1}: Add {R}, {W}, or {B}. Activate only once each turn.\n1/2"
+    IDS_STRING49328         "Poised Practitioner\n{2W}\nCreature - Human Monk\nTDM,C\nFlurry - Whenever you cast your second spell each turn, put a +1/+1 counter on this creature. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n2/3"
+    IDS_STRING49329         "Riling Dawnbreaker\n{4W}\nCreature - Dragon\nTDM,C\nFlying, vigilance\rAt the beginning of combat on your turn, another target creature you control gets +1/+0 until end of turn.\rOMEN - Signaling Roar {1W} (Sorcery - Omen): Create a 2/2 white Soldier creature token. (Then shuffle this card into its owner's library.)\n3/4"
+    IDS_STRING49330         "Sage of the Skies\n{2W}\nCreature - Human Monk\nTDM,R\nWhen you cast this spell, if you've cast another spell this turn, copy this spell. (The copy becomes a token.)\rFlying, lifelink\n2/3"
+    IDS_STRING49331         "Salt Road Packbeast\n{5W}\nCreature - Beast\nTDM,C\nAffinity for creatures (This spell costs {1} less to cast for each creature you control.)\rWhen this creature enters, draw a card.\n4/3"
+    IDS_STRING49332         "Starry-Eyed Skyrider\n{2W}\nCreature - Human Scout\nTDM,U\nFlying\rWhenever this creature attacks, another target creature you control gains flying until end of turn.\rAttacking tokens you control have flying.\n1/3"
+    IDS_STRING49333         "Sunpearl Kirin\n{1W}\nCreature - Kirin\nTDM,U\nFlash\rFlying\rWhen this creature enters, return up to one other target nonland permanent you control to its owner's hand. If it was a token, draw a card.\n2/1"
+    IDS_STRING49334         "Tempest Hawk\n{2W}\nCreature - Bird\nTDM,C\nFlying\rWhenever this creature deals combat damage to a player, you may search your library for a card named Tempest Hawk, reveal it, put it into your hand, then shuffle.\rA deck can have any number of cards named Tempest Hawk.\n2/2"
+    IDS_STRING49335         "Twinmaw Stormbrood\n{5W}\nCreature - Dragon\nTDM,U\nFlying\rWhen this creature enters, you gain 5 life.\rOMEN - Charring Bite {1R} (Sorcery - Omen): Charring Bite deals 5 damage to target creature without flying. (Then shuffle this card into its owner's library.)\n5/4"
+    IDS_STRING49336         "Voice of Victory\n{1W}\nCreature - Human Bard\nTDM,R\nMobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\rYour opponents can't cast spells during your turn.\n1/3"
+    IDS_STRING49337         "Wayspeaker Bodyguard\n{3W}\nCreature - Orc Monk\nTDM,U\nWhen this creature enters, return target nonland permanent card with mana value 2 or less from your graveyard to your hand.\rFlurry - Whenever you cast your second spell each turn, tap target creature an opponent controls.\n3/4"
+    IDS_STRING49338         "Ainok Wayfarer\n{1G}\nCreature - Dog Scout\nTDM,C\nWhen this creature enters, mill three cards. You may put a land card from among them into your hand. If you don't, put a +1/+1 counter on this creature. (To mill three cards, put the top three cards of your library into your graveyard.)\n1/1"
+    IDS_STRING49339         "Attuned Hunter\n{2G}\nCreature - Human Ranger\nTDM,U\nTrample\rWhenever one or more cards leave your graveyard during your turn, put a +1/+1 counter on this creature.\n3/3"
+    IDS_STRING49340         "Bloomvine Regent\n{3GG}\nCreature - Dragon\nTDM,R\nFlying\rWhenever this creature or another Dragon you control enters, you gain 3 life.\rOMEN - Claim Territory {2G} (Sorcery - Omen): Search your library for up to two basic Forest cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle. (Also shuffle this card.)\n4/5"
+    IDS_STRING49341         "Champion of Dusan\n{2G}\nCreature - Human Warrior\nTDM,C\nTrample\rRenew - {1}{G}, Exile this card from your graveyard: Put a +1/+1 counter and a trample counter on target creature. Activate only as a sorcery.\n4/2"
+    IDS_STRING49342         "Craterhoof Behemoth\n{5GGG}\nCreature - Beast\nTDM,MR\nHaste\rWhen this creature enters, creatures you control gain trample and get +X/+X until end of turn, where X is the number of creatures you control.\n5/5"
+    IDS_STRING49343         "Disruptive Stormbrood\n{4G}\nCreature - Dragon\nTDM,U\nFlying\rWhen this creature enters, destroy up to one target artifact or enchantment.\rOMEN - Petty Revenge {1B} (Sorcery - Omen): Destroy target creature with power 3 or less. (Then shuffle this card into its owner's library.)\n3/3"
+    IDS_STRING49344         "Dragon Sniper\n{G}\nCreature - Human Archer\nTDM,U\nReach, vigilance, deathtouch\n1/1"
+    IDS_STRING49345         "Dusyut Earthcarver\n{5G}\nCreature - Elephant Druid\nTDM,C\nReach\rWhen this creature enters, it endures 3. (Put three +1/+1 counters on it or create a 3/3 white Spirit creature token.)\n4/4"
+    IDS_STRING49346         "Formation Breaker\n{1G}\nCreature - Beast\nTDM,U\nCreatures with power less than this creature's power can't block it.\rAs long as you control a creature with a counter on it, this creature gets +1/+2.\n2/1"
+    IDS_STRING49347         "Inspirited Vanguard\n{4G}\nCreature - Human Soldier\nTDM,U\nWhenever this creature enters or attacks, it endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)\n3/2"
+    IDS_STRING49348         "Krotiq Nestguard\n{2G}\nCreature - Insect\nTDM,C\nDefender\r{2}{G}: This creature can attack this turn as though it didn't have defender.\n4/4"
+    IDS_STRING49349         "Lasyd Prowler\n{2GG}\nCreature - Snake Ranger\nTDM,R\nWhen this creature enters, you may mill cards equal to the number of lands you control.\rRenew - {1}{G}, Exile this card from your graveyard: Put X +1/+1 counters on target creature, where X is the number of land cards in your graveyard. Activate only as a sorcery.\n5/5"
+    IDS_STRING49350         "Rainveil Rejuvenator\n{3G}\nCreature - Elephant Druid\nTDM,U\nWhen this creature enters, you may mill three cards. (You may put the top three cards of your library into your graveyard.)\r{T}: Add an amount of {G} equal to this creature's power.\n2/4"
+    IDS_STRING49351         "Sage of the Fang\n{2G}\nCreature - Human Druid\nTDM,U\nWhen this creature enters, put a +1/+1 counter on target creature.\rRenew - {3}{G}, Exile this card from your graveyard: Put a +1/+1 counter on target creature, then double the number of +1/+1 counters on that creature. Activate only as a sorcery.\n2/2"
+    IDS_STRING49352         "Sagu Pummeler\n{3G}\nCreature - Beast\nTDM,C\nReach\rRenew - {4}{G}, Exile this card from your graveyard: Put two +1/+1 counters and a reach counter on target creature. Activate only as a sorcery.\n4/4"
+    IDS_STRING49353         "Sagu Wildling\n{4G}\nCreature - Dragon\nTDM,C\nFlying\rWhen this creature enters, you gain 3 life.\rOMEN - Roost Seek {G} (Sorcery - Omen): Search your library for a basic land card, reveal it, put it into your hand, then shuffle. (Also shuffle this card.)\n3/3"
+    IDS_STRING49354         "Sultai Devotee\n{1G}\nCreature - Zombie Snake Druid\nTDM,C\nDeathtouch\r{1}: Add {B}, {G}, or {U}. Activate only once each turn.\n2/1"
+    IDS_STRING49355         "Surrak, Elusive Hunter\n{2G}\nLegendary Creature - Human Warrior\nTDM,R\nThis spell can't be countered.\rTrample\rWhenever a creature you control or a creature spell you control becomes the target of a spell or ability an opponent controls, draw a card.\n4/3"
+    IDS_STRING49356         "Trade Route Envoy\n{3G}\nCreature - Dog Soldier\nTDM,C\nWhen this creature enters, draw a card if you control a creature with a counter on it. If you don't draw a card this way, put a +1/+1 counter on this creature.\n4/3"
+    IDS_STRING49357         "Traveling Botanist\n{1G}\nCreature - Dog Scout\nTDM,U\nWhenever this creature becomes tapped, look at the top card of your library. If it's a land card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.\n2/3"
+    IDS_STRING49358         "Undergrowth Leopard\n{1G}\nCreature - Cat\nTDM,C\nVigilance\r{1}, Sacrifice this creature: Destroy target artifact or enchantment.\n2/2"
+    IDS_STRING49359         "Warden of the Grove\n{2G}\nCreature - Hydra\nTDM,R\nAt the beginning of your end step, put a +1/+1 counter on this creature.\rWhenever another nontoken creature you control enters, it endures X, where X is the number of counters on this creature. (Put X +1/+1 counters on the creature that entered or create an X/X white Spirit creature token.)\n2/2"
+    IDS_STRING49360         "Devoted Duelist\n{1R}\nCreature - Goblin Monk\nTDM,C\nHaste\rFlurry - Whenever you cast your second spell each turn, this creature deals 1 damage to each opponent.\n2/1"
+    IDS_STRING49361         "Equilibrium Adept\n{3R}\nCreature - Dog Monk\nTDM,U\nWhen this creature enters, exile the top card of your library. Until the end of your next turn, you may play that card.\rFlurry - Whenever you cast your second spell each turn, this creature gains double strike until end of turn.\n2/4"
+    IDS_STRING49362         "Fleeting Effigy\n{R}\nCreature - Elemental\nTDM,U\nHaste\rAt the beginning of your end step, return this creature to its owner's hand. (Return it only if it's on the battlefield.)\r{2}{R}: This creature gets +2/+0 until end of turn.\n2/2"
+    IDS_STRING49363         "Iridescent Tiger\n{4R}\nCreature - Cat\nTDM,U\nWhen this creature enters, if you cast it, add {W}{U}{B}{R}{G}.\n3/4"
+    IDS_STRING49364         "Jeskai Devotee\n{1R}\nCreature - Orc Monk\nTDM,C\nFlurry - Whenever you cast your second spell each turn, this creature gets +1/+1 until end of turn.\r{1}: Add {U}, {R}, or {W}. Activate only once each turn.\n2/2"
+    IDS_STRING49365         "Magmatic Hellkite\n{2RR}\nCreature - Dragon\nTDM,R\nFlying\rWhen this creature enters, destroy target nonbasic land an opponent controls. Its controller searches their library for a basic land card, puts it onto the battlefield tapped with a stun counter on it, then shuffles. (If a permanent with a stun counter would become untapped, remove one from it instead.)\n4/5"
+    IDS_STRING49366         "Meticulous Artisan\n{3R}\nCreature - Djinn Artificer\nTDM,C\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\rWhen this creature enters, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\n3/3"
+    IDS_STRING49367         "Rescue Leopard\n{2R}\nCreature - Cat\nTDM,C\nWhenever this creature becomes tapped, you may discard a card. If you do, draw a card.\n4/2"
+    IDS_STRING49368         "Runescale Stormbrood\n{3R}\nCreature - Dragon\nTDM,U\nFlying\rWhenever you cast a noncreature spell or a Dragon spell, this creature gets +2/+0 until end of turn.\rOMEN - Chilling Screech {1U} (Instant - Omen): Counter target spell with mana value 2 or less. (Then shuffle this card into its owner's library.)\n2/4"
+    IDS_STRING49369         "Sarkhan, Dragon Ascendant\n{1R}\nLegendary Creature - Human Druid\nTDM,R\nWhen Sarkhan enters, you may behold a Dragon. If you do, create a Treasure token. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)\rWhenever a Dragon you control enters, put a +1/+1 counter on Sarkhan. Until end of turn, Sarkhan becomes a Dragon in addition to his other types and gains flying.\n2/2"
+    IDS_STRING49370         "Shock Brigade\n{1R}\nCreature - Goblin Soldier\nTDM,C\nMenace (This creature can't be blocked except by two or more creatures.)\rMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\n1/3"
+    IDS_STRING49371         "Shocking Sharpshooter\n{1R}\nCreature - Human Archer\nTDM,U\nReach\rWhenever another creature you control enters, this creature deals 1 damage to target opponent.\n1/3"
+    IDS_STRING49372         "Stadium Headliner\n{R}\nCreature - Goblin Warrior\nTDM,R\nMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\r{1}{R}, Sacrifice this creature: It deals damage equal to the number of creatures you control to target creature.\n1/1"
+    IDS_STRING49373         "Stormscale Scion\n{4RR}\nCreature - Dragon\nTDM,MR\nFlying\rOther Dragons you control get +1/+1.\rStorm (When you cast this spell, copy it for each spell cast before it this turn. Copies become tokens.)\n4/4"
+    IDS_STRING49374         "Stormshriek Feral\n{4R}\nCreature - Dragon\nTDM,C\nFlying, haste\r{1}{R}: This creature gets +1/+0 until end of turn.\rOMEN - Flush Out {1R} (Sorcery - Omen): Discard a card. If you do, draw two cards. (Then shuffle this card into its owner's library.)\n3/3"
+    IDS_STRING49375         "Summit Intimidator\n{3R}\nCreature - Yeti\nTDM,C\nReach\rWhen this creature enters, target creature can't block this turn.\n4/3"
+    IDS_STRING49376         "Sunset Strikemaster\n{1R}\nCreature - Human Monk\nTDM,U\n{T}: Add {R}.\r{2}{R}, {T}, Sacrifice this creature: It deals 6 damage to target creature with flying.\n3/1"
+    IDS_STRING49377         "Tersa Lightshatter\n{2R}\nLegendary Creature - Orc Wizard\nTDM,R\nHaste\rWhen Tersa Lightshatter enters, discard up to two cards, then draw that many cards.\rWhenever Tersa Lightshatter attacks, if there are seven or more cards in your graveyard, exile a card at random from your graveyard. You may play that card this turn.\n3/3"
+    IDS_STRING49378         "Underfoot Underdogs\n{2R}\nCreature - Goblin Warrior\nTDM,C\nWhen this creature enters, create a 1/1 red Goblin creature token.\r{1}, {T}: Target creature you control with power 2 or less can't be blocked this turn.\n1/2"
+    IDS_STRING49379         "Unsparing Boltcaster\n{2R}\nCreature - Ogre Wizard\nTDM,U\nWhen this creature enters, it deals 5 damage to target creature an opponent controls that was dealt damage this turn.\n3/3"
+    IDS_STRING49380         "Zurgo's Vanguard\n{2R}\nCreature - Dog Soldier\nTDM,U\nMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\rZurgo's Vanguard's power is equal to the number of creatures you control.\n*/3"
+    IDS_STRING49381         "Abzan Devotee\n{1B}\nCreature - Dog Cleric\nTDM,C\n{1}: Add {W}, {B}, or {G}. Activate only once each turn.\r{2}{B}: Return this card from your graveyard to your hand.\n2/1"
+    IDS_STRING49382         "Adorned Crocodile\n{4B}\nCreature - Crocodile\nTDM,C\nWhen this creature dies, create a 2/2 black Zombie Druid creature token.\rRenew - {B}, Exile this card from your graveyard: Put a +1/+1 counter on target creature. Activate only as a sorcery.\n5/3"
+    IDS_STRING49383         "Alchemist's Assistant\n{1B}\nCreature - Monkey\nTDM,U\nLifelink\rRenew - {1}{B}, Exile this card from your graveyard: Put a lifelink counter on target creature. Activate only as a sorcery.\n2/1"
+    IDS_STRING49384         "Avenger of the Fallen\n{2B}\nCreature - Human Warrior\nTDM,R\nDeathtouch\rMobilize X, where X is the number of creature cards in your graveyard. (Whenever this creature attacks, create X tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\n2/4"
+    IDS_STRING49385         "Delta Bloodflies\n{1B}\nCreature - Insect\nTDM,C\nFlying\rWhenever this creature attacks, if you control a creature with a counter on it, each opponent loses 1 life.\n1/2"
+    IDS_STRING49386         "Feral Deathgorger\n{5B}\nCreature - Dragon\nTDM,C\nFlying, deathtouch\rWhen this creature enters, exile up to two target cards from a single graveyard.\rOMEN - Dusk Sight {1B} (Sorcery - Omen): Put a +1/+1 counter on up to one target creature. Draw a card. (Then shuffle this card into its owner's library.)\n3/5"
+    IDS_STRING49387         "Gurmag Rakshasa\n{4BB}\nCreature - Demon\nTDM,U\nMenace (This creature can't be blocked except by two or more creatures.)\rWhen this creature enters, target creature an opponent controls gets -2/-2 until end of turn and target creature you control gets +2/+2 until end of turn.\n5/5"
+    IDS_STRING49388         "Hundred-Battle Veteran\n{3B}\nCreature - Zombie Warrior\nTDM,U\nAs long as there are three or more different kinds of counters among creatures you control, this creature gets +2/+4.\rYou may cast this card from your graveyard. If you do, it enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)\n4/2"
+    IDS_STRING49389         "Kin-Tree Nurturer\n{2B}\nCreature - Human Druid\nTDM,C\nLifelink\rWhen this creature enters, it endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)\n2/1"
+    IDS_STRING49390         "Krumar Initiate\n{1B}\nCreature - Human Cleric\nTDM,U\n{X}{B}, {T}, Pay X life: This creature endures X. Activate only as a sorcery. (Put X +1/+1 counters on it or create an X/X white Spirit creature token.)\n2/2"
+    IDS_STRING49391         "Nightblade Brigade\n{2B}\nCreature - Goblin Soldier\nTDM,C\nDeathtouch\rMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\rWhen this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n1/3"
+    IDS_STRING49392         "Purging Stormbrood\n{4B}\nCreature - Dragon\nTDM,U\nFlying\rWard-Pay 2 life.\rWhen this creature enters, remove all counters from up to one target creature.\rOMEN - Absorb Essence {1W} (Instant - Omen): Target creature gets +2/+2 and gains lifelink and hexproof until end of turn. (Then shuffle this card into its owner's library.)\n4/4"
+    IDS_STRING49393         "Qarsi Revenant\n{1BB}\nCreature - Vampire\nTDM,R\nFlying, deathtouch, lifelink\rRenew - {2}{B}, Exile this card from your graveyard: Put a flying counter, a deathtouch counter, and a lifelink counter on target creature. Activate only as a sorcery.\n3/3"
+    IDS_STRING49394         "Rot-Curse Rakshasa\n{1B}\nCreature - Demon\nTDM,MR\nTrample\rDecayed (This creature can't block. When it attacks, sacrifice it at end of combat.)\rRenew - {X}{B}{B}, Exile this card from your graveyard: Put a decayed counter on each of X target creatures. Activate only as a sorcery.\n5/5"
+    IDS_STRING49395         "Sandskitter Outrider\n{3B}\nCreature - Goblin Soldier\nTDM,C\nMenace (This creature can't be blocked except by two or more creatures.)\rWhen this creature enters, it endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)\n2/1"
+    IDS_STRING49396         "Scavenger Regent\n{3B}\nCreature - Dragon\nTDM,R\nFlying\rWard-Discard a card.\rOMEN - Exude Toxin {XBB} (Sorcery - Omen): Each non-Dragon creature gets -X/-X until end of turn. (Then shuffle this card into its owner's library.)\n4/4"
+    IDS_STRING49397         "Sidisi, Regent of the Mire\n{1B}\nLegendary Creature - Zombie Snake Warlock\nTDM,R\n{T}, Sacrifice a creature you control with mana value X other than Sidisi: Return target creature card with mana value X plus 1 from your graveyard to the battlefield. Activate only as a sorcery.\n1/3"
+    IDS_STRING49398         "Sinkhole Surveyor\n{1B}\nCreature - Bird Scout\nTDM,R\nFlying\rWhenever this creature attacks, you lose 1 life and this creature endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)\n1/3"
+    IDS_STRING49399         "Unburied Earthcarver\n{1B}\nCreature - Human Warrior\nTDM,C\n{2}, Sacrifice another creature: Put a +1/+1 counter on this creature.\n2/2"
+    IDS_STRING49400         "Unrooted Ancestor\n{2B}\nCreature - Spirit Cleric\nTDM,U\nFlash\r{1}, Sacrifice another creature: This creature gains indestructible until end of turn. Tap it. (Damage and effects that say ""destroy"" don't destroy it.)\n3/2"
+    IDS_STRING49401         "Venerated Stormsinger\n{3B}\nCreature - Orc Cleric\nTDM,U\nMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\rWhenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.\n3/3"
+    IDS_STRING49402         "Yathan Tombguard\n{2B}\nCreature - Human Warrior\nTDM,U\nMenace (This creature can't be blocked except by two or more creatures.)\rWhenever a creature you control with a counter on it deals combat damage to a player, you draw a card and you lose 1 life.\n2/3"
+    IDS_STRING49403         "Aegis Sculptor\n{3U}\nCreature - Bird Wizard\nTDM,U\nFlying\rWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\rAt the beginning of your upkeep, you may exile two cards from your graveyard. If you do, put a +1/+1 counter on this creature.\n2/3"
+    IDS_STRING49404         "Agent of Kotis\n{1U}\nCreature - Human Rogue\nTDM,C\nRenew - {3}{U}, Exile this card from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.\n2/1"
+    IDS_STRING49405         "Ambling Stormshell\n{3UU}\nCreature - Turtle\nTDM,R\nWard {2}\rWhenever this creature attacks, put three stun counters on it and draw three cards. (If a permanent with a stun counter would become untapped, remove one from it instead.)\rWhenever you cast a Turtle spell, untap this creature.\n5/9"
+    IDS_STRING49406         "Constrictor Sage\n{4U}\nCreature - Snake Wizard\nTDM,U\nWhen this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\rRenew - {2}{U}, Exile this card from your graveyard: Tap target creature an opponent controls and put a stun counter on it. Activate only as a sorcery.\n4/4"
+    IDS_STRING49407         "Dirgur Island Dragon\n{5U}\nCreature - Dragon\nTDM,C\nFlying\rWard {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)\rOMEN - Skimming Strike {1U} (Instant - Omen): Tap up to one target creature. Draw a card. (Then shuffle this card into its owner's library.)\n4/4"
+    IDS_STRING49408         "Dragonologist\n{2U}\nCreature - Human Wizard\nTDM,R\nWhen this creature enters, look at the top six cards of your library. You may reveal an instant, sorcery, or Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\rUntapped Dragons you control have hexproof.\n1/3"
+    IDS_STRING49409         "Dragonstorm Forecaster\n{U}\nCreature - Human Scout\nTDM,U\n{2}, {T}: Search your library for a card named Dragonstorm Globe or Boulderborn Dragon, reveal it, put it into your hand, then shuffle.\n0/3"
+    IDS_STRING49410         "Highspire Bell-Ringer\n{2U}\nCreature - Djinn Monk\nTDM,C\nFlying\rThe second spell you cast each turn costs {1} less to cast.\n1/4"
+    IDS_STRING49411         "Humbling Elder\n{U}\nCreature - Human Monk\nTDM,C\nFlash\rWhen this creature enters, target creature an opponent controls gets -2/-0 until end of turn.\n1/2"
+    IDS_STRING49412         "Iceridge Serpent\n{4U}\nCreature - Serpent\nTDM,C\nWhen this creature enters, return target creature an opponent controls to its owner's hand.\n3/3"
+    IDS_STRING49413         "Kishla Trawlers\n{2U}\nCreature - Human Citizen\nTDM,U\nWhen this creature enters, you may exile a creature card from your graveyard. When you do, return target instant or sorcery card from your graveyard to your hand.\n3/2"
+    IDS_STRING49414         "Marang River Regent\n{4UU}\nCreature - Dragon\nTDM,R\nFlying\rWhen this creature enters, return up to two other target nonland permanents to their owners' hands.\rOMEN - Coil and Catch {3U} (Instant - Omen): Draw three cards, then discard a card. (Then shuffle this card into its owner's library.)\n6/7"
+    IDS_STRING49415         "Sibsig Appraiser\n{2U}\nCreature - Zombie Advisor\nTDM,C\nWhen this creature enters, look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.\n2/1"
+    IDS_STRING49416         "Snowmelt Stag\n{3U}\nCreature - Elemental Elk\nTDM,C\nVigilance\rDuring your turn, this creature has base power and toughness 5/2.\r{5}{U}{U}: This creature can't be blocked this turn.\n2/5"
+    IDS_STRING49417         "Temur Devotee\n{1U}\nCreature - Human Druid\nTDM,C\nDefender\r{1}: Add {G}, {U}, or {R}. Activate only once each turn.\n3/3"
+    IDS_STRING49418         "Veteran Ice Climber\n{1U}\nCreature - Human Scout\nTDM,U\nVigilance\rThis creature can't be blocked.\rWhenever this creature attacks, up to one target player mills cards equal to this creature's power. (They put that many cards from the top of their library into their graveyard.)\n1/3"
+    IDS_STRING49419         "Whirlwing Stormbrood\n{4U}\nCreature - Dragon\nTDM,U\nFlash\rFlying\rYou may cast sorcery spells and Dragon spells as though they had flash.\rOMEN - Dynamic Soar {2G} (Sorcery - Omen): Put three +1/+1 counters on target creature you control. (Then shuffle this card into its owner's library.)\n4/3"
+    IDS_STRING49420         "Wingblade Disciple\n{2U}\nCreature - Human Monk\nTDM,U\nFlying\rFlurry - Whenever you cast your second spell each turn, create a 1/1 white Bird creature token with flying.\n2/2"
+    IDS_STRING49421         "Armament Dragon\n{3WBG}\nCreature - Dragon\nTDM,U\nFlying\rWhen this creature enters, distribute three +1/+1 counters among one, two, or three target creatures you control.\n3/4"
+    IDS_STRING49422         "Betor, Kin to All\n{2WBG}\nLegendary Creature - Spirit Dragon\nTDM,MR\nFlying\rAt the beginning of your end step, if creatures you control have total toughness 10 or greater, draw a card. Then if creatures you control have total toughness 20 or greater, untap each creature you control. Then if creatures you control have total toughness 40 or greater, each opponent loses half their life, rounded up.\n5/7"
+    IDS_STRING49423         "Bone-Cairn Butcher\n{1RWB}\nCreature - Demon\nTDM,U\nMobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\rAttacking tokens you control have deathtouch.\n4/4"
+    IDS_STRING49424         "Cori Mountain Stalwart\n{1RW}\nCreature - Human Monk\nTDM,U\nFlurry - Whenever you cast your second spell each turn, this creature deals 2 damage to each opponent and you gain 2 life.\n3/3"
+    IDS_STRING49425         "Effortless Master\n{2UR}\nCreature - Orc Monk\nTDM,U\nVigilance\rMenace (This creature can't be blocked except by two or more creatures.)\rThis creature enters with two +1/+1 counters on it if you've cast two or more spells this turn.\n4/3"
+    IDS_STRING49426         "Eshki Dragonclaw\n{1GUR}\nLegendary Creature - Human Warrior\nTDM,R\nVigilance, trample, ward {1}\rAt the beginning of combat on your turn, if you've cast both a creature spell and a noncreature spell this turn, draw a card and put two +1/+1 counters on Eshki Dragonclaw.\n4/4"
+    IDS_STRING49427         "Fangkeeper's Familiar\n{1BGU}\nCreature - Snake\nTDM,R\nFlash\rWhen this creature enters, choose one -\r* You gain 3 life and surveil 3. (Look at the top three cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\r* Destroy target enchantment.\r* Counter target creature spell.\n3/3"
+    IDS_STRING49428         "Felothar, Dawn of the Abzan\n{WBG}\nLegendary Creature - Human Warrior\nTDM,R\nTrample\rWhenever Felothar enters or attacks, you may sacrifice a nonland permanent. When you do, put a +1/+1 counter on each creature you control.\n3/3"
+    IDS_STRING49429         "Flamehold Grappler\n{URW}\nCreature - Human Monk\nTDM,R\nFirst strike\rWhen this creature enters, copy the next spell you cast this turn when you cast it. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)\n3/3"
+    IDS_STRING49430         "Gurmag Nightwatch\n{2/B2/G2/U}\nCreature - Human Ranger\nTDM,C\nWhen this creature enters, look at the top three cards of your library. You may put one of those cards back on top of your library. Put the rest into your graveyard.\n3/3"
+    IDS_STRING49431         "Hardened Tactician\n{1WB}\nCreature - Human Warrior\nTDM,U\n{1}, Sacrifice a token: Draw a card.\n2/4"
+    IDS_STRING49432         "Host of the Hereafter\n{2BG}\nCreature - Zombie Warlock\nTDM,U\nThis creature enters with two +1/+1 counters on it.\rWhenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control.\n2/2"
+    IDS_STRING49433         "Jeskai Brushmaster\n{1URW}\nCreature - Orc Monk\nTDM,U\nDouble strike\rProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\n2/4"
+    IDS_STRING49434         "Jeskai Shrinekeeper\n{2URW}\nCreature - Dragon\nTDM,U\nFlying, haste\rWhenever this creature deals combat damage to a player, you gain 1 life and draw a card.\n3/3"
+    IDS_STRING49435         "Karakyk Guardian\n{3GUR}\nCreature - Dragon\nTDM,U\nFlying, vigilance, trample\rThis creature has hexproof as long as it hasn't dealt damage yet. (It can't be the target of spells or abilities your opponents control.)\n6/5"
+    IDS_STRING49436         "Kheru Goldkeeper\n{1BGU}\nCreature - Dragon\nTDM,U\nFlying\rWhenever one or more cards leave your graveyard during your turn, create a Treasure token. (It's an artifact with ""{T}, Sacrifice this token: Add one mana of any color."")\rRenew - {2}{B}{G}{U}, Exile this card from your graveyard: Put two +1/+1 counters and a flying counter on target creature. Activate only as a sorcery.\n3/3"
+    IDS_STRING49437         "Kishla Skimmer\n{GU}\nCreature - Bird Scout\nTDM,U\nFlying\rWhenever a card leaves your graveyard during your turn, draw a card. This ability triggers only once each turn.\n2/2"
+    IDS_STRING49438         "Kotis, the Fangkeeper\n{1BGU}\nLegendary Creature - Zombie Warrior\nTDM,R\nIndestructible\rWhenever Kotis deals combat damage to a player, exile the top X cards of their library, where X is the amount of damage dealt. You may cast any number of spells with mana value X or less from among them without paying their mana costs.\n2/1"
+    IDS_STRING49439         "Lotuslight Dancers\n{2BGU}\nCreature - Zombie Bard\nTDM,R\nLifelink\rWhen this creature enters, search your library for a black card, a green card, and a blue card. Put those cards into your graveyard, then shuffle.\n3/6"
+    IDS_STRING49440         "Mardu Siegebreaker\n{1RWB}\nCreature - Human Warrior\nTDM,R\nDeathtouch, haste\rWhen this creature enters, exile up to one other target creature you control until this creature leaves the battlefield.\rWhenever this creature attacks, for each opponent, create a tapped token that's a copy of the exiled card attacking that opponent. At the beginning of your next end step, sacrifice those tokens.\n4/4"
+    IDS_STRING49441         "Marshal of the Lost\n{2WB}\nCreature - Orc Warrior\nTDM,U\nDeathtouch\rWhenever you attack, target creature gets +X/+X until end of turn, where X is the number of attacking creatures.\n3/3"
+    IDS_STRING49442         "Monastery Messenger\n{2/U2/R2/W}\nCreature - Bird Scout\nTDM,C\nFlying, vigilance\rWhen this creature enters, put up to one target noncreature, nonland card from your graveyard on top of your library.\n2/3"
+    IDS_STRING49443         "Narset, Jeskai Waymaster\n{URW}\nLegendary Creature - Human Monk\nTDM,R\nAt the beginning of your end step, you may discard your hand. If you do, draw cards equal to the number of spells you've cast this turn.\n3/4"
+    IDS_STRING49444         "Neriv, Heart of the Storm\n{1RWB}\nLegendary Creature - Spirit Dragon\nTDM,MR\nFlying\rIf a creature you control that entered this turn would deal damage, it deals twice that much damage instead.\n4/5"
+    IDS_STRING49445         "Reigning Victor\n{2/R2/W2/B}\nCreature - Orc Warrior\nTDM,C\nMobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)\rWhen this creature enters, target creature gets +1/+0 and gains indestructible until end of turn. (Damage and effects that say ""destroy"" don't destroy it.)\n3/3"
+    IDS_STRING49446         "Reputable Merchant\n{2/W2/B2/G}\nCreature - Human Citizen\nTDM,C\nWhen this creature enters or dies, put a +1/+1 counter on target creature you control.\n2/2"
+    IDS_STRING49447         "Severance Priest\n{WBG}\nCreature - Djinn Cleric\nTDM,R\nDeathtouch\rWhen this creature enters, target opponent reveals their hand. You may choose a nonland card from it. If you do, exile that card.\rWhen this creature leaves the battlefield, the exiled card's owner creates an X/X white Spirit creature token, where X is the mana value of the exiled card.\n3/3"
+    IDS_STRING49448         "Shiko, Paragon of the Way\n{2URW}\nLegendary Creature - Spirit Dragon\nTDM,MR\nFlying, vigilance\rWhen Shiko enters, exile target nonland card with mana value 3 or less from your graveyard. Copy it, then you may cast the copy without paying its mana cost. (A copy of a permanent spell becomes a token.)\n4/5"
+    IDS_STRING49449         "Skirmish Rhino\n{WBG}\nCreature - Rhino\nTDM,U\nTrample\rWhen this creature enters, each opponent loses 2 life and you gain 2 life.\n3/4"
+    IDS_STRING49450         "Songcrafter Mage\n{GUR}\nCreature - Human Bard\nTDM,R\nFlash\rWhen this creature enters, target instant or sorcery card in your graveyard gains harmonize until end of turn. Its harmonize cost is equal to its mana cost. (You may cast that card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile the spell.)\n3/2"
+    IDS_STRING49451         "Sonic Shrieker\n{2RWB}\nCreature - Dragon\nTDM,U\nFlying\rWhen this creature enters, it deals 2 damage to any target and you gain 2 life. If a player is dealt damage this way, they discard a card.\n4/4"
+    IDS_STRING49452         "Stalwart Successor\n{1BG}\nCreature - Human Warrior\nTDM,U\nMenace (This creature can't be blocked except by two or more creatures.)\rWhenever one or more counters are put on a creature you control, if it's the first time counters have been put on that creature this turn, put a +1/+1 counter on that creature.\n3/2"
+    IDS_STRING49453         "Temur Battlecrier\n{GUR}\nCreature - Orc Ranger\nTDM,R\nDuring your turn, spells you cast cost {1} less to cast for each creature you control with power 4 or greater.\n4/3"
+    IDS_STRING49454         "Temur Tawnyback\n{2/G2/U2/R}\nCreature - Beast\nTDM,C\nWhen this creature enters, draw a card, then discard a card.\n4/3"
+    IDS_STRING49455         "Teval, Arbiter of Virtue\n{2BGU}\nLegendary Creature - Spirit Dragon\nTDM,MR\nFlying, lifelink\rSpells you cast have delve. (Each card you exile from your graveyard while casting those spells pays for {1}.)\rWhenever you cast a spell, you lose life equal to its mana value.\n6/6"
+    IDS_STRING49456         "Ureni, the Song Unending\n{5GUR}\nLegendary Creature - Spirit Dragon\nTDM,MR\nFlying, protection from white and from black\rWhen Ureni enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.\n10/10"
+    IDS_STRING49457         "Yathan Roadwatcher\n{1WBG}\nCreature - Human Scout\nTDM,R\nWhen this creature enters, if you cast it, mill four cards. When you do, return target creature card with mana value 3 or less from your graveyard to the battlefield.\n3/3"
+    IDS_STRING49458         "Zurgo, Thunder's Decree\n{RWB}\nLegendary Creature - Orc Warrior\nTDM,R\nMobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\rDuring your end step, Warrior tokens you control have ""This token can't be sacrificed.""\n2/4"
+    IDS_STRING49459         "Boulderborn Dragon\n{5}\nArtifact Creature - Dragon\nTDM,C\nFlying, vigilance\rWhenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n3/3"
+    IDS_STRING49460         "Embermouth Sentinel\n{2}\nArtifact Creature - Chimera\nTDM,C\nWhen this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top. If you control a Dragon, put that card onto the battlefield tapped instead.\n2/1"
+    IDS_STRING49461         "Jade-Cast Sentinel\n{4}\nArtifact Creature - Ape Snake\nTDM,C\nReach\r{2}, {T}: Put target card from a graveyard on the bottom of its owner's library.\n1/5"
+    IDS_STRING49462         "Watcher of the Wayside\n{3}\nArtifact Creature - Golem\nTDM,C\nWhen this creature enters, target player mills two cards. You gain 2 life. (To mill two cards, a player puts the top two cards of their library into their graveyard.)\n3/2"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#include "..\MagicCore\MagicCore.rc2"
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
