@@ -329,6 +329,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CWedgelightRammerSpacecraftToken);
 		DEFINE_TOKEN(CWurmwallSweeperSpacecraftToken);
 		DEFINE_TOKEN(CAnimatedArtifactLabshipToken);
+		DEFINE_TOKEN(CConstructPuppetToken);
 						
 	} while (false);
 
@@ -4967,6 +4968,17 @@ CAnimatedArtifactLabshipToken::CAnimatedArtifactLabshipToken(CGame* pGame, UINT 
 {
 	GetCreatureKeyword()->AddFlying(FALSE);
 // Used by EOE Synthesizer Labship (an artifact becomes a 2/2 artifact creature with flying until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CConstructPuppetToken::CConstructPuppetToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Construct"), CardType::Creature,
+		CREATURE_TYPE(Construct), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+// Animation of the artifact or enchantment enchanted by FRA Puppet Crafting (IsAlsoA, while the Aura stays on the battlefield)
 }
 
 //____________________________________________________________________________

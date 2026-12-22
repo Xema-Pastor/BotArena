@@ -223,6 +223,10 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CKaitoBaneofNightmaresEmblemToken);
 		DEFINE_TOKEN(CChandraSparkHunterEmblemToken);
 		DEFINE_TOKEN(CTezzeretCruelCaptainEmblemToken);
+		DEFINE_TOKEN(CAjaniResoluteEmblemToken);
+		DEFINE_TOKEN(CChandraChillofComplianceEmblemToken);
+		DEFINE_TOKEN(CGarrukCurseBreakerEffectToken);
+		DEFINE_TOKEN(CJaceRealitySculptorEffectToken);
 
 		
 	} while (false);
@@ -13900,6 +13904,171 @@ bool CTezzeretCruelCaptainEmblemToken::BeforeCounters(CAbilityAction* pAction)
 	}
 	CCardCounterModifier(_T("+1/+1"), 3).ApplyTo(pTarget);
 	return false;
+}
+
+//____________________________________________________________________________
+//
+CAjaniResoluteEmblemToken::CAjaniResoluteEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Ajani Resolute Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Creatures you control get +2/+2. (as Elspeth, Sun's Champion Emblem)
+	counted_ptr<CPwrTghAttrEnchantment> cpAbility(
+		::CreateObject<CPwrTghAttrEnchantment>(this,
+			new AnyCreatureComparer,
+			Power(+2), Life(+2),
+			CreatureKeyword::Null));
+
+	cpAbility->SetEnchantmentActiveIn(ZoneId::_Effects);
+	cpAbility->SetAffectControllerCardsOnly();
+	AddAbility(cpAbility.GetPointer());
+// Reality Fracture: from Ajani Resolute.
+}
+
+//____________________________________________________________________________
+//
+CChandraChillofComplianceEmblemToken::CChandraChillofComplianceEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Chandra, Chill of Compliance Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever you cast a spell, draw a card. (as Chandra, Torch of Defiance Emblem and Glimpse of Nature Effect)
+	typedef
+		TTriggeredAbility< CTriggeredDrawCardAbility, CWhenSpellCast > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->GetTrigger().GetCardFilterHelper().SetPredefinedFilter(CCardFilter::GetFilter(_T("cards")));
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CChandraChillofComplianceEmblemToken::SetTriggerContext));
+	AddAbility(cpAbility.GetPointer());
+// Reality Fracture: from Chandra, Chill of Compliance.
+}
+
+bool CChandraChillofComplianceEmblemToken::SetTriggerContext(CTriggeredDrawCardAbility::TriggerContextType& triggerContext, CCard* pCard) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+//____________________________________________________________________________
+//
+CGarrukCurseBreakerEffectToken::CGarrukCurseBreakerEffectToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Garruk, Curse Breaker Effect"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn.
+	// (one trigger for each attacking creature, as Jace, Architect of Thought Effect)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredModifyCreatureAbility, CWhenAttackedBlockedAny,
+								CWhenAttackedBlockedAny::PlayerEventCallback, &CWhenAttackedBlockedAny::SetAttackingEventCallback> TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->GetPowerModifier().SetPowerDelta(Power(+2));
+		cpAbility->GetLifeModifier().SetLifeDelta(Life(+2));
+		cpAbility->GetLifeModifier().SetPreventable(PreventableType::NotPreventable);
+		cpAbility->GetCreatureKeywordMod().GetModifier().SetToAdd(CreatureKeyword::Trample);
+		cpAbility->GetCreatureKeywordMod().GetModifier().SetOneTurnOnly(TRUE);
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CGarrukCurseBreakerEffectToken::SetTriggerContext));
+		cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+		cpAbility->GetTrigger().SetTriggerinZone(ZoneId::_Effects);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		AddAbility(cpAbility.GetPointer());
+	}
+	// Until your next turn: exiled at the beginning of your next untap step (as Arlinn, the Pack's Hope Effect)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredMoveCardAbility, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(
+			::CreateObject<TriggeredAbility>(this, NodeId::UntapStep, FALSE));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->GetMoveCardModifier().SetFromZone(ZoneId::_Effects);
+		cpAbility->GetMoveCardModifier().SetToZone(ZoneId::Exile);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->AddAbilityTag(AbilityTag(ZoneId::_Effects, ZoneId::Exile));
+		AddAbility(cpAbility.GetPointer());
+	}
+// Reality Fracture: from Garruk, Curse Breaker.
+}
+
+bool CGarrukCurseBreakerEffectToken::SetTriggerContext(CTriggeredModifyCreatureAbility::TriggerContextType& triggerContext,
+	CCreatureCard* pCreature, AttackSubject attacked) const
+{
+	// Only the creatures that attack an opponent (not a planeswalker)
+	CPlayer* pAttacked = pCreature->GetAttackedPlayer();
+	if (GetZone()->GetZoneId() != ZoneId::_Effects || !pAttacked || pAttacked == GetController())
+		return false;
+	triggerContext.m_pCreature = pCreature;
+	return true;
+}
+
+//____________________________________________________________________________
+//
+CJaceRealitySculptorEffectToken::CJaceRealitySculptorEffectToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Jace, Reality Sculptor Effect"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// Whenever a creature attacks you or a planeswalker you control, it gets -5/-0 until end of turn. (as Jace, Architect of
+	// Thought Effect)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredModifyCreatureAbility, CWhenAttackedBlockedAny,
+								CWhenAttackedBlockedAny::PlayerEventCallback, &CWhenAttackedBlockedAny::SetAttackingEventCallback> TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorOpponentsOnly(TRUE);
+		cpAbility->GetPowerModifier().SetPowerDelta(Power(-5));
+		cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CJaceRealitySculptorEffectToken::SetTriggerContext));
+		cpAbility->AddAbilityTag(AbilityTag::CreatureChange);
+		cpAbility->SetTriggerToPlayerOption(TriggerToPlayerOption::TriggerToParameter1);
+		cpAbility->GetTrigger().SetTriggerinZone(ZoneId::_Effects);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		AddAbility(cpAbility.GetPointer());
+	}
+	// Until your next turn: exiled at the beginning of your next untap step (as Arlinn, the Pack's Hope Effect)
+	{
+		typedef
+			TTriggeredAbility< CTriggeredMoveCardAbility, CWhenNodeChanged > TriggeredAbility;
+
+		counted_ptr<TriggeredAbility> cpAbility(
+			::CreateObject<TriggeredAbility>(this, NodeId::UntapStep, FALSE));
+
+		cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+		cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+		cpAbility->SetSkipStack(TRUE);
+		cpAbility->GetMoveCardModifier().SetFromZone(ZoneId::_Effects);
+		cpAbility->GetMoveCardModifier().SetToZone(ZoneId::Exile);
+		cpAbility->SetPlayableFrom(ZoneId::_Effects);
+		cpAbility->AddAbilityTag(AbilityTag(ZoneId::_Effects, ZoneId::Exile));
+		AddAbility(cpAbility.GetPointer());
+	}
+// Reality Fracture: from Jace, Reality Sculptor.
+}
+
+bool CJaceRealitySculptorEffectToken::SetTriggerContext(CTriggeredModifyCreatureAbility::TriggerContextType& triggerContext,
+	CCreatureCard* pCreature, AttackSubject attacked) const
+{
+	if (GetZone()->GetZoneId() != ZoneId::_Effects)
+		return false;
+	CPlaneswalkerCard* pPlaneswalker = pCreature->GetAttackedPlaneswalker();
+	if (pCreature->GetAttackedPlayer() != GetController() && (!pPlaneswalker || pPlaneswalker->GetController() != GetController()))
+		return false;
+	triggerContext.m_pCreature = pCreature;
+	return true;
 }
 
 //____________________________________________________________________________

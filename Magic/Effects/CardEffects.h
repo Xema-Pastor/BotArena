@@ -2690,3 +2690,42 @@ protected:
 
 //____________________________________________________________________________
 //
+class CAjaniResoluteEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CAjaniResoluteEmblemToken);
+};
+
+//____________________________________________________________________________
+//
+class CChandraChillofComplianceEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CChandraChillofComplianceEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredDrawCardAbility::TriggerContextType& triggerContext, CCard* pCard) const;
+};
+
+//____________________________________________________________________________
+//
+class CGarrukCurseBreakerEffectToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CGarrukCurseBreakerEffectToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredModifyCreatureAbility::TriggerContextType& triggerContext,
+		CCreatureCard* pCreature, AttackSubject attacked) const;
+};
+
+//____________________________________________________________________________
+//
+class CJaceRealitySculptorEffectToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CJaceRealitySculptorEffectToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredModifyCreatureAbility::TriggerContextType& triggerContext,
+		CCreatureCard* pCreature, AttackSubject attacked) const;
+};
+
+//____________________________________________________________________________
+//

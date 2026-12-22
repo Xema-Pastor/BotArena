@@ -330,6 +330,7 @@
 #define IDS_STRING64313                 64313
 #define IDS_STRING64314                 64314
 #define IDS_STRING64315                 64315
+#define IDS_STRING64316                 64316
 #define IDI_MODULE                      64998
 #define IDI_LARGE_MODULE                64999
 

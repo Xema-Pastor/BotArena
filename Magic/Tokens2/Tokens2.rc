@@ -448,6 +448,17 @@ BEGIN
     IDS_STRING55346         "Drone (B)\n{1}\nArtifact Creature - Drone\nToken\nFlying\rThis token can block only creatures with flying.\n1/1"
     IDS_STRING55347         "Munitions\n\nArtifact\nToken\nWhen this token leaves the battlefield, it deals 2 damage to any target."
     IDS_STRING55348         "Robot (Harrier)\n{1}\nArtifact Creature - Robot\nToken\nSacrifice this token at end of combat.\n2/2"
+    IDS_STRING55349         "Jace (FRA)\n{U}\nPlaneswalker - Jace\nToken\n-1: Surveil 1.\r-3: Draw a card.\n0"
+    IDS_STRING55350         "Cadet\n{1}\nCreature - Wizard Soldier\nToken\n\n2/2"
+    IDS_STRING55351         "Beast (AE)\n{G}\nCreature - Beast\nToken\nTrample\n4/4"
+    IDS_STRING55352         "Illusion (F)\n{U}\nCreature - Illusion\nToken\n\n1/1"
+    IDS_STRING55353         "Heartwood\n{RG}\nArtifact\nToken\n{T}: Add {R} or {G}."
+    IDS_STRING55354         "Mowu (FRA)\n{G}\nLegendary Creature - Dog\nToken\n\n3/3"
+    IDS_STRING55355         "Forest Tentacle\n{G}\nLand Creature - Forest Tentacle\nToken\n({T}: Add {G}.)\n3/3"
+    IDS_STRING55356         "Angel (FRA)\n{U}\nCreature - Angel\nToken\nFlying\n3/3"
+    IDS_STRING55357         "Leviathan (FRA)\n{U}\nCreature - Leviathan\nToken\nHexproof\n8/8"
+    IDS_STRING55358         "Lotus\n\nArtifact\nToken\n{T}, Sacrifice this token: Add three mana of any one color."
+    IDS_STRING55359         "Sculpture Treasure\n\nArtifact Creature - Sculpture Treasure\nToken\n{T}, Sacrifice this token: Add one mana of any color.\n1/1"
 END
 
 #endif    // English (United States) resources

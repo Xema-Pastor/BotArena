@@ -416,6 +416,7 @@ BEGIN
     IDS_STRING64313         "Wedgelight Rammer (Spacecraft)\n{W}\nArtifact Creature\nToken\nFlying, first strike\n3/4"
     IDS_STRING64314         "Wurmwall Sweeper (Spacecraft)\n{1}\nArtifact Creature\nToken\nFlying\n2/2"
     IDS_STRING64315         "Animated Artifact (Labship)\n{1}\nArtifact Creature\nToken\nFlying\n2/2"
+    IDS_STRING64316         "Construct (Puppet)\n{1}\nCreature - Construct\nToken\n\n5/5"
 END
 
 

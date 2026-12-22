@@ -361,6 +361,17 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CDroneBToken);
 		DEFINE_TOKEN(CMunitionsToken);
 		DEFINE_TOKEN(CRobotHarrierToken);
+		DEFINE_TOKEN(CCadetToken);
+		DEFINE_TOKEN(CBeastAEToken);
+		DEFINE_TOKEN(CIllusionFToken);
+		DEFINE_TOKEN(CJaceFRAToken);
+		DEFINE_TOKEN(CHeartwoodToken);
+		DEFINE_TOKEN(CMowuFRAToken);
+		DEFINE_TOKEN(CForestTentacleToken);
+		DEFINE_TOKEN(CAngelFRAToken);
+		DEFINE_TOKEN(CLeviathanFRAToken);
+		DEFINE_TOKEN(CLotusToken);
+		DEFINE_TOKEN(CSculptureTreasureToken);
 	} while (false);
 
 	return cpCard;
@@ -6032,6 +6043,206 @@ CRobotHarrierToken::CRobotHarrierToken(CGame* pGame, UINT nID)
 	cpAbility->AddAbilityTag(AbilityTag(ZoneId::Battlefield, ZoneId::Graveyard));
 	AddAbility(cpAbility.GetPointer());
 // EOE: Kavaron Harrier; sacrificed at end of combat
+}
+
+//____________________________________________________________________________
+//
+CCadetToken::CCadetToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Cadet"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE2(Wizard, Soldier), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+// Used by FRA (Cadet: Ajani Unrelenting, Hexhaven Battalion, Peer Review...)
+}
+
+//____________________________________________________________________________
+//
+CBeastAEToken::CBeastAEToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Beast"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Beast), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by FRA Garruk, Curse Breaker and Garruk, Veiled Butcher
+}
+
+//____________________________________________________________________________
+//
+CIllusionFToken::CIllusionFToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Illusion"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Illusion), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+// Used by FRA The Theorist, Jace Beleren
+}
+
+//____________________________________________________________________________
+//
+CJaceFRAToken::CJaceFRAToken(CGame* pGame, UINT nID)
+	: CPlaneswalkerCard(pGame, _T("Jace"), nID,
+		_T(""), PlaneswalkerType::Jace, 0, CardType::Planeswalker | CardType::Token)
+{
+	// A blue Jace planeswalker token (Empower Jace, Reality Fracture). It enters with no loyalty counters: FraEmpowerJace (module
+	// RealityFracture) puts them right after creating it.
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+
+	// -1: Surveil 1.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this,
+				_T("")));
+
+		cpAbility->GetCost().AddCounterCost(GetLoyaltyCounter(), -1);
+		cpAbility->GetResolutionModifier().CPlayerModifiers::push_back(new CSurveilModifier(pGame, 1, this));
+		cpAbility->SetAbilityText(_T("-1: Surveil 1."));
+		AddAbility(cpAbility.GetPointer());
+	}
+	// -3: Draw a card.
+	{
+		counted_ptr<CActivatedAbility<CGenericSpell>> cpAbility(
+			::CreateObject<CActivatedAbility<CGenericSpell>>(this,
+				_T("")));
+
+		cpAbility->GetCost().AddCounterCost(GetLoyaltyCounter(), -3);
+		cpAbility->GetResolutionModifier().CPlayerModifiers::push_back(
+			new CDrawCardModifier(pGame, MinimumValue(1), MaximumValue(1)));
+		cpAbility->SetAbilityText(_T("-3: Draw a card."));
+		AddAbility(cpAbility.GetPointer());
+	}
+// Reality Fracture: Empower Jace (FraEmpowerJace).
+}
+
+//____________________________________________________________________________
+//
+CHeartwoodToken::CHeartwoodToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Heartwood"), CardType::Artifact | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	AddCardType(CardType::Red | CardType::Green, CardType::_ColorMask);
+
+	// {T}: Add {R} or {G}. (as Firewild Borderpost)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, RED_MANA_TEXT));
+		cpAbility->AddTapCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, GREEN_MANA_TEXT));
+		cpAbility->AddTapCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+// Reality Fracture version: used by Soul Tether (prepare spell) and Hungering Puppetbeast.
+}
+
+//____________________________________________________________________________
+//
+CMowuFRAToken::CMowuFRAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Mowu"), CardType::Creature | CardType::Token | CardType::Legendary,
+		CREATURE_TYPE(Dog), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+// Reality Fracture version: used by Jiang Yanggu, Never Alone.
+}
+
+//____________________________________________________________________________
+//
+CForestTentacleToken::CForestTentacleToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Forest Tentacle"), CardType::Creature | CardType::_Land | CardType::Forest | CardType::Token,
+		CREATURE_TYPE(Tentacle), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+
+	// ({T}: Add {G}.) The Forest's mana ability (it's affected by summoning sickness, as a creature; as Forest Dryad (A))
+	counted_ptr<CManaProductionAbility> cpAbility(
+		::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, GREEN_MANA_TEXT));
+	cpAbility->AddTapCost();
+	AddAbility(cpAbility.GetPointer());
+// Reality Fracture version: used by Verdant Kraken.
+}
+
+//____________________________________________________________________________
+//
+CAngelFRAToken::CAngelFRAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Angel"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Angel), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Reality Fracture version: used by Lyra, Tolarian Archangel.
+}
+
+//____________________________________________________________________________
+//
+CLeviathanFRAToken::CLeviathanFRAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Leviathan"), CardType::Creature | CardType::Token,
+		CREATURE_TYPE(Leviathan), nID,
+		_T(""),
+		Power(8), Life(8))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCardKeyword()->AddHexproof(FALSE);
+// Reality Fracture version: used by Kiora of Salt and Sand.
+}
+
+//____________________________________________________________________________
+//
+CLotusToken::CLotusToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Lotus"), CardType::Artifact | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	// {T}, Sacrifice this token: Add three mana of any one color. (one mana ability for each color, as the Treasure token)
+	LPCTSTR colors[] = {
+		WHITE_MANA_TEXT WHITE_MANA_TEXT WHITE_MANA_TEXT, BLUE_MANA_TEXT BLUE_MANA_TEXT BLUE_MANA_TEXT,
+		BLACK_MANA_TEXT BLACK_MANA_TEXT BLACK_MANA_TEXT, RED_MANA_TEXT RED_MANA_TEXT RED_MANA_TEXT,
+		GREEN_MANA_TEXT GREEN_MANA_TEXT GREEN_MANA_TEXT };
+	for (int i = 0; i < _countof(colors); ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, colors[i]));
+		cpAbility->AddTapCost();
+		cpAbility->AddSacrificeCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+// Reality Fracture version: used by Kwia Vigorbloom.
+}
+
+//____________________________________________________________________________
+//
+CSculptureTreasureToken::CSculptureTreasureToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Sculpture Treasure"), CardType::_ArtifactCreature | CardType::Treasure | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,	// (the engine has no Sculpture creature type)
+		_T(""),
+		Power(1), Life(1))
+{
+	// {T}, Sacrifice this token: Add one mana of any color. (as the Treasure token; it's affected by summoning sickness, as a
+	// creature)
+	LPCTSTR colors[] = { WHITE_MANA_TEXT, BLUE_MANA_TEXT, BLACK_MANA_TEXT, RED_MANA_TEXT, GREEN_MANA_TEXT };
+	for (int i = 0; i < _countof(colors); ++i)
+	{
+		counted_ptr<CManaProductionAbility> cpAbility(
+			::CreateObject<CManaProductionAbility>(this, _T(""), AbilityType::Activated, colors[i]));
+		cpAbility->AddTapCost();
+		cpAbility->AddSacrificeCost();
+		AddAbility(cpAbility.GetPointer());
+	}
+// Reality Fracture version: used by Vraska, Soul of Stone.
 }
 
 //____________________________________________________________________________

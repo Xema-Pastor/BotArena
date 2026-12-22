@@ -2622,3 +2622,80 @@ class CRobotHarrierToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CCadetToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CCadetToken);
+};
+
+//____________________________________________________________________________
+//
+class CBeastAEToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CBeastAEToken);
+};
+
+//____________________________________________________________________________
+//
+class CIllusionFToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CIllusionFToken);
+};
+
+//____________________________________________________________________________
+//
+class CJaceFRAToken : public CPlaneswalkerCard
+{
+	DECLARE_CARD_CSTOR(CJaceFRAToken);
+};
+
+//____________________________________________________________________________
+//
+class CHeartwoodToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CHeartwoodToken);
+};
+
+//____________________________________________________________________________
+//
+class CMowuFRAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMowuFRAToken);
+};
+
+//____________________________________________________________________________
+//
+class CForestTentacleToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CForestTentacleToken);
+};
+
+//____________________________________________________________________________
+//
+class CAngelFRAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAngelFRAToken);
+};
+
+//____________________________________________________________________________
+//
+class CLeviathanFRAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CLeviathanFRAToken);
+};
+
+//____________________________________________________________________________
+//
+class CLotusToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CLotusToken);
+};
+
+//____________________________________________________________________________
+//
+class CSculptureTreasureToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSculptureTreasureToken);
+};
+
+//____________________________________________________________________________
+//

@@ -1762,14 +1762,19 @@ void CGame::CheckPlaneswalkerCards(CCountedCardContainer& cardsToRemove)
 
 			CPlaneswalkerCard* pPlaneswalker = (CPlaneswalkerCard*)pCard;
 
+			// Zero loyalty counter? (every planeswalker, also the second one of a subtype)
+			if (pPlaneswalker->GetLoyaltyCounter()->GetCount() <= 0)
+				cardsToRemove.AddCard(pPlaneswalker, CardPlacement::Top);
+
+			// The old "planeswalker uniqueness rule" doesn't apply to planeswalker tokens (Reality Fracture's Jace token
+			// coexists with the Jace planeswalkers). Pending: remove it for every planeswalker (rule 306.4 since Ixalan) once
+			// the old non-legendary planeswalkers are legendary.
+			if (pPlaneswalker->GetCardType().IsToken())
+				continue;
+
 			if (!planeswalkers.count(pPlaneswalker->GetSubtype()))
 			{
 				planeswalkers.insert(pPlaneswalker->GetSubtype());
-
-				// Zero loyalty counter?
-				if (pPlaneswalker->GetLoyaltyCounter()->GetCount() <= 0)
-					cardsToRemove.AddCard(pPlaneswalker, CardPlacement::Top);
-
 				continue;
 			}
 
@@ -1796,7 +1801,7 @@ void CGame::CheckPlaneswalkerCards(CCountedCardContainer& cardsToRemove)
 
 				CPlaneswalkerCard* pPlaneswalker = (CPlaneswalkerCard*)pCard;
 
-				if (pPlaneswalker->GetSubtype() == toRemove)
+				if (pPlaneswalker->GetSubtype() == toRemove && !pPlaneswalker->GetCardType().IsToken())
 					cardsToRemove.AddCard(pPlaneswalker, CardPlacement::Top);
 			}
 		}

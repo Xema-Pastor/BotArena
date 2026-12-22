@@ -2286,3 +2286,10 @@ class CAnimatedArtifactLabshipToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CConstructPuppetToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CConstructPuppetToken);
+};
+
+//____________________________________________________________________________
+//

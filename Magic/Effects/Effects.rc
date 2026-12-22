@@ -308,6 +308,10 @@ BEGIN
     IDS_STRING61195         "Kaito, Bane of Nightmares Emblem\n\nEmblem\nToken\nNinjas you control get +1/+1."
     IDS_STRING61196         "Chandra, Spark Hunter Emblem\n\nEmblem\nToken\nWhenever an artifact you control enters, this emblem deals 3 damage to any target."
     IDS_STRING61197         "Tezzeret, Cruel Captain Emblem\n\nEmblem\nToken\nAt the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature."
+    IDS_STRING61198         "Ajani Resolute Emblem\n\nEmblem\nToken\nCreatures you control get +2/+2."
+    IDS_STRING61199         "Chandra, Chill of Compliance Emblem\n\nEmblem\nToken\nWhenever you cast a spell, draw a card."
+    IDS_STRING61200         "Garruk, Curse Breaker Effect\n\nEffect\nToken\nUntil your next turn, whenever one or more creatures attack one of your opponents, those creatures get +2/+2 and gain trample until end of turn."
+    IDS_STRING61201         "Jace, Reality Sculptor Effect\n\nEffect\nToken\nUntil your next turn, whenever a creature attacks you or a planeswalker you control, it gets -5/-0 until end of turn."
 //	IDS_STRING61040          "Chancellor of the Annex Effect\n\nEffect\nToken\nWhen each opponent casts his or her first spell of the game, counter that spell unless that player pays {1}."
 END
 #endif    // English (United States) resources
