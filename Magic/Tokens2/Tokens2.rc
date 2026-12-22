@@ -444,6 +444,10 @@ BEGIN
     IDS_STRING55342         "Spirit (AQ)\n{W}\nCreature - Spirit\nToken\n\n0/0"
     IDS_STRING55343         "Warrior (G)\n{R}\nCreature - Warrior\nToken\n\n1/1"
     IDS_STRING55344         "Reliquary Dragon (A)\n{W}{U}{B}{R}{G}\nCreature - Dragon\nToken\nFlying, lifelink\rWhen this token enters, it deals 3 damage to any target.\n4/4"
+    IDS_STRING55345         "Robot (A)\n{1}\nArtifact Creature - Robot\nToken\n\n2/2"
+    IDS_STRING55346         "Drone (B)\n{1}\nArtifact Creature - Drone\nToken\nFlying\rThis token can block only creatures with flying.\n1/1"
+    IDS_STRING55347         "Munitions\n\nArtifact\nToken\nWhen this token leaves the battlefield, it deals 2 damage to any target."
+    IDS_STRING55348         "Robot (Harrier)\n{1}\nArtifact Creature - Robot\nToken\nSacrifice this token at end of combat.\n2/2"
 END
 
 #endif    // English (United States) resources

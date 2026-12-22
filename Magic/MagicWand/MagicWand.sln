@@ -1041,6 +1041,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tarkir Dragonstorm", "Tarki
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TarkirDragonstorm", "..\TarkirDragonstorm\TarkirDragonstorm.vcxproj", "{4E776DD2-7092-45E2-9FFF-D066F7C558FD}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Edge of Eternities", "Edge of Eternities", "{7A88FB99-76D0-4605-B27A-1CD62CC28C2B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EdgeOfEternities", "..\EdgeOfEternities\EdgeOfEternities.vcxproj", "{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1996,6 +2000,12 @@ Global
 		{4E776DD2-7092-45E2-9FFF-D066F7C558FD}.Release|Win32.Build.0 = Release|Win32
 		{4E776DD2-7092-45E2-9FFF-D066F7C558FD}.Template|Win32.ActiveCfg = Release|Win32
 		{4E776DD2-7092-45E2-9FFF-D066F7C558FD}.Template|Win32.Build.0 = Release|Win32
+		{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0}.Debug|Win32.ActiveCfg = Debug|Win32
+		{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0}.Debug|Win32.Build.0 = Debug|Win32
+		{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0}.Release|Win32.ActiveCfg = Release|Win32
+		{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0}.Release|Win32.Build.0 = Release|Win32
+		{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0}.Template|Win32.ActiveCfg = Release|Win32
+		{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0}.Template|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2219,6 +2229,8 @@ Global
 		{6C77C3AC-309B-43E1-83B5-C024C1F11C33} = {023EF8A0-2C45-464E-9235-AFED88850C6C}
 		{45FAFDBF-4893-4FAD-B539-1490300D11F5} = {11A16C86-7F12-4A28-A321-3933B7F60479}
 		{4E776DD2-7092-45E2-9FFF-D066F7C558FD} = {45FAFDBF-4893-4FAD-B539-1490300D11F5}
+		{7A88FB99-76D0-4605-B27A-1CD62CC28C2B} = {11A16C86-7F12-4A28-A321-3933B7F60479}
+		{5A2E3996-75D5-4C3C-92D1-35135DE2D5B0} = {7A88FB99-76D0-4605-B27A-1CD62CC28C2B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		VisualSVNWorkingCopyRoot = ..\..

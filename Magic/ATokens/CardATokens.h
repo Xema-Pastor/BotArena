@@ -2125,3 +2125,164 @@ class CReverberatingSummonsMonkToken : public CTokenCreature
 
 //____________________________________________________________________________
 //
+class CRobotTezzeretToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRobotTezzeretToken);
+};
+
+//____________________________________________________________________________
+//
+class CAtmosphericGreenhouseSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAtmosphericGreenhouseSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CDawnsireSunstarDreadnoughtSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDawnsireSunstarDreadnoughtSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CDebrisFieldCrusherSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDebrisFieldCrusherSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CEntropicBattlecruiserSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CEntropicBattlecruiserSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CExtinguisherBattleshipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CExtinguisherBattleshipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CFellGravshipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CFellGravshipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CGalvanizingSawshipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CGalvanizingSawshipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CInfiniteGuidelineStationSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CInfiniteGuidelineStationSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CLarvalScoutlanderSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CLarvalScoutlanderSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CLumenClassFrigateSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CLumenClassFrigateSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CPinnacleKillShipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CPinnacleKillShipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CRescueSkiffSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRescueSkiffSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CSledgeClassSeedshipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSledgeClassSeedshipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CSpecimenFreighterSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSpecimenFreighterSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CSusurianDirgecraftSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSusurianDirgecraftSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CSynthesizerLabshipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CSynthesizerLabshipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CTheSeriemaSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CTheSeriemaSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CUthrosScanshipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CUthrosScanshipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CWarmakerGunshipSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWarmakerGunshipSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CWedgelightRammerSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWedgelightRammerSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CWurmwallSweeperSpacecraftToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CWurmwallSweeperSpacecraftToken);
+};
+
+//____________________________________________________________________________
+//
+class CAnimatedArtifactLabshipToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CAnimatedArtifactLabshipToken);
+};
+
+//____________________________________________________________________________
+//

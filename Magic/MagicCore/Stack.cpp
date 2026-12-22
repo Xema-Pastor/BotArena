@@ -92,6 +92,10 @@ void CStack::AddAction(CStackAbilityAction* pAction)
 
 			// Expend (Bloomburrow): the mana spent to cast spells this turn
 			CExpendSupport::OnSpellCast(pCard, pAction->GetController(), (int)pAction->GetCostManaPool().GetTotal());
+
+			// Void (Edge of Eternities): "a spell was warped this turn"
+			if (pAbility->GetAbilityName() == _T("Warp"))
+				pAction->GetController()->IncreaseSpellsWarpedThisTurn();
 		}
 	}
 	else if (isCycling)

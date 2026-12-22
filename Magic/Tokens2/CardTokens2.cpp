@@ -357,6 +357,10 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CSpiritAQToken);
 		DEFINE_TOKEN(CWarriorGToken);
 		DEFINE_TOKEN(CReliquaryDragonAToken);
+		DEFINE_TOKEN(CRobotAToken);
+		DEFINE_TOKEN(CDroneBToken);
+		DEFINE_TOKEN(CMunitionsToken);
+		DEFINE_TOKEN(CRobotHarrierToken);
 	} while (false);
 
 	return cpCard;
@@ -5941,6 +5945,93 @@ bool CReliquaryDragonAToken::BeforeDamage(CAbilityAction* pAction)
 			CCardCounterModifier(LOYALTY_COUNTER, -3).ApplyTo(pCard);	// (the planeswalkers lose loyalty)
 	}
 	return false;
+}
+
+//____________________________________________________________________________
+//
+CRobotAToken::CRobotAToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Robot"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Robot), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+// Used by EOE (2/2 colorless Robot artifact creature)
+}
+
+//____________________________________________________________________________
+//
+CDroneBToken::CDroneBToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Drone"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Drone), nID,
+		_T(""),
+		Power(1), Life(1))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddCanOnlyBlockFlying(FALSE);
+// Used by EOE (1/1 colorless Drone with flying that can block only creatures with flying)
+}
+
+//____________________________________________________________________________
+//
+CMunitionsToken::CMunitionsToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Munitions"), CardType::Artifact | CardType::Token,
+		CreatureType(SingleCreatureType::Null), nID,
+		_T(""),
+		Power(0), Life(1))
+{
+	// When this token leaves the battlefield, it deals 2 damage to any target. (as Drone (A); the target as Chandra, Spark
+	// Hunter Emblem)
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenSelfInplay,
+								 CWhenSelfInplay::EventCallback, &CWhenSelfInplay::SetLeaveEventCallback > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(
+		new CardTypeComparer(CardType::Creature | CardType::Planeswalker | CardType::Battle, false));
+	cpAbility->GetTargeting().SetIncludePlayers(TRUE);
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Negative);
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CMunitionsToken::BeforeDamage));
+	AddAbility(cpAbility.GetPointer());
+// Edge of Eternities: Weapons Manufacturing.
+}
+
+bool CMunitionsToken::BeforeDamage(CAbilityAction* pAction)
+{
+	CLifeModifier pModifier = CLifeModifier(Life(-2), this, PreventableType::Preventable, DamageType::AbilityDamage | DamageType::NonCombatDamage);
+	CPlayer* pPlayer = pAction->GetAssociatedPlayer();
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (pPlayer)
+		pModifier.ApplyTo(pPlayer);
+	else if (pCard && pCard->GetZoneId() == ZoneId::Battlefield)
+	{
+		if (pCard->GetCardType().IsCreature() && dynamic_cast<CCreatureCard*>(pCard))
+			pModifier.ApplyTo((CCreatureCard*)pCard);
+		else if (dynamic_cast<CPlaneswalkerCard*>(pCard))
+			pModifier.ApplyTo((CPlaneswalkerCard*)pCard);	// (a planeswalker or a battle)
+	}
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CRobotHarrierToken::CRobotHarrierToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Robot"), CardType::_ArtifactCreature | CardType::Token,
+		CREATURE_TYPE(Robot), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	// Kavaron Harrier (EOE): "Sacrifice that token at end of combat." (as Warrior (Mobilize), at the end of combat step)
+	typedef
+		TTriggeredAbility< CTriggeredMoveCardAbility, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::EndOfCombatStep));
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetMoveCardModifier().SetToZone(ZoneId::Graveyard);
+	cpAbility->GetMoveCardModifier().SetMoveType(MoveType::Sacrifice);
+	cpAbility->AddAbilityTag(AbilityTag(ZoneId::Battlefield, ZoneId::Graveyard));
+	AddAbility(cpAbility.GetPointer());
+// EOE: Kavaron Harrier; sacrificed at end of combat
 }
 
 //____________________________________________________________________________

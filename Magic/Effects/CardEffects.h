@@ -2679,3 +2679,14 @@ protected:
 
 //____________________________________________________________________________
 //
+class CTezzeretCruelCaptainEmblemToken : public CEffectCard
+{
+	DECLARE_CARD_CSTOR(CTezzeretCruelCaptainEmblemToken);
+
+protected:
+	bool SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const;
+	bool BeforeCounters(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//

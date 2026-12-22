@@ -391,6 +391,13 @@ public:
 	int  GetDescendedThisTurn() const					{ return m_nDescendedThisTurn; }
 	BOOL HasDescended() const							{ return m_nDescendedThisTurn > 0; }
 
+	// Void (Edge of Eternities): the nonland permanents that left the battlefield under this player's control this turn and
+	// the spells this player cast for their warp cost this turn (the module adds them up for every player)
+	void IncreaseNonlandPermanentsLeftThisTurn()		{ m_nNonlandPermanentsLeftThisTurn += 1; }
+	int  GetNonlandPermanentsLeftThisTurn() const		{ return m_nNonlandPermanentsLeftThisTurn; }
+	void IncreaseSpellsWarpedThisTurn()					{ m_nSpellsWarpedThisTurn += 1; }
+	int  GetSpellsWarpedThisTurn() const				{ return m_nSpellsWarpedThisTurn; }
+
 	// The city's blessing (Ascend, Rivals of Ixalan): a designation kept for the rest of the game (see CAscendSupport)
 	BOOL HasCityBlessing() const						{ return m_bCityBlessing; }
 	void GiveCityBlessing();
@@ -699,6 +706,8 @@ protected:
 	int_	m_nSpeed;				// Speed (Aetherdrift): 0 = no speed, 1 to 4
 	int_	m_nSpeedIncreasedTurn;	// the turn the speed last increased (-1: never)
 	int_	m_nExhaustActivatedTurn;	// Exhaust (Aetherdrift): the turn the player last activated an exhaust ability (-1: never)
+	int_	m_nNonlandPermanentsLeftThisTurn;	// Void (Edge of Eternities), reset every turn
+	int_	m_nSpellsWarpedThisTurn;	// Void (Edge of Eternities): spells cast for their warp cost, reset every turn
 };
 
 //____________________________________________________________________________

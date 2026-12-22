@@ -306,6 +306,29 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CVeloheartBikeVehicleToken);
 		DEFINE_TOKEN(CVoyagerGlidecarVehicleToken);
 		DEFINE_TOKEN(CReverberatingSummonsMonkToken);
+		DEFINE_TOKEN(CRobotTezzeretToken);
+		DEFINE_TOKEN(CAtmosphericGreenhouseSpacecraftToken);
+		DEFINE_TOKEN(CDawnsireSunstarDreadnoughtSpacecraftToken);
+		DEFINE_TOKEN(CDebrisFieldCrusherSpacecraftToken);
+		DEFINE_TOKEN(CEntropicBattlecruiserSpacecraftToken);
+		DEFINE_TOKEN(CExtinguisherBattleshipSpacecraftToken);
+		DEFINE_TOKEN(CFellGravshipSpacecraftToken);
+		DEFINE_TOKEN(CGalvanizingSawshipSpacecraftToken);
+		DEFINE_TOKEN(CInfiniteGuidelineStationSpacecraftToken);
+		DEFINE_TOKEN(CLarvalScoutlanderSpacecraftToken);
+		DEFINE_TOKEN(CLumenClassFrigateSpacecraftToken);
+		DEFINE_TOKEN(CPinnacleKillShipSpacecraftToken);
+		DEFINE_TOKEN(CRescueSkiffSpacecraftToken);
+		DEFINE_TOKEN(CSledgeClassSeedshipSpacecraftToken);
+		DEFINE_TOKEN(CSpecimenFreighterSpacecraftToken);
+		DEFINE_TOKEN(CSusurianDirgecraftSpacecraftToken);
+		DEFINE_TOKEN(CSynthesizerLabshipSpacecraftToken);
+		DEFINE_TOKEN(CTheSeriemaSpacecraftToken);
+		DEFINE_TOKEN(CUthrosScanshipSpacecraftToken);
+		DEFINE_TOKEN(CWarmakerGunshipSpacecraftToken);
+		DEFINE_TOKEN(CWedgelightRammerSpacecraftToken);
+		DEFINE_TOKEN(CWurmwallSweeperSpacecraftToken);
+		DEFINE_TOKEN(CAnimatedArtifactLabshipToken);
 						
 	} while (false);
 
@@ -4644,6 +4667,306 @@ CReverberatingSummonsMonkToken::CReverberatingSummonsMonkToken(CGame* pGame, UIN
 	AddCardType(CardType::Red, CardType::_ColorMask);
 	GetCreatureKeyword()->AddHaste(FALSE);
 // Used by TDM Reverberating Summons (the creature it becomes until end of turn)
+}
+
+//____________________________________________________________________________
+//
+CRobotTezzeretToken::CRobotTezzeretToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Robot"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Robot), nID,
+		_T(""),
+		Power(0), Life(0))
+{
+// Used by EOE Tezzeret, Cruel Captain Emblem (a noncreature artifact becomes a 0/0 Robot artifact creature, IsAlsoA)
+}
+
+//____________________________________________________________________________
+//
+CAtmosphericGreenhouseSpacecraftToken::CAtmosphericGreenhouseSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Atmospheric Greenhouse"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(4))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by EOE Atmospheric Greenhouse (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CDawnsireSunstarDreadnoughtSpacecraftToken::CDawnsireSunstarDreadnoughtSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Dawnsire, Sunstar Dreadnought"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(20), Life(20))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Dawnsire, Sunstar Dreadnought (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CDebrisFieldCrusherSpacecraftToken::CDebrisFieldCrusherSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Debris Field Crusher"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(1), Life(5))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Debris Field Crusher (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CEntropicBattlecruiserSpacecraftToken::CEntropicBattlecruiserSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Entropic Battlecruiser"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(10))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCardKeyword()->AddDeathtouch(FALSE);
+// Used by EOE Entropic Battlecruiser (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CExtinguisherBattleshipSpacecraftToken::CExtinguisherBattleshipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Extinguisher Battleship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(10), Life(10))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddTrample(FALSE);
+// Used by EOE Extinguisher Battleship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CFellGravshipSpacecraftToken::CFellGravshipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Fell Gravship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(2))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Used by EOE Fell Gravship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CGalvanizingSawshipSpacecraftToken::CGalvanizingSawshipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Galvanizing Sawship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(6), Life(5))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddHaste(FALSE);
+// Used by EOE Galvanizing Sawship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CInfiniteGuidelineStationSpacecraftToken::CInfiniteGuidelineStationSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Infinite Guideline Station"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(7), Life(15))
+{
+	AddCardType(CardType::White | CardType::Blue | CardType::Black | CardType::Red | CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Infinite Guideline Station (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CLarvalScoutlanderSpacecraftToken::CLarvalScoutlanderSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Larval Scoutlander"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(3))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Larval Scoutlander (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CLumenClassFrigateSpacecraftToken::CLumenClassFrigateSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Lumen-Class Frigate"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(5))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCardKeyword()->AddLifelink(FALSE);
+// Used by EOE Lumen-Class Frigate (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CPinnacleKillShipSpacecraftToken::CPinnacleKillShipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Pinnacle Kill-Ship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(7), Life(7))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Pinnacle Kill-Ship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CRescueSkiffSpacecraftToken::CRescueSkiffSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Rescue Skiff"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(6))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Rescue Skiff (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CSledgeClassSeedshipSpacecraftToken::CSledgeClassSeedshipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Sledge-Class Seedship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(5))
+{
+	AddCardType(CardType::Green, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Sledge-Class Seedship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CSpecimenFreighterSpacecraftToken::CSpecimenFreighterSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Specimen Freighter"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(7))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Specimen Freighter (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CSusurianDirgecraftSpacecraftToken::CSusurianDirgecraftSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Susurian Dirgecraft"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	AddCardType(CardType::Black, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Susurian Dirgecraft (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CSynthesizerLabshipSpacecraftToken::CSynthesizerLabshipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Synthesizer Labship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddVigilance(FALSE);
+// Used by EOE Synthesizer Labship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CTheSeriemaSpacecraftToken::CTheSeriemaSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("The Seriema"), CardType::_ArtifactCreature | CardType::Legendary,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(5), Life(5))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE The Seriema (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CUthrosScanshipSpacecraftToken::CUthrosScanshipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Uthros Scanship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(4))
+{
+	AddCardType(CardType::Blue, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Uthros Scanship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CWarmakerGunshipSpacecraftToken::CWarmakerGunshipSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Warmaker Gunship"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(4), Life(3))
+{
+	AddCardType(CardType::Red, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Warmaker Gunship (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CWedgelightRammerSpacecraftToken::CWedgelightRammerSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wedgelight Rammer"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(3), Life(4))
+{
+	AddCardType(CardType::White, CardType::_ColorMask);
+	GetCreatureKeyword()->AddFlying(FALSE);
+	GetCreatureKeyword()->AddFirstStrike(FALSE);
+// Used by EOE Wedgelight Rammer (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CWurmwallSweeperSpacecraftToken::CWurmwallSweeperSpacecraftToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Wurmwall Sweeper"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Wurmwall Sweeper (the creature it is at its station threshold, see CEoeStationSupport)
+}
+
+//____________________________________________________________________________
+//
+CAnimatedArtifactLabshipToken::CAnimatedArtifactLabshipToken(CGame* pGame, UINT nID)
+	: CTokenCreature(pGame, _T("Animated Artifact"), CardType::_ArtifactCreature,
+		CREATURE_TYPE(Null), nID,
+		_T(""),
+		Power(2), Life(2))
+{
+	GetCreatureKeyword()->AddFlying(FALSE);
+// Used by EOE Synthesizer Labship (an artifact becomes a 2/2 artifact creature with flying until end of turn)
 }
 
 //____________________________________________________________________________

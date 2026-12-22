@@ -79,6 +79,8 @@ CPlayer::CPlayer(CGame* pGame)
 	, m_nSpeed(0)
 	, m_nSpeedIncreasedTurn(-1)
 	, m_nExhaustActivatedTurn(-1)
+	, m_nNonlandPermanentsLeftThisTurn(0)
+	, m_nSpellsWarpedThisTurn(0)
 	, s_hTypes()
 	, s_hfromZones()
 	, s_htoZones()
@@ -1918,6 +1920,8 @@ void CPlayer::ResetTurnInfo()
 	m_nPermanentsLeftBattlefieldThisTurn = 0;
 	m_nNonlandPermanentsEnteredThisTurn = 0;
 	m_nDescendedThisTurn = 0;
+	m_nNonlandPermanentsLeftThisTurn = 0;
+	m_nSpellsWarpedThisTurn = 0;
 	m_pCardsDrawnThisTurn.RemoveAll();
 	m_pLastDrawThisTurn					= NULL;
 	m_pDamageSourcesThisTurn.RemoveAll();

@@ -603,7 +603,10 @@ const LPCTSTR SingleCreatureType::s_Text[SingleCreatureType::_SingleTypeCount] =
 	_T("Glimmer"),
 	_T("Toy"),
 	_T("Robot"),
-	_T("Seal")
+	_T("Seal"),
+	_T("Drix"),
+	_T("Lobster"),
+	_T("Scientist")
 };
 
 //____________________________________________________________________________

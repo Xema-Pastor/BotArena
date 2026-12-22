@@ -222,6 +222,7 @@ counted_ptr<CCard> CreateToken(CGame* pGame, LPCTSTR strTokenName, UINT uID)
 		DEFINE_TOKEN(CWrennandRealmbreakerEmblemToken);
 		DEFINE_TOKEN(CKaitoBaneofNightmaresEmblemToken);
 		DEFINE_TOKEN(CChandraSparkHunterEmblemToken);
+		DEFINE_TOKEN(CTezzeretCruelCaptainEmblemToken);
 
 		
 	} while (false);
@@ -13844,6 +13845,60 @@ bool CChandraSparkHunterEmblemToken::BeforeDamage(CAbilityAction* pAction)
 		else if (dynamic_cast<CPlaneswalkerCard*>(pCard))
 			pModifier.ApplyTo((CPlaneswalkerCard*)pCard);	// (a planeswalker or a battle)
 	}
+	return false;
+}
+
+//____________________________________________________________________________
+//
+CTezzeretCruelCaptainEmblemToken::CTezzeretCruelCaptainEmblemToken(CGame* pGame, UINT nID)
+	: CEffectCard(pGame, _T("Tezzeret, Cruel Captain Emblem"), CardType::GlobalEnchantment, nID)
+{
+	GetCardKeyword()->AddEmblem(FALSE);
+
+	// At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature,
+	// it becomes a 0/0 Robot artifact creature. (as Liliana, Waker of the Dead Emblem; the animation as Karn's Touch)
+	typedef
+		TTriggeredTargetAbility< CTriggeredAbility<>, CWhenNodeChanged > TriggeredAbility;
+
+	counted_ptr<TriggeredAbility> cpAbility(::CreateObject<TriggeredAbility>(this, NodeId::BeginningOfCombatStep, FALSE));
+
+	cpAbility->GetTrigger().SetMonitorControllerOnly(TRUE);
+	cpAbility->SetOptionalType(TriggeredAbility::OptionalType::Required);
+	cpAbility->GetTargeting().GetSubjectCardFilter().AddComparer(new CardTypeComparer(CardType::Artifact, false));
+	cpAbility->GetTargeting().SetIncludeControllerCardsOnly();
+	cpAbility->GetTargeting().SetDefaultCharacteristic(Characteristic::Positive);
+	cpAbility->SetPlayableFrom(ZoneId::_Effects);
+	cpAbility->SetContextFunction(TriggeredAbility::ContextFunction(this, &CTezzeretCruelCaptainEmblemToken::SetTriggerContext));
+	cpAbility->SetResolutionStartedCallback(CAbility::ResolutionStartedCallback(this, &CTezzeretCruelCaptainEmblemToken::BeforeCounters));
+	AddAbility(cpAbility.GetPointer());
+// Edge of Eternities: from Tezzeret, Cruel Captain.
+}
+
+bool CTezzeretCruelCaptainEmblemToken::SetTriggerContext(CTriggeredAbility<>::TriggerContextType& triggerContext, CNode* pToNode) const
+{
+	return GetZone()->GetZoneId() == ZoneId::_Effects;
+}
+
+bool CTezzeretCruelCaptainEmblemToken::BeforeCounters(CAbilityAction* pAction)
+{
+	CCard* pCard = pAction->GetAssociatedCard();
+	if (!pCard || pCard->GetZoneId() != ZoneId::Battlefield)
+		return false;
+
+	// The counters on the creature it becomes (as AnimateArtifactWithCounters)
+	CCard* pTarget = pCard;
+	if (!pCard->GetCardType().IsCreature() && !pCard->GetIsAlsoA())
+	{
+		CCardIsAlsoAModifier(_T("Robot (Tezzeret)"), 64293, pAction->GetController()).ApplyTo(pCard);
+		CCreatureCard* pCreature = dynamic_cast<CCreatureCard*>(pCard->GetIsAlsoA());
+		if (pCreature)
+		{
+			pCreature->SetPrintedPower(Power(0));
+			pCreature->SetPrintedToughness(Life(0));
+			pTarget = pCreature;
+		}
+	}
+	CCardCounterModifier(_T("+1/+1"), 3).ApplyTo(pTarget);
 	return false;
 }
 

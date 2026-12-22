@@ -1604,6 +1604,9 @@ struct CORE_EXPORT SingleCreatureType
 		Toy,
 		Robot,
 		Seal,
+		Drix,
+		Lobster,
+		Scientist,
 
 		_SingleTypeCount,
 	};

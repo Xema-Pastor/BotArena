@@ -2591,3 +2591,34 @@ protected:
 
 //____________________________________________________________________________
 //
+class CRobotAToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRobotAToken);
+};
+
+//____________________________________________________________________________
+//
+class CDroneBToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CDroneBToken);
+};
+
+//____________________________________________________________________________
+//
+class CMunitionsToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CMunitionsToken);
+
+protected:
+	bool BeforeDamage(CAbilityAction* pAction);
+};
+
+//____________________________________________________________________________
+//
+class CRobotHarrierToken : public CTokenCreature
+{
+	DECLARE_CARD_CSTOR(CRobotHarrierToken);
+};
+
+//____________________________________________________________________________
+//
