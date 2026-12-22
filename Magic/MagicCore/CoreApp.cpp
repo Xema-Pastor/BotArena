@@ -18,6 +18,33 @@ CGame*			m_pGame = NULL;
 //_CrtMemState	g_MemCp;
 #endif
 
+// Default folder of an asset folder (Images, Decks). An installed game keeps it next to the
+// executable; in the development tree the executable runs from Magic\MagicWand\Release (or Debug)
+// and the only copy of the assets is in Magic\Redistribute.
+static CString GetDefaultAssetPath(const CString& strModulePath, LPCTSTR strFolder)
+{
+	CString strPath = strModulePath + _T("\\") + strFolder;
+	if (::PathIsDirectory(strPath))
+		return strPath;
+
+	TCHAR strDevPath[MAX_PATH];
+	if (::PathCanonicalize(strDevPath, strModulePath + _T("\\..\\..\\Redistribute\\") + strFolder) && ::PathIsDirectory(strDevPath))
+		return strDevPath;
+
+	return strPath;
+}
+
+// A folder stored in the registry, or the default one if it is not stored or no longer exists
+static CString GetAssetPathSetting(CWinApp* pApp, LPCTSTR strSection, LPCTSTR strEntry, const CString& strDefault)
+{
+	CString strPath = pApp->GetProfileString(strSection, strEntry, strDefault);
+	if (strPath.Right(1) == _T("\\"))
+		strPath = strPath.Left(strPath.GetLength() - 1);
+	if (!::PathIsDirectory(strPath))
+		strPath = strDefault;
+	return strPath;
+}
+
 //_____________________________________________________________________________
 //
 // CCoreApp
@@ -115,8 +142,8 @@ BOOL CCoreApp::InitInstance()
 
 		m_strMtgModulePath = m_strModulePath;
 		m_strCardModulePath = m_strModulePath;
-		m_strDeckPath = m_strModulePath;
-		m_strBitmapPath = m_strModulePath + _T("\\Images");
+		m_strDeckPath = GetDefaultAssetPath(m_strModulePath, _T("Decks"));
+		m_strBitmapPath = GetDefaultAssetPath(m_strModulePath, _T("Images"));
 
 		// See if we can write to the module directory, if yes, set app data path to module directory, if no, set to system app data directory
 
@@ -240,13 +267,9 @@ BOOL CCoreApp::InitInstance()
 			m_strCardModulePath += _T("\\Release");
 #endif
 
-		m_strDeckPath = GetProfileString(REG_SETTINGS_KEY, REG_SETTINGS_DECKS, m_strModulePath + _T("\\Decks"));
-		if (m_strDeckPath.Right(1) == _T("\\"))
-			m_strDeckPath = m_strDeckPath.Left(m_strDeckPath.GetLength() - 1);
+		m_strDeckPath = GetAssetPathSetting(this, REG_SETTINGS_KEY, REG_SETTINGS_DECKS, GetDefaultAssetPath(m_strModulePath, _T("Decks")));
 
-		m_strBitmapPath = GetProfileString(REG_SETTINGS_KEY, REG_SETTINGS_BITMAP, m_strModulePath + _T("\\Images"));
-		if (m_strBitmapPath.Right(1) == _T("\\"))
-			m_strBitmapPath = m_strBitmapPath.Left(m_strBitmapPath.GetLength() - 1);
+		m_strBitmapPath = GetAssetPathSetting(this, REG_SETTINGS_KEY, REG_SETTINGS_BITMAP, GetDefaultAssetPath(m_strModulePath, _T("Images")));
 		WriteProfileString(REG_SETTINGS_KEY, REG_SETTINGS_BITMAP, m_strBitmapPath);
 
 		// Load card usage patterns
